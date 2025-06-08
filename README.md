@@ -1,3 +1,16 @@
+Fork notice
+------------
+
+This is a fork of libadapta from the XApp project, which is a fork
+of libadwaita. This branch is a test to see if its possible to rebase
+libadapta onto a newer version of libadwaita.
+
+This was done by applying and recreating commits from libadapta onto Linux Mint's patched libadwaita 1.9.
+
+I forked the [original libadapta-examples](https://github.com/xapp-project/libadapta-examples) and added a new example application for this libadapta rebase in [my libadapta-examples](https://github.com/Punio5000/libadapta-examples)
+
+Below is the original README. Some things below may not be possible with this rebase
+
 Introduction
 ============
 
@@ -7,7 +20,7 @@ It provides the same features and the same look as libAdwaita by default.
 
 In desktop environments which provide theme selection, libAdapta apps follow the theme and use the proper window controls.
 
-libAdwaita also provides a compatibility header which makes it easy for developers to switch between libAdwaita and libAdapta without requiring code changes.
+libAdapta also provides a compatibility header which makes it easy for developers to switch between libAdwaita and libAdapta without requiring code changes.
 
 Is it a fork of libAdwaita?
 ---------------------------
