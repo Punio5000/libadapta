@@ -326,6 +326,7 @@ libadapta_public_headers += files(src_headers)
 libadapta_public_sources += files(src_sources)
 
 install_headers(src_headers, subdir: libadapta_header_subdir)
+install_headers(['adw-compat.h'], subdir: libadapta_header_subdir)
 
 libadapta_deps = [
   glib_dep,
