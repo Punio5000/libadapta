@@ -8,34 +8,34 @@
 
 #include "config.h"
 
-#include "adw-layout-private.h"
+#include "adap-layout-private.h"
 
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-multi-layout-view.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-multi-layout-view.h"
 
 /**
- * AdwLayout:
+ * AdapLayout:
  *
  * An individual layout in [class@MultiLayoutView].
  *
  * Since: 1.6
  */
 
-struct _AdwLayout
+struct _AdapLayout
 {
   GObject parent_instance;
 
-  AdwMultiLayoutView *view;
+  AdapMultiLayoutView *view;
 
   GtkWidget *content;
 
   char *name;
 };
 
-static void adw_layout_buildable_init (GtkBuildableIface *iface);
+static void adap_layout_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwLayout, adw_layout, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_layout_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapLayout, adap_layout, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_layout_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -49,7 +49,7 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-set_content (AdwLayout *self,
+set_content (AdapLayout *self,
              GtkWidget *content)
 {
   if (content == NULL)
@@ -62,39 +62,39 @@ set_content (AdwLayout *self,
 }
 
 static void
-adw_layout_dispose (GObject *object)
+adap_layout_dispose (GObject *object)
 {
-  AdwLayout *self = ADW_LAYOUT (object);
+  AdapLayout *self = ADAP_LAYOUT (object);
 
   g_clear_object (&self->content);
 
-  G_OBJECT_CLASS (adw_layout_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_layout_parent_class)->dispose (object);
 }
 
 static void
-adw_layout_finalize (GObject *object)
+adap_layout_finalize (GObject *object)
 {
-  AdwLayout *self = ADW_LAYOUT (object);
+  AdapLayout *self = ADAP_LAYOUT (object);
 
   g_free (self->name);
 
-  G_OBJECT_CLASS (adw_layout_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_layout_parent_class)->finalize (object);
 }
 
 static void
-adw_layout_get_property (GObject    *object,
+adap_layout_get_property (GObject    *object,
                          guint       prop_id,
                          GValue     *value,
                          GParamSpec *pspec)
 {
-  AdwLayout *self = ADW_LAYOUT (object);
+  AdapLayout *self = ADAP_LAYOUT (object);
 
   switch (prop_id) {
   case PROP_CONTENT:
-    g_value_set_object (value, adw_layout_get_content (self));
+    g_value_set_object (value, adap_layout_get_content (self));
     break;
   case PROP_NAME:
-    g_value_set_string (value, adw_layout_get_name (self));
+    g_value_set_string (value, adap_layout_get_name (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -102,19 +102,19 @@ adw_layout_get_property (GObject    *object,
 }
 
 static void
-adw_layout_set_property (GObject      *object,
+adap_layout_set_property (GObject      *object,
                          guint         prop_id,
                          const GValue *value,
                          GParamSpec   *pspec)
 {
-  AdwLayout *self = ADW_LAYOUT (object);
+  AdapLayout *self = ADAP_LAYOUT (object);
 
   switch (prop_id) {
   case PROP_CONTENT:
     set_content (self, g_value_get_object (value));
     break;
   case PROP_NAME:
-    adw_layout_set_name (self, g_value_get_string (value));
+    adap_layout_set_name (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -122,17 +122,17 @@ adw_layout_set_property (GObject      *object,
 }
 
 static void
-adw_layout_class_init (AdwLayoutClass *klass)
+adap_layout_class_init (AdapLayoutClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_layout_dispose;
-  object_class->finalize = adw_layout_finalize;
-  object_class->get_property = adw_layout_get_property;
-  object_class->set_property = adw_layout_set_property;
+  object_class->dispose = adap_layout_dispose;
+  object_class->finalize = adap_layout_finalize;
+  object_class->get_property = adap_layout_get_property;
+  object_class->set_property = adap_layout_set_property;
 
   /**
-   * AdwLayout:content:
+   * AdapLayout:content:
    *
    * The content widget.
    *
@@ -144,7 +144,7 @@ adw_layout_class_init (AdwLayoutClass *klass)
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwLayout:name:
+   * AdapLayout:name:
    *
    * The name of the layout.
    *
@@ -159,52 +159,52 @@ adw_layout_class_init (AdwLayoutClass *klass)
 }
 
 static void
-adw_layout_init (AdwLayout *self)
+adap_layout_init (AdapLayout *self)
 {
 }
 
 static void
-adw_layout_buildable_add_child (GtkBuildable *buildable,
+adap_layout_buildable_add_child (GtkBuildable *buildable,
                                 GtkBuilder   *builder,
                                 GObject      *child,
                                 const char   *type)
 {
   if (GTK_IS_WIDGET (child)) {
     gtk_buildable_child_deprecation_warning (buildable, builder, NULL, "content");
-    set_content (ADW_LAYOUT (buildable), GTK_WIDGET (child));
+    set_content (ADAP_LAYOUT (buildable), GTK_WIDGET (child));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_layout_buildable_init (GtkBuildableIface *iface)
+adap_layout_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_layout_buildable_add_child;
+  iface->add_child = adap_layout_buildable_add_child;
 }
 
 /**
- * adw_layout_new:
+ * adap_layout_new:
  * @content: the content widget to use
  *
- * Creates a new `AdwLayout` that contains @content.
+ * Creates a new `AdapLayout` that contains @content.
  *
- * Returns: a new `AdwLayout`
+ * Returns: a new `AdapLayout`
  *
  * Since: 1.6
  */
-AdwLayout *
-adw_layout_new (GtkWidget *content)
+AdapLayout *
+adap_layout_new (GtkWidget *content)
 {
   g_return_val_if_fail (GTK_IS_WIDGET (content), NULL);
 
-  return g_object_new (ADW_TYPE_LAYOUT, "content", content, NULL);
+  return g_object_new (ADAP_TYPE_LAYOUT, "content", content, NULL);
 }
 
 /**
- * adw_layout_get_content:
+ * adap_layout_get_content:
  * @self: a layout
  *
  * Gets the content widget.
@@ -214,15 +214,15 @@ adw_layout_new (GtkWidget *content)
  * Since: 1.6
  */
 GtkWidget *
-adw_layout_get_content (AdwLayout *self)
+adap_layout_get_content (AdapLayout *self)
 {
-  g_return_val_if_fail (ADW_IS_LAYOUT (self), NULL);
+  g_return_val_if_fail (ADAP_IS_LAYOUT (self), NULL);
 
   return self->content;
 }
 
 /**
- * adw_layout_get_name:
+ * adap_layout_get_name:
  * @self: a layout
  *
  * Gets the name of the layout.
@@ -232,15 +232,15 @@ adw_layout_get_content (AdwLayout *self)
  * Since: 1.6
  */
 const char *
-adw_layout_get_name (AdwLayout *self)
+adap_layout_get_name (AdapLayout *self)
 {
-  g_return_val_if_fail (ADW_IS_LAYOUT (self), NULL);
+  g_return_val_if_fail (ADAP_IS_LAYOUT (self), NULL);
 
   return self->name;
 }
 
 /**
- * adw_layout_set_name:
+ * adap_layout_set_name:
  * @self: a layout
  * @name: (nullable): the layout name
  *
@@ -249,16 +249,16 @@ adw_layout_get_name (AdwLayout *self)
  * Since: 1.6
  */
 void
-adw_layout_set_name (AdwLayout  *self,
+adap_layout_set_name (AdapLayout  *self,
                      const char *name)
 {
-  g_return_if_fail (ADW_IS_LAYOUT (self));
+  g_return_if_fail (ADAP_IS_LAYOUT (self));
 
   if (self->view) {
-    AdwLayout *other_layout = adw_multi_layout_view_get_layout_by_name (self->view, name);
+    AdapLayout *other_layout = adap_multi_layout_view_get_layout_by_name (self->view, name);
 
     if (other_layout && other_layout != self)
-      g_warning ("Duplicate layout name in AdwMultiLayoutView: %s", name);
+      g_warning ("Duplicate layout name in AdapMultiLayoutView: %s", name);
   }
 
   if (!g_set_str (&self->name, name))
@@ -266,13 +266,13 @@ adw_layout_set_name (AdwLayout  *self,
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_NAME]);
 
-  if (self->view && adw_multi_layout_view_get_layout (self->view) == self)
+  if (self->view && adap_multi_layout_view_get_layout (self->view) == self)
     g_object_notify (G_OBJECT (self->view), "layout-name");
 }
 
 void
-adw_layout_set_view (AdwLayout          *self,
-                     AdwMultiLayoutView *view)
+adap_layout_set_view (AdapLayout          *self,
+                     AdapMultiLayoutView *view)
 {
   self->view = view;
 }

@@ -1,34 +1,34 @@
-#include "adw-demo-page-multi-layout.h"
+#include "adap-demo-page-multi-layout.h"
 
 #include <glib/gi18n.h>
 
-#include "adw-multi-layout-demo-dialog.h"
+#include "adap-multi-layout-demo-dialog.h"
 
-struct _AdwDemoPageMultiLayout
+struct _AdapDemoPageMultiLayout
 {
-  AdwBin parent_instance;
+  AdapBin parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwDemoPageMultiLayout, adw_demo_page_multi_layout, ADW_TYPE_BIN)
+G_DEFINE_FINAL_TYPE (AdapDemoPageMultiLayout, adap_demo_page_multi_layout, ADAP_TYPE_BIN)
 
 static void
 demo_run_cb (GtkWidget *sender)
 {
-  adw_dialog_present (adw_multi_layout_demo_dialog_new (), sender);
+  adap_dialog_present (adap_multi_layout_demo_dialog_new (), sender);
 }
 
 static void
-adw_demo_page_multi_layout_class_init (AdwDemoPageMultiLayoutClass *klass)
+adap_demo_page_multi_layout_class_init (AdapDemoPageMultiLayoutClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/multi-layout/adw-demo-page-multi-layout.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/multi-layout/adap-demo-page-multi-layout.ui");
 
   gtk_widget_class_install_action (widget_class, "demo.run", NULL, (GtkWidgetActionActivateFunc) demo_run_cb);
 }
 
 static void
-adw_demo_page_multi_layout_init (AdwDemoPageMultiLayout *self)
+adap_demo_page_multi_layout_init (AdapDemoPageMultiLayout *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 }

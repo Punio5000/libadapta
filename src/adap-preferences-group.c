@@ -6,14 +6,14 @@
 
 #include "config.h"
 
-#include "adw-preferences-group-private.h"
+#include "adap-preferences-group-private.h"
 
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-preferences-row.h"
-#include "adw-widget-utils-private.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-preferences-row.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwPreferencesGroup:
+ * AdapPreferencesGroup:
  *
  * A group of preference rows.
  *
@@ -22,7 +22,7 @@
  *   <img src="preferences-group.png" alt="preferences-group">
  * </picture>
  *
- * An `AdwPreferencesGroup` represents a group or tightly related preferences,
+ * An `AdapPreferencesGroup` represents a group or tightly related preferences,
  * which in turn are represented by [class@PreferencesRow].
  *
  * To summarize the role of the preferences it gathers, a group can have both a
@@ -34,9 +34,9 @@
  * [`.boxed-list-separate`](style-classes.html#boxed-lists-cards) style class
  * instead of `.boxed-list`.
  *
- * ## AdwPreferencesGroup as GtkBuildable
+ * ## AdapPreferencesGroup as GtkBuildable
  *
- * The `AdwPreferencesGroup` implementation of the [iface@Gtk.Buildable] interface
+ * The `AdapPreferencesGroup` implementation of the [iface@Gtk.Buildable] interface
  * supports adding [class@PreferencesRow]s to the list by omitting "type". If "type"
  * is omitted and the widget isn't a [class@PreferencesRow] the child is added to
  * a box below the list.
@@ -46,11 +46,11 @@
  *
  * ## CSS nodes
  *
- * `AdwPreferencesGroup` has a single CSS node with name `preferencesgroup`.
+ * `AdapPreferencesGroup` has a single CSS node with name `preferencesgroup`.
  *
  * ## Accessibility
  *
- * `AdwPreferencesGroup` uses the [enum@Gtk.AccessibleRole.group] role.
+ * `AdapPreferencesGroup` uses the [enum@Gtk.AccessibleRole.group] role.
  */
 
 typedef struct
@@ -64,14 +64,14 @@ typedef struct
   GtkWidget *header_suffix;
 
   GListModel *rows;
-} AdwPreferencesGroupPrivate;
+} AdapPreferencesGroupPrivate;
 
-static void adw_preferences_group_buildable_init (GtkBuildableIface *iface);
+static void adap_preferences_group_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_TYPE_WITH_CODE (AdwPreferencesGroup, adw_preferences_group, GTK_TYPE_WIDGET,
-                         G_ADD_PRIVATE (AdwPreferencesGroup)
+G_DEFINE_TYPE_WITH_CODE (AdapPreferencesGroup, adap_preferences_group, GTK_TYPE_WIDGET,
+                         G_ADD_PRIVATE (AdapPreferencesGroup)
                          G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE,
-                         adw_preferences_group_buildable_init))
+                         adap_preferences_group_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -87,9 +87,9 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-update_title_visibility (AdwPreferencesGroup *self)
+update_title_visibility (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   gtk_widget_set_visible (GTK_WIDGET (priv->title),
                           gtk_label_get_text (priv->title) != NULL &&
@@ -97,9 +97,9 @@ update_title_visibility (AdwPreferencesGroup *self)
 }
 
 static void
-update_description_visibility (AdwPreferencesGroup *self)
+update_description_visibility (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   gtk_widget_set_visible (GTK_WIDGET (priv->description),
                           gtk_label_get_text (priv->description) != NULL &&
@@ -107,9 +107,9 @@ update_description_visibility (AdwPreferencesGroup *self)
 }
 
 static void
-update_listbox_visibility (AdwPreferencesGroup *self)
+update_listbox_visibility (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   /* We must wait until the listbox has been built and added. */
 
@@ -121,9 +121,9 @@ update_listbox_visibility (AdwPreferencesGroup *self)
 }
 
 static gboolean
-is_single_line (AdwPreferencesGroup *self)
+is_single_line (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   if (gtk_widget_get_visible (GTK_WIDGET (priv->description)))
     return FALSE;
@@ -138,9 +138,9 @@ is_single_line (AdwPreferencesGroup *self)
 }
 
 static void
-update_header_visibility (AdwPreferencesGroup *self)
+update_header_visibility (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   gtk_widget_set_visible (GTK_WIDGET (priv->header_box),
                           gtk_widget_get_visible (GTK_WIDGET (priv->title)) ||
@@ -154,42 +154,42 @@ update_header_visibility (AdwPreferencesGroup *self)
 }
 
 static gboolean
-row_has_title (AdwPreferencesRow *row,
+row_has_title (AdapPreferencesRow *row,
                gpointer           user_data)
 {
   const char *title;
 
-  if (!ADW_IS_PREFERENCES_ROW (row))
+  if (!ADAP_IS_PREFERENCES_ROW (row))
     return false;
 
   if (!gtk_widget_get_visible (GTK_WIDGET (row)))
     return FALSE;
 
-  title = adw_preferences_row_get_title (row);
+  title = adap_preferences_row_get_title (row);
 
   return title && *title;
 }
 
 static void
-adw_preferences_group_get_property (GObject    *object,
+adap_preferences_group_get_property (GObject    *object,
                                     guint       prop_id,
                                     GValue     *value,
                                     GParamSpec *pspec)
 {
-  AdwPreferencesGroup *self = ADW_PREFERENCES_GROUP (object);
+  AdapPreferencesGroup *self = ADAP_PREFERENCES_GROUP (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    g_value_set_string (value, adw_preferences_group_get_title (self));
+    g_value_set_string (value, adap_preferences_group_get_title (self));
     break;
   case PROP_DESCRIPTION:
-    g_value_set_string (value, adw_preferences_group_get_description (self));
+    g_value_set_string (value, adap_preferences_group_get_description (self));
     break;
   case PROP_HEADER_SUFFIX:
-    g_value_set_object (value, adw_preferences_group_get_header_suffix (self));
+    g_value_set_object (value, adap_preferences_group_get_header_suffix (self));
     break;
   case PROP_SEPARATE_ROWS:
-    g_value_set_boolean (value, adw_preferences_group_get_separate_rows (self));
+    g_value_set_boolean (value, adap_preferences_group_get_separate_rows (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -197,25 +197,25 @@ adw_preferences_group_get_property (GObject    *object,
 }
 
 static void
-adw_preferences_group_set_property (GObject      *object,
+adap_preferences_group_set_property (GObject      *object,
                                     guint         prop_id,
                                     const GValue *value,
                                     GParamSpec   *pspec)
 {
-  AdwPreferencesGroup *self = ADW_PREFERENCES_GROUP (object);
+  AdapPreferencesGroup *self = ADAP_PREFERENCES_GROUP (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    adw_preferences_group_set_title (self, g_value_get_string (value));
+    adap_preferences_group_set_title (self, g_value_get_string (value));
     break;
   case PROP_DESCRIPTION:
-    adw_preferences_group_set_description (self, g_value_get_string (value));
+    adap_preferences_group_set_description (self, g_value_get_string (value));
     break;
   case PROP_HEADER_SUFFIX:
-    adw_preferences_group_set_header_suffix (self, g_value_get_object (value));
+    adap_preferences_group_set_header_suffix (self, g_value_get_object (value));
     break;
   case PROP_SEPARATE_ROWS:
-    adw_preferences_group_set_separate_rows (self, g_value_get_boolean (value));
+    adap_preferences_group_set_separate_rows (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -223,33 +223,33 @@ adw_preferences_group_set_property (GObject      *object,
 }
 
 static void
-adw_preferences_group_dispose (GObject *object)
+adap_preferences_group_dispose (GObject *object)
 {
-  AdwPreferencesGroup *self = ADW_PREFERENCES_GROUP (object);
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroup *self = ADAP_PREFERENCES_GROUP (object);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   g_clear_object (&priv->rows);
 
-  gtk_widget_dispose_template (GTK_WIDGET (self), ADW_TYPE_PREFERENCES_GROUP);
+  gtk_widget_dispose_template (GTK_WIDGET (self), ADAP_TYPE_PREFERENCES_GROUP);
 
-  G_OBJECT_CLASS (adw_preferences_group_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_preferences_group_parent_class)->dispose (object);
 }
 
 static void
-adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
+adap_preferences_group_class_init (AdapPreferencesGroupClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_preferences_group_get_property;
-  object_class->set_property = adw_preferences_group_set_property;
-  object_class->dispose = adw_preferences_group_dispose;
+  object_class->get_property = adap_preferences_group_get_property;
+  object_class->set_property = adap_preferences_group_set_property;
+  object_class->dispose = adap_preferences_group_dispose;
 
-  widget_class->compute_expand = adw_widget_compute_expand;
-  widget_class->focus = adw_widget_focus_child;
+  widget_class->compute_expand = adap_widget_compute_expand;
+  widget_class->focus = adap_widget_focus_child;
 
   /**
-   * AdwPreferencesGroup:title:
+   * AdapPreferencesGroup:title:
    *
    * The title for this group of preferences.
    */
@@ -259,7 +259,7 @@ adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwPreferencesGroup:description:
+   * AdapPreferencesGroup:description:
    *
    * The description for this group of preferences.
    */
@@ -269,7 +269,7 @@ adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwPreferencesGroup:header-suffix:
+   * AdapPreferencesGroup:header-suffix:
    *
    * The header suffix widget.
    *
@@ -286,7 +286,7 @@ adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwPreferencesGroup:separate-rows:
+   * AdapPreferencesGroup:separate-rows:
    *
    * Whether to separate rows.
    *
@@ -304,14 +304,14 @@ adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-preferences-group.ui");
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, box);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, description);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, listbox);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, listbox_box);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, title);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwPreferencesGroup, header_box);
-  gtk_widget_class_bind_template_callback (widget_class, adw_widget_on_vertical_keynav_failed);
+                                               "/org/gnome/Adapta/ui/adap-preferences-group.ui");
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, box);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, description);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, listbox);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, listbox_box);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, title);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapPreferencesGroup, header_box);
+  gtk_widget_class_bind_template_callback (widget_class, adap_widget_on_vertical_keynav_failed);
 
   gtk_widget_class_set_css_name (widget_class, "preferencesgroup");
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_GROUP);
@@ -319,9 +319,9 @@ adw_preferences_group_class_init (AdwPreferencesGroupClass *klass)
 }
 
 static void
-adw_preferences_group_init (AdwPreferencesGroup *self)
+adap_preferences_group_init (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
@@ -338,62 +338,62 @@ adw_preferences_group_init (AdwPreferencesGroup *self)
 }
 
 static void
-adw_preferences_group_buildable_add_child (GtkBuildable *buildable,
+adap_preferences_group_buildable_add_child (GtkBuildable *buildable,
                                            GtkBuilder   *builder,
                                            GObject      *child,
                                            const char   *type)
 {
-  AdwPreferencesGroup *self = ADW_PREFERENCES_GROUP (buildable);
-  AdwPreferencesGroupPrivate *priv = adw_preferences_group_get_instance_private (self);
+  AdapPreferencesGroup *self = ADAP_PREFERENCES_GROUP (buildable);
+  AdapPreferencesGroupPrivate *priv = adap_preferences_group_get_instance_private (self);
 
   if (g_strcmp0 (type, "header-suffix") == 0 && GTK_IS_WIDGET (child)) {
     gtk_buildable_child_deprecation_warning (buildable, builder, "header-suffix", "header-suffix");
-    adw_preferences_group_set_header_suffix (self, GTK_WIDGET (child));
+    adap_preferences_group_set_header_suffix (self, GTK_WIDGET (child));
   } else if (priv->box && GTK_IS_WIDGET (child)) {
-    adw_preferences_group_add (self, GTK_WIDGET (child));
+    adap_preferences_group_add (self, GTK_WIDGET (child));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_preferences_group_buildable_init (GtkBuildableIface *iface)
+adap_preferences_group_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
-  iface->add_child = adw_preferences_group_buildable_add_child;
+  iface->add_child = adap_preferences_group_buildable_add_child;
 }
 
 /**
- * adw_preferences_group_new:
+ * adap_preferences_group_new:
  *
- * Creates a new `AdwPreferencesGroup`.
+ * Creates a new `AdapPreferencesGroup`.
  *
- * Returns: the newly created `AdwPreferencesGroup`
+ * Returns: the newly created `AdapPreferencesGroup`
  */
 GtkWidget *
-adw_preferences_group_new (void)
+adap_preferences_group_new (void)
 {
-  return g_object_new (ADW_TYPE_PREFERENCES_GROUP, NULL);
+  return g_object_new (ADAP_TYPE_PREFERENCES_GROUP, NULL);
 }
 
 /**
- * adw_preferences_group_add:
+ * adap_preferences_group_add:
  * @self: a preferences group
  * @child: the widget to add
  *
  * Adds a child to @self.
  */
 void
-adw_preferences_group_add (AdwPreferencesGroup *self,
+adap_preferences_group_add (AdapPreferencesGroup *self,
                            GtkWidget           *child)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   if (GTK_IS_LIST_BOX_ROW (child))
     gtk_list_box_append (priv->listbox, child);
@@ -402,23 +402,23 @@ adw_preferences_group_add (AdwPreferencesGroup *self,
 }
 
 /**
- * adw_preferences_group_remove:
+ * adap_preferences_group_remove:
  * @self: a preferences group
  * @child: the child to remove
  *
  * Removes a child from @self.
  */
 void
-adw_preferences_group_remove (AdwPreferencesGroup *self,
+adap_preferences_group_remove (AdapPreferencesGroup *self,
                               GtkWidget           *child)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
   GtkWidget *parent;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   parent = gtk_widget_get_parent (child);
 
@@ -427,11 +427,11 @@ adw_preferences_group_remove (AdwPreferencesGroup *self,
   else if (parent == GTK_WIDGET (priv->listbox_box))
     gtk_box_remove (priv->listbox_box, child);
   else
-    ADW_CRITICAL_CANNOT_REMOVE_CHILD (self, child);
+    ADAP_CRITICAL_CANNOT_REMOVE_CHILD (self, child);
 }
 
 /**
- * adw_preferences_group_get_row:
+ * adap_preferences_group_get_row:
  * @self: a preferences group
  * @index: a row index
  *
@@ -444,20 +444,20 @@ adw_preferences_group_remove (AdwPreferencesGroup *self,
  * Since: 1.8
  */
 GtkWidget *
-adw_preferences_group_get_row (AdwPreferencesGroup *self,
+adap_preferences_group_get_row (AdapPreferencesGroup *self,
                                guint                index)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   return GTK_WIDGET (gtk_list_box_get_row_at_index (priv->listbox, index));
 }
 
 /**
- * adw_preferences_group_get_title:
+ * adap_preferences_group_get_title:
  * @self: a preferences group
  *
  * Gets the title of @self.
@@ -465,33 +465,33 @@ adw_preferences_group_get_row (AdwPreferencesGroup *self,
  * Returns: the title of @self
  */
 const char *
-adw_preferences_group_get_title (AdwPreferencesGroup *self)
+adap_preferences_group_get_title (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   return gtk_label_get_label (priv->title);
 }
 
 /**
- * adw_preferences_group_set_title:
+ * adap_preferences_group_set_title:
  * @self: a preferences group
  * @title: the title
  *
  * Sets the title for @self.
  */
 void
-adw_preferences_group_set_title (AdwPreferencesGroup *self,
+adap_preferences_group_set_title (AdapPreferencesGroup *self,
                                  const char          *title)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   if (g_strcmp0 (gtk_label_get_label (priv->title), title) == 0)
     return;
@@ -504,7 +504,7 @@ adw_preferences_group_set_title (AdwPreferencesGroup *self,
 }
 
 /**
- * adw_preferences_group_get_description:
+ * adap_preferences_group_get_description:
  * @self: a preferences group
  *
  * Gets the description of @self.
@@ -512,33 +512,33 @@ adw_preferences_group_set_title (AdwPreferencesGroup *self,
  * Returns: (nullable): the description of @self
  */
 const char *
-adw_preferences_group_get_description (AdwPreferencesGroup *self)
+adap_preferences_group_get_description (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   return gtk_label_get_label (priv->description);
 }
 
 /**
- * adw_preferences_group_set_description:
+ * adap_preferences_group_set_description:
  * @self: a preferences group
  * @description: (nullable): the description
  *
  * Sets the description for @self.
  */
 void
-adw_preferences_group_set_description (AdwPreferencesGroup *self,
+adap_preferences_group_set_description (AdapPreferencesGroup *self,
                                        const char          *description)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   if (g_strcmp0 (gtk_label_get_label (priv->description), description) == 0)
     return;
@@ -551,7 +551,7 @@ adw_preferences_group_set_description (AdwPreferencesGroup *self,
 }
 
 /**
- * adw_preferences_group_get_header_suffix:
+ * adap_preferences_group_get_header_suffix:
  * @self: a preferences group
  *
  * Gets the suffix for @self's header.
@@ -561,19 +561,19 @@ adw_preferences_group_set_description (AdwPreferencesGroup *self,
  * Since: 1.1
  */
 GtkWidget *
-adw_preferences_group_get_header_suffix (AdwPreferencesGroup *self)
+adap_preferences_group_get_header_suffix (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   return priv->header_suffix;
 }
 
 /**
- * adw_preferences_group_set_header_suffix:
+ * adap_preferences_group_set_header_suffix:
  * @self: a preferences group
  * @suffix: (nullable): the suffix to set
  *
@@ -586,15 +586,15 @@ adw_preferences_group_get_header_suffix (AdwPreferencesGroup *self)
  * Since: 1.1
  */
 void
-adw_preferences_group_set_header_suffix (AdwPreferencesGroup *self,
+adap_preferences_group_set_header_suffix (AdapPreferencesGroup *self,
                                          GtkWidget           *suffix)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
   g_return_if_fail (suffix == NULL || GTK_IS_WIDGET (suffix));
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   if (suffix == priv->header_suffix)
     return;
@@ -616,7 +616,7 @@ adw_preferences_group_set_header_suffix (AdwPreferencesGroup *self,
 }
 
 /**
- * adw_preferences_group_get_separate_rows:
+ * adap_preferences_group_get_separate_rows:
  * @self: a preferences group
  *
  * Gets whether @self's rows are separated.
@@ -626,19 +626,19 @@ adw_preferences_group_set_header_suffix (AdwPreferencesGroup *self,
  * Since: 1.6
  */
 gboolean
-adw_preferences_group_get_separate_rows (AdwPreferencesGroup *self)
+adap_preferences_group_get_separate_rows (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), FALSE);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   return gtk_widget_has_css_class (GTK_WIDGET (priv->listbox), "boxed-list-separate");
 }
 
 /**
- * adw_preferences_group_set_separate_rows:
+ * adap_preferences_group_set_separate_rows:
  * @self: a preferences group
  * @separate_rows: whether to separate rows
  *
@@ -651,18 +651,18 @@ adw_preferences_group_get_separate_rows (AdwPreferencesGroup *self)
  * Since: 1.6
  */
 void
-adw_preferences_group_set_separate_rows (AdwPreferencesGroup *self,
+adap_preferences_group_set_separate_rows (AdapPreferencesGroup *self,
                                          gboolean             separate_rows)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   separate_rows = !!separate_rows;
 
-  if (separate_rows == adw_preferences_group_get_separate_rows (self))
+  if (separate_rows == adap_preferences_group_get_separate_rows (self))
     return;
 
   if (separate_rows) {
@@ -677,7 +677,7 @@ adw_preferences_group_set_separate_rows (AdwPreferencesGroup *self,
 }
 
 /**
- * adw_preferences_group_bind_model:
+ * adap_preferences_group_bind_model:
  * @self: a preferences group
  * @model: (nullable): a list model to bind
  * @create_row_func: (nullable) (scope notified) (closure user_data) (destroy user_data_free_func):
@@ -692,25 +692,25 @@ adw_preferences_group_set_separate_rows (AdwPreferencesGroup *self,
  * Since: 1.8
  */
 void
-adw_preferences_group_bind_model (AdwPreferencesGroup        *self,
+adap_preferences_group_bind_model (AdapPreferencesGroup        *self,
                                   GListModel                 *model,
                                   GtkListBoxCreateWidgetFunc  create_row_func,
                                   gpointer                    user_data,
                                   GDestroyNotify              user_data_free_func)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
 
-  g_return_if_fail (ADW_IS_PREFERENCES_GROUP (self));
+  g_return_if_fail (ADAP_IS_PREFERENCES_GROUP (self));
   g_return_if_fail (model == NULL || G_IS_LIST_MODEL (model));
   g_return_if_fail (model == NULL || create_row_func != NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   gtk_list_box_bind_model (priv->listbox, model, create_row_func, user_data, user_data_free_func);
 }
 
 /**
- * adw_preferences_group_get_rows:
+ * adap_preferences_group_get_rows:
  * @self: a preferences group
  *
  * Gets a [iface@Gio.ListModel] that contains the rows of the group.
@@ -720,15 +720,15 @@ adw_preferences_group_bind_model (AdwPreferencesGroup        *self,
  * Returns: (transfer full): a list model for the group's rows
  */
 GListModel *
-adw_preferences_group_get_rows (AdwPreferencesGroup *self)
+adap_preferences_group_get_rows (AdapPreferencesGroup *self)
 {
-  AdwPreferencesGroupPrivate *priv;
+  AdapPreferencesGroupPrivate *priv;
   GtkCustomFilter *filter;
   GListModel *model;
 
-  g_return_val_if_fail (ADW_IS_PREFERENCES_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_PREFERENCES_GROUP (self), NULL);
 
-  priv = adw_preferences_group_get_instance_private (self);
+  priv = adap_preferences_group_get_instance_private (self);
 
   filter = gtk_custom_filter_new ((GtkCustomFilterFunc) row_has_title, NULL, NULL);
   model = gtk_widget_observe_children (GTK_WIDGET (priv->listbox));

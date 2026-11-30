@@ -8,12 +8,12 @@
 
 #include "config.h"
 
-#include "adw-sidebar-item-private.h"
+#include "adap-sidebar-item-private.h"
 
-#include "adw-sidebar-section-private.h"
+#include "adap-sidebar-section-private.h"
 
 /**
- * AdwSidebarItem:
+ * AdapSidebarItem:
  *
  * An item within [class@SidebarSection].
  *
@@ -31,7 +31,7 @@
  *
  * Items can have an arbitrary suffix widget, set with the
  * [property@SidebarItem:suffix] properties. It will be displayed at the end of
- * its row, or before the arrow in the [enum@Adw.SidebarMode.page] mode.
+ * its row, or before the arrow in the [enum@Adap.SidebarMode.page] mode.
  *
  * To hide or disable the item, use the [property@SidebarItem:visible] and
  * [property@SidebarItem:enabled] properties respectively.
@@ -45,7 +45,7 @@
  * Dragging content over sidebar items activates them by default. To disable
  * this behavior, set [property@SidebarItem:drag-motion-activate] to `FALSE`.
  *
- * `AdwSidebarItem` is derivable, and applications that need to associate each
+ * `AdapSidebarItem` is derivable, and applications that need to associate each
  * page with data can store it in the items themselves  this way.
  *
  * Since: 1.9
@@ -66,11 +66,11 @@ typedef struct
   gboolean enabled;
   gboolean drag_motion_activate;
 
-  AdwSidebarSection *section;
+  AdapSidebarSection *section;
   guint local_index;
-} AdwSidebarItemPrivate;
+} AdapSidebarItemPrivate;
 
-G_DEFINE_TYPE_WITH_PRIVATE (AdwSidebarItem, adw_sidebar_item, G_TYPE_OBJECT)
+G_DEFINE_TYPE_WITH_PRIVATE (AdapSidebarItem, adap_sidebar_item, G_TYPE_OBJECT)
 
 enum {
   PROP_0,
@@ -91,10 +91,10 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-section_weak_notify_cb (AdwSidebarItem *self,
+section_weak_notify_cb (AdapSidebarItem *self,
                         GObject        *object)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
   priv->section = NULL;
 
@@ -102,10 +102,10 @@ section_weak_notify_cb (AdwSidebarItem *self,
 }
 
 static void
-adw_sidebar_item_dispose (GObject *object)
+adap_sidebar_item_dispose (GObject *object)
 {
-  AdwSidebarItem *self = ADW_SIDEBAR_ITEM (object);
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItem *self = ADAP_SIDEBAR_ITEM (object);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
   g_clear_object (&priv->icon_paintable);
   g_clear_object (&priv->suffix);
@@ -115,64 +115,64 @@ adw_sidebar_item_dispose (GObject *object)
 
   priv->section = NULL;
 
-  G_OBJECT_CLASS (adw_sidebar_item_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_item_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_item_finalize (GObject *object)
+adap_sidebar_item_finalize (GObject *object)
 {
-  AdwSidebarItem *self = ADW_SIDEBAR_ITEM (object);
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItem *self = ADAP_SIDEBAR_ITEM (object);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
   g_free (priv->title);
   g_free (priv->subtitle);
   g_free (priv->icon_name);
   g_free (priv->tooltip);
 
-  G_OBJECT_CLASS (adw_sidebar_item_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_sidebar_item_parent_class)->finalize (object);
 }
 
 static void
-adw_sidebar_item_get_property (GObject    *object,
+adap_sidebar_item_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwSidebarItem *self = ADW_SIDEBAR_ITEM (object);
+  AdapSidebarItem *self = ADAP_SIDEBAR_ITEM (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    g_value_set_string (value, adw_sidebar_item_get_title (self));
+    g_value_set_string (value, adap_sidebar_item_get_title (self));
     break;
   case PROP_SUBTITLE:
-    g_value_set_string (value, adw_sidebar_item_get_subtitle (self));
+    g_value_set_string (value, adap_sidebar_item_get_subtitle (self));
     break;
   case PROP_USE_UNDERLINE:
-    g_value_set_boolean (value, adw_sidebar_item_get_use_underline (self));
+    g_value_set_boolean (value, adap_sidebar_item_get_use_underline (self));
     break;
   case PROP_ICON_NAME:
-    g_value_set_string (value, adw_sidebar_item_get_icon_name (self));
+    g_value_set_string (value, adap_sidebar_item_get_icon_name (self));
     break;
   case PROP_ICON_PAINTABLE:
-    g_value_set_object (value, adw_sidebar_item_get_icon_paintable (self));
+    g_value_set_object (value, adap_sidebar_item_get_icon_paintable (self));
     break;
   case PROP_TOOLTIP:
-    g_value_set_string (value, adw_sidebar_item_get_tooltip (self));
+    g_value_set_string (value, adap_sidebar_item_get_tooltip (self));
     break;
   case PROP_SUFFIX:
-    g_value_set_object (value, adw_sidebar_item_get_suffix (self));
+    g_value_set_object (value, adap_sidebar_item_get_suffix (self));
     break;
   case PROP_VISIBLE:
-    g_value_set_boolean (value, adw_sidebar_item_get_visible (self));
+    g_value_set_boolean (value, adap_sidebar_item_get_visible (self));
     break;
   case PROP_ENABLED:
-    g_value_set_boolean (value, adw_sidebar_item_get_enabled (self));
+    g_value_set_boolean (value, adap_sidebar_item_get_enabled (self));
     break;
   case PROP_DRAG_MOTION_ACTIVATE:
-    g_value_set_boolean (value, adw_sidebar_item_get_drag_motion_activate (self));
+    g_value_set_boolean (value, adap_sidebar_item_get_drag_motion_activate (self));
     break;
   case PROP_SECTION:
-    g_value_set_object (value, adw_sidebar_item_get_section (self));
+    g_value_set_object (value, adap_sidebar_item_get_section (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -181,43 +181,43 @@ adw_sidebar_item_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_item_set_property (GObject      *object,
+adap_sidebar_item_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwSidebarItem *self = ADW_SIDEBAR_ITEM (object);
+  AdapSidebarItem *self = ADAP_SIDEBAR_ITEM (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    adw_sidebar_item_set_title (self, g_value_get_string (value));
+    adap_sidebar_item_set_title (self, g_value_get_string (value));
     break;
   case PROP_SUBTITLE:
-    adw_sidebar_item_set_subtitle (self, g_value_get_string (value));
+    adap_sidebar_item_set_subtitle (self, g_value_get_string (value));
     break;
   case PROP_USE_UNDERLINE:
-    adw_sidebar_item_set_use_underline (self, g_value_get_boolean (value));
+    adap_sidebar_item_set_use_underline (self, g_value_get_boolean (value));
     break;
   case PROP_ICON_NAME:
-    adw_sidebar_item_set_icon_name (self, g_value_get_string (value));
+    adap_sidebar_item_set_icon_name (self, g_value_get_string (value));
     break;
   case PROP_ICON_PAINTABLE:
-    adw_sidebar_item_set_icon_paintable (self, g_value_get_object (value));
+    adap_sidebar_item_set_icon_paintable (self, g_value_get_object (value));
     break;
   case PROP_TOOLTIP:
-    adw_sidebar_item_set_tooltip (self, g_value_get_string (value));
+    adap_sidebar_item_set_tooltip (self, g_value_get_string (value));
     break;
   case PROP_SUFFIX:
-    adw_sidebar_item_set_suffix (self, g_value_get_object (value));
+    adap_sidebar_item_set_suffix (self, g_value_get_object (value));
     break;
   case PROP_VISIBLE:
-    adw_sidebar_item_set_visible (self, g_value_get_boolean (value));
+    adap_sidebar_item_set_visible (self, g_value_get_boolean (value));
     break;
   case PROP_ENABLED:
-    adw_sidebar_item_set_enabled (self, g_value_get_boolean (value));
+    adap_sidebar_item_set_enabled (self, g_value_get_boolean (value));
     break;
   case PROP_DRAG_MOTION_ACTIVATE:
-    adw_sidebar_item_set_drag_motion_activate (self, g_value_get_boolean (value));
+    adap_sidebar_item_set_drag_motion_activate (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -226,17 +226,17 @@ adw_sidebar_item_set_property (GObject      *object,
 }
 
 static void
-adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
+adap_sidebar_item_class_init (AdapSidebarItemClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_item_dispose;
-  object_class->finalize = adw_sidebar_item_finalize;
-  object_class->get_property = adw_sidebar_item_get_property;
-  object_class->set_property = adw_sidebar_item_set_property;
+  object_class->dispose = adap_sidebar_item_dispose;
+  object_class->finalize = adap_sidebar_item_finalize;
+  object_class->get_property = adap_sidebar_item_get_property;
+  object_class->set_property = adap_sidebar_item_set_property;
 
   /**
-   * AdwSidebarItem:title:
+   * AdapSidebarItem:title:
    *
    * Title of the item.
    *
@@ -248,7 +248,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:subtitle:
+   * AdapSidebarItem:subtitle:
    *
    * Subtitle of the item.
    *
@@ -260,7 +260,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:use-underline:
+   * AdapSidebarItem:use-underline:
    *
    * Whether an underline in the title indicates a mnemonic.
    *
@@ -274,7 +274,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:icon-name:
+   * AdapSidebarItem:icon-name:
    *
    * The icon name for this item.
    *
@@ -288,7 +288,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:icon-paintable:
+   * AdapSidebarItem:icon-paintable:
    *
    * The paintable to use as the icon for this item.
    *
@@ -302,7 +302,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:tooltip:
+   * AdapSidebarItem:tooltip:
    *
    * The tooltip of the item.
    *
@@ -316,12 +316,12 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:suffix:
+   * AdapSidebarItem:suffix:
    *
    * The suffix widget for this item.
    *
    * Suffix will be shown at the end of the item's row, or before the arrow in
-   * the [enum@Adw.SidebarMode.page] mode.
+   * the [enum@Adap.SidebarMode.page] mode.
    *
    * Since: 1.9
    */
@@ -331,7 +331,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:visible:
+   * AdapSidebarItem:visible:
    *
    * Whether the item is visible.
    *
@@ -343,7 +343,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:enabled:
+   * AdapSidebarItem:enabled:
    *
    * Whether the item is enabled.
    *
@@ -357,7 +357,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:drag-motion-activate:
+   * AdapSidebarItem:drag-motion-activate:
    *
    * Whether to activate the item on pointer motion during Drag-and-Drop.
    *
@@ -373,7 +373,7 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarItem:section:
+   * AdapSidebarItem:section:
    *
    * The section the item is in.
    *
@@ -381,16 +381,16 @@ adw_sidebar_item_class_init (AdwSidebarItemClass *klass)
    */
   props[PROP_SECTION] =
     g_param_spec_object ("section", NULL, NULL,
-                         ADW_TYPE_SIDEBAR_SECTION,
+                         ADAP_TYPE_SIDEBAR_SECTION,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 }
 
 static void
-adw_sidebar_item_init (AdwSidebarItem *self)
+adap_sidebar_item_init (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
   priv->title = g_strdup ("");
   priv->subtitle = g_strdup ("");
@@ -401,25 +401,25 @@ adw_sidebar_item_init (AdwSidebarItem *self)
 }
 
 /**
- * adw_sidebar_item_new:
+ * adap_sidebar_item_new:
  * @title: the item title
  *
- * Creates a new `AdwSidebarItem` with @title as its title.
+ * Creates a new `AdapSidebarItem` with @title as its title.
  *
- * Returns: the newly created `AdwSidebarItem`
+ * Returns: the newly created `AdapSidebarItem`
  *
  * Since: 1.9
  */
-AdwSidebarItem *
-adw_sidebar_item_new (const char *title)
+AdapSidebarItem *
+adap_sidebar_item_new (const char *title)
 {
   g_return_val_if_fail (title != NULL, NULL);
 
-  return g_object_new (ADW_TYPE_SIDEBAR_ITEM, "title", title, NULL);
+  return g_object_new (ADAP_TYPE_SIDEBAR_ITEM, "title", title, NULL);
 }
 
 /**
- * adw_sidebar_item_get_title:
+ * adap_sidebar_item_get_title:
  * @self: a sidebar item
  *
  * Gets the title of @self.
@@ -429,17 +429,17 @@ adw_sidebar_item_new (const char *title)
  * Since: 1.9
  */
 const char *
-adw_sidebar_item_get_title (AdwSidebarItem *self)
+adap_sidebar_item_get_title (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->title;
 }
 
 /**
- * adw_sidebar_item_set_title:
+ * adap_sidebar_item_set_title:
  * @self: a sidebar item
  * @title: (nullable): the title
  *
@@ -448,12 +448,12 @@ adw_sidebar_item_get_title (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_title (AdwSidebarItem *self,
+adap_sidebar_item_set_title (AdapSidebarItem *self,
                             const char     *title)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   if (!g_set_str (&priv->title, title))
     return;
@@ -462,7 +462,7 @@ adw_sidebar_item_set_title (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_subtitle:
+ * adap_sidebar_item_get_subtitle:
  * @self: a sidebar item
  *
  * Gets the subtitle of @self.
@@ -472,17 +472,17 @@ adw_sidebar_item_set_title (AdwSidebarItem *self,
  * Since: 1.9
  */
 const char *
-adw_sidebar_item_get_subtitle (AdwSidebarItem *self)
+adap_sidebar_item_get_subtitle (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->subtitle;
 }
 
 /**
- * adw_sidebar_item_set_subtitle:
+ * adap_sidebar_item_set_subtitle:
  * @self: a sidebar item
  * @subtitle: (nullable): the subtitle
  *
@@ -491,12 +491,12 @@ adw_sidebar_item_get_subtitle (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_subtitle (AdwSidebarItem *self,
+adap_sidebar_item_set_subtitle (AdapSidebarItem *self,
                                const char     *subtitle)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   if (!g_set_str (&priv->subtitle, subtitle))
     return;
@@ -505,7 +505,7 @@ adw_sidebar_item_set_subtitle (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_use_underline:
+ * adap_sidebar_item_get_use_underline:
  * @self: a sidebar item
  *
  * Gets whether an underline in the title indicates a mnemonic.
@@ -515,17 +515,17 @@ adw_sidebar_item_set_subtitle (AdwSidebarItem *self,
  * Since: 1.9
  */
 gboolean
-adw_sidebar_item_get_use_underline (AdwSidebarItem *self)
+adap_sidebar_item_get_use_underline (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), FALSE);
 
   return priv->use_underline;
 }
 
 /**
- * adw_sidebar_item_set_use_underline:
+ * adap_sidebar_item_set_use_underline:
  * @self: a sidebar item
  * @use_underline: whether an underline in the text indicates a mnemonic
  *
@@ -536,12 +536,12 @@ adw_sidebar_item_get_use_underline (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_use_underline (AdwSidebarItem *self,
+adap_sidebar_item_set_use_underline (AdapSidebarItem *self,
                                     gboolean        use_underline)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   use_underline = !!use_underline;
 
@@ -554,7 +554,7 @@ adw_sidebar_item_set_use_underline (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_icon_name:
+ * adap_sidebar_item_get_icon_name:
  * @self: a sidebar item
  *
  * Gets the icon name for @item.
@@ -564,17 +564,17 @@ adw_sidebar_item_set_use_underline (AdwSidebarItem *self,
  * Since: 1.9
  */
 const char *
-adw_sidebar_item_get_icon_name (AdwSidebarItem *self)
+adap_sidebar_item_get_icon_name (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->icon_name;
 }
 
 /**
- * adw_sidebar_item_set_icon_name:
+ * adap_sidebar_item_set_icon_name:
  * @self: a sidebar item
  * @icon_name: (nullable): the icon name
  *
@@ -585,12 +585,12 @@ adw_sidebar_item_get_icon_name (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_icon_name (AdwSidebarItem *self,
+adap_sidebar_item_set_icon_name (AdapSidebarItem *self,
                                 const char     *icon_name)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   if (!g_strcmp0 (priv->icon_name, icon_name))
     return;
@@ -609,7 +609,7 @@ adw_sidebar_item_set_icon_name (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_icon_paintable:
+ * adap_sidebar_item_get_icon_paintable:
  * @self: a sidebar item
  *
  * Gets the paintable used as the icon for @item.
@@ -619,17 +619,17 @@ adw_sidebar_item_set_icon_name (AdwSidebarItem *self,
  * Since: 1.9
  */
 GdkPaintable *
-adw_sidebar_item_get_icon_paintable (AdwSidebarItem *self)
+adap_sidebar_item_get_icon_paintable (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->icon_paintable;
 }
 
 /**
- * adw_sidebar_item_set_icon_paintable:
+ * adap_sidebar_item_set_icon_paintable:
  * @self: a sidebar item
  * @paintable: (nullable): the icon paintable
  *
@@ -640,12 +640,12 @@ adw_sidebar_item_get_icon_paintable (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_icon_paintable (AdwSidebarItem *self,
+adap_sidebar_item_set_icon_paintable (AdapSidebarItem *self,
                                      GdkPaintable   *paintable)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
   g_return_if_fail (paintable == NULL || GDK_IS_PAINTABLE (paintable));
 
   if (priv->icon_paintable == paintable)
@@ -665,7 +665,7 @@ adw_sidebar_item_set_icon_paintable (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_tooltip:
+ * adap_sidebar_item_get_tooltip:
  * @self: a sidebar item
  *
  * Gets the tooltip of @self.
@@ -675,17 +675,17 @@ adw_sidebar_item_set_icon_paintable (AdwSidebarItem *self,
  * Since: 1.9
  */
 const char *
-adw_sidebar_item_get_tooltip (AdwSidebarItem *self)
+adap_sidebar_item_get_tooltip (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->tooltip;
 }
 
 /**
- * adw_sidebar_item_set_tooltip:
+ * adap_sidebar_item_set_tooltip:
  * @self: a sidebar item
  * @tooltip: (nullable): the tooltip
  *
@@ -696,12 +696,12 @@ adw_sidebar_item_get_tooltip (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_tooltip (AdwSidebarItem *self,
+adap_sidebar_item_set_tooltip (AdapSidebarItem *self,
                               const char     *tooltip)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   if (!g_set_str (&priv->tooltip, tooltip))
     return;
@@ -710,7 +710,7 @@ adw_sidebar_item_set_tooltip (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_suffix:
+ * adap_sidebar_item_get_suffix:
  * @self: a sidebar item
  *
  * Gets the suffix widget for @self.
@@ -720,34 +720,34 @@ adw_sidebar_item_set_tooltip (AdwSidebarItem *self,
  * Since: 1.9
  */
 GtkWidget *
-adw_sidebar_item_get_suffix (AdwSidebarItem *self)
+adap_sidebar_item_get_suffix (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->suffix;
 }
 
 /**
- * adw_sidebar_item_set_suffix:
+ * adap_sidebar_item_set_suffix:
  * @self: a sidebar item
  * @suffix: (nullable): the suffix widget
  *
  * Sets the suffix widget for @self.
  *
  * Suffix will be shown at the end of the item's row, or before the arrow in
- * the [enum@Adw.SidebarMode.page] mode.
+ * the [enum@Adap.SidebarMode.page] mode.
  *
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_suffix (AdwSidebarItem *self,
+adap_sidebar_item_set_suffix (AdapSidebarItem *self,
                              GtkWidget      *suffix)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
   g_return_if_fail (suffix == NULL || GTK_IS_WIDGET (suffix));
 
   if (suffix == priv->suffix)
@@ -765,7 +765,7 @@ adw_sidebar_item_set_suffix (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_visible:
+ * adap_sidebar_item_get_visible:
  * @self: a sidebar item
  *
  * Gets whether @self is visible.
@@ -775,17 +775,17 @@ adw_sidebar_item_set_suffix (AdwSidebarItem *self,
  * Since: 1.9
  */
 gboolean
-adw_sidebar_item_get_visible (AdwSidebarItem *self)
+adap_sidebar_item_get_visible (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), FALSE);
 
   return priv->visible;
 }
 
 /**
- * adw_sidebar_item_set_visible:
+ * adap_sidebar_item_set_visible:
  * @self: a sidebar item
  * @visible: whether the item is visible
  *
@@ -794,12 +794,12 @@ adw_sidebar_item_get_visible (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_visible (AdwSidebarItem *self,
+adap_sidebar_item_set_visible (AdapSidebarItem *self,
                               gboolean        visible)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   visible = !!visible;
 
@@ -812,7 +812,7 @@ adw_sidebar_item_set_visible (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_enabled:
+ * adap_sidebar_item_get_enabled:
  * @self: a sidebar item
  *
  * Gets whether @self is enabled.
@@ -822,17 +822,17 @@ adw_sidebar_item_set_visible (AdwSidebarItem *self,
  * Since: 1.9
  */
 gboolean
-adw_sidebar_item_get_enabled (AdwSidebarItem *self)
+adap_sidebar_item_get_enabled (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), FALSE);
 
   return priv->enabled;
 }
 
 /**
- * adw_sidebar_item_set_enabled:
+ * adap_sidebar_item_set_enabled:
  * @self: a sidebar item
  * @enabled: whether to enable the item
  *
@@ -843,12 +843,12 @@ adw_sidebar_item_get_enabled (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_enabled (AdwSidebarItem *self,
+adap_sidebar_item_set_enabled (AdapSidebarItem *self,
                               gboolean        enabled)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   enabled = !!enabled;
 
@@ -861,7 +861,7 @@ adw_sidebar_item_set_enabled (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_drag_motion_activate:
+ * adap_sidebar_item_get_drag_motion_activate:
  * @self: a sidebar item
  *
  * Gets whether @self will be activated on pointer motion during Drag-and-Drop.
@@ -871,17 +871,17 @@ adw_sidebar_item_set_enabled (AdwSidebarItem *self,
  * Since: 1.9
  */
 gboolean
-adw_sidebar_item_get_drag_motion_activate (AdwSidebarItem *self)
+adap_sidebar_item_get_drag_motion_activate (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), FALSE);
 
   return priv->drag_motion_activate;
 }
 
 /**
- * adw_sidebar_item_set_drag_motion_activate:
+ * adap_sidebar_item_set_drag_motion_activate:
  * @self: a sidebar item
  * @drag_motion_activate: whether to enable the item on drag motion
  *
@@ -894,12 +894,12 @@ adw_sidebar_item_get_drag_motion_activate (AdwSidebarItem *self)
  * Since: 1.9
  */
 void
-adw_sidebar_item_set_drag_motion_activate (AdwSidebarItem *self,
+adap_sidebar_item_set_drag_motion_activate (AdapSidebarItem *self,
                                            gboolean        drag_motion_activate)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   drag_motion_activate = !!drag_motion_activate;
 
@@ -912,7 +912,7 @@ adw_sidebar_item_set_drag_motion_activate (AdwSidebarItem *self,
 }
 
 /**
- * adw_sidebar_item_get_section:
+ * adap_sidebar_item_get_section:
  * @self: a sidebar item
  *
  * Gets the section @self is in.
@@ -921,18 +921,18 @@ adw_sidebar_item_set_drag_motion_activate (AdwSidebarItem *self,
  *
  * Since: 1.9
  */
-AdwSidebarSection *
-adw_sidebar_item_get_section (AdwSidebarItem *self)
+AdapSidebarSection *
+adap_sidebar_item_get_section (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), NULL);
 
   return priv->section;
 }
 
 /**
- * adw_sidebar_item_get_index:
+ * adap_sidebar_item_get_index:
  * @self: a sidebar item
  *
  * Gets index of @self within its [class@Sidebar].
@@ -950,20 +950,20 @@ adw_sidebar_item_get_section (AdwSidebarItem *self)
  * Since: 1.9
  */
 guint
-adw_sidebar_item_get_index (AdwSidebarItem *self)
+adap_sidebar_item_get_index (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), 0);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), 0);
 
   if (!priv->section)
     return 0;
 
-  return adw_sidebar_section_get_first_index (priv->section) + priv->local_index;
+  return adap_sidebar_section_get_first_index (priv->section) + priv->local_index;
 }
 
 /**
- * adw_sidebar_item_get_section_index:
+ * adap_sidebar_item_get_section_index:
  * @self: a sidebar item
  *
  * Gets index of @self within its [class@SidebarSection].
@@ -978,11 +978,11 @@ adw_sidebar_item_get_index (AdwSidebarItem *self)
  * Since: 1.9
  */
 guint
-adw_sidebar_item_get_section_index (AdwSidebarItem *self)
+adap_sidebar_item_get_section_index (AdapSidebarItem *self)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR_ITEM (self), 0);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_ITEM (self), 0);
 
   if (!priv->section)
     return 0;
@@ -991,13 +991,13 @@ adw_sidebar_item_get_section_index (AdwSidebarItem *self)
 }
 
 void
-adw_sidebar_item_set_section (AdwSidebarItem    *self,
-                              AdwSidebarSection *section)
+adap_sidebar_item_set_section (AdapSidebarItem    *self,
+                              AdapSidebarSection *section)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
-  g_return_if_fail (section == NULL || ADW_IS_SIDEBAR_SECTION (section));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (section == NULL || ADAP_IS_SIDEBAR_SECTION (section));
 
   if (priv->section) {
     g_object_weak_unref (G_OBJECT (priv->section),
@@ -1015,12 +1015,12 @@ adw_sidebar_item_set_section (AdwSidebarItem    *self,
 }
 
 void
-adw_sidebar_item_set_index (AdwSidebarItem *self,
+adap_sidebar_item_set_index (AdapSidebarItem *self,
                             guint           index)
 {
-  AdwSidebarItemPrivate *priv = adw_sidebar_item_get_instance_private (self);
+  AdapSidebarItemPrivate *priv = adap_sidebar_item_get_instance_private (self);
 
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (self));
 
   priv->local_index = index;
 }

@@ -9,125 +9,125 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
-#include "adw-wrap-layout.h"
-#include "adw-length-unit.h"
+#include "adap-wrap-layout.h"
+#include "adap-length-unit.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_WRAP_BOX (adw_wrap_box_get_type())
+#define ADAP_TYPE_WRAP_BOX (adap_wrap_box_get_type())
 
-ADW_AVAILABLE_IN_1_7
-G_DECLARE_FINAL_TYPE (AdwWrapBox, adw_wrap_box, ADW, WRAP_BOX, GtkWidget)
+ADAP_AVAILABLE_IN_1_7
+G_DECLARE_FINAL_TYPE (AdapWrapBox, adap_wrap_box, ADAP, WRAP_BOX, GtkWidget)
 
-ADW_AVAILABLE_IN_1_7
-GtkWidget *adw_wrap_box_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_7
+GtkWidget *adap_wrap_box_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_box_get_child_spacing (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_set_child_spacing (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_box_get_child_spacing (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_set_child_spacing (AdapWrapBox *self,
                                      int         child_spacing);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_box_get_child_spacing_unit (AdwWrapBox    *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_box_set_child_spacing_unit (AdwWrapBox    *self,
-                                                   AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_box_get_child_spacing_unit (AdapWrapBox    *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_box_set_child_spacing_unit (AdapWrapBox    *self,
+                                                   AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-AdwPackDirection adw_wrap_box_get_pack_direction (AdwWrapBox       *self);
-ADW_AVAILABLE_IN_1_7
-void             adw_wrap_box_set_pack_direction (AdwWrapBox       *self,
-                                                  AdwPackDirection  pack_direction);
+ADAP_AVAILABLE_IN_1_7
+AdapPackDirection adap_wrap_box_get_pack_direction (AdapWrapBox       *self);
+ADAP_AVAILABLE_IN_1_7
+void             adap_wrap_box_set_pack_direction (AdapWrapBox       *self,
+                                                  AdapPackDirection  pack_direction);
 
-ADW_AVAILABLE_IN_1_7
-float adw_wrap_box_get_align (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void  adw_wrap_box_set_align (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+float adap_wrap_box_get_align (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void  adap_wrap_box_set_align (AdapWrapBox *self,
                               float       align);
 
-ADW_AVAILABLE_IN_1_7
-AdwJustifyMode adw_wrap_box_get_justify (AdwWrapBox     *self);
-ADW_AVAILABLE_IN_1_7
-void           adw_wrap_box_set_justify (AdwWrapBox     *self,
-                                         AdwJustifyMode  justify);
+ADAP_AVAILABLE_IN_1_7
+AdapJustifyMode adap_wrap_box_get_justify (AdapWrapBox     *self);
+ADAP_AVAILABLE_IN_1_7
+void           adap_wrap_box_set_justify (AdapWrapBox     *self,
+                                         AdapJustifyMode  justify);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_box_get_justify_last_line (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_box_set_justify_last_line (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_box_get_justify_last_line (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_box_set_justify_last_line (AdapWrapBox *self,
                                              gboolean    justify_last_line);
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_box_get_line_spacing (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_set_line_spacing (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_box_get_line_spacing (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_set_line_spacing (AdapWrapBox *self,
                                     int         line_spacing);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_box_get_line_spacing_unit (AdwWrapBox    *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_box_set_line_spacing_unit (AdwWrapBox    *self,
-                                                  AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_box_get_line_spacing_unit (AdapWrapBox    *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_box_set_line_spacing_unit (AdapWrapBox    *self,
+                                                  AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_box_get_line_homogeneous (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_box_set_line_homogeneous (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_box_get_line_homogeneous (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_box_set_line_homogeneous (AdapWrapBox *self,
                                             gboolean    homogeneous);
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_box_get_natural_line_length (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_set_natural_line_length (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_box_get_natural_line_length (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_set_natural_line_length (AdapWrapBox *self,
                                            int         natural_line_length);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_box_get_natural_line_length_unit (AdwWrapBox    *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_box_set_natural_line_length_unit (AdwWrapBox    *self,
-                                                         AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_box_get_natural_line_length_unit (AdapWrapBox    *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_box_set_natural_line_length_unit (AdapWrapBox    *self,
+                                                         AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_box_get_wrap_reverse (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_box_set_wrap_reverse (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_box_get_wrap_reverse (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_box_set_wrap_reverse (AdapWrapBox *self,
                                         gboolean    wrap_reverse);
 
-ADW_AVAILABLE_IN_1_7
-AdwWrapPolicy adw_wrap_box_get_wrap_policy (AdwWrapBox *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_box_set_wrap_policy (AdwWrapBox    *self,
-                                            AdwWrapPolicy  wrap_policy);
+ADAP_AVAILABLE_IN_1_7
+AdapWrapPolicy adap_wrap_box_get_wrap_policy (AdapWrapBox *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_box_set_wrap_policy (AdapWrapBox    *self,
+                                            AdapWrapPolicy  wrap_policy);
 
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_insert_child_after  (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_insert_child_after  (AdapWrapBox *self,
                                        GtkWidget  *child,
                                        GtkWidget  *sibling);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_reorder_child_after (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_reorder_child_after (AdapWrapBox *self,
                                        GtkWidget  *child,
                                        GtkWidget  *sibling);
 
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_append  (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_append  (AdapWrapBox *self,
                            GtkWidget  *child);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_prepend (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_prepend (AdapWrapBox *self,
                            GtkWidget  *child);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_box_remove  (AdwWrapBox *self,
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_box_remove  (AdapWrapBox *self,
                            GtkWidget  *child);
 
-ADW_AVAILABLE_IN_1_8
-void adw_wrap_box_remove_all (AdwWrapBox *self);
+ADAP_AVAILABLE_IN_1_8
+void adap_wrap_box_remove_all (AdapWrapBox *self);
 
 G_END_DECLS

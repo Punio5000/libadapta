@@ -1,15 +1,15 @@
-#include <adwaita.h>
+#include <adapta.h>
 #include <glib/gi18n.h>
 
 static void
-response_cb (AdwAlertDialog *dialog,
+response_cb (AdapAlertDialog *dialog,
              const char     *response)
 {
   g_message ("Response: %s", response);
 }
 
 static void
-response_text_cb (AdwAlertDialog *dialog,
+response_text_cb (AdapAlertDialog *dialog,
                   const char     *response)
 {
   GtkWidget *entry = g_object_get_data (G_OBJECT (dialog), "entry");
@@ -23,11 +23,11 @@ response_text_cb (AdwAlertDialog *dialog,
 }
 
 static void
-dialog_cb (AdwAlertDialog *dialog,
+dialog_cb (AdapAlertDialog *dialog,
            GAsyncResult   *result,
            gpointer        user_data)
 {
-  const char *response = adw_alert_dialog_choose_finish (dialog, result);
+  const char *response = adap_alert_dialog_choose_finish (dialog, result);
 
   g_message ("Response: %s", response);
 }
@@ -36,92 +36,92 @@ dialog_cb (AdwAlertDialog *dialog,
 static void
 simple_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Replace File?"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Replace File?"),
                           _("A file named “example.png” already exists. Do you want to replace it?"));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "cancel",  _("_Cancel"),
                                   "replace", _("_Replace"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "replace",
-                                            ADW_RESPONSE_DESTRUCTIVE);
+                                            ADAP_RESPONSE_DESTRUCTIVE);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
   g_signal_connect (dialog, "response", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 static void
 narrow_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Save Changes?"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Save Changes?"),
                           _("Open document contains unsaved changes. Changes which are not saved will be permanently lost."));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "cancel",  _("_Cancel"),
                                   "discard", _("_Discard"),
                                   "save",    _("_Save"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "discard",
-                                            ADW_RESPONSE_DESTRUCTIVE);
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+                                            ADAP_RESPONSE_DESTRUCTIVE);
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "save",
-                                            ADW_RESPONSE_SUGGESTED);
+                                            ADAP_RESPONSE_SUGGESTED);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "save");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "save");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
   g_signal_connect (dialog, "response", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 /* This dialog will always have vertical buttons */
 static void
 wide_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Do you want to empty the wastebasket before you unmount?"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Do you want to empty the wastebasket before you unmount?"),
                           _("In order to regain the free space on the volume the wastebasket must be emptied. All deleted items on the volume will be permanently lost."));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "ignore", _("Do _not Empty Wastebasket"),
                                   "cancel", _("_Cancel"),
                                   "empty",  _("_Empty Wastebasket"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "empty",
-                                            ADW_RESPONSE_DESTRUCTIVE);
+                                            ADAP_RESPONSE_DESTRUCTIVE);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
   g_signal_connect (dialog, "response", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 static void
 entry_changed_cb (GtkEditable    *editable,
-                  AdwAlertDialog *dialog)
+                  AdapAlertDialog *dialog)
 {
   const char *text = gtk_editable_get_text (editable);
 
   if (text && *text) {
-    adw_alert_dialog_set_response_enabled (dialog, "add", TRUE);
+    adap_alert_dialog_set_response_enabled (dialog, "add", TRUE);
     gtk_widget_remove_css_class (GTK_WIDGET (editable), "error");
   } else {
-    adw_alert_dialog_set_response_enabled (dialog, "add", FALSE);
+    adap_alert_dialog_set_response_enabled (dialog, "add", FALSE);
     gtk_widget_add_css_class (GTK_WIDGET (editable), "error");
   }
 }
@@ -129,124 +129,124 @@ entry_changed_cb (GtkEditable    *editable,
 static void
 adaptive_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Save Changes?"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Save Changes?"),
                           _("Open document contains unsaved changes. Changes which are not saved will be permanently lost."));
   GtkWidget *group;
   int i;
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "cancel",  _("_Cancel"),
                                   "discard", _("_Discard All"),
                                   "save",    _("_Save"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "discard",
-                                            ADW_RESPONSE_DESTRUCTIVE);
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+                                            ADAP_RESPONSE_DESTRUCTIVE);
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "save",
-                                            ADW_RESPONSE_SUGGESTED);
+                                            ADAP_RESPONSE_SUGGESTED);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "save");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "save");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
-  group = adw_preferences_group_new ();
+  group = adap_preferences_group_new ();
 
   for (i = 0; i < 3; i++) {
-    GtkWidget *row = adw_action_row_new ();
-    adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), _("Row"));
-    adw_preferences_group_add (ADW_PREFERENCES_GROUP (group), row);
+    GtkWidget *row = adap_action_row_new ();
+    adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), _("Row"));
+    adap_preferences_group_add (ADAP_PREFERENCES_GROUP (group), row);
   }
 
-  adw_alert_dialog_set_extra_child (ADW_ALERT_DIALOG (dialog), group);
-  adw_alert_dialog_set_prefer_wide_layout (ADW_ALERT_DIALOG (dialog), TRUE);
+  adap_alert_dialog_set_extra_child (ADAP_ALERT_DIALOG (dialog), group);
+  adap_alert_dialog_set_prefer_wide_layout (ADAP_ALERT_DIALOG (dialog), TRUE);
 
   g_signal_connect (dialog, "response", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 static void
 entry_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog;
+  AdapDialog *dialog;
   GtkWidget *group, *entry;
 
   dialog =
-    adw_alert_dialog_new (_("Add New Profile"),
+    adap_alert_dialog_new (_("Add New Profile"),
                           _("Enter name of the new profile"));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "cancel",  _("_Cancel"),
                                   "add", _("_Add"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "add",
-                                            ADW_RESPONSE_SUGGESTED);
+                                            ADAP_RESPONSE_SUGGESTED);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "add");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "add");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
-  adw_alert_dialog_set_response_enabled (ADW_ALERT_DIALOG (dialog), "add", FALSE);
+  adap_alert_dialog_set_response_enabled (ADAP_ALERT_DIALOG (dialog), "add", FALSE);
 
-  group = adw_preferences_group_new ();
-  adw_alert_dialog_set_extra_child (ADW_ALERT_DIALOG (dialog), group);
+  group = adap_preferences_group_new ();
+  adap_alert_dialog_set_extra_child (ADAP_ALERT_DIALOG (dialog), group);
 
-  entry = adw_entry_row_new ();
-  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (entry), _("Name"));
-  adw_entry_row_set_activates_default (ADW_ENTRY_ROW (entry), TRUE);
+  entry = adap_entry_row_new ();
+  adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (entry), _("Name"));
+  adap_entry_row_set_activates_default (ADAP_ENTRY_ROW (entry), TRUE);
   g_signal_connect (entry, "changed", G_CALLBACK (entry_changed_cb), dialog);
-  adw_preferences_group_add (ADW_PREFERENCES_GROUP (group), entry);
+  adap_preferences_group_add (ADAP_PREFERENCES_GROUP (group), entry);
 
   g_object_set_data (G_OBJECT (dialog), "entry", entry);
 
   g_signal_connect (dialog, "response::add", G_CALLBACK (response_text_cb), NULL);
   g_signal_connect (dialog, "response::cancel", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 static void
 single_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Something happened"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Something happened"),
                           _("Close this dialog to continue"));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "close",  _("_Close"),
                                   NULL);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "close");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "close");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "close");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "close");
 
   g_signal_connect (dialog, "response", G_CALLBACK (response_cb), NULL);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 static void
 async_cb (GtkWidget *parent)
 {
-  AdwDialog *dialog =
-    adw_alert_dialog_new (_("Replace File?"),
+  AdapDialog *dialog =
+    adap_alert_dialog_new (_("Replace File?"),
                           _("A file named “example.png” already exists. Do you want to replace it?"));
 
-  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
                                   "cancel",  _("_Cancel"),
                                   "replace", _("_Replace"),
                                   NULL);
 
-  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+  adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
                                             "replace",
-                                            ADW_RESPONSE_DESTRUCTIVE);
+                                            ADAP_RESPONSE_DESTRUCTIVE);
 
-  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
-  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "cancel");
+  adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
 
-  adw_alert_dialog_choose (ADW_ALERT_DIALOG (dialog), GTK_WIDGET (parent),
+  adap_alert_dialog_choose (ADAP_ALERT_DIALOG (dialog), GTK_WIDGET (parent),
                             NULL, (GAsyncReadyCallback) dialog_cb, NULL);
 }
 
@@ -305,9 +305,9 @@ create_content (GtkWidget *parent)
                                                     TRUE);
   gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (swindow), box);
 
-  view = adw_toolbar_view_new ();
-  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (view), adw_header_bar_new ());
-  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (view), swindow);
+  view = adap_toolbar_view_new ();
+  adap_toolbar_view_add_top_bar (ADAP_TOOLBAR_VIEW (view), adap_header_bar_new ());
+  adap_toolbar_view_set_content (ADAP_TOOLBAR_VIEW (view), swindow);
 
   return view;
 }
@@ -325,13 +325,13 @@ main (int   argc,
   GtkWidget *window;
   gboolean done = FALSE;
 
-  adw_init ();
+  adap_init ();
 
-  window = adw_window_new ();
+  window = adap_window_new ();
   gtk_widget_set_size_request (window, 360, 294);
   g_signal_connect_swapped (window, "destroy", G_CALLBACK (close_cb), &done);
   gtk_window_set_title (GTK_WINDOW (window), "Alert Dialogs");
-  adw_window_set_content (ADW_WINDOW (window), create_content (window));
+  adap_window_set_content (ADAP_WINDOW (window), create_content (window));
   gtk_window_present (GTK_WINDOW (window));
 
   while (!done)

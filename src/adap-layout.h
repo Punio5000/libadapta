@@ -9,31 +9,31 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_LAYOUT (adw_layout_get_type())
+#define ADAP_TYPE_LAYOUT (adap_layout_get_type())
 
-ADW_AVAILABLE_IN_1_6
-G_DECLARE_FINAL_TYPE (AdwLayout, adw_layout, ADW, LAYOUT, GObject)
+ADAP_AVAILABLE_IN_1_6
+G_DECLARE_FINAL_TYPE (AdapLayout, adap_layout, ADAP, LAYOUT, GObject)
 
-ADW_AVAILABLE_IN_1_6
-AdwLayout *adw_layout_new (GtkWidget *content) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_6
+AdapLayout *adap_layout_new (GtkWidget *content) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_6
-GtkWidget *adw_layout_get_content (AdwLayout *self);
+ADAP_AVAILABLE_IN_1_6
+GtkWidget *adap_layout_get_content (AdapLayout *self);
 
-ADW_AVAILABLE_IN_1_6
-const char *adw_layout_get_name (AdwLayout *self);
-ADW_AVAILABLE_IN_1_6
-void        adw_layout_set_name (AdwLayout  *self,
+ADAP_AVAILABLE_IN_1_6
+const char *adap_layout_get_name (AdapLayout *self);
+ADAP_AVAILABLE_IN_1_6
+void        adap_layout_set_name (AdapLayout  *self,
                                  const char *name);
 
 G_END_DECLS

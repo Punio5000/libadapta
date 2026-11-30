@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
+  <requires lib="libadapta" version="1.0"/>
   <menu id="primary_menu">
     <section>
       <item>
@@ -23,34 +23,34 @@
         <attribute name="action">app.shortcuts</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">_About Adwaita Demo</attribute>
+        <attribute name="label" translatable="yes">_About Adapta Demo</attribute>
         <attribute name="action">app.about</attribute>
       </item>
     </section>
   </menu>
-  <template class="AdwDemoWindow" parent="AdwApplicationWindow">
-    <property name="title" translatable="yes">Adwaita Demo</property>
+  <template class="AdapDemoWindow" parent="AdapApplicationWindow">
+    <property name="title" translatable="yes">Adapta Demo</property>
     <property name="default-width">1000</property>
     <property name="default-height">720</property>
     <child>
-      <object class="AdwBreakpoint">
+      <object class="AdapBreakpoint">
         <condition>max-width: 500sp</condition>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="sidebar" property="mode">page</setter>
       </object>
     </child>
     <property name="content">
-      <object class="AdwToastOverlay" id="toast_overlay">
+      <object class="AdapToastOverlay" id="toast_overlay">
         <property name="child">
-          <object class="AdwNavigationSplitView" id="split_view">
+          <object class="AdapNavigationSplitView" id="split_view">
             <property name="min-sidebar-width">220</property>
             <property name="sidebar">
-              <object class="AdwNavigationPage">
-                <property name="title" bind-source="AdwDemoWindow" bind-property="title" bind-flags="sync-create"/>
+              <object class="AdapNavigationPage">
+                <property name="title" bind-source="AdapDemoWindow" bind-property="title" bind-flags="sync-create"/>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar">
+                      <object class="AdapHeaderBar">
                         <child type="start">
                           <object class="GtkToggleButton" id="search_button">
                             <property name="icon-name">edit-find-symbolic</property>
@@ -69,7 +69,7 @@
                     <child type="top">
                       <object class="GtkSearchBar">
                         <property name="search-mode-enabled" bind-source="search_button" bind-property="active" bind-flags="bidirectional|sync-create"/>
-                        <property name="key-capture-widget">AdwDemoWindow</property>
+                        <property name="key-capture-widget">AdapDemoWindow</property>
                         <property name="child">
                           <object class="GtkSearchEntry" id="search_entry">
                             <property name="placeholder-text" translatable="yes">Find pages</property>
@@ -80,12 +80,12 @@
                       </object>
                     </child>
                     <property name="content">
-                      <object class="AdwSidebar" id="sidebar">
+                      <object class="AdapSidebar" id="sidebar">
                         <signal name="activated" handler="sidebar_activated_cb" swapped="yes"/>
                         <property name="filter">
                           <object class="GtkStringFilter">
                             <property name="expression">
-                              <lookup name="title" type="AdwSidebarItem"/>
+                              <lookup name="title" type="AdapSidebarItem"/>
                             </property>
                             <binding name="search">
                               <lookup name="text">search_entry</lookup>
@@ -93,191 +93,191 @@
                           </object>
                         </property>
                         <property name="placeholder">
-                          <object class="AdwStatusPage">
+                          <object class="AdapStatusPage">
                             <property name="icon-name">edit-find-symbolic</property>
                             <property name="title" translatable="yes">No Results Found</property>
                             <property name="description" translatable="yes">Try a different search</property>
                           </object>
                         </property>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Welcome</property>
                                 <property name="icon-name">welcome-symbolic</property>
-                                <property name="page-type">AdwDemoPageWelcome</property>
+                                <property name="page-type">AdapDemoPageWelcome</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Navigation</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Navigation View</property>
                                 <property name="icon-name">widget-navigation-view-symbolic</property>
-                                <property name="page-type">AdwDemoPageNavigationView</property>
+                                <property name="page-type">AdapDemoPageNavigationView</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Split Views</property>
                                 <property name="icon-name">widget-split-views-symbolic</property>
-                                <property name="page-type">AdwDemoPageSplitViews</property>
+                                <property name="page-type">AdapDemoPageSplitViews</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">View Switcher</property>
                                 <property name="icon-name">widget-view-switcher-symbolic</property>
-                                <property name="page-type">AdwDemoPageViewSwitcher</property>
+                                <property name="page-type">AdapDemoPageViewSwitcher</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Tab View</property>
                                 <property name="icon-name">widget-tab-view-symbolic</property>
-                                <property name="page-type">AdwDemoPageTabView</property>
+                                <property name="page-type">AdapDemoPageTabView</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Bottom Sheet</property>
                                 <property name="icon-name">widget-bottom-sheet-symbolic</property>
-                                <property name="page-type">AdwDemoPageBottomSheets</property>
+                                <property name="page-type">AdapDemoPageBottomSheets</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Carousel</property>
                                 <property name="icon-name">widget-carousel-symbolic</property>
-                                <property name="page-type">AdwDemoPageCarousel</property>
+                                <property name="page-type">AdapDemoPageCarousel</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Controls</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Boxed Lists</property>
                                 <property name="icon-name">widget-list-symbolic</property>
-                                <property name="page-type">AdwDemoPageLists</property>
+                                <property name="page-type">AdapDemoPageLists</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Toggle Groups</property>
                                 <property name="icon-name">widget-toggle-group-symbolic</property>
-                                <property name="page-type">AdwDemoPageToggles</property>
+                                <property name="page-type">AdapDemoPageToggles</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Buttons</property>
                                 <property name="icon-name">widget-buttons-symbolic</property>
-                                <property name="page-type">AdwDemoPageButtons</property>
+                                <property name="page-type">AdapDemoPageButtons</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Display</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Banner</property>
                                 <property name="icon-name">widget-banner-symbolic</property>
-                                <property name="page-type">AdwDemoPageBanners</property>
+                                <property name="page-type">AdapDemoPageBanners</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Toasts</property>
                                 <property name="icon-name">widget-toast-symbolic</property>
-                                <property name="page-type">AdwDemoPageToasts</property>
+                                <property name="page-type">AdapDemoPageToasts</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Spinner</property>
                                 <property name="icon-paintable">
-                                  <object class="AdwSpinnerPaintable"/>
+                                  <object class="AdapSpinnerPaintable"/>
                                 </property>
-                                <property name="page-type">AdwDemoPageSpinner</property>
+                                <property name="page-type">AdapDemoPageSpinner</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Avatar</property>
-                                <property name="icon-name">adw-avatar-default-symbolic</property>
-                                <property name="page-type">AdwDemoPageAvatar</property>
+                                <property name="icon-name">adap-avatar-default-symbolic</property>
+                                <property name="page-type">AdapDemoPageAvatar</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Dialogs</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Alert Dialog</property>
                                 <property name="icon-name">widget-dialog-symbolic</property>
-                                <property name="page-type">AdwDemoPageAlerts</property>
+                                <property name="page-type">AdapDemoPageAlerts</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">About Dialog</property>
                                 <property name="icon-name">widget-about-symbolic</property>
-                                <property name="page-type">AdwDemoPageAbout</property>
+                                <property name="page-type">AdapDemoPageAbout</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Layout</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Clamp</property>
                                 <property name="icon-name">widget-clamp-symbolic</property>
-                                <property name="page-type">AdwDemoPageClamp</property>
+                                <property name="page-type">AdapDemoPageClamp</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Wrap Box</property>
                                 <property name="icon-name">widget-wrap-box-symbolic</property>
-                                <property name="page-type">AdwDemoPageWrapBox</property>
+                                <property name="page-type">AdapDemoPageWrapBox</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Multi-Layout View</property>
                                 <property name="icon-name">widget-multi-layout-symbolic</property>
-                                <property name="page-type">AdwDemoPageMultiLayout</property>
+                                <property name="page-type">AdapDemoPageMultiLayout</property>
                               </object>
                             </child>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSidebarSection">
+                          <object class="AdapSidebarSection">
                             <property name="title" translatable="yes">Miscellaneous</property>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Style Classes</property>
                                 <property name="icon-name">style-classes-symbolic</property>
-                                <property name="page-type">AdwDemoPageStyles</property>
+                                <property name="page-type">AdapDemoPageStyles</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwDemoSidebarItem">
+                              <object class="AdapDemoSidebarItem">
                                 <property name="title" translatable="yes">Animations</property>
                                 <property name="icon-name">animations-symbolic</property>
-                                <property name="page-type">AdwDemoPageAnimations</property>
+                                <property name="page-type">AdapDemoPageAnimations</property>
                               </object>
                             </child>
                           </object>

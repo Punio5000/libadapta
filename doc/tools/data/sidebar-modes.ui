@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
+  <requires lib="libadapta" version="1.0"/>
   <object class="GtkBox" id="widget">
     <property name="spacing">12</property>
     <child>
-      <object class="AdwSidebar">
+      <object class="AdapSidebar">
         <property name="width-request">200</property>
         <style>
           <class name="docs-background"/>
         </style>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Recent</property>
                 <property name="icon-name">document-open-recent-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Starred</property>
                 <property name="icon-name">starred-symbolic</property>
               </object>
@@ -27,22 +27,22 @@
           </object>
         </child>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <property name="title" translatable="yes">Places</property>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Music</property>
                 <property name="icon-name">folder-music-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Pictures</property>
                 <property name="icon-name">folder-pictures-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Videos</property>
                 <property name="icon-name">folder-videos-symbolic</property>
               </object>
@@ -50,9 +50,9 @@
           </object>
         </child>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Trash</property>
                 <property name="icon-name">user-trash-symbolic</property>
               </object>
@@ -62,22 +62,22 @@
       </object>
     </child>
     <child>
-      <object class="AdwSidebar">
+      <object class="AdapSidebar">
         <property name="mode">page</property>
         <property name="width-request">360</property>
         <style>
           <class name="docs-background"/>
         </style>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Recent</property>
                 <property name="icon-name">document-open-recent-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Starred</property>
                 <property name="icon-name">starred-symbolic</property>
               </object>
@@ -85,22 +85,22 @@
           </object>
         </child>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <property name="title" translatable="yes">Places</property>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Music</property>
                 <property name="icon-name">folder-music-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Pictures</property>
                 <property name="icon-name">folder-pictures-symbolic</property>
               </object>
             </child>
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Videos</property>
                 <property name="icon-name">folder-videos-symbolic</property>
               </object>
@@ -108,9 +108,9 @@
           </object>
         </child>
         <child>
-          <object class="AdwSidebarSection">
+          <object class="AdapSidebarSection">
             <child>
-              <object class="AdwSidebarItem">
+              <object class="AdapSidebarItem">
                 <property name="title" translatable="yes">Trash</property>
                 <property name="icon-name">user-trash-symbolic</property>
               </object>

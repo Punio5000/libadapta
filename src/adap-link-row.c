@@ -7,12 +7,12 @@
 #include "config.h"
 #include <glib/gi18n-lib.h>
 
-#include "adw-link-row-private.h"
-#include "adw-marshalers.h"
+#include "adap-link-row-private.h"
+#include "adap-marshalers.h"
 
-struct _AdwLinkRow
+struct _AdapLinkRow
 {
-  AdwActionRow parent_instance;
+  AdapActionRow parent_instance;
 
   GtkWidget *icon;
 
@@ -22,7 +22,7 @@ struct _AdwLinkRow
   GtkWidget *context_menu;
 };
 
-G_DEFINE_FINAL_TYPE (AdwLinkRow, adw_link_row, ADW_TYPE_ACTION_ROW)
+G_DEFINE_FINAL_TYPE (AdapLinkRow, adap_link_row, ADAP_TYPE_ACTION_ROW)
 
 enum
 {
@@ -42,13 +42,13 @@ enum {
 static guint signals[SIGNAL_LAST_SIGNAL];
 
 static void
-context_menu_closed_cb (AdwLinkRow *self)
+context_menu_closed_cb (AdapLinkRow *self)
 {
   gtk_widget_remove_css_class (GTK_WIDGET (self), "has-open-popup");
 }
 
 static void
-open_context_menu (AdwLinkRow *self,
+open_context_menu (AdapLinkRow *self,
                    double      x,
                    double      y)
 {
@@ -87,7 +87,7 @@ is_touchscreen (GtkGesture *gesture)
 }
 
 static void
-pressed_cb (AdwLinkRow *self,
+pressed_cb (AdapLinkRow *self,
             int         n_press,
             double      x,
             double      y,
@@ -108,7 +108,7 @@ pressed_cb (AdwLinkRow *self,
 }
 
 static void
-long_pressed_cb (AdwLinkRow *self,
+long_pressed_cb (AdapLinkRow *self,
                  double      x,
                  double      y,
                  GtkGesture *gesture)
@@ -122,7 +122,7 @@ popup_menu_cb (GtkWidget  *widget,
                const char *action_name,
                GVariant   *parameter)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (widget);
+  AdapLinkRow *self = ADAP_LINK_ROW (widget);
 
   open_context_menu (self, -1, -1);
 }
@@ -149,7 +149,7 @@ launch_done (GObject      *source,
 }
 
 static gboolean
-activate_link_default_cb (AdwLinkRow *self)
+activate_link_default_cb (AdapLinkRow *self)
 {
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (self));
   const char *uri_scheme = g_uri_peek_scheme (self->uri);
@@ -170,13 +170,13 @@ activate_link_default_cb (AdwLinkRow *self)
     g_object_unref (launcher);
   }
 
-  adw_link_row_set_visited (self, TRUE);
+  adap_link_row_set_visited (self, TRUE);
 
   return GDK_EVENT_STOP;
 }
 
 static void
-adw_link_row_activate (AdwActionRow *row)
+adap_link_row_activate (AdapActionRow *row)
 {
   gboolean retval = FALSE;
 
@@ -188,7 +188,7 @@ link_open_cb (GtkWidget  *widget,
               const char *name,
               GVariant   *parameter)
 {
-  adw_link_row_activate (ADW_ACTION_ROW (widget));
+  adap_link_row_activate (ADAP_ACTION_ROW (widget));
 }
 
 static void
@@ -196,26 +196,26 @@ link_copy_cb (GtkWidget  *widget,
               const char *name,
               GVariant   *parameter)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (widget);
+  AdapLinkRow *self = ADAP_LINK_ROW (widget);
   GdkClipboard *clipboard = gtk_widget_get_clipboard (widget);
 
   gdk_clipboard_set_text (clipboard, self->uri);
 }
 
 static void
-adw_link_row_get_property (GObject    *object,
+adap_link_row_get_property (GObject    *object,
                            guint       prop_id,
                            GValue     *value,
                            GParamSpec *pspec)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (object);
+  AdapLinkRow *self = ADAP_LINK_ROW (object);
 
   switch (prop_id) {
   case PROP_URI:
-    g_value_set_string (value, adw_link_row_get_uri (self));
+    g_value_set_string (value, adap_link_row_get_uri (self));
     break;
   case PROP_VISITED:
-    g_value_set_boolean (value, adw_link_row_get_visited (self));
+    g_value_set_boolean (value, adap_link_row_get_visited (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -223,19 +223,19 @@ adw_link_row_get_property (GObject    *object,
 }
 
 static void
-adw_link_row_set_property (GObject      *object,
+adap_link_row_set_property (GObject      *object,
                            guint         prop_id,
                            const GValue *value,
                            GParamSpec   *pspec)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (object);
+  AdapLinkRow *self = ADAP_LINK_ROW (object);
 
   switch (prop_id) {
   case PROP_URI:
-    adw_link_row_set_uri (self, g_value_get_string (value));
+    adap_link_row_set_uri (self, g_value_get_string (value));
     break;
   case PROP_VISITED:
-    adw_link_row_set_visited (self, g_value_get_boolean (value));
+    adap_link_row_set_visited (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -243,39 +243,39 @@ adw_link_row_set_property (GObject      *object,
 }
 
 static void
-adw_link_row_dispose (GObject *object)
+adap_link_row_dispose (GObject *object)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (object);
+  AdapLinkRow *self = ADAP_LINK_ROW (object);
 
   g_clear_pointer (&self->context_menu, gtk_widget_unparent);
   self->icon = NULL;
 
-  G_OBJECT_CLASS (adw_link_row_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_link_row_parent_class)->dispose (object);
 }
 
 static void
-adw_link_row_finalize (GObject *object)
+adap_link_row_finalize (GObject *object)
 {
-  AdwLinkRow *self = ADW_LINK_ROW (object);
+  AdapLinkRow *self = ADAP_LINK_ROW (object);
 
   g_free (self->uri);
 
-  G_OBJECT_CLASS (adw_link_row_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_link_row_parent_class)->finalize (object);
 }
 
 static void
-adw_link_row_class_init (AdwLinkRowClass *klass)
+adap_link_row_class_init (AdapLinkRowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
-  AdwActionRowClass *row_class = ADW_ACTION_ROW_CLASS (klass);
+  AdapActionRowClass *row_class = ADAP_ACTION_ROW_CLASS (klass);
 
-  object_class->get_property = adw_link_row_get_property;
-  object_class->set_property = adw_link_row_set_property;
-  object_class->dispose = adw_link_row_dispose;
-  object_class->finalize = adw_link_row_finalize;
+  object_class->get_property = adap_link_row_get_property;
+  object_class->set_property = adap_link_row_set_property;
+  object_class->dispose = adap_link_row_dispose;
+  object_class->finalize = adap_link_row_finalize;
 
-  row_class->activate = adw_link_row_activate;
+  row_class->activate = adap_link_row_activate;
 
   props[PROP_URI] =
     g_param_spec_string ("uri", NULL, NULL,
@@ -296,12 +296,12 @@ adw_link_row_class_init (AdwLinkRowClass *klass)
                   0,
                   g_signal_accumulator_true_handled,
                   NULL,
-                  adw_marshal_BOOLEAN__VOID,
+                  adap_marshal_BOOLEAN__VOID,
                   G_TYPE_BOOLEAN,
                   0);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATE_LINK],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_BOOLEAN__VOIDv);
+                              adap_marshal_BOOLEAN__VOIDv);
 
   g_signal_override_class_handler ("activate-link",
                                    G_TYPE_FROM_CLASS (klass),
@@ -319,7 +319,7 @@ adw_link_row_class_init (AdwLinkRowClass *klass)
 }
 
 static void
-setup_context_menu (AdwLinkRow *self)
+setup_context_menu (AdapLinkRow *self)
 {
   GtkEventController *controller;
   GMenu *menu = g_menu_new ();
@@ -358,15 +358,15 @@ setup_context_menu (AdwLinkRow *self)
 }
 
 static void
-adw_link_row_init (AdwLinkRow *self)
+adap_link_row_init (AdapLinkRow *self)
 {
   self->uri = g_strdup ("");
 
   self->icon = g_object_new (GTK_TYPE_IMAGE,
                              "accessible-role", GTK_ACCESSIBLE_ROLE_PRESENTATION,
-                             "icon-name", "adw-external-link-symbolic",
+                             "icon-name", "adap-external-link-symbolic",
                              NULL);
-  adw_action_row_add_suffix (ADW_ACTION_ROW (self), self->icon);
+  adap_action_row_add_suffix (ADAP_ACTION_ROW (self), self->icon);
 
   gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (self), TRUE);
 
@@ -378,27 +378,27 @@ adw_link_row_init (AdwLinkRow *self)
 }
 
 GtkWidget *
-adw_link_row_new (void)
+adap_link_row_new (void)
 {
-  return g_object_new (ADW_TYPE_LINK_ROW, NULL);
+  return g_object_new (ADAP_TYPE_LINK_ROW, NULL);
 }
 
 const char *
-adw_link_row_get_uri (AdwLinkRow *self)
+adap_link_row_get_uri (AdapLinkRow *self)
 {
-  g_return_val_if_fail (ADW_IS_LINK_ROW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_LINK_ROW (self), NULL);
 
   return self->uri;
 }
 
 void
-adw_link_row_set_uri (AdwLinkRow *self,
+adap_link_row_set_uri (AdapLinkRow *self,
                       const char *uri)
 {
   const char *uri_scheme;
   char *tooltip;
 
-  g_return_if_fail (ADW_IS_LINK_ROW (self));
+  g_return_if_fail (ADAP_IS_LINK_ROW (self));
   g_return_if_fail (uri != NULL);
 
   if (!g_set_str (&self->uri, uri))
@@ -407,9 +407,9 @@ adw_link_row_set_uri (AdwLinkRow *self,
   uri_scheme = g_uri_peek_scheme (self->uri);
 
   if (g_strcmp0 (uri_scheme, "mailto") == 0)
-    gtk_image_set_from_icon_name (GTK_IMAGE (self->icon), "adw-mail-send-symbolic");
+    gtk_image_set_from_icon_name (GTK_IMAGE (self->icon), "adap-mail-send-symbolic");
   else
-    gtk_image_set_from_icon_name (GTK_IMAGE (self->icon), "adw-external-link-symbolic");
+    gtk_image_set_from_icon_name (GTK_IMAGE (self->icon), "adap-external-link-symbolic");
 
   tooltip = g_uri_unescape_string (uri, NULL);
   gtk_widget_set_tooltip_text (GTK_WIDGET (self), tooltip);
@@ -419,18 +419,18 @@ adw_link_row_set_uri (AdwLinkRow *self,
 }
 
 gboolean
-adw_link_row_get_visited (AdwLinkRow *self)
+adap_link_row_get_visited (AdapLinkRow *self)
 {
-  g_return_val_if_fail (ADW_IS_LINK_ROW (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_LINK_ROW (self), FALSE);
 
   return self->visited;
 }
 
 void
-adw_link_row_set_visited (AdwLinkRow *self,
+adap_link_row_set_visited (AdapLinkRow *self,
                           gboolean    visited)
 {
-  g_return_if_fail (ADW_IS_LINK_ROW (self));
+  g_return_if_fail (ADAP_IS_LINK_ROW (self));
 
   visited = !!visited;
 

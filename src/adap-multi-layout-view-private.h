@@ -7,17 +7,17 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-multi-layout-view.h"
+#include "adap-multi-layout-view.h"
 
-#include "adw-layout.h"
+#include "adap-layout.h"
 
 G_BEGIN_DECLS
 
-void adw_multi_layout_view_register_slot (AdwMultiLayoutView *self,
+void adap_multi_layout_view_register_slot (AdapMultiLayoutView *self,
                                           const char         *id,
                                           GtkWidget          *slot);
 

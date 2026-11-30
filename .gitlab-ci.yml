@@ -14,11 +14,11 @@ include:
       gobject-linter: "disabled"
 
 variables:
-  APP_ID: 'org.gnome.Adwaita1.Demo'
-  BUNDLE: 'org.gnome.Adwaita1.Demo.flatpak'
+  APP_ID: 'org.gnome.Adapta1.Demo'
+  BUNDLE: 'org.gnome.Adapta1.Demo.flatpak'
   RUNTIME_REPO: 'https://nightly.gnome.org/gnome-nightly.flatpakrepo'
-  MANIFEST_PATH: 'demo/org.gnome.Adwaita1.Demo.json'
-  FLATPAK_MODULE: 'libadwaita'
+  MANIFEST_PATH: 'demo/org.gnome.Adapta1.Demo.json'
+  FLATPAK_MODULE: 'libadapta'
   FLATPAK_BUILD_DIR: build
   # Instead of -nightly, -48 can be used for stable
   GNOMEOS_IMAGE_VERSION: "nightly"
@@ -49,8 +49,8 @@ doc:
   script:
     - meson setup --fatal-meson-warnings --prefix=/app ${MESON_ARGS} _build
     - ninja -C _build
-    - meson test -C _build --suite libadwaita:doc
-    - mv _build/doc/libadwaita-1 _doc/
+    - meson test -C _build --suite libadapta:doc
+    - mv _build/doc/libadapta-1 _doc/
   artifacts:
     expose_as: 'Browse documentation'
     paths:

@@ -8,49 +8,49 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
-#include "adw-sidebar.h"
-#include "adw-view-stack.h"
+#include "adap-sidebar.h"
+#include "adap-view-stack.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_VIEW_SWITCHER_SIDEBAR (adw_view_switcher_sidebar_get_type())
+#define ADAP_TYPE_VIEW_SWITCHER_SIDEBAR (adap_view_switcher_sidebar_get_type())
 
-ADW_AVAILABLE_IN_1_9
-G_DECLARE_FINAL_TYPE (AdwViewSwitcherSidebar, adw_view_switcher_sidebar, ADW, VIEW_SWITCHER_SIDEBAR, GtkWidget)
+ADAP_AVAILABLE_IN_1_9
+G_DECLARE_FINAL_TYPE (AdapViewSwitcherSidebar, adap_view_switcher_sidebar, ADAP, VIEW_SWITCHER_SIDEBAR, GtkWidget)
 
-ADW_AVAILABLE_IN_1_9
-GtkWidget *adw_view_switcher_sidebar_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_9
+GtkWidget *adap_view_switcher_sidebar_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_9
-AdwViewStack *adw_view_switcher_sidebar_get_stack (AdwViewSwitcherSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void          adw_view_switcher_sidebar_set_stack (AdwViewSwitcherSidebar *self,
-                                                   AdwViewStack           *stack);
+ADAP_AVAILABLE_IN_1_9
+AdapViewStack *adap_view_switcher_sidebar_get_stack (AdapViewSwitcherSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void          adap_view_switcher_sidebar_set_stack (AdapViewSwitcherSidebar *self,
+                                                   AdapViewStack           *stack);
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarMode adw_view_switcher_sidebar_get_mode (AdwViewSwitcherSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void           adw_view_switcher_sidebar_set_mode (AdwViewSwitcherSidebar *self,
-                                                   AdwSidebarMode          mode);
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarMode adap_view_switcher_sidebar_get_mode (AdapViewSwitcherSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void           adap_view_switcher_sidebar_set_mode (AdapViewSwitcherSidebar *self,
+                                                   AdapSidebarMode          mode);
 
-ADW_AVAILABLE_IN_1_9
-GtkFilter *adw_view_switcher_sidebar_get_filter (AdwViewSwitcherSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void       adw_view_switcher_sidebar_set_filter (AdwViewSwitcherSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+GtkFilter *adap_view_switcher_sidebar_get_filter (AdapViewSwitcherSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void       adap_view_switcher_sidebar_set_filter (AdapViewSwitcherSidebar *self,
                                                  GtkFilter              *filter);
 
-ADW_AVAILABLE_IN_1_9
-GtkWidget *adw_view_switcher_sidebar_get_placeholder (AdwViewSwitcherSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void       adw_view_switcher_sidebar_set_placeholder (AdwViewSwitcherSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+GtkWidget *adap_view_switcher_sidebar_get_placeholder (AdapViewSwitcherSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void       adap_view_switcher_sidebar_set_placeholder (AdapViewSwitcherSidebar *self,
                                                       GtkWidget              *placeholder);
 
 G_END_DECLS

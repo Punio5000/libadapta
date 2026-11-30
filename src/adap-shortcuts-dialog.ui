@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwShortcutsDialog" parent="AdwDialog">
+  <template class="AdapShortcutsDialog" parent="AdapDialog">
     <property name="title" translatable="yes">Keyboard Shortcuts</property>
     <property name="content-width">600</property>
     <style>
       <class name="shortcuts"/>
     </style>
     <property name="child">
-      <object class="AdwToolbarView">
+      <object class="AdapToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar">
+          <object class="AdapHeaderBar">
             <property name="title-widget">
-              <object class="AdwClamp">
+              <object class="AdapClamp">
                 <property name="maximum-size">400</property>
                 <property name="hexpand">True</property>
                 <property name="child">
@@ -32,16 +32,16 @@
           </object>
         </child>
         <property name="content">
-          <object class="AdwViewStack" id="stack">
+          <object class="AdapViewStack" id="stack">
             <child>
-              <object class="AdwPreferencesPage" id="contents">
+              <object class="AdapPreferencesPage" id="contents">
                 <style>
                   <class name="contents"/>
                 </style>
                 <child>
-                  <object class="AdwPreferencesGroup" id="nav_group">
+                  <object class="AdapPreferencesGroup" id="nav_group">
                     <child>
-                      <object class="AdwWrapBox" id="nav_box">
+                      <object class="AdapWrapBox" id="nav_box">
                         <property name="halign">center</property>
                         <property name="child-spacing">6</property>
                         <property name="line-spacing">6</property>
@@ -56,14 +56,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwPreferencesPage" id="search">
+              <object class="AdapPreferencesPage" id="search">
                 <child>
-                  <object class="AdwPreferencesGroup">
+                  <object class="AdapPreferencesGroup">
                     <child>
                       <object class="GtkListBox" id="search_list">
                         <property name="selection-mode">none</property>
                         <signal name="row-activated" handler="search_row_activated_cb" swapped="yes"/>
-                        <signal name="keynav-failed" handler="adw_widget_on_vertical_keynav_failed" swapped="yes"/>
+                        <signal name="keynav-failed" handler="adap_widget_on_vertical_keynav_failed" swapped="yes"/>
                         <style>
                           <class name="boxed-list"/>
                         </style>
@@ -74,7 +74,7 @@
               </object>
             </child>
             <child>
-              <object class="AdwStatusPage" id="empty">
+              <object class="AdapStatusPage" id="empty">
                 <property name="icon-name">edit-find-symbolic</property>
                 <property name="title" translatable="yes">No Results Found</property>
                 <property name="description" translatable="yes">Try a different search</property>

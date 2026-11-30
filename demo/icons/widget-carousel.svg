@@ -9,7 +9,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>adw widget-carousel image</rdf:li>
+            <rdf:li>adap widget-carousel image</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

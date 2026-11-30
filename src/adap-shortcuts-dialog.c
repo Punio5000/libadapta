@@ -8,21 +8,21 @@
 
 #include "config.h"
 
-#include "adw-shortcuts-dialog.h"
+#include "adap-shortcuts-dialog.h"
 
-#include "adw-preferences-group.h"
-#include "adw-preferences-page.h"
-#include "adw-shortcut-row-private.h"
-#include "adw-view-stack.h"
-#include "adw-widget-utils-private.h"
-#include "adw-wrap-box.h"
+#include "adap-preferences-group.h"
+#include "adap-preferences-page.h"
+#include "adap-shortcut-row-private.h"
+#include "adap-view-stack.h"
+#include "adap-widget-utils-private.h"
+#include "adap-wrap-box.h"
 
 #define N_BUILTIN_WIDGETS 1
 #define N_MIN_SECTIONS 4
 #define N_MIN_SHORTCUTS 20
 
 /**
- * AdwShortcutsDialog:
+ * AdapShortcutsDialog:
  *
  * A dialog that displays application's keyboard shortcuts.
  *
@@ -41,21 +41,21 @@
  * Sections without titles can be used to further subdivide each section into
  * groups.
  *
- * Example of an `AdwShortcutsDialog` UI definition:
+ * Example of an `AdapShortcutsDialog` UI definition:
  *
  * ```xml
- * <object class="AdwShortcutsDialog" id="shortcuts_dialog">
+ * <object class="AdapShortcutsDialog" id="shortcuts_dialog">
  *   <child>
- *     <object class="AdwShortcutsSection">
+ *     <object class="AdapShortcutsSection">
  *       <property name="title" translatable="yes">General</property>
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Open Menu</property>
  *           <property name="accelerator">F10</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Quit</property>
  *           <property name="action-name">app.quit</property>
  *         </object>
@@ -63,30 +63,30 @@
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwShortcutsSection">
+ *     <object class="AdapShortcutsSection">
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Move Tab Left</property>
  *           <property name="accelerator">&lt;Shift&gt;&lt;Ctrl&gt;Page_Up</property>
  *           <property name="direction">ltr</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Move Tab Right</property>
  *           <property name="accelerator">&lt;Shift&gt;&lt;Ctrl&gt;Page_Down</property>
  *           <property name="direction">ltr</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Move Tab Right</property>
  *           <property name="accelerator">&lt;Shift&gt;&lt;Ctrl&gt;Page_Up</property>
  *           <property name="direction">rtl</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwShortcutsItem">
+ *         <object class="AdapShortcutsItem">
  *           <property name="title" translatable="yes">Move Tab Left</property>
  *           <property name="accelerator">&lt;Shift&gt;&lt;Ctrl&gt;Page_Down</property>
  *           <property name="direction">rtl</property>
@@ -105,7 +105,7 @@
  *   <img src="shortcuts-dialog-example.png" alt="shortcuts-dialog-example">
  * </picture>
  *
- * The recommended way to use `AdwShortcutsDialog` is via [class@Application]'s
+ * The recommended way to use `AdapShortcutsDialog` is via [class@Application]'s
  * automatic resource loading.
  *
  * See also: [class@ShortcutLabel].
@@ -113,16 +113,16 @@
  * Since: 1.8
  */
 
-struct _AdwShortcutsDialog
+struct _AdapShortcutsDialog
 {
-  AdwDialog parent_instance;
+  AdapDialog parent_instance;
 
   GtkSearchEntry *search_entry;
-  AdwViewStack *stack;
-  AdwPreferencesGroup *nav_group;
-  AdwWrapBox *nav_box;
-  AdwPreferencesPage *contents;
-  AdwPreferencesPage *search;
+  AdapViewStack *stack;
+  AdapPreferencesGroup *nav_group;
+  AdapWrapBox *nav_box;
+  AdapPreferencesPage *contents;
+  AdapPreferencesPage *search;
   GtkListBox *search_list;
   GtkWidget *empty;
 
@@ -138,18 +138,18 @@ struct _AdwShortcutsDialog
   GtkStringFilter *subtitle_filter;
   GtkFilterListModel *search_model;
 
-  AdwShortcutsSection *selected_section;
+  AdapShortcutsSection *selected_section;
   GtkWidget *selected_button;
 };
 
-static void adw_shortcuts_dialog_buildable_init (GtkBuildableIface *iface);
+static void adap_shortcuts_dialog_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwShortcutsDialog, adw_shortcuts_dialog, ADW_TYPE_DIALOG,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_shortcuts_dialog_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapShortcutsDialog, adap_shortcuts_dialog, ADAP_TYPE_DIALOG,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_shortcuts_dialog_buildable_init))
 
 static void
-select_section (AdwShortcutsDialog  *self,
-                AdwShortcutsSection *section)
+select_section (AdapShortcutsDialog  *self,
+                AdapShortcutsSection *section)
 {
   guint start, end, i, n = g_list_model_get_n_items (G_LIST_MODEL (self->sections));
 
@@ -159,7 +159,7 @@ select_section (AdwShortcutsDialog  *self,
 
   if (self->selected_section) {
     for (i = 0; i < n; i++) {
-      AdwShortcutsSection *s = g_list_model_get_item (G_LIST_MODEL (self->sections), i);
+      AdapShortcutsSection *s = g_list_model_get_item (G_LIST_MODEL (self->sections), i);
 
       if (start == GTK_INVALID_LIST_POSITION) {
         if (s == section) {
@@ -168,7 +168,7 @@ select_section (AdwShortcutsDialog  *self,
           continue;
         }
       } else {
-        const char *title = adw_shortcuts_section_get_title (s);
+        const char *title = adap_shortcuts_section_get_title (s);
         if (title && *title)
           break;
 
@@ -178,7 +178,7 @@ select_section (AdwShortcutsDialog  *self,
   }
 
   for (i = 0; i < n; i++) {
-    AdwPreferencesGroup *group = adw_preferences_page_get_group (self->contents, i + N_BUILTIN_WIDGETS);
+    AdapPreferencesGroup *group = adap_preferences_page_get_group (self->contents, i + N_BUILTIN_WIDGETS);
 
     if (section)
       gtk_widget_set_visible (GTK_WIDGET (group), i >= start && i <= end);
@@ -188,7 +188,7 @@ select_section (AdwShortcutsDialog  *self,
 }
 
 static void
-unselect_section (AdwShortcutsDialog *self)
+unselect_section (AdapShortcutsDialog *self)
 {
   select_section (self, NULL);
 
@@ -199,10 +199,10 @@ unselect_section (AdwShortcutsDialog *self)
 }
 
 static void
-nav_button_clicked_cb (AdwShortcutsDialog *self,
+nav_button_clicked_cb (AdapShortcutsDialog *self,
                        GtkWidget          *button)
 {
-  AdwShortcutsSection *section = g_object_get_data (G_OBJECT (button), "-adw-nav-button-section");
+  AdapShortcutsSection *section = g_object_get_data (G_OBJECT (button), "-adap-nav-button-section");
 
   if (self->selected_section != section) {
     select_section (self, section);
@@ -218,11 +218,11 @@ nav_button_clicked_cb (AdwShortcutsDialog *self,
 }
 
 static void
-update_nav_visibility (AdwShortcutsDialog *self)
+update_nav_visibility (AdapShortcutsDialog *self)
 {
   gboolean has_many_sections = g_list_model_get_n_items (G_LIST_MODEL (self->title_sections)) >= N_MIN_SECTIONS;
   gboolean has_many_shortcuts = g_list_model_get_n_items (self->all_rows) >= N_MIN_SHORTCUTS;
-  gboolean is_search = adw_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->contents);
+  gboolean is_search = adap_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->contents);
 
   gtk_widget_set_visible (GTK_WIDGET (self->nav_group), has_many_sections && has_many_shortcuts);
 
@@ -231,24 +231,24 @@ update_nav_visibility (AdwShortcutsDialog *self)
 }
 
 static void
-update_stack (AdwShortcutsDialog *self)
+update_stack (AdapShortcutsDialog *self)
 {
   const char *text = gtk_editable_get_text (GTK_EDITABLE (self->search_entry));
 
   if (text && *text) {
     if (g_list_model_get_n_items (G_LIST_MODEL (self->search_model)) > 0)
-      adw_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->search));
+      adap_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->search));
     else
-      adw_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->empty));
+      adap_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->empty));
   } else {
-    adw_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->contents));
+    adap_view_stack_set_visible_child (self->stack, GTK_WIDGET (self->contents));
   }
 
   update_nav_visibility (self);
 }
 
 static void
-stop_search (AdwShortcutsDialog *self)
+stop_search (AdapShortcutsDialog *self)
 {
   gtk_editable_set_text (GTK_EDITABLE (self->search_entry), "");
   gtk_string_filter_set_search (self->title_filter, "");
@@ -257,12 +257,12 @@ stop_search (AdwShortcutsDialog *self)
 }
 
 static GtkWidget *
-find_row (AdwShortcutsDialog *self,
-          AdwShortcutsItem   *the_item)
+find_row (AdapShortcutsDialog *self,
+          AdapShortcutsItem   *the_item)
 {
   guint i, j, n, m;
   gboolean found = FALSE;
-  AdwPreferencesGroup *group;
+  AdapPreferencesGroup *group;
   GtkWidget *row;
 
   n = g_list_model_get_n_items (G_LIST_MODEL (self->filtered_sections));
@@ -274,7 +274,7 @@ find_row (AdwShortcutsDialog *self,
     m = g_list_model_get_n_items (section);
 
     for (j = 0; j < m; j++) {
-      AdwShortcutsItem *item = g_list_model_get_item (section, j);
+      AdapShortcutsItem *item = g_list_model_get_item (section, j);
 
       if (item == the_item)
         found = TRUE;
@@ -294,20 +294,20 @@ find_row (AdwShortcutsDialog *self,
   if (!found)
     return NULL;
 
-  group = adw_preferences_page_get_group (self->contents, i + N_BUILTIN_WIDGETS);
+  group = adap_preferences_page_get_group (self->contents, i + N_BUILTIN_WIDGETS);
   g_assert (group != NULL);
 
-  row = adw_preferences_group_get_row (group, j);
+  row = adap_preferences_group_get_row (group, j);
   g_assert (row != NULL);
 
   return row;
 }
 
 static void
-search_row_activated_cb (AdwShortcutsDialog *self,
+search_row_activated_cb (AdapShortcutsDialog *self,
                          GtkListBoxRow      *row)
 {
-  AdwShortcutsItem *item = adw_shortcut_row_get_item (ADW_SHORTCUT_ROW (row));
+  AdapShortcutsItem *item = adap_shortcut_row_get_item (ADAP_SHORTCUT_ROW (row));
   GtkWidget *source_row = find_row (self, item);
 
   stop_search (self);
@@ -323,14 +323,14 @@ search_row_activated_cb (AdwShortcutsDialog *self,
 }
 
 static void
-search_started_cb (AdwShortcutsDialog *self)
+search_started_cb (AdapShortcutsDialog *self)
 {
   gtk_widget_grab_focus (GTK_WIDGET (self->search_entry));
   gtk_editable_set_position (GTK_EDITABLE (self->search_entry), -1);
 }
 
 static void
-search_changed_cb (AdwShortcutsDialog *self)
+search_changed_cb (AdapShortcutsDialog *self)
 {
   const char *text = gtk_editable_get_text (GTK_EDITABLE (self->search_entry));
 
@@ -341,22 +341,22 @@ search_changed_cb (AdwShortcutsDialog *self)
 }
 
 static void
-stop_search_cb (AdwShortcutsDialog *self)
+stop_search_cb (AdapShortcutsDialog *self)
 {
-  if (adw_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->contents)) {
+  if (adap_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->contents)) {
     stop_search (self);
     return;
   }
 
-  adw_dialog_close (ADW_DIALOG (self));
+  adap_dialog_close (ADAP_DIALOG (self));
 }
 
 static void
-search_activated_cb (AdwShortcutsDialog *self)
+search_activated_cb (AdapShortcutsDialog *self)
 {
   GtkListBoxRow *row;
 
-  if (adw_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->search))
+  if (adap_view_stack_get_visible_child (self->stack) != GTK_WIDGET (self->search))
     return;
 
   row = gtk_list_box_get_row_at_index (self->search_list, 0);
@@ -367,10 +367,10 @@ search_activated_cb (AdwShortcutsDialog *self)
 }
 
 static GtkWidget *
-create_row (AdwShortcutsItem   *item,
-            AdwShortcutsDialog *self)
+create_row (AdapShortcutsItem   *item,
+            AdapShortcutsDialog *self)
 {
-  GtkWidget *row = adw_shortcut_row_new (item);
+  GtkWidget *row = adap_shortcut_row_new (item);
 
   gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), FALSE);
 
@@ -378,10 +378,10 @@ create_row (AdwShortcutsItem   *item,
 }
 
 static GtkWidget *
-create_search_row (AdwShortcutsItem   *item,
-                   AdwShortcutsDialog *self)
+create_search_row (AdapShortcutsItem   *item,
+                   AdapShortcutsDialog *self)
 {
-  return adw_shortcut_row_new (item);
+  return adap_shortcut_row_new (item);
 }
 
 static gboolean
@@ -400,26 +400,26 @@ escape_markup (GBinding     *binding,
   return TRUE;
 }
 
-static AdwPreferencesGroup *
-create_section (AdwShortcutsDialog  *self,
-                AdwShortcutsSection *section,
+static AdapPreferencesGroup *
+create_section (AdapShortcutsDialog  *self,
+                AdapShortcutsSection *section,
                 GListModel          *items)
 {
-  GtkWidget *group = adw_preferences_group_new ();
+  GtkWidget *group = adap_preferences_group_new ();
 
   g_object_bind_property_full (section, "title", group, "title", G_BINDING_SYNC_CREATE,
                                escape_markup, NULL, NULL, NULL);
 
-  adw_preferences_group_bind_model (ADW_PREFERENCES_GROUP (group), items,
+  adap_preferences_group_bind_model (ADAP_PREFERENCES_GROUP (group), items,
                                     (GtkListBoxCreateWidgetFunc) create_row,
                                     self, NULL);
 
-  return ADW_PREFERENCES_GROUP (group);
+  return ADAP_PREFERENCES_GROUP (group);
 }
 
 static GtkWidget *
-create_nav_button (AdwShortcutsDialog  *self,
-                   AdwShortcutsSection *section)
+create_nav_button (AdapShortcutsDialog  *self,
+                   AdapShortcutsSection *section)
 {
   GtkWidget *button = gtk_toggle_button_new ();
 
@@ -427,7 +427,7 @@ create_nav_button (AdwShortcutsDialog  *self,
 
   g_object_bind_property (section, "title", button, "label", G_BINDING_SYNC_CREATE);
 
-  g_object_set_data (G_OBJECT (button), "-adw-nav-button-section", section);
+  g_object_set_data (G_OBJECT (button), "-adap-nav-button-section", section);
 
   g_signal_connect_swapped (button, "clicked", G_CALLBACK (nav_button_clicked_cb), self);
 
@@ -435,7 +435,7 @@ create_nav_button (AdwShortcutsDialog  *self,
 }
 
 static void
-sections_changed_cb (AdwShortcutsDialog *self,
+sections_changed_cb (AdapShortcutsDialog *self,
                      guint               index,
                      guint               removed,
                      guint               added,
@@ -444,25 +444,25 @@ sections_changed_cb (AdwShortcutsDialog *self,
   guint i;
 
   for (i = 0; i < removed; i++) {
-    AdwPreferencesGroup *group = adw_preferences_page_get_group (self->contents, index + N_BUILTIN_WIDGETS);
+    AdapPreferencesGroup *group = adap_preferences_page_get_group (self->contents, index + N_BUILTIN_WIDGETS);
 
-    adw_preferences_page_remove (self->contents, group);
+    adap_preferences_page_remove (self->contents, group);
   }
 
   for (i = 0; i < added; i++) {
     GListModel *items = g_list_model_get_item (sections, index + i);
     GListModel *model = gtk_filter_list_model_get_model (GTK_FILTER_LIST_MODEL (items));
-    AdwShortcutsSection *section = ADW_SHORTCUTS_SECTION (model);
-    AdwPreferencesGroup *group = create_section (self, section, items);
+    AdapShortcutsSection *section = ADAP_SHORTCUTS_SECTION (model);
+    AdapPreferencesGroup *group = create_section (self, section, items);
 
-    adw_preferences_page_insert (self->contents, group, index + added + N_BUILTIN_WIDGETS);
+    adap_preferences_page_insert (self->contents, group, index + added + N_BUILTIN_WIDGETS);
 
     g_object_unref (section);
   }
 }
 
 static void
-titles_changed_cb (AdwShortcutsDialog *self,
+titles_changed_cb (AdapShortcutsDialog *self,
                    guint               index,
                    guint               removed,
                    guint               added,
@@ -474,20 +474,20 @@ titles_changed_cb (AdwShortcutsDialog *self,
   update_nav_visibility (self);
 
   if (index > 0)
-    sibling = adw_widget_get_nth_child (GTK_WIDGET (self->nav_box), index - 1);
+    sibling = adap_widget_get_nth_child (GTK_WIDGET (self->nav_box), index - 1);
 
   for (i = 0; i < removed; i++) {
     if (sibling)
-      adw_wrap_box_remove (self->nav_box, gtk_widget_get_next_sibling (sibling));
+      adap_wrap_box_remove (self->nav_box, gtk_widget_get_next_sibling (sibling));
     else
-      adw_wrap_box_remove (self->nav_box, gtk_widget_get_first_child (GTK_WIDGET (self->nav_box)));
+      adap_wrap_box_remove (self->nav_box, gtk_widget_get_first_child (GTK_WIDGET (self->nav_box)));
   }
 
   for (i = 0; i < added; i++) {
-    AdwShortcutsSection *section = ADW_SHORTCUTS_SECTION (g_list_model_get_item (sections, index + i));
+    AdapShortcutsSection *section = ADAP_SHORTCUTS_SECTION (g_list_model_get_item (sections, index + i));
     GtkWidget *button = create_nav_button (self, section);
 
-    adw_wrap_box_insert_child_after (self->nav_box, button, sibling);
+    adap_wrap_box_insert_child_after (self->nav_box, button, sibling);
     sibling = button;
 
     g_object_unref (section);
@@ -499,7 +499,7 @@ unselect_section_cb (GtkWidget *widget,
                      GVariant  *args,
                      gpointer   user_data)
 {
-  AdwShortcutsDialog *self = ADW_SHORTCUTS_DIALOG (widget);
+  AdapShortcutsDialog *self = ADAP_SHORTCUTS_DIALOG (widget);
 
   if (!self->selected_section)
     return GDK_EVENT_PROPAGATE;
@@ -513,7 +513,7 @@ search_shortcut_cb (GtkWidget *widget,
                     GVariant  *args,
                     gpointer   user_data)
 {
-  AdwShortcutsDialog *self = ADW_SHORTCUTS_DIALOG (widget);
+  AdapShortcutsDialog *self = ADAP_SHORTCUTS_DIALOG (widget);
 
   gtk_widget_grab_focus (GTK_WIDGET (self->search_entry));
 
@@ -521,7 +521,7 @@ search_shortcut_cb (GtkWidget *widget,
 }
 
 static void
-title_changed_cb (AdwShortcutsDialog *self)
+title_changed_cb (AdapShortcutsDialog *self)
 {
   GtkFilter *filter = gtk_filter_list_model_get_filter (self->title_sections);
 
@@ -529,27 +529,27 @@ title_changed_cb (AdwShortcutsDialog *self)
 }
 
 static void
-adw_shortcuts_dialog_root (GtkWidget *widget)
+adap_shortcuts_dialog_root (GtkWidget *widget)
 {
-  GTK_WIDGET_CLASS (adw_shortcuts_dialog_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_shortcuts_dialog_parent_class)->root (widget);
 
   /* The previous size was calculated with empty content, so recalculate it */
-  adw_dialog_set_content_height (ADW_DIALOG (widget), -1);
+  adap_dialog_set_content_height (ADAP_DIALOG (widget), -1);
 }
 
 static void
-adw_shortcuts_dialog_direction_changed (GtkWidget        *widget,
+adap_shortcuts_dialog_direction_changed (GtkWidget        *widget,
                                         GtkTextDirection  previous_direction)
 {
-  AdwShortcutsDialog *self = ADW_SHORTCUTS_DIALOG (widget);
+  AdapShortcutsDialog *self = ADAP_SHORTCUTS_DIALOG (widget);
 
   gtk_filter_changed (GTK_FILTER (self->direction_filter), GTK_FILTER_CHANGE_DIFFERENT);
 }
 
 static void
-adw_shortcuts_dialog_dispose (GObject *object)
+adap_shortcuts_dialog_dispose (GObject *object)
 {
-  AdwShortcutsDialog *self = ADW_SHORTCUTS_DIALOG (object);
+  AdapShortcutsDialog *self = ADAP_SHORTCUTS_DIALOG (object);
 
   g_clear_object (&self->sections);
   g_clear_object (&self->search_model);
@@ -560,43 +560,43 @@ adw_shortcuts_dialog_dispose (GObject *object)
   self->subtitle_filter = NULL;
   self->filtered_sections = NULL;
 
-  G_OBJECT_CLASS (adw_shortcuts_dialog_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_shortcuts_dialog_parent_class)->dispose (object);
 }
 
 static void
-adw_shortcuts_dialog_class_init (AdwShortcutsDialogClass *klass)
+adap_shortcuts_dialog_class_init (AdapShortcutsDialogClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_shortcuts_dialog_dispose;
+  object_class->dispose = adap_shortcuts_dialog_dispose;
 
-  widget_class->root = adw_shortcuts_dialog_root;
-  widget_class->direction_changed = adw_shortcuts_dialog_direction_changed;
+  widget_class->root = adap_shortcuts_dialog_root;
+  widget_class->direction_changed = adap_shortcuts_dialog_direction_changed;
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-shortcuts-dialog.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, search_entry);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, stack);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, nav_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, nav_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, contents);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, search);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, search_list);
-  gtk_widget_class_bind_template_child (widget_class, AdwShortcutsDialog, empty);
+                                               "/org/gnome/Adapta/ui/adap-shortcuts-dialog.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, search_entry);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, stack);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, nav_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, nav_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, contents);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, search);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, search_list);
+  gtk_widget_class_bind_template_child (widget_class, AdapShortcutsDialog, empty);
   gtk_widget_class_bind_template_callback (widget_class, search_started_cb);
   gtk_widget_class_bind_template_callback (widget_class, search_changed_cb);
   gtk_widget_class_bind_template_callback (widget_class, stop_search_cb);
   gtk_widget_class_bind_template_callback (widget_class, search_activated_cb);
   gtk_widget_class_bind_template_callback (widget_class, search_row_activated_cb);
-  gtk_widget_class_bind_template_callback (widget_class, adw_widget_on_vertical_keynav_failed);
+  gtk_widget_class_bind_template_callback (widget_class, adap_widget_on_vertical_keynav_failed);
 
   gtk_widget_class_add_binding (widget_class, GDK_KEY_f, GDK_CONTROL_MASK, search_shortcut_cb, NULL);
 }
 
 static GObject *
-section_to_filter_model (AdwShortcutsSection *section,
-                         AdwShortcutsDialog  *self)
+section_to_filter_model (AdapShortcutsSection *section,
+                         AdapShortcutsDialog  *self)
 {
   GListModel *model = G_LIST_MODEL (g_object_ref (section));
   GtkFilter *filter = GTK_FILTER (g_object_ref (self->direction_filter));
@@ -605,18 +605,18 @@ section_to_filter_model (AdwShortcutsSection *section,
 }
 
 static gboolean
-section_title_filter_func (AdwShortcutsSection *item)
+section_title_filter_func (AdapShortcutsSection *item)
 {
-  const char *title = adw_shortcuts_section_get_title (item);
+  const char *title = adap_shortcuts_section_get_title (item);
 
   return title && *title;
 }
 
 static gboolean
-direction_filter_func (AdwShortcutsItem   *item,
-                       AdwShortcutsDialog *self)
+direction_filter_func (AdapShortcutsItem   *item,
+                       AdapShortcutsDialog *self)
 {
-  GtkTextDirection dir = adw_shortcuts_item_get_direction (item);
+  GtkTextDirection dir = adap_shortcuts_item_get_direction (item);
 
   if (dir == GTK_TEXT_DIR_NONE)
     return TRUE;
@@ -625,20 +625,20 @@ direction_filter_func (AdwShortcutsItem   *item,
 }
 
 static void
-adw_shortcuts_dialog_init (AdwShortcutsDialog *self)
+adap_shortcuts_dialog_init (AdapShortcutsDialog *self)
 {
   GtkExpression *title_expr, *subtitle_expr;
   GtkFilter *filter, *section_title_filter;
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  self->sections = g_list_store_new (ADW_TYPE_SHORTCUTS_SECTION);
+  self->sections = g_list_store_new (ADAP_TYPE_SHORTCUTS_SECTION);
 
   gtk_search_entry_set_key_capture_widget (self->search_entry, GTK_WIDGET (self));
 
-  title_expr = gtk_property_expression_new (ADW_TYPE_SHORTCUTS_ITEM,
+  title_expr = gtk_property_expression_new (ADAP_TYPE_SHORTCUTS_ITEM,
                                             NULL, "title");
-  subtitle_expr = gtk_property_expression_new (ADW_TYPE_SHORTCUTS_ITEM,
+  subtitle_expr = gtk_property_expression_new (ADAP_TYPE_SHORTCUTS_ITEM,
                                                NULL, "subtitle");
 
   self->title_filter = gtk_string_filter_new (title_expr);
@@ -693,44 +693,44 @@ adw_shortcuts_dialog_init (AdwShortcutsDialog *self)
 }
 
 static void
-adw_shortcuts_dialog_add_child (GtkBuildable *buildable,
+adap_shortcuts_dialog_add_child (GtkBuildable *buildable,
                                 GtkBuilder   *builder,
                                 GObject      *child,
                                 const char   *type)
 {
-  AdwShortcutsDialog *self = ADW_SHORTCUTS_DIALOG (buildable);
+  AdapShortcutsDialog *self = ADAP_SHORTCUTS_DIALOG (buildable);
 
-  if (ADW_IS_SHORTCUTS_SECTION (child)) {
-    adw_shortcuts_dialog_add (self, g_object_ref (ADW_SHORTCUTS_SECTION (child)));
+  if (ADAP_IS_SHORTCUTS_SECTION (child)) {
+    adap_shortcuts_dialog_add (self, g_object_ref (ADAP_SHORTCUTS_SECTION (child)));
   } else {
-    g_warning ("Cannot add an object of type %s to AdwShortcutsDialog",
+    g_warning ("Cannot add an object of type %s to AdapShortcutsDialog",
                g_type_name (G_OBJECT_TYPE (child)));
   }
 }
 
 static void
-adw_shortcuts_dialog_buildable_init (GtkBuildableIface *iface)
+adap_shortcuts_dialog_buildable_init (GtkBuildableIface *iface)
 {
-  iface->add_child = adw_shortcuts_dialog_add_child;
+  iface->add_child = adap_shortcuts_dialog_add_child;
 }
 
 /**
- * adw_shortcuts_dialog_new:
+ * adap_shortcuts_dialog_new:
  *
- * Creates a new `AdwShortcutsDialog`.
+ * Creates a new `AdapShortcutsDialog`.
  *
- * Returns: the newly created `AdwShortcutsDialog`
+ * Returns: the newly created `AdapShortcutsDialog`
  *
  * Since: 1.8
  */
-AdwDialog *
-adw_shortcuts_dialog_new (void)
+AdapDialog *
+adap_shortcuts_dialog_new (void)
 {
-  return g_object_new (ADW_TYPE_SHORTCUTS_DIALOG, NULL);
+  return g_object_new (ADAP_TYPE_SHORTCUTS_DIALOG, NULL);
 }
 
 /**
- * adw_shortcuts_dialog_add:
+ * adap_shortcuts_dialog_add:
  * @self: a shortcuts dialog
  * @section: (transfer full): the section to add
  *
@@ -739,11 +739,11 @@ adw_shortcuts_dialog_new (void)
  * Since: 1.8
  */
 void
-adw_shortcuts_dialog_add (AdwShortcutsDialog  *self,
-                          AdwShortcutsSection *section)
+adap_shortcuts_dialog_add (AdapShortcutsDialog  *self,
+                          AdapShortcutsSection *section)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_DIALOG (self));
-  g_return_if_fail (ADW_IS_SHORTCUTS_SECTION (section));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_DIALOG (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_SECTION (section));
 
   g_list_store_append (self->sections, section);
 

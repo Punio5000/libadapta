@@ -3,7 +3,7 @@ if get_option('tests')
 subdir('manual')
 
 test_resources = gnome.compile_resources(
-   'adwaita-test-resources',
+   'adapta-test-resources',
    'tests.gresources.xml',
 
    c_name: 'test',
@@ -21,7 +21,7 @@ test_env = [
 ]
 
 test_cflags = [
-  '-DADW_LOG_DOMAIN="Adwaita"',
+  '-DADAP_LOG_DOMAIN="Adapta"',
 ]
 
 test_link_args = []
@@ -106,13 +106,13 @@ foreach test_name : test_names
   test_sources = [
     test_name + '.c',
     test_resources,
-    libadwaita_generated_headers
+    libadapta_generated_headers
   ]
 
   t = executable(test_name, test_sources,
                        c_args: test_cflags,
                     link_args: test_link_args,
-                 dependencies: libadwaita_deps + [libadwaita_internal_dep],
+                 dependencies: libadapta_deps + [libadapta_internal_dep],
                           pie: use_pie,
                 )
   test(test_name, t, env: test_env)

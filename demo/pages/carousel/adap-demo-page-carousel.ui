@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <template class="AdwDemoPageCarousel" parent="AdwBin">
+  <requires lib="libadapta" version="1.0"/>
+  <template class="AdapDemoPageCarousel" parent="AdapBin">
     <property name="child">
-      <object class="AdwToolbarView">
+      <object class="AdapToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar">
+          <object class="AdapHeaderBar">
             <property name="show-title">False</property>
           </object>
         </child>
@@ -17,13 +17,13 @@
               <object class="GtkBox" id="empty_box"/>
             </child>
             <child>
-              <object class="AdwCarousel" id="carousel">
+              <object class="AdapCarousel" id="carousel">
                 <property name="vexpand">True</property>
                 <property name="hexpand">True</property>
                 <property name="allow-scroll-wheel" bind-source="scroll_wheel" bind-property="active" bind-flags="sync-create|bidirectional"/>
                 <property name="allow-long-swipes" bind-source="long_swipes" bind-property="active" bind-flags="sync-create|bidirectional"/>
                 <child>
-                  <object class="AdwStatusPage">
+                  <object class="AdapStatusPage">
                     <property name="icon-name">widget-carousel-symbolic</property>
                     <property name="title" translatable="yes">Carousel</property>
                     <property name="description" translatable="yes">A widget for paginated scrolling</property>
@@ -31,7 +31,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="AdwClamp">
+                  <object class="AdapClamp">
                     <property name="margin-bottom">32</property>
                     <property name="margin-start">12</property>
                     <property name="margin-end">12</property>
@@ -39,13 +39,13 @@
                     <property name="tightening-threshold">300</property>
                     <property name="valign">center</property>
                     <property name="child">
-                      <object class="AdwPreferencesGroup">
+                      <object class="AdapPreferencesGroup">
                         <child>
-                          <object class="AdwComboRow" id="orientation_row">
+                          <object class="AdapComboRow" id="orientation_row">
                             <property name="title" translatable="yes">Orientation</property>
                             <signal name="notify::selected" handler="notify_orientation_cb" swapped="yes"/>
                             <property name="model">
-                              <object class="AdwEnumListModel">
+                              <object class="AdapEnumListModel">
                                 <property name="enum-type">GtkOrientation</property>
                               </object>
                             </property>
@@ -55,7 +55,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwComboRow" id="indicators_row">
+                          <object class="AdapComboRow" id="indicators_row">
                             <property name="title" translatable="yes">Page Indicators</property>
                             <signal name="notify::selected" handler="notify_indicators_cb" swapped="yes"/>
                             <property name="model">
@@ -72,13 +72,13 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow" id="scroll_wheel">
+                          <object class="AdapSwitchRow" id="scroll_wheel">
                             <property name="title" translatable="yes">Scroll Wheel</property>
                             <property name="active">True</property>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow" id="long_swipes">
+                          <object class="AdapSwitchRow" id="long_swipes">
                             <property name="title" translatable="yes">Long Swipes</property>
                           </object>
                         </child>
@@ -87,7 +87,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="AdwStatusPage">
+                  <object class="AdapStatusPage">
                     <property name="title" translatable="yes">Another Page</property>
                     <property name="hexpand">True</property>
                     <property name="child">
@@ -118,7 +118,7 @@
                   <object class="GtkStackPage">
                     <property name="name">dots</property>
                     <property name="child">
-                      <object class="AdwCarouselIndicatorDots">
+                      <object class="AdapCarouselIndicatorDots">
                         <property name="carousel">carousel</property>
                         <property name="orientation" bind-source="carousel" bind-property="orientation" bind-flags="sync-create"/>
                       </object>
@@ -129,7 +129,7 @@
                   <object class="GtkStackPage">
                     <property name="name">lines</property>
                     <property name="child">
-                      <object class="AdwCarouselIndicatorLines">
+                      <object class="AdapCarouselIndicatorLines">
                         <property name="carousel">carousel</property>
                         <property name="orientation" bind-source="carousel" bind-property="orientation" bind-flags="sync-create"/>
                       </object>

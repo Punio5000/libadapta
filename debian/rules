@@ -7,7 +7,7 @@ export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
 %:
 	dh $@
 
-# Build libadwaita twice to not include internal symbols
+# Build libadapta twice to not include internal symbols
 # in our release build. Internal symbols are used for tests
 override_dh_auto_configure:
 	dh_auto_configure -- \

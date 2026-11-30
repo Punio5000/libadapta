@@ -9,17 +9,17 @@
 
 #include "config.h"
 
-#include "adw-multi-layout-view-private.h"
+#include "adap-multi-layout-view-private.h"
 
-#include "adw-layout-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-layout-private.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwMultiLayoutView:
+ * AdapMultiLayoutView:
  *
  * A widget for switching between different layouts.
  *
- * `AdwMultiLayoutView` contains layouts and children. Each child has
+ * `AdapMultiLayoutView` contains layouts and children. Each child has
  * an ID, each layout has slots inside it, each slot also has an ID. When
  * switching layouts, children are inserted into slots with matching IDs. The
  * [property@Gtk.Widget:visible] property of each slot is updated to match
@@ -30,34 +30,34 @@
  *
  * The currently used layout can be switched using the
  * [property@MultiLayoutView:layout] or [property@MultiLayoutView:layout-name]
- * properties. For example, it can be done via a [class@Adw.Breakpoint] setter
+ * properties. For example, it can be done via a [class@Adap.Breakpoint] setter
  * to change layouts depending on the window size.
  *
- * ## AdwMultiLayoutView as GtkBuildable
+ * ## AdapMultiLayoutView as GtkBuildable
  *
- * The `AdwMultiLayoutView` implementation of the [iface@Gtk.Buildable]
+ * The `AdapMultiLayoutView` implementation of the [iface@Gtk.Buildable]
  * interface supports adding layouts via `<child>` element with the `type`
  * attribute omitted.
  *
  * It also supports setting children via `<child type="ID">`.
  *
- * Example of an `AdwMultiLayoutView` UI definition that can display a secondary
+ * Example of an `AdapMultiLayoutView` UI definition that can display a secondary
  * child as either a sidebar or a bottom sheet.
  *
  * ```xml
- * <object class="AdwMultiLayoutView">
+ * <object class="AdapMultiLayoutView">
  *   <child>
- *     <object class="AdwLayout">
+ *     <object class="AdapLayout">
  *       <property name="name">sidebar</property>
  *       <property name="content">
- *         <object class="AdwOverlaySplitView">
+ *         <object class="AdapOverlaySplitView">
  *           <property name="sidebar">
- *             <object class="AdwLayoutSlot">
+ *             <object class="AdapLayoutSlot">
  *               <property name="id">secondary</property>
  *             </object>
  *           </property>
  *           <property name="content">
- *             <object class="AdwLayoutSlot">
+ *             <object class="AdapLayoutSlot">
  *               <property name="id">primary</property>
  *             </object>
  *           </property>
@@ -66,18 +66,18 @@
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwLayout">
+ *     <object class="AdapLayout">
  *       <property name="name">bottom-sheet</property>
  *       <property name="content">
- *         <object class="AdwBottomSheet">
+ *         <object class="AdapBottomSheet">
  *           <property name="open">True</property>
  *           <property name="content">
- *             <object class="AdwLayoutSlot">
+ *             <object class="AdapLayoutSlot">
  *               <property name="id">primary</property>
  *             </object>
  *           </property>
  *           <property name="sheet">
- *             <object class="AdwLayoutSlot">
+ *             <object class="AdapLayoutSlot">
  *               <property name="id">secondary</property>
  *             </object>
  *           </property>
@@ -96,12 +96,12 @@
  *
  * ## CSS nodes
  *
- * `AdwMultiLayoutView` has a single CSS node with name `multi-layout-view`.
+ * `AdapMultiLayoutView` has a single CSS node with name `multi-layout-view`.
  *
  * Since: 1.6
  */
 
-struct _AdwMultiLayoutView
+struct _AdapMultiLayoutView
 {
   GtkWidget parent_instance;
 
@@ -109,17 +109,17 @@ struct _AdwMultiLayoutView
   GHashTable *children;
   GHashTable *child_visible_bindings;
 
-  AdwLayout *current_layout;
+  AdapLayout *current_layout;
   GtkWidget *content;
   GHashTable *slots;
 
   gboolean accepting_slots;
 };
 
-static void adw_multi_layout_view_buildable_init (GtkBuildableIface *iface);
+static void adap_multi_layout_view_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwMultiLayoutView, adw_multi_layout_view, GTK_TYPE_WIDGET,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_multi_layout_view_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapMultiLayoutView, adap_multi_layout_view, GTK_TYPE_WIDGET,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_multi_layout_view_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -133,7 +133,7 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-parent_child (AdwMultiLayoutView *self,
+parent_child (AdapMultiLayoutView *self,
               const char         *id)
 {
   GtkWidget *slot = g_hash_table_lookup (self->slots, id);
@@ -162,7 +162,7 @@ parent_child (AdwMultiLayoutView *self,
 static void
 parent_child_func (const char         *id,
                    GtkWidget          *child,
-                   AdwMultiLayoutView *self)
+                   AdapMultiLayoutView *self)
 {
   parent_child (self, id);
 }
@@ -170,7 +170,7 @@ parent_child_func (const char         *id,
 static void
 unparent_child (const char         *id,
                 GtkWidget          *child,
-                AdwMultiLayoutView *self)
+                AdapMultiLayoutView *self)
 {
   if (!g_hash_table_contains (self->slots, id))
     return;
@@ -189,7 +189,7 @@ binding_unbind_and_unref (gpointer data)
 }
 
 static void
-destroy_current_layout (AdwMultiLayoutView *self)
+destroy_current_layout (AdapMultiLayoutView *self)
 {
   g_hash_table_foreach (self->children, (GHFunc) unparent_child, self);
   g_hash_table_remove_all (self->slots);
@@ -197,7 +197,7 @@ destroy_current_layout (AdwMultiLayoutView *self)
 }
 
 static void
-rebuild_current_layout (AdwMultiLayoutView *self)
+rebuild_current_layout (AdapMultiLayoutView *self)
 {
   GtkWidget *focus = NULL;
   GtkRoot *root;
@@ -223,7 +223,7 @@ rebuild_current_layout (AdwMultiLayoutView *self)
   if (self->content)
     destroy_current_layout (self);
 
-  self->content = adw_layout_get_content (self->current_layout);
+  self->content = adap_layout_get_content (self->current_layout);
 
   if (self->content) {
     int old_size;
@@ -239,7 +239,7 @@ rebuild_current_layout (AdwMultiLayoutView *self)
 
     self->accepting_slots = FALSE;
   } else {
-    g_critical ("Content in AdwLayout cannot be NULL");
+    g_critical ("Content in AdapLayout cannot be NULL");
   }
 
   if (focus) {
@@ -249,8 +249,8 @@ rebuild_current_layout (AdwMultiLayoutView *self)
 }
 
 static void
-set_layout (AdwMultiLayoutView *self,
-            AdwLayout          *layout)
+set_layout (AdapMultiLayoutView *self,
+            AdapLayout          *layout)
 {
   if (layout == self->current_layout)
     return;
@@ -265,29 +265,29 @@ set_layout (AdwMultiLayoutView *self,
 }
 
 static void
-adw_multi_layout_view_root (GtkWidget *widget)
+adap_multi_layout_view_root (GtkWidget *widget)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (widget);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (widget);
 
-  GTK_WIDGET_CLASS (adw_multi_layout_view_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_multi_layout_view_parent_class)->root (widget);
 
   rebuild_current_layout (self);
 }
 
 static void
-adw_multi_layout_view_unroot (GtkWidget *widget)
+adap_multi_layout_view_unroot (GtkWidget *widget)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (widget);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (widget);
 
   destroy_current_layout (self);
 
-  GTK_WIDGET_CLASS (adw_multi_layout_view_parent_class)->unroot (widget);
+  GTK_WIDGET_CLASS (adap_multi_layout_view_parent_class)->unroot (widget);
 }
 
 static void
-adw_multi_layout_view_dispose (GObject *object)
+adap_multi_layout_view_dispose (GObject *object)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (object);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (object);
 
   g_clear_object (&self->current_layout);
   g_clear_pointer (&self->children, g_hash_table_unref);
@@ -296,23 +296,23 @@ adw_multi_layout_view_dispose (GObject *object)
   g_clear_pointer (&self->content, gtk_widget_unparent);
   g_clear_pointer (&self->slots, g_hash_table_unref);
 
-  G_OBJECT_CLASS (adw_multi_layout_view_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_multi_layout_view_parent_class)->dispose (object);
 }
 
 static void
-adw_multi_layout_view_get_property (GObject    *object,
+adap_multi_layout_view_get_property (GObject    *object,
                                     guint       prop_id,
                                     GValue     *value,
                                     GParamSpec *pspec)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (object);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (object);
 
   switch (prop_id) {
   case PROP_LAYOUT:
-    g_value_set_object (value, adw_multi_layout_view_get_layout (self));
+    g_value_set_object (value, adap_multi_layout_view_get_layout (self));
     break;
   case PROP_LAYOUT_NAME:
-    g_value_set_string (value, adw_multi_layout_view_get_layout_name (self));
+    g_value_set_string (value, adap_multi_layout_view_get_layout_name (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -320,19 +320,19 @@ adw_multi_layout_view_get_property (GObject    *object,
 }
 
 static void
-adw_multi_layout_view_set_property (GObject      *object,
+adap_multi_layout_view_set_property (GObject      *object,
                                     guint         prop_id,
                                     const GValue *value,
                                     GParamSpec   *pspec)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (object);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (object);
 
   switch (prop_id) {
   case PROP_LAYOUT:
-    adw_multi_layout_view_set_layout (self, g_value_get_object (value));
+    adap_multi_layout_view_set_layout (self, g_value_get_object (value));
     break;
   case PROP_LAYOUT_NAME:
-    adw_multi_layout_view_set_layout_name (self, g_value_get_string (value));
+    adap_multi_layout_view_set_layout_name (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -340,21 +340,21 @@ adw_multi_layout_view_set_property (GObject      *object,
 }
 
 static void
-adw_multi_layout_view_class_init (AdwMultiLayoutViewClass *klass)
+adap_multi_layout_view_class_init (AdapMultiLayoutViewClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_multi_layout_view_dispose;
-  object_class->get_property = adw_multi_layout_view_get_property;
-  object_class->set_property = adw_multi_layout_view_set_property;
+  object_class->dispose = adap_multi_layout_view_dispose;
+  object_class->get_property = adap_multi_layout_view_get_property;
+  object_class->set_property = adap_multi_layout_view_set_property;
 
-  widget_class->root = adw_multi_layout_view_root;
-  widget_class->unroot = adw_multi_layout_view_unroot;
-  widget_class->compute_expand = adw_widget_compute_expand;
+  widget_class->root = adap_multi_layout_view_root;
+  widget_class->unroot = adap_multi_layout_view_unroot;
+  widget_class->compute_expand = adap_widget_compute_expand;
 
   /**
-   * AdwMultiLayoutView:layout:
+   * AdapMultiLayoutView:layout:
    *
    * The currently used layout.
    *
@@ -362,11 +362,11 @@ adw_multi_layout_view_class_init (AdwMultiLayoutViewClass *klass)
    */
   props[PROP_LAYOUT] =
     g_param_spec_object ("layout", NULL, NULL,
-                         ADW_TYPE_LAYOUT,
+                         ADAP_TYPE_LAYOUT,
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwMultiLayoutView:layout-name:
+   * AdapMultiLayoutView:layout-name:
    *
    * The name of the currently used layout.
    *
@@ -387,7 +387,7 @@ adw_multi_layout_view_class_init (AdwMultiLayoutViewClass *klass)
 }
 
 static void
-adw_multi_layout_view_init (AdwMultiLayoutView *self)
+adap_multi_layout_view_init (AdapMultiLayoutView *self)
 {
   self->layouts = g_ptr_array_new_full (0, g_object_unref);
   self->children = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
@@ -396,46 +396,46 @@ adw_multi_layout_view_init (AdwMultiLayoutView *self)
 }
 
 static void
-adw_multi_layout_view_buildable_add_child (GtkBuildable *buildable,
+adap_multi_layout_view_buildable_add_child (GtkBuildable *buildable,
                                            GtkBuilder   *builder,
                                            GObject      *child,
                                            const char   *type)
 {
-  AdwMultiLayoutView *self = ADW_MULTI_LAYOUT_VIEW (buildable);
+  AdapMultiLayoutView *self = ADAP_MULTI_LAYOUT_VIEW (buildable);
 
-  if (ADW_IS_LAYOUT (child))
-    adw_multi_layout_view_add_layout (self, g_object_ref (ADW_LAYOUT (child)));
+  if (ADAP_IS_LAYOUT (child))
+    adap_multi_layout_view_add_layout (self, g_object_ref (ADAP_LAYOUT (child)));
   else if (type && GTK_IS_WIDGET (child))
-    adw_multi_layout_view_set_child (self, type, GTK_WIDGET (child));
+    adap_multi_layout_view_set_child (self, type, GTK_WIDGET (child));
   else
     parent_buildable_iface->add_child (buildable, builder, child, type);
 }
 
 static void
-adw_multi_layout_view_buildable_init (GtkBuildableIface *iface)
+adap_multi_layout_view_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_multi_layout_view_buildable_add_child;
+  iface->add_child = adap_multi_layout_view_buildable_add_child;
 }
 
 /**
- * adw_multi_layout_view_new:
+ * adap_multi_layout_view_new:
  *
- * Creates a new `AdwMultiLayoutView`.
+ * Creates a new `AdapMultiLayoutView`.
  *
- * Returns: the newly created `AdwMultiLayoutView`
+ * Returns: the newly created `AdapMultiLayoutView`
  *
  * Since: 1.6
  */
 GtkWidget *
-adw_multi_layout_view_new (void)
+adap_multi_layout_view_new (void)
 {
-  return g_object_new (ADW_TYPE_MULTI_LAYOUT_VIEW, NULL);
+  return g_object_new (ADAP_TYPE_MULTI_LAYOUT_VIEW, NULL);
 }
 
 /**
- * adw_multi_layout_view_get_layout:
+ * adap_multi_layout_view_get_layout:
  * @self: a multi-layout view
  *
  * Gets the currently used layout of @self.
@@ -444,16 +444,16 @@ adw_multi_layout_view_new (void)
  *
  * Since: 1.6
  */
-AdwLayout *
-adw_multi_layout_view_get_layout (AdwMultiLayoutView *self)
+AdapLayout *
+adap_multi_layout_view_get_layout (AdapMultiLayoutView *self)
 {
-  g_return_val_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self), NULL);
 
   return self->current_layout;
 }
 
 /**
- * adw_multi_layout_view_set_layout:
+ * adap_multi_layout_view_set_layout:
  * @self: a multi-layout view
  * @layout: a layout in @self
  *
@@ -462,17 +462,17 @@ adw_multi_layout_view_get_layout (AdwMultiLayoutView *self)
  * Since: 1.6
  */
 void
-adw_multi_layout_view_set_layout (AdwMultiLayoutView *self,
-                                  AdwLayout          *layout)
+adap_multi_layout_view_set_layout (AdapMultiLayoutView *self,
+                                  AdapLayout          *layout)
 {
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
-  g_return_if_fail (ADW_IS_LAYOUT (layout));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_LAYOUT (layout));
 
   set_layout (self, layout);
 }
 
 /**
- * adw_multi_layout_view_get_layout_name:
+ * adap_multi_layout_view_get_layout_name:
  * @self: a multi-layout view
  *
  * Returns the name of the currently used layout of @self.
@@ -482,18 +482,18 @@ adw_multi_layout_view_set_layout (AdwMultiLayoutView *self,
  * Since: 1.6
  */
 const char *
-adw_multi_layout_view_get_layout_name (AdwMultiLayoutView *self)
+adap_multi_layout_view_get_layout_name (AdapMultiLayoutView *self)
 {
-  g_return_val_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self), NULL);
 
   if (self->current_layout)
-    return adw_layout_get_name (self->current_layout);
+    return adap_layout_get_name (self->current_layout);
 
   return NULL;
 }
 
 /**
- * adw_multi_layout_view_set_layout_name:
+ * adap_multi_layout_view_set_layout_name:
  * @self: a multi-layout view
  * @name: the name of the layout
  *
@@ -504,29 +504,29 @@ adw_multi_layout_view_get_layout_name (AdwMultiLayoutView *self)
  * Since: 1.6
  */
 void
-adw_multi_layout_view_set_layout_name (AdwMultiLayoutView *self,
+adap_multi_layout_view_set_layout_name (AdapMultiLayoutView *self,
                                        const char         *name)
 {
-  AdwLayout *layout;
+  AdapLayout *layout;
 
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
 
   if (name == NULL)
     return;
 
-  layout = adw_multi_layout_view_get_layout_by_name (self, name);
+  layout = adap_multi_layout_view_get_layout_by_name (self, name);
 
   if (layout == NULL) {
-    g_critical ("Layout name '%s' not found in AdwMultiLayoutView", name);
+    g_critical ("Layout name '%s' not found in AdapMultiLayoutView", name);
 
     return;
   }
 
-  adw_multi_layout_view_set_layout (self, layout);
+  adap_multi_layout_view_set_layout (self, layout);
 }
 
 /**
- * adw_multi_layout_view_add_layout:
+ * adap_multi_layout_view_add_layout:
  * @self: a multi-layout view
  * @layout: (transfer full): the layout to add
  *
@@ -535,31 +535,31 @@ adw_multi_layout_view_set_layout_name (AdwMultiLayoutView *self,
  * Since: 1.6
  */
 void
-adw_multi_layout_view_add_layout (AdwMultiLayoutView *self,
-                                  AdwLayout          *layout)
+adap_multi_layout_view_add_layout (AdapMultiLayoutView *self,
+                                  AdapLayout          *layout)
 {
   const char *name;
 
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
-  g_return_if_fail (ADW_IS_LAYOUT (layout));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_LAYOUT (layout));
 
-  name = adw_layout_get_name (layout);
+  name = adap_layout_get_name (layout);
 
-  if (name && adw_multi_layout_view_get_layout_by_name (self, name)) {
-    g_warning ("While adding layout: duplicate layout name in AdwMultiLayoutView: %s",
+  if (name && adap_multi_layout_view_get_layout_by_name (self, name)) {
+    g_warning ("While adding layout: duplicate layout name in AdapMultiLayoutView: %s",
                name);
   }
 
   if (self->layouts->len == 0)
-    adw_multi_layout_view_set_layout (self, layout);
+    adap_multi_layout_view_set_layout (self, layout);
 
   g_ptr_array_add (self->layouts, layout);
 
-  adw_layout_set_view (layout, self);
+  adap_layout_set_view (layout, self);
 }
 
 /**
- * adw_multi_layout_view_remove_layout:
+ * adap_multi_layout_view_remove_layout:
  * @self: a multi-layout view
  * @layout: the layout to add
  *
@@ -568,11 +568,11 @@ adw_multi_layout_view_add_layout (AdwMultiLayoutView *self,
  * Since: 1.6
  */
 void
-adw_multi_layout_view_remove_layout (AdwMultiLayoutView *self,
-                                     AdwLayout          *layout)
+adap_multi_layout_view_remove_layout (AdapMultiLayoutView *self,
+                                     AdapLayout          *layout)
 {
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
-  g_return_if_fail (ADW_IS_LAYOUT (layout));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_LAYOUT (layout));
 
   g_object_ref (layout);
 
@@ -589,7 +589,7 @@ adw_multi_layout_view_remove_layout (AdwMultiLayoutView *self,
 }
 
 /**
- * adw_multi_layout_view_get_layout_by_name:
+ * adap_multi_layout_view_get_layout_by_name:
  * @self: a multi-layout view
  * @name: the name of the layout
  *
@@ -601,19 +601,19 @@ adw_multi_layout_view_remove_layout (AdwMultiLayoutView *self,
  *
  * Since: 1.6
  */
-AdwLayout *
-adw_multi_layout_view_get_layout_by_name (AdwMultiLayoutView *self,
+AdapLayout *
+adap_multi_layout_view_get_layout_by_name (AdapMultiLayoutView *self,
                                           const char         *name)
 {
   guint i;
 
-  g_return_val_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self), NULL);
   g_return_val_if_fail (name != NULL, NULL);
 
   for (i = 0; i < self->layouts->len; i++) {
-    AdwLayout *layout = g_ptr_array_index (self->layouts, i);
+    AdapLayout *layout = g_ptr_array_index (self->layouts, i);
 
-    if (g_strcmp0 (adw_layout_get_name (layout), name) == 0)
+    if (g_strcmp0 (adap_layout_get_name (layout), name) == 0)
       return layout;
   }
 
@@ -621,7 +621,7 @@ adw_multi_layout_view_get_layout_by_name (AdwMultiLayoutView *self,
 }
 
 /**
- * adw_multi_layout_view_get_child:
+ * adap_multi_layout_view_get_child:
  * @self: a multi-layout view
  * @id: the id of the child
  *
@@ -632,17 +632,17 @@ adw_multi_layout_view_get_layout_by_name (AdwMultiLayoutView *self,
  * Since: 1.6
  */
 GtkWidget *
-adw_multi_layout_view_get_child (AdwMultiLayoutView *self,
+adap_multi_layout_view_get_child (AdapMultiLayoutView *self,
                                  const char         *id)
 {
-  g_return_val_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self), NULL);
   g_return_val_if_fail (id != NULL, NULL);
 
   return g_hash_table_lookup (self->children, id);
 }
 
 /**
- * adw_multi_layout_view_set_child:
+ * adap_multi_layout_view_set_child:
  * @self: a multi-layout view
  * @id: the id of the child
  * @child: the child to set
@@ -654,17 +654,17 @@ adw_multi_layout_view_get_child (AdwMultiLayoutView *self,
  * Since: 1.6
  */
 void
-adw_multi_layout_view_set_child (AdwMultiLayoutView *self,
+adap_multi_layout_view_set_child (AdapMultiLayoutView *self,
                                  const char         *id,
                                  GtkWidget          *child)
 {
   GtkWidget *prev_child;
 
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
   g_return_if_fail (id != NULL);
   g_return_if_fail (GTK_IS_WIDGET (child));
 
-  prev_child = adw_multi_layout_view_get_child (self, id);
+  prev_child = adap_multi_layout_view_get_child (self, id);
 
   if (prev_child == child)
     return;
@@ -679,11 +679,11 @@ adw_multi_layout_view_set_child (AdwMultiLayoutView *self,
 }
 
 void
-adw_multi_layout_view_register_slot (AdwMultiLayoutView *self,
+adap_multi_layout_view_register_slot (AdapMultiLayoutView *self,
                                      const char         *id,
                                      GtkWidget          *slot)
 {
-  g_return_if_fail (ADW_IS_MULTI_LAYOUT_VIEW (self));
+  g_return_if_fail (ADAP_IS_MULTI_LAYOUT_VIEW (self));
   g_return_if_fail (id != NULL);
   g_return_if_fail (GTK_IS_WIDGET (slot));
 
@@ -691,7 +691,7 @@ adw_multi_layout_view_register_slot (AdwMultiLayoutView *self,
     return;
 
   if (g_hash_table_contains (self->slots, id)) {
-    g_warning ("Duplicate slot ID in AdwLayout %p: %s", self->current_layout, id);
+    g_warning ("Duplicate slot ID in AdapLayout %p: %s", self->current_layout, id);
     return;
   }
 

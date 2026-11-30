@@ -1,333 +1,333 @@
-libadwaita_header_subdir = package_subdir / package_api_name
-libadwaita_header_dir = get_option('includedir') / libadwaita_header_subdir
+libadapta_header_subdir = package_subdir / package_api_name
+libadapta_header_dir = get_option('includedir') / libadapta_header_subdir
 
 subdir('stylesheet')
 
-libadwaita_resources = gnome.compile_resources(
-  'adw-resources',
-  'adwaita.gresources.xml',
+libadapta_resources = gnome.compile_resources(
+  'adap-resources',
+  'adapta.gresources.xml',
   source_dir: meson.current_source_dir(),
-  c_name: 'adw',
+  c_name: 'adap',
 )
 
-adw_public_enum_headers = [
-  'adw-accent-color.h',
-  'adw-alert-dialog.h',
-  'adw-animation.h',
-  'adw-banner.h',
-  'adw-breakpoint.h',
-  'adw-dialog.h',
-  'adw-flap.h',
-  'adw-fold-threshold-policy.h',
-  'adw-easing.h',
-  'adw-header-bar.h',
-  'adw-inline-view-switcher.h',
-  'adw-leaflet.h',
-  'adw-length-unit.h',
-  'adw-navigation-direction.h',
-  'adw-sidebar.h',
-  'adw-style-manager.h',
-  'adw-squeezer.h',
-  'adw-tab-view.h',
-  'adw-toast.h',
-  'adw-toolbar-view.h',
-  'adw-view-switcher.h',
-  'adw-wrap-layout.h',
+adap_public_enum_headers = [
+  'adap-accent-color.h',
+  'adap-alert-dialog.h',
+  'adap-animation.h',
+  'adap-banner.h',
+  'adap-breakpoint.h',
+  'adap-dialog.h',
+  'adap-flap.h',
+  'adap-fold-threshold-policy.h',
+  'adap-easing.h',
+  'adap-header-bar.h',
+  'adap-inline-view-switcher.h',
+  'adap-leaflet.h',
+  'adap-length-unit.h',
+  'adap-navigation-direction.h',
+  'adap-sidebar.h',
+  'adap-style-manager.h',
+  'adap-squeezer.h',
+  'adap-tab-view.h',
+  'adap-toast.h',
+  'adap-toolbar-view.h',
+  'adap-view-switcher.h',
+  'adap-wrap-layout.h',
 ]
 
-adw_private_enum_headers = [
-  'adw-settings-private.h',
+adap_private_enum_headers = [
+  'adap-settings-private.h',
 ]
 
 version_data = configuration_data()
-version_data.set('ADW_MAJOR_VERSION', adwaita_version_major)
-version_data.set('ADW_MINOR_VERSION', adwaita_version_minor)
-version_data.set('ADW_MICRO_VERSION', adwaita_version_micro)
-version_data.set('ADW_VERSION', meson.project_version())
+version_data.set('ADAP_MAJOR_VERSION', adapta_version_major)
+version_data.set('ADAP_MINOR_VERSION', adapta_version_minor)
+version_data.set('ADAP_MICRO_VERSION', adapta_version_micro)
+version_data.set('ADAP_VERSION', meson.project_version())
 
-adw_version_h = configure_file(
-           input: 'adw-version.h.in',
-          output: 'adw-version.h',
-     install_dir: libadwaita_header_dir,
+adap_version_h = configure_file(
+           input: 'adap-version.h.in',
+          output: 'adap-version.h',
+     install_dir: libadapta_header_dir,
    configuration: version_data)
 
-libadwaita_generated_headers = [
-  adw_version_h,
+libadapta_generated_headers = [
+  adap_version_h,
 ]
 
-install_headers(['adwaita.h'],
-  subdir: libadwaita_header_subdir)
+install_headers(['adapta.h'],
+  subdir: libadapta_header_subdir)
 
 # Filled out in the subdirs
-libadwaita_public_headers = []
-libadwaita_public_sources = []
-libadwaita_private_sources = []
+libadapta_public_headers = []
+libadapta_public_sources = []
+libadapta_private_sources = []
 
-adw_public_enums = gnome.mkenums_simple('adw-enums',
-         sources: adw_public_enum_headers,
+adap_public_enums = gnome.mkenums_simple('adap-enums',
+         sources: adap_public_enum_headers,
      body_prefix: '#include "config.h"',
-   header_prefix: '#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)\n' +
-                  '#error "Only <adwaita.h> can be included directly."\n' +
+   header_prefix: '#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)\n' +
+                  '#error "Only <adapta.h> can be included directly."\n' +
                   '#endif\n' +
                   '\n' +
-                  '#include "adw-version.h"\n',
-       decorator: 'ADW_AVAILABLE_IN_ALL',
+                  '#include "adap-version.h"\n',
+       decorator: 'ADAP_AVAILABLE_IN_ALL',
   install_header: true,
-     install_dir: libadwaita_header_dir,
+     install_dir: libadapta_header_dir,
 )
 
-adw_private_enums = gnome.mkenums_simple('adw-enums-private',
-         sources: adw_private_enum_headers,
+adap_private_enums = gnome.mkenums_simple('adap-enums-private',
+         sources: adap_private_enum_headers,
      body_prefix: '#include "config.h"',
-   header_prefix: '#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)\n' +
-                  '#error "Only <adwaita.h> can be included directly."\n' +
+   header_prefix: '#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)\n' +
+                  '#error "Only <adapta.h> can be included directly."\n' +
                   '#endif\n' +
                   '\n' +
-                  '#include "adw-enums.h"\n',
+                  '#include "adap-enums.h"\n',
   install_header: false,
 )
 
-libadwaita_public_sources += [adw_public_enums[0]]
-libadwaita_private_sources += adw_private_enums
-libadwaita_generated_headers += [adw_public_enums[1]]
+libadapta_public_sources += [adap_public_enums[0]]
+libadapta_private_sources += adap_private_enums
+libadapta_generated_headers += [adap_public_enums[1]]
 
-adw_marshalers = gnome.genmarshal('adw-marshalers',
-  sources: 'adw-marshalers.list',
-  prefix: 'adw_marshal',
+adap_marshalers = gnome.genmarshal('adap-marshalers',
+  sources: 'adap-marshalers.list',
+  prefix: 'adap_marshal',
   valist_marshallers: true,
 )
 
-libadwaita_private_sources += adw_marshalers
+libadapta_private_sources += adap_marshalers
 
 src_headers = [
-  'adw-about-dialog.h',
-  'adw-about-window.h',
-  'adw-accent-color.h',
-  'adw-action-row.h',
-  'adw-alert-dialog.h',
-  'adw-animation.h',
-  'adw-animation-target.h',
-  'adw-animation-util.h',
-  'adw-application.h',
-  'adw-application-window.h',
-  'adw-avatar.h',
-  'adw-banner.h',
-  'adw-bin.h',
-  'adw-bottom-sheet.h',
-  'adw-breakpoint.h',
-  'adw-breakpoint-bin.h',
-  'adw-button-content.h',
-  'adw-button-row.h',
-  'adw-carousel.h',
-  'adw-carousel-indicator-dots.h',
-  'adw-carousel-indicator-lines.h',
-  'adw-clamp.h',
-  'adw-clamp-layout.h',
-  'adw-clamp-scrollable.h',
-  'adw-combo-row.h',
-  'adw-dialog.h',
-  'adw-easing.h',
-  'adw-entry-row.h',
-  'adw-enum-list-model.h',
-  'adw-expander-row.h',
-  'adw-flap.h',
-  'adw-fold-threshold-policy.h',
-  'adw-header-bar.h',
-  'adw-inline-view-switcher.h',
-  'adw-layout.h',
-  'adw-layout-slot.h',
-  'adw-leaflet.h',
-  'adw-length-unit.h',
-  'adw-main.h',
-  'adw-message-dialog.h',
-  'adw-multi-layout-view.h',
-  'adw-navigation-direction.h',
-  'adw-navigation-split-view.h',
-  'adw-navigation-view.h',
-  'adw-overlay-split-view.h',
-  'adw-password-entry-row.h',
-  'adw-preferences-dialog.h',
-  'adw-preferences-group.h',
-  'adw-preferences-page.h',
-  'adw-preferences-row.h',
-  'adw-preferences-window.h',
-  'adw-shortcut-label.h',
-  'adw-shortcuts-dialog.h',
-  'adw-shortcuts-item.h',
-  'adw-shortcuts-section.h',
-  'adw-sidebar.h',
-  'adw-sidebar-item.h',
-  'adw-sidebar-section.h',
-  'adw-spin-row.h',
-  'adw-spinner.h',
-  'adw-spinner-paintable.h',
-  'adw-split-button.h',
-  'adw-spring-animation.h',
-  'adw-spring-params.h',
-  'adw-squeezer.h',
-  'adw-status-page.h',
-  'adw-style-manager.h',
-  'adw-swipe-tracker.h',
-  'adw-swipeable.h',
-  'adw-switch-row.h',
-  'adw-tab-bar.h',
-  'adw-tab-button.h',
-  'adw-tab-overview.h',
-  'adw-tab-view.h',
-  'adw-timed-animation.h',
-  'adw-toast.h',
-  'adw-toast-overlay.h',
-  'adw-toggle-group.h',
-  'adw-toolbar-view.h',
-  'adw-view-stack.h',
-  'adw-view-switcher.h',
-  'adw-view-switcher-bar.h',
-  'adw-view-switcher-sidebar.h',
-  'adw-view-switcher-title.h',
-  'adw-window.h',
-  'adw-window-title.h',
-  'adw-wrap-box.h',
-  'adw-wrap-layout.h',
+  'adap-about-dialog.h',
+  'adap-about-window.h',
+  'adap-accent-color.h',
+  'adap-action-row.h',
+  'adap-alert-dialog.h',
+  'adap-animation.h',
+  'adap-animation-target.h',
+  'adap-animation-util.h',
+  'adap-application.h',
+  'adap-application-window.h',
+  'adap-avatar.h',
+  'adap-banner.h',
+  'adap-bin.h',
+  'adap-bottom-sheet.h',
+  'adap-breakpoint.h',
+  'adap-breakpoint-bin.h',
+  'adap-button-content.h',
+  'adap-button-row.h',
+  'adap-carousel.h',
+  'adap-carousel-indicator-dots.h',
+  'adap-carousel-indicator-lines.h',
+  'adap-clamp.h',
+  'adap-clamp-layout.h',
+  'adap-clamp-scrollable.h',
+  'adap-combo-row.h',
+  'adap-dialog.h',
+  'adap-easing.h',
+  'adap-entry-row.h',
+  'adap-enum-list-model.h',
+  'adap-expander-row.h',
+  'adap-flap.h',
+  'adap-fold-threshold-policy.h',
+  'adap-header-bar.h',
+  'adap-inline-view-switcher.h',
+  'adap-layout.h',
+  'adap-layout-slot.h',
+  'adap-leaflet.h',
+  'adap-length-unit.h',
+  'adap-main.h',
+  'adap-message-dialog.h',
+  'adap-multi-layout-view.h',
+  'adap-navigation-direction.h',
+  'adap-navigation-split-view.h',
+  'adap-navigation-view.h',
+  'adap-overlay-split-view.h',
+  'adap-password-entry-row.h',
+  'adap-preferences-dialog.h',
+  'adap-preferences-group.h',
+  'adap-preferences-page.h',
+  'adap-preferences-row.h',
+  'adap-preferences-window.h',
+  'adap-shortcut-label.h',
+  'adap-shortcuts-dialog.h',
+  'adap-shortcuts-item.h',
+  'adap-shortcuts-section.h',
+  'adap-sidebar.h',
+  'adap-sidebar-item.h',
+  'adap-sidebar-section.h',
+  'adap-spin-row.h',
+  'adap-spinner.h',
+  'adap-spinner-paintable.h',
+  'adap-split-button.h',
+  'adap-spring-animation.h',
+  'adap-spring-params.h',
+  'adap-squeezer.h',
+  'adap-status-page.h',
+  'adap-style-manager.h',
+  'adap-swipe-tracker.h',
+  'adap-swipeable.h',
+  'adap-switch-row.h',
+  'adap-tab-bar.h',
+  'adap-tab-button.h',
+  'adap-tab-overview.h',
+  'adap-tab-view.h',
+  'adap-timed-animation.h',
+  'adap-toast.h',
+  'adap-toast-overlay.h',
+  'adap-toggle-group.h',
+  'adap-toolbar-view.h',
+  'adap-view-stack.h',
+  'adap-view-switcher.h',
+  'adap-view-switcher-bar.h',
+  'adap-view-switcher-sidebar.h',
+  'adap-view-switcher-title.h',
+  'adap-window.h',
+  'adap-window-title.h',
+  'adap-wrap-box.h',
+  'adap-wrap-layout.h',
 ]
 
 gen_public_types = find_program('gen-public-types.py', required: true)
 
-libadwaita_init_public_types = custom_target('adw-public-types.c',
-   output: 'adw-public-types.c',
-    input: [src_headers, libadwaita_generated_headers],
+libadapta_init_public_types = custom_target('adap-public-types.c',
+   output: 'adap-public-types.c',
+    input: [src_headers, libadapta_generated_headers],
   command: [gen_public_types, '@INPUT@'],
   capture: true,
 )
 
 src_sources = [
-  'adw-about-dialog.c',
-  'adw-about-window.c',
-  'adw-accent-color.c',
-  'adw-action-row.c',
-  'adw-alert-dialog.c',
-  'adw-animation.c',
-  'adw-animation-target.c',
-  'adw-animation-util.c',
-  'adw-application.c',
-  'adw-application-window.c',
-  'adw-avatar.c',
-  'adw-banner.c',
-  'adw-bin.c',
-  'adw-bottom-sheet.c',
-  'adw-breakpoint.c',
-  'adw-breakpoint-bin.c',
-  'adw-button-content.c',
-  'adw-button-row.c',
-  'adw-carousel.c',
-  'adw-carousel-indicator-dots.c',
-  'adw-carousel-indicator-lines.c',
-  'adw-clamp.c',
-  'adw-clamp-layout.c',
-  'adw-clamp-scrollable.c',
-  'adw-combo-row.c',
-  'adw-dialog.c',
-  'adw-easing.c',
-  'adw-entry-row.c',
-  'adw-enum-list-model.c',
-  'adw-expander-row.c',
-  'adw-flap.c',
-  'adw-fold-threshold-policy.c',
-  'adw-header-bar.c',
-  'adw-inline-view-switcher.c',
-  'adw-layout.c',
-  'adw-layout-slot.c',
-  'adw-leaflet.c',
-  'adw-length-unit.c',
-  'adw-main.c',
-  'adw-message-dialog.c',
-  'adw-multi-layout-view.c',
-  'adw-navigation-direction.c',
-  'adw-navigation-split-view.c',
-  'adw-navigation-view.c',
-  'adw-overlay-split-view.c',
-  'adw-password-entry-row.c',
-  'adw-preferences-dialog.c',
-  'adw-preferences-group.c',
-  'adw-preferences-page.c',
-  'adw-preferences-row.c',
-  'adw-preferences-window.c',
-  'adw-shortcut-label.c',
-  'adw-shortcuts-dialog.c',
-  'adw-shortcuts-item.c',
-  'adw-shortcuts-section.c',
-  'adw-sidebar.c',
-  'adw-sidebar-item.c',
-  'adw-sidebar-section.c',
-  'adw-spin-row.c',
-  'adw-spinner.c',
-  'adw-spinner-paintable.c',
-  'adw-split-button.c',
-  'adw-spring-animation.c',
-  'adw-spring-params.c',
-  'adw-squeezer.c',
-  'adw-style-manager.c',
-  'adw-status-page.c',
-  'adw-swipe-tracker.c',
-  'adw-swipeable.c',
-  'adw-switch-row.c',
-  'adw-tab-bar.c',
-  'adw-tab-button.c',
-  'adw-tab-overview.c',
-  'adw-tab-view.c',
-  'adw-timed-animation.c',
-  'adw-toast.c',
-  'adw-toast-overlay.c',
-  'adw-toggle-group.c',
-  'adw-toolbar-view.c',
-  'adw-version.c',
-  'adw-view-stack.c',
-  'adw-view-switcher.c',
-  'adw-view-switcher-bar.c',
-  'adw-view-switcher-sidebar.c',
-  'adw-view-switcher-title.c',
-  'adw-window.c',
-  'adw-window-title.c',
-  'adw-wrap-box.c',
-  'adw-wrap-layout.c',
+  'adap-about-dialog.c',
+  'adap-about-window.c',
+  'adap-accent-color.c',
+  'adap-action-row.c',
+  'adap-alert-dialog.c',
+  'adap-animation.c',
+  'adap-animation-target.c',
+  'adap-animation-util.c',
+  'adap-application.c',
+  'adap-application-window.c',
+  'adap-avatar.c',
+  'adap-banner.c',
+  'adap-bin.c',
+  'adap-bottom-sheet.c',
+  'adap-breakpoint.c',
+  'adap-breakpoint-bin.c',
+  'adap-button-content.c',
+  'adap-button-row.c',
+  'adap-carousel.c',
+  'adap-carousel-indicator-dots.c',
+  'adap-carousel-indicator-lines.c',
+  'adap-clamp.c',
+  'adap-clamp-layout.c',
+  'adap-clamp-scrollable.c',
+  'adap-combo-row.c',
+  'adap-dialog.c',
+  'adap-easing.c',
+  'adap-entry-row.c',
+  'adap-enum-list-model.c',
+  'adap-expander-row.c',
+  'adap-flap.c',
+  'adap-fold-threshold-policy.c',
+  'adap-header-bar.c',
+  'adap-inline-view-switcher.c',
+  'adap-layout.c',
+  'adap-layout-slot.c',
+  'adap-leaflet.c',
+  'adap-length-unit.c',
+  'adap-main.c',
+  'adap-message-dialog.c',
+  'adap-multi-layout-view.c',
+  'adap-navigation-direction.c',
+  'adap-navigation-split-view.c',
+  'adap-navigation-view.c',
+  'adap-overlay-split-view.c',
+  'adap-password-entry-row.c',
+  'adap-preferences-dialog.c',
+  'adap-preferences-group.c',
+  'adap-preferences-page.c',
+  'adap-preferences-row.c',
+  'adap-preferences-window.c',
+  'adap-shortcut-label.c',
+  'adap-shortcuts-dialog.c',
+  'adap-shortcuts-item.c',
+  'adap-shortcuts-section.c',
+  'adap-sidebar.c',
+  'adap-sidebar-item.c',
+  'adap-sidebar-section.c',
+  'adap-spin-row.c',
+  'adap-spinner.c',
+  'adap-spinner-paintable.c',
+  'adap-split-button.c',
+  'adap-spring-animation.c',
+  'adap-spring-params.c',
+  'adap-squeezer.c',
+  'adap-style-manager.c',
+  'adap-status-page.c',
+  'adap-swipe-tracker.c',
+  'adap-swipeable.c',
+  'adap-switch-row.c',
+  'adap-tab-bar.c',
+  'adap-tab-button.c',
+  'adap-tab-overview.c',
+  'adap-tab-view.c',
+  'adap-timed-animation.c',
+  'adap-toast.c',
+  'adap-toast-overlay.c',
+  'adap-toggle-group.c',
+  'adap-toolbar-view.c',
+  'adap-version.c',
+  'adap-view-stack.c',
+  'adap-view-switcher.c',
+  'adap-view-switcher-bar.c',
+  'adap-view-switcher-sidebar.c',
+  'adap-view-switcher-title.c',
+  'adap-window.c',
+  'adap-window-title.c',
+  'adap-wrap-box.c',
+  'adap-wrap-layout.c',
 ]
 
 # Files that should not be introspected
-libadwaita_private_sources += files([
-  'adw-adaptive-preview.c',
-  'adw-back-button.c',
-  'adw-bidi.c',
-  'adw-bottom-sheet.c',
-  'adw-color-utils.c',
-  'adw-dialog-host.c',
-  'adw-fading-label.c',
-  'adw-floating-sheet.c',
-  'adw-gizmo.c',
-  'adw-gtkbuilder-utils.c',
-  'adw-indicator-bin.c',
-  'adw-inspector-page.c',
-  'adw-link-row.c',
-  'adw-settings.c',
-  'adw-settings-impl.c',
-  'adw-settings-impl-gsettings.c',
-  'adw-settings-impl-legacy.c',
-  'adw-sheet-controls.c',
-  'adw-shadow-helper.c',
-  'adw-shortcut-row.c',
-  'adw-tab.c',
-  'adw-tab-box.c',
-  'adw-tab-grid.c',
-  'adw-tab-thumbnail.c',
-  'adw-toast-widget.c',
-  'adw-view-switcher-button.c',
-  'adw-widget-utils.c',
+libadapta_private_sources += files([
+  'adap-adaptive-preview.c',
+  'adap-back-button.c',
+  'adap-bidi.c',
+  'adap-bottom-sheet.c',
+  'adap-color-utils.c',
+  'adap-dialog-host.c',
+  'adap-fading-label.c',
+  'adap-floating-sheet.c',
+  'adap-gizmo.c',
+  'adap-gtkbuilder-utils.c',
+  'adap-indicator-bin.c',
+  'adap-inspector-page.c',
+  'adap-link-row.c',
+  'adap-settings.c',
+  'adap-settings-impl.c',
+  'adap-settings-impl-gsettings.c',
+  'adap-settings-impl-legacy.c',
+  'adap-sheet-controls.c',
+  'adap-shadow-helper.c',
+  'adap-shortcut-row.c',
+  'adap-tab.c',
+  'adap-tab-box.c',
+  'adap-tab-grid.c',
+  'adap-tab-thumbnail.c',
+  'adap-toast-widget.c',
+  'adap-view-switcher-button.c',
+  'adap-widget-utils.c',
 ])
 
-libadwaita_public_headers += files(src_headers)
-libadwaita_public_sources += files(src_sources)
+libadapta_public_headers += files(src_headers)
+libadapta_public_sources += files(src_sources)
 
-install_headers(src_headers, subdir: libadwaita_header_subdir)
+install_headers(src_headers, subdir: libadapta_header_subdir)
 
-libadwaita_deps = [
+libadapta_deps = [
   glib_dep,
   fribidi_dep,
   gio_dep,
@@ -336,51 +336,51 @@ libadwaita_deps = [
   cc.find_library('m', required: false),
 ]
 
-libadwaita_public_deps = [
+libadapta_public_deps = [
   gio_dep,
   gtk_dep,
 ]
 
-libadwaita_c_args = [
-  '-DG_LOG_DOMAIN="Adwaita"',
+libadapta_c_args = [
+  '-DG_LOG_DOMAIN="Adapta"',
 ]
 
 config_h = configuration_data()
-config_h.set_quoted('GETTEXT_PACKAGE', 'libadwaita')
+config_h.set_quoted('GETTEXT_PACKAGE', 'libadapta')
 config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 
 # Symbol visibility
 if target_system == 'windows'
   config_h.set('DLL_EXPORT', true)
-  config_h.set('_ADW_EXTERN', '__declspec(dllexport) extern')
+  config_h.set('_ADAP_EXTERN', '__declspec(dllexport) extern')
 else
-  config_h.set('_ADW_EXTERN', '__attribute__((visibility("default"))) extern')
+  config_h.set('_ADAP_EXTERN', '__attribute__((visibility("default"))) extern')
 endif
 
 if target_system == 'darwin'
-  libadwaita_deps += appleframeworks_dep
-  libadwaita_private_sources += [
-    'adw-settings-impl-macos.c',
+  libadapta_deps += appleframeworks_dep
+  libadapta_private_sources += [
+    'adap-settings-impl-macos.c',
   ]
-  libadwaita_c_args += ['-xobjective-c']
+  libadapta_c_args += ['-xobjective-c']
 elif target_system == 'windows'
-  libadwaita_deps += gtk_win32_dep
-  libadwaita_private_sources += [
-    'adw-settings-impl-win32.c',
+  libadapta_deps += gtk_win32_dep
+  libadapta_private_sources += [
+    'adap-settings-impl-win32.c',
   ]
 else
-  libadwaita_private_sources += [
-    'adw-settings-impl-portal.c',
+  libadapta_private_sources += [
+    'adap-settings-impl-portal.c',
   ]
 endif
 
-libadwaita_sources = [
-  libadwaita_generated_headers,
-  libadwaita_public_sources,
-  libadwaita_private_sources,
-  libadwaita_resources,
-  libadwaita_stylesheet_resources,
-  libadwaita_init_public_types,
+libadapta_sources = [
+  libadapta_generated_headers,
+  libadapta_public_sources,
+  libadapta_private_sources,
+  libadapta_resources,
+  libadapta_stylesheet_resources,
+  libadapta_init_public_types,
 ]
 
 configure_file(
@@ -388,97 +388,97 @@ configure_file(
   configuration: config_h,
 )
 
-libadwaita_link_args = []
-libadwaita_symbols_file = 'libadwaita.syms'
+libadapta_link_args = []
+libadapta_symbols_file = 'libadapta.syms'
 
 # Check linker flags
 ld_version_script_arg = '-Wl,--version-script,@0@/@1@'.format(meson.project_source_root(),
-                                                              libadwaita_symbols_file)
+                                                              libadapta_symbols_file)
 if cc.links('int main() { return 0; }', args : ld_version_script_arg, name : 'ld_supports_version_script')
-  libadwaita_link_args += [ld_version_script_arg]
+  libadapta_link_args += [ld_version_script_arg]
 endif
 
-# set default libdir on win32 for libadwaita target to keep MinGW compatibility
+# set default libdir on win32 for libadapta target to keep MinGW compatibility
 if target_system == 'windows'
-  adwaita_libdir = [true]
+  adapta_libdir = [true]
 else
-  adwaita_libdir = libdir
+  adapta_libdir = libdir
 endif
 
-libadwaita = library(
-  'adwaita-' + apiversion,
-  libadwaita_sources,
+libadapta = library(
+  'adapta-' + apiversion,
+  libadapta_sources,
               soversion: soversion,
-                 c_args: libadwaita_c_args,
-           dependencies: libadwaita_deps,
+                 c_args: libadapta_c_args,
+           dependencies: libadapta_deps,
     include_directories: [ root_inc, src_inc ],
                 install: true,
-              link_args: libadwaita_link_args,
-            install_dir: adwaita_libdir,
+              link_args: libadapta_link_args,
+            install_dir: adapta_libdir,
   gnu_symbol_visibility: 'hidden',
 )
 
-libadwaita_dep = declare_dependency(
-              sources: libadwaita_generated_headers,
-         dependencies: libadwaita_public_deps,
-            link_with: libadwaita,
+libadapta_dep = declare_dependency(
+              sources: libadapta_generated_headers,
+         dependencies: libadapta_public_deps,
+            link_with: libadapta,
   include_directories: include_directories('.'),
 )
 
 if get_option('tests')
-  libadwaita_internal = static_library(
-    'adwaita-' + apiversion + '-internal',
-    libadwaita_sources,
+  libadapta_internal = static_library(
+    'adapta-' + apiversion + '-internal',
+    libadapta_sources,
 
-                   c_args: libadwaita_c_args,
-             dependencies: libadwaita_deps,
+                   c_args: libadapta_c_args,
+             dependencies: libadapta_deps,
       include_directories: [ root_inc, src_inc ],
-                link_args: libadwaita_link_args,
+                link_args: libadapta_link_args,
   )
 
-  libadwaita_internal_dep = declare_dependency(
-                sources: libadwaita_generated_headers,
-           dependencies: libadwaita_public_deps,
-              link_whole: libadwaita_internal,
+  libadapta_internal_dep = declare_dependency(
+                sources: libadapta_generated_headers,
+           dependencies: libadapta_public_deps,
+              link_whole: libadapta_internal,
     include_directories: include_directories('.'),
   )
 endif
 
-meson.override_dependency(package_api_name, libadwaita_dep)
+meson.override_dependency(package_api_name, libadapta_dep)
 
 if introspection
 
-   libadwaita_gir_extra_args = [
+   libadapta_gir_extra_args = [
      '--quiet',
-     '-DADWAITA_COMPILATION',
+     '-DADAPTA_COMPILATION',
    ]
    if gi_scanner.version().version_compare('>=1.83.2')
-     libadwaita_gir_extra_args += [
+     libadapta_gir_extra_args += [
        '--doc-format=gi-docgen',
      ]
    endif
 
 
-   libadwaita_gir = gnome.generate_gir(libadwaita,
-                 sources: libadwaita_generated_headers + libadwaita_public_headers + libadwaita_public_sources,
+   libadapta_gir = gnome.generate_gir(libadapta,
+                 sources: libadapta_generated_headers + libadapta_public_headers + libadapta_public_sources,
                nsversion: apiversion,
-               namespace: 'Adw',
+               namespace: 'Adap',
          export_packages: package_api_name,
-           symbol_prefix: 'adw',
-       identifier_prefix: 'Adw',
-               link_with: libadwaita,
-                  header: 'adwaita.h',
+           symbol_prefix: 'adap',
+       identifier_prefix: 'Adap',
+               link_with: libadapta,
+                  header: 'adapta.h',
                 includes: ['Gio-2.0', 'Gtk-4.0'],
                  install: true,
          install_dir_gir: girdir,
      install_dir_typelib: typelibdir,
-              extra_args: libadwaita_gir_extra_args,
+              extra_args: libadapta_gir_extra_args,
    )
 
    if get_option('vapi')
 
-     libadwaita_vapi = gnome.generate_vapi(package_api_name,
-             sources: libadwaita_gir[0],
+     libadapta_vapi = gnome.generate_vapi(package_api_name,
+             sources: libadapta_gir[0],
             packages: [ 'gio-2.0', 'gtk4' ],
              install: true,
          install_dir: vapidir,
@@ -491,10 +491,10 @@ endif
 pkgg = import('pkgconfig')
 
 pkgg.generate(
-    libraries: [libadwaita],
-      subdirs: libadwaita_header_subdir,
+    libraries: [libadapta],
+      subdirs: libadapta_header_subdir,
       version: meson.project_version(),
-         name: 'Adwaita',
+         name: 'Adapta',
      filebase: package_api_name,
   description: 'Building blocks for modern GNOME applications',
      requires: 'gtk4',

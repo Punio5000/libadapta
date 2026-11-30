@@ -6,26 +6,26 @@
 
 #include "config.h"
 
-#include "adw-settings-impl-private.h"
+#include "adap-settings-impl-private.h"
 
 #include <AppKit/AppKit.h>
 
-struct _AdwSettingsImplMacOS
+struct _AdapSettingsImplMacOS
 {
-  AdwSettingsImpl parent_instance;
+  AdapSettingsImpl parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwSettingsImplMacOS, adw_settings_impl_macos, ADW_TYPE_SETTINGS_IMPL)
+G_DEFINE_FINAL_TYPE (AdapSettingsImplMacOS, adap_settings_impl_macos, ADAP_TYPE_SETTINGS_IMPL)
 
 @interface SettingsChangedObserver : NSObject
 {
-  AdwSettingsImpl *impl;
+  AdapSettingsImpl *impl;
 }
 @end
 
 @implementation SettingsChangedObserver
 
--(instancetype)initWithSettings:(AdwSettingsImpl *)_impl
+-(instancetype)initWithSettings:(AdapSettingsImpl *)_impl
 {
   [self init];
   g_set_weak_pointer (&self->impl, _impl);
@@ -38,7 +38,7 @@ G_DEFINE_FINAL_TYPE (AdwSettingsImplMacOS, adw_settings_impl_macos, ADW_TYPE_SET
   [super dealloc];
 }
 
-static AdwAccentColor
+static AdapAccentColor
 get_accent_color (void)
 {
   GdkRGBA rgba;
@@ -53,16 +53,16 @@ get_accent_color (void)
   rgba.blue = blue;
   rgba.alpha = alpha;
 
-  return adw_accent_color_nearest_from_rgba (&rgba);
+  return adap_accent_color_nearest_from_rgba (&rgba);
 }
 
 -(void)appDidChangeAccentColor:(NSNotification *)notification
 {
   if (self->impl != NULL)
-    adw_settings_impl_set_accent_color (self->impl, get_accent_color ());
+    adap_settings_impl_set_accent_color (self->impl, get_accent_color ());
 }
 
-static AdwSystemColorScheme
+static AdapSystemColorScheme
 get_ns_color_scheme (void)
 {
   NSUserDefaults *userDefaults = [NSUserDefaults standardUserDefaults];
@@ -70,37 +70,37 @@ get_ns_color_scheme (void)
   BOOL isDark = [style isEqualToString:@"Dark"];
 
   return isDark ?
-    ADW_SYSTEM_COLOR_SCHEME_PREFER_DARK :
-    ADW_SYSTEM_COLOR_SCHEME_DEFAULT;
+    ADAP_SYSTEM_COLOR_SCHEME_PREFER_DARK :
+    ADAP_SYSTEM_COLOR_SCHEME_DEFAULT;
 }
 
 -(void)appDidChangeTheme:(NSNotification *)notification
 {
   if (self->impl != NULL)
-    adw_settings_impl_set_color_scheme (self->impl, get_ns_color_scheme ());
+    adap_settings_impl_set_color_scheme (self->impl, get_ns_color_scheme ());
 }
 
 -(void)appDidChangeHighContrast:(NSNotification *)notification
 {
   if (self->impl != NULL) {
     gboolean high_contrast = [[NSWorkspace sharedWorkspace] accessibilityDisplayShouldIncreaseContrast];
-    adw_settings_impl_set_high_contrast (self->impl, high_contrast);
+    adap_settings_impl_set_high_contrast (self->impl, high_contrast);
   }
 }
 @end
 
 static void
-adw_settings_impl_macos_class_init (AdwSettingsImplMacOSClass *klass)
+adap_settings_impl_macos_class_init (AdapSettingsImplMacOSClass *klass)
 {
 }
 
 static void
-adw_settings_impl_macos_init (AdwSettingsImplMacOS *self)
+adap_settings_impl_macos_init (AdapSettingsImplMacOS *self)
 {
 }
 
-AdwSettingsImpl *
-adw_settings_impl_macos_new (gboolean enable_color_scheme,
+AdapSettingsImpl *
+adap_settings_impl_macos_new (gboolean enable_color_scheme,
                              gboolean enable_high_contrast,
                              gboolean enable_accent_colors,
                              gboolean enable_document_font_name,
@@ -109,9 +109,9 @@ adw_settings_impl_macos_new (gboolean enable_color_scheme,
 {
   static SettingsChangedObserver *observer;
 
-  AdwSettingsImplMacOS *self = g_object_new (ADW_TYPE_SETTINGS_IMPL_MACOS, NULL);
+  AdapSettingsImplMacOS *self = g_object_new (ADAP_TYPE_SETTINGS_IMPL_MACOS, NULL);
 
-  observer = [[SettingsChangedObserver alloc] initWithSettings:(AdwSettingsImpl *)self];
+  observer = [[SettingsChangedObserver alloc] initWithSettings:(AdapSettingsImpl *)self];
 
   if (enable_accent_colors) {
     [[NSDistributedNotificationCenter defaultCenter]
@@ -143,7 +143,7 @@ adw_settings_impl_macos_new (gboolean enable_color_scheme,
     [observer appDidChangeTheme:nil];
   }
 
-  adw_settings_impl_set_features (ADW_SETTINGS_IMPL (self),
+  adap_settings_impl_set_features (ADAP_SETTINGS_IMPL (self),
                                   enable_color_scheme,
                                   enable_high_contrast,
                                   enable_accent_colors,
@@ -151,5 +151,5 @@ adw_settings_impl_macos_new (gboolean enable_color_scheme,
                                   FALSE,
                                   FALSE);
 
-  return ADW_SETTINGS_IMPL (self);
+  return ADAP_SETTINGS_IMPL (self);
 }

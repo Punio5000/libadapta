@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwWindow" id="widget">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapWindow" id="widget">
     <property name="default-width">360</property>
     <property name="default-height">400</property>
     <property name="content">
-      <object class="AdwBottomSheet">
+      <object class="AdapBottomSheet">
         <property name="open">True</property>
         <property name="content">
-          <object class="AdwToolbarView">
+          <object class="AdapToolbarView">
             <child type="top">
-              <object class="AdwHeaderBar">
+              <object class="AdapHeaderBar">
                 <property name="show-title">False</property>
               </object>
             </child>
           </object>
         </property>
         <property name="sheet">
-          <object class="AdwBin">
+          <object class="AdapBin">
             <property name="height-request">350</property>
           </object>
         </property>

@@ -6,13 +6,13 @@
  */
 
 #include "config.h"
-#include "adw-toggle-group.h"
+#include "adap-toggle-group.h"
 
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwToggleGroup:
+ * AdapToggleGroup:
  *
  * A group of exclusive toggles.
  *
@@ -21,7 +21,7 @@
  *   <img src="toggle-group.png" alt="toggle-group">
  * </picture>
  *
- * `AdwToggleGroup` presents a set of exclusive toggles, represented as
+ * `AdapToggleGroup` presents a set of exclusive toggles, represented as
  * [class@Toggle] objects. Each toggle can display an icon, a label, an icon
  * and a label, or a custom child.
  *
@@ -32,32 +32,32 @@
  * property. The name of the active toggle can be accessed via the
  * [property@ToggleGroup:active-name] property.
  *
- * `AdwToggle` objects can be retrieved via their index or name, using
+ * `AdapToggle` objects can be retrieved via their index or name, using
  * [method@ToggleGroup.get_toggle] or [method@ToggleGroup.get_toggle_by_name]
- * respectively. `AdwToggleGroup` also provides a [iface@Gtk.SelectionModel] of
+ * respectively. `AdapToggleGroup` also provides a [iface@Gtk.SelectionModel] of
  * its toggles via the [property@ToggleGroup:toggles] property.
  *
- * `AdwToggleGroup` is orientable, and the toggles can be displayed horizontally
+ * `AdapToggleGroup` is orientable, and the toggles can be displayed horizontally
  * or vertically. This is mostly useful for icon-only toggles.
  *
  * Use the [property@ToggleGroup:homogeneous] property to make the toggles take
  * the same size, and the [property@ToggleGroup:can-shrink] to control whether
  * the toggles can ellipsize.
  *
- * Example of an `AdwToggleGroup` UI definition:
+ * Example of an `AdapToggleGroup` UI definition:
  *
  * ```xml
- *  <object class="AdwToggleGroup">
+ *  <object class="AdapToggleGroup">
  *    <property name="active-name">picture</property>
  *    <child>
- *      <object class="AdwToggle">
+ *      <object class="AdapToggle">
  *        <property name="icon-name">camera-photo-symbolic</property>
  *        <property name="tooltip" translatable="yes">Picture Mode</property>
  *        <property name="name">picture</property>
  *      </object>
  *    </child>
  *    <child>
- *      <object class="AdwToggle">
+ *      <object class="AdapToggle">
  *        <property name="icon-name">camera-video-symbolic</property>
  *        <property name="tooltip" translatable="yes">Recording Mode</property>
  *        <property name="name">recording</property>
@@ -70,7 +70,7 @@
  *
  * ## CSS nodes
  *
- * `AdwToggleGroup` has a main CSS node with the name `toggle-group`.
+ * `AdapToggleGroup` has a main CSS node with the name `toggle-group`.
  *
  * Its toggles have CSS nodes with the name `toggle`, and its separators have nodes
  * with the name `separator`.
@@ -83,7 +83,7 @@
  *
  * ## Style classes
  *
- * `AdwToggleGroup` can use the [`.flat`](style-classes.html#flat_1) style class
+ * `AdapToggleGroup` can use the [`.flat`](style-classes.html#flat_1) style class
  * to remove its background and make it look like a group of buttons.
  *
  * <picture>
@@ -108,28 +108,28 @@
  *
  * ## Accessibility
  *
- * `AdwToggleGroup` uses the [enum@Gtk.AccessibleRole.radio-group] role. Its
+ * `AdapToggleGroup` uses the [enum@Gtk.AccessibleRole.radio-group] role. Its
  * toggles use the [enum@Gtk.AccessibleRole.radio] role.
  *
  * Since: 1.7
  */
 
 /**
- * AdwToggle:
+ * AdapToggle:
  *
  * A toggle within [class@ToggleGroup].
  *
- * `AdwToggle` can optionally have a name, set with [property@Toggle:name].
+ * `AdapToggle` can optionally have a name, set with [property@Toggle:name].
  * If the name is set, [property@ToggleGroup:active-name] can be used to access
  * toggles instead of index.
  *
  * Since: 1.7
  */
 
-struct _AdwToggle {
+struct _AdapToggle {
   GObject parent_instance;
 
-  AdwToggleGroup *group;
+  AdapToggleGroup *group;
   guint index;
 
   char *name;
@@ -145,7 +145,7 @@ struct _AdwToggle {
   GtkWidget *separator;
 };
 
-G_DEFINE_FINAL_TYPE (AdwToggle, adw_toggle, G_TYPE_OBJECT)
+G_DEFINE_FINAL_TYPE (AdapToggle, adap_toggle, G_TYPE_OBJECT)
 
 enum {
   TOGGLE_PROP_0,
@@ -162,7 +162,7 @@ enum {
 
 static GParamSpec *toggle_props[LAST_TOGGLE_PROP];
 
-struct _AdwToggleGroup {
+struct _AdapToggleGroup {
   GtkWidget parent_instance;
 
   GtkOrientation orientation;
@@ -181,11 +181,11 @@ struct _AdwToggleGroup {
   char *delayed_active_name;
 };
 
-static void adw_toggle_group_buildable_init (GtkBuildableIface *iface);
+static void adap_toggle_group_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwToggleGroup, adw_toggle_group, GTK_TYPE_WIDGET,
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapToggleGroup, adap_toggle_group, GTK_TYPE_WIDGET,
                                G_IMPLEMENT_INTERFACE (GTK_TYPE_ORIENTABLE, NULL)
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_toggle_group_buildable_init))
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_toggle_group_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -207,7 +207,7 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-update_button (AdwToggle *self)
+update_button (AdapToggle *self)
 {
   if (!self->button)
     return;
@@ -225,7 +225,7 @@ update_button (AdwToggle *self)
 
   if (self->label && *self->label) {
     if (self->use_underline) {
-      char *stripped_label = adw_strip_mnemonic (self->label);
+      char *stripped_label = adap_strip_mnemonic (self->label);
       gtk_accessible_update_property (GTK_ACCESSIBLE (self->button),
                                       GTK_ACCESSIBLE_PROPERTY_LABEL, stripped_label,
                                       -1);
@@ -244,12 +244,12 @@ update_button (AdwToggle *self)
   }
 
   if (self->icon_name && *self->icon_name && self->label && *self->label) {
-    GtkWidget *content = adw_button_content_new ();
+    GtkWidget *content = adap_button_content_new ();
 
-    adw_button_content_set_icon_name (ADW_BUTTON_CONTENT (content), self->icon_name);
+    adap_button_content_set_icon_name (ADAP_BUTTON_CONTENT (content), self->icon_name);
     if (self->label && *self->label)
-      adw_button_content_set_label (ADW_BUTTON_CONTENT (content), self->label);
-    adw_button_content_set_use_underline (ADW_BUTTON_CONTENT (content),
+      adap_button_content_set_label (ADAP_BUTTON_CONTENT (content), self->label);
+    adap_button_content_set_use_underline (ADAP_BUTTON_CONTENT (content),
                                           self->use_underline);
 
     g_object_bind_property (self->button, "can-shrink",
@@ -290,37 +290,37 @@ update_button (AdwToggle *self)
 }
 
 static void
-adw_toggle_get_property (GObject    *object,
+adap_toggle_get_property (GObject    *object,
                          guint       property_id,
                          GValue     *value,
                          GParamSpec *pspec)
 {
-  AdwToggle *self = ADW_TOGGLE (object);
+  AdapToggle *self = ADAP_TOGGLE (object);
 
   switch (property_id) {
   case TOGGLE_PROP_NAME:
-    g_value_set_string (value, adw_toggle_get_name (self));
+    g_value_set_string (value, adap_toggle_get_name (self));
     break;
   case TOGGLE_PROP_LABEL:
-    g_value_set_string (value, adw_toggle_get_label (self));
+    g_value_set_string (value, adap_toggle_get_label (self));
     break;
   case TOGGLE_PROP_USE_UNDERLINE:
-    g_value_set_boolean (value, adw_toggle_get_use_underline (self));
+    g_value_set_boolean (value, adap_toggle_get_use_underline (self));
     break;
   case TOGGLE_PROP_ICON_NAME:
-    g_value_set_string (value, adw_toggle_get_icon_name (self));
+    g_value_set_string (value, adap_toggle_get_icon_name (self));
     break;
   case TOGGLE_PROP_TOOLTIP:
-    g_value_set_string (value, adw_toggle_get_tooltip (self));
+    g_value_set_string (value, adap_toggle_get_tooltip (self));
     break;
   case TOGGLE_PROP_DESCRIPTION:
-    g_value_set_string (value, adw_toggle_get_description (self));
+    g_value_set_string (value, adap_toggle_get_description (self));
     break;
   case TOGGLE_PROP_CHILD:
-    g_value_set_object (value, adw_toggle_get_child (self));
+    g_value_set_object (value, adap_toggle_get_child (self));
     break;
   case TOGGLE_PROP_ENABLED:
-    g_value_set_boolean (value, adw_toggle_get_enabled (self));
+    g_value_set_boolean (value, adap_toggle_get_enabled (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
@@ -329,37 +329,37 @@ adw_toggle_get_property (GObject    *object,
 }
 
 static void
-adw_toggle_set_property (GObject      *object,
+adap_toggle_set_property (GObject      *object,
                          guint         property_id,
                          const GValue *value,
                          GParamSpec   *pspec)
 {
-  AdwToggle *self = ADW_TOGGLE (object);
+  AdapToggle *self = ADAP_TOGGLE (object);
 
   switch (property_id) {
   case TOGGLE_PROP_NAME:
-    adw_toggle_set_name (self, g_value_get_string (value));
+    adap_toggle_set_name (self, g_value_get_string (value));
     break;
   case TOGGLE_PROP_LABEL:
-    adw_toggle_set_label (self, g_value_get_string (value));
+    adap_toggle_set_label (self, g_value_get_string (value));
     break;
   case TOGGLE_PROP_USE_UNDERLINE:
-    adw_toggle_set_use_underline (self, g_value_get_boolean (value));
+    adap_toggle_set_use_underline (self, g_value_get_boolean (value));
     break;
   case TOGGLE_PROP_ICON_NAME:
-    adw_toggle_set_icon_name (self, g_value_get_string (value));
+    adap_toggle_set_icon_name (self, g_value_get_string (value));
     break;
   case TOGGLE_PROP_TOOLTIP:
-    adw_toggle_set_tooltip (self, g_value_get_string (value));
+    adap_toggle_set_tooltip (self, g_value_get_string (value));
     break;
   case TOGGLE_PROP_DESCRIPTION:
-    adw_toggle_set_description (self, g_value_get_string (value));
+    adap_toggle_set_description (self, g_value_get_string (value));
     break;
   case TOGGLE_PROP_CHILD:
-    adw_toggle_set_child (self, g_value_get_object (value));
+    adap_toggle_set_child (self, g_value_get_object (value));
     break;
   case TOGGLE_PROP_ENABLED:
-    adw_toggle_set_enabled (self, g_value_get_boolean (value));
+    adap_toggle_set_enabled (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
@@ -368,9 +368,9 @@ adw_toggle_set_property (GObject      *object,
 }
 
 static void
-adw_toggle_finalize (GObject *object)
+adap_toggle_finalize (GObject *object)
 {
-  AdwToggle *self = ADW_TOGGLE (object);
+  AdapToggle *self = ADAP_TOGGLE (object);
 
   g_clear_pointer (&self->name, g_free);
   g_clear_pointer (&self->label, g_free);
@@ -378,20 +378,20 @@ adw_toggle_finalize (GObject *object)
   g_clear_pointer (&self->tooltip, g_free);
   g_clear_pointer (&self->description, g_free);
 
-  G_OBJECT_CLASS (adw_toggle_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_toggle_parent_class)->finalize (object);
 }
 
 static void
-adw_toggle_class_init (AdwToggleClass *class)
+adap_toggle_class_init (AdapToggleClass *class)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (class);
 
-  object_class->finalize = adw_toggle_finalize;
-  object_class->get_property = adw_toggle_get_property;
-  object_class->set_property = adw_toggle_set_property;
+  object_class->finalize = adap_toggle_finalize;
+  object_class->get_property = adap_toggle_get_property;
+  object_class->set_property = adap_toggle_set_property;
 
   /**
-   * AdwToggle:name:
+   * AdapToggle:name:
    *
    * The toggle name.
    *
@@ -407,7 +407,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:label:
+   * AdapToggle:label:
    *
    * The toggle label.
    *
@@ -423,7 +423,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:use-underline:
+   * AdapToggle:use-underline:
    *
    * Whether an embedded underline in the label indicates a mnemonic.
    *
@@ -437,7 +437,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:icon-name:
+   * AdapToggle:icon-name:
    *
    * The toggle icon name.
    *
@@ -452,7 +452,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:tooltip:
+   * AdapToggle:tooltip:
    *
    * The tooltip of the toggle.
    *
@@ -469,7 +469,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:description:
+   * AdapToggle:description:
    *
    * The description of the toggle.
    *
@@ -486,7 +486,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:child:
+   * AdapToggle:child:
    *
    * The toggle child.
    *
@@ -503,7 +503,7 @@ adw_toggle_class_init (AdwToggleClass *class)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggle:enabled:
+   * AdapToggle:enabled:
    *
    * Whether this toggle is enabled.
    *
@@ -518,7 +518,7 @@ adw_toggle_class_init (AdwToggleClass *class)
 }
 
 static void
-adw_toggle_init (AdwToggle *self)
+adap_toggle_init (AdapToggle *self)
 {
   self->enabled = TRUE;
   self->index = GTK_INVALID_LIST_POSITION;
@@ -526,15 +526,15 @@ adw_toggle_init (AdwToggle *self)
   self->description = g_strdup ("");
 }
 
-#define ADW_TYPE_TOGGLE_GROUP_TOGGLES (adw_toggle_group_toggles_get_type ())
+#define ADAP_TYPE_TOGGLE_GROUP_TOGGLES (adap_toggle_group_toggles_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwToggleGroupToggles, adw_toggle_group_toggles, ADW, TOGGLE_GROUP_TOGGLES, GObject)
+G_DECLARE_FINAL_TYPE (AdapToggleGroupToggles, adap_toggle_group_toggles, ADAP, TOGGLE_GROUP_TOGGLES, GObject)
 
-struct _AdwToggleGroupToggles
+struct _AdapToggleGroupToggles
 {
   GObject parent_instance;
 
-  AdwToggleGroup *group;
+  AdapToggleGroup *group;
 };
 
 enum {
@@ -547,33 +547,33 @@ enum {
 static GParamSpec *toggles_props[N_TOGGLES_PROPS];
 
 static GType
-adw_toggle_group_toggles_get_item_type (GListModel *model)
+adap_toggle_group_toggles_get_item_type (GListModel *model)
 {
-  return ADW_TYPE_TOGGLE;
+  return ADAP_TYPE_TOGGLE;
 }
 
 static guint
-adw_toggle_group_toggles_get_n_items (GListModel *model)
+adap_toggle_group_toggles_get_n_items (GListModel *model)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (model);
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (model);
 
-  if (G_UNLIKELY (!ADW_IS_TOGGLE_GROUP (self->group)))
+  if (G_UNLIKELY (!ADAP_IS_TOGGLE_GROUP (self->group)))
     return 0;
 
-  return adw_toggle_group_get_n_toggles (self->group);
+  return adap_toggle_group_get_n_toggles (self->group);
 }
 
 static gpointer
-adw_toggle_group_toggles_get_item (GListModel *model,
+adap_toggle_group_toggles_get_item (GListModel *model,
                                    guint       position)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (model);
-  AdwToggle *toggle;
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (model);
+  AdapToggle *toggle;
 
-  if (G_UNLIKELY (!ADW_IS_TOGGLE_GROUP (self->group)))
+  if (G_UNLIKELY (!ADAP_IS_TOGGLE_GROUP (self->group)))
     return NULL;
 
-  toggle = adw_toggle_group_get_toggle (self->group, position);
+  toggle = adap_toggle_group_get_toggle (self->group, position);
   if (!toggle)
     return NULL;
 
@@ -581,78 +581,78 @@ adw_toggle_group_toggles_get_item (GListModel *model,
 }
 
 static void
-adw_toggle_group_toggles_list_model_init (GListModelInterface *iface)
+adap_toggle_group_toggles_list_model_init (GListModelInterface *iface)
 {
-  iface->get_item_type = adw_toggle_group_toggles_get_item_type;
-  iface->get_n_items = adw_toggle_group_toggles_get_n_items;
-  iface->get_item = adw_toggle_group_toggles_get_item;
+  iface->get_item_type = adap_toggle_group_toggles_get_item_type;
+  iface->get_n_items = adap_toggle_group_toggles_get_n_items;
+  iface->get_item = adap_toggle_group_toggles_get_item;
 }
 
 static gboolean
-adw_toggle_group_toggles_is_selected (GtkSelectionModel *model,
+adap_toggle_group_toggles_is_selected (GtkSelectionModel *model,
                                       guint              position)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (model);
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (model);
 
-  if (G_UNLIKELY (!ADW_IS_TOGGLE_GROUP (self->group)))
+  if (G_UNLIKELY (!ADAP_IS_TOGGLE_GROUP (self->group)))
     return FALSE;
 
   return position == self->group->active;
 }
 
 static gboolean
-adw_toggle_group_toggles_select_item (GtkSelectionModel *model,
+adap_toggle_group_toggles_select_item (GtkSelectionModel *model,
                                       guint              position,
                                       gboolean           exclusive)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (model);
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (model);
 
-  if (G_UNLIKELY (!ADW_IS_TOGGLE_GROUP (self->group)))
+  if (G_UNLIKELY (!ADAP_IS_TOGGLE_GROUP (self->group)))
     return FALSE;
 
   if (position >= self->group->toggles->len)
     return FALSE;
 
-  adw_toggle_group_set_active (self->group, position);
+  adap_toggle_group_set_active (self->group, position);
 
   return TRUE;
 }
 
 static void
-adw_toggle_group_toggles_selection_model_init (GtkSelectionModelInterface *iface)
+adap_toggle_group_toggles_selection_model_init (GtkSelectionModelInterface *iface)
 {
-  iface->is_selected = adw_toggle_group_toggles_is_selected;
-  iface->select_item = adw_toggle_group_toggles_select_item;
+  iface->is_selected = adap_toggle_group_toggles_is_selected;
+  iface->select_item = adap_toggle_group_toggles_select_item;
 }
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwToggleGroupToggles, adw_toggle_group_toggles, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adw_toggle_group_toggles_list_model_init)
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SELECTION_MODEL, adw_toggle_group_toggles_selection_model_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapToggleGroupToggles, adap_toggle_group_toggles, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adap_toggle_group_toggles_list_model_init)
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SELECTION_MODEL, adap_toggle_group_toggles_selection_model_init))
 
 static void
-adw_toggle_group_toggles_dispose (GObject *object)
+adap_toggle_group_toggles_dispose (GObject *object)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (object);
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (object);
 
   g_clear_weak_pointer (&self->group);
 
-  G_OBJECT_CLASS (adw_toggle_group_toggles_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_toggle_group_toggles_parent_class)->dispose (object);
 }
 
 static void
-adw_toggle_group_toggles_get_property (GObject    *object,
+adap_toggle_group_toggles_get_property (GObject    *object,
                                        guint       prop_id,
                                        GValue     *value,
                                        GParamSpec *pspec)
 {
-  AdwToggleGroupToggles *self = ADW_TOGGLE_GROUP_TOGGLES (object);
+  AdapToggleGroupToggles *self = ADAP_TOGGLE_GROUP_TOGGLES (object);
 
   switch (prop_id) {
   case TOGGLES_PROP_ITEM_TYPE:
-    g_value_set_gtype (value, ADW_TYPE_TOGGLE);
+    g_value_set_gtype (value, ADAP_TYPE_TOGGLE);
     break;
   case TOGGLES_PROP_N_ITEMS:
-    g_value_set_uint (value, adw_toggle_group_toggles_get_n_items (G_LIST_MODEL (self)));
+    g_value_set_uint (value, adap_toggle_group_toggles_get_n_items (G_LIST_MODEL (self)));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -660,15 +660,15 @@ adw_toggle_group_toggles_get_property (GObject    *object,
 }
 
 static void
-adw_toggle_group_toggles_class_init (AdwToggleGroupTogglesClass *klass)
+adap_toggle_group_toggles_class_init (AdapToggleGroupTogglesClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_toggle_group_toggles_dispose;
-  object_class->get_property = adw_toggle_group_toggles_get_property;
+  object_class->dispose = adap_toggle_group_toggles_dispose;
+  object_class->get_property = adap_toggle_group_toggles_get_property;
 
   /**
-   * AdwToggleGroupToggles:item-type:
+   * AdapToggleGroupToggles:item-type:
    *
    * The type of the items. See [method@Gio.ListModel.get_item_type].
    *
@@ -676,11 +676,11 @@ adw_toggle_group_toggles_class_init (AdwToggleGroupTogglesClass *klass)
    */
   toggles_props[TOGGLES_PROP_ITEM_TYPE] =
     g_param_spec_gtype ("item-type", NULL, NULL,
-                        ADW_TYPE_TOGGLE,
+                        ADAP_TYPE_TOGGLE,
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwToggleGroupToggles:n-items:
+   * AdapToggleGroupToggles:n-items:
    *
    * The number of items. See [method@Gio.ListModel.get_n_items].
    *
@@ -695,26 +695,26 @@ adw_toggle_group_toggles_class_init (AdwToggleGroupTogglesClass *klass)
 }
 
 static void
-adw_toggle_group_toggles_init (AdwToggleGroupToggles *self)
+adap_toggle_group_toggles_init (AdapToggleGroupToggles *self)
 {
 }
 
 static GtkSelectionModel *
-adw_toggle_group_toggles_new (AdwToggleGroup *group)
+adap_toggle_group_toggles_new (AdapToggleGroup *group)
 {
-  AdwToggleGroupToggles *toggles;
+  AdapToggleGroupToggles *toggles;
 
-  toggles = g_object_new (ADW_TYPE_TOGGLE_GROUP_TOGGLES, NULL);
+  toggles = g_object_new (ADAP_TYPE_TOGGLE_GROUP_TOGGLES, NULL);
   g_set_weak_pointer (&toggles->group, group);
 
   return GTK_SELECTION_MODEL (toggles);
 }
 
 static void
-set_active_toggle (AdwToggleGroup *self,
-                   AdwToggle      *toggle)
+set_active_toggle (AdapToggleGroup *self,
+                   AdapToggle      *toggle)
 {
-  AdwToggle *prev_toggle = adw_toggle_group_get_toggle (self, self->active);
+  AdapToggle *prev_toggle = adap_toggle_group_get_toggle (self, self->active);
   gboolean has_name, prev_has_name;
 
   if (toggle && !toggle->enabled)
@@ -796,7 +796,7 @@ should_hide_separators (GtkWidget *toggle)
 }
 
 static void
-update_separator (AdwToggleGroup *self,
+update_separator (AdapToggleGroup *self,
                   GtkWidget      *separator)
 {
   GtkWidget *prev_button;
@@ -815,14 +815,14 @@ update_separator (AdwToggleGroup *self,
 }
 
 static void
-toggle_active_cb (AdwToggle *toggle)
+toggle_active_cb (AdapToggle *toggle)
 {
   if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (toggle->button)))
     set_active_toggle (toggle->group, toggle);
 }
 
 static void
-state_flags_changed_cb (AdwToggleGroup *self,
+state_flags_changed_cb (AdapToggleGroup *self,
                         GtkStateFlags   flags,
                         GtkWidget      *button)
 
@@ -841,19 +841,19 @@ state_flags_changed_cb (AdwToggleGroup *self,
 }
 
 static void
-add_toggle (AdwToggleGroup *self,
-            AdwToggle      *toggle)
+add_toggle (AdapToggleGroup *self,
+            AdapToggle      *toggle)
 {
   GtkAccessibleRole accessible_role;
 
-  if (toggle->name && adw_toggle_group_get_toggle_by_name (self, toggle->name)) {
+  if (toggle->name && adap_toggle_group_get_toggle_by_name (self, toggle->name)) {
     g_critical ("Trying to add a toggle with the name '%s' to an "
-                "AdwToggleGroup, but such a toggle already exists", toggle->name);
+                "AdapToggleGroup, but such a toggle already exists", toggle->name);
     g_object_unref (toggle);
     return;
   }
 
-  /* Special case for AdwInlineViewSwitcher */
+  /* Special case for AdapInlineViewSwitcher */
   if (gtk_accessible_get_accessible_role (GTK_ACCESSIBLE (self)) == GTK_ACCESSIBLE_ROLE_TAB_LIST)
     accessible_role = GTK_ACCESSIBLE_ROLE_TAB;
   else
@@ -875,7 +875,7 @@ add_toggle (AdwToggleGroup *self,
   update_button (toggle);
 
   if (self->toggles->len) {
-    AdwToggle *first_toggle = g_ptr_array_index (self->toggles, 0);
+    AdapToggle *first_toggle = g_ptr_array_index (self->toggles, 0);
 
     gtk_toggle_button_set_group (GTK_TOGGLE_BUTTON (toggle->button),
                                  GTK_TOGGLE_BUTTON (first_toggle->button));
@@ -914,7 +914,7 @@ add_toggle (AdwToggleGroup *self,
 }
 
 static void
-set_orientation (AdwToggleGroup *self,
+set_orientation (AdapToggleGroup *self,
                  GtkOrientation  orientation)
 {
   GtkLayoutManager *layout;
@@ -929,7 +929,7 @@ set_orientation (AdwToggleGroup *self,
   gtk_orientable_set_orientation (GTK_ORIENTABLE (layout), orientation);
 
   for (i = 0; i < self->toggles->len; i++) {
-    AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+    AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
     if (toggle->separator) {
       gtk_orientable_set_orientation (GTK_ORIENTABLE (toggle->separator),
@@ -941,31 +941,31 @@ set_orientation (AdwToggleGroup *self,
 }
 
 static void
-adw_toggle_group_get_property (GObject    *object,
+adap_toggle_group_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (object);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (object);
 
   switch (prop_id) {
   case PROP_N_TOGGLES:
-    g_value_set_uint (value, adw_toggle_group_get_n_toggles (self));
+    g_value_set_uint (value, adap_toggle_group_get_n_toggles (self));
     break;
   case PROP_ACTIVE:
-    g_value_set_uint (value, adw_toggle_group_get_active (self));
+    g_value_set_uint (value, adap_toggle_group_get_active (self));
     break;
   case PROP_ACTIVE_NAME:
-    g_value_set_string (value, adw_toggle_group_get_active_name (self));
+    g_value_set_string (value, adap_toggle_group_get_active_name (self));
     break;
   case PROP_HOMOGENEOUS:
-    g_value_set_boolean (value, adw_toggle_group_get_homogeneous (self));
+    g_value_set_boolean (value, adap_toggle_group_get_homogeneous (self));
     break;
   case PROP_CAN_SHRINK:
-    g_value_set_boolean (value, adw_toggle_group_get_can_shrink (self));
+    g_value_set_boolean (value, adap_toggle_group_get_can_shrink (self));
     break;
   case PROP_TOGGLES:
-    g_value_take_object (value, adw_toggle_group_get_toggles (self));
+    g_value_take_object (value, adap_toggle_group_get_toggles (self));
     break;
   case PROP_ORIENTATION:
     g_value_set_enum (value, self->orientation);
@@ -976,25 +976,25 @@ adw_toggle_group_get_property (GObject    *object,
 }
 
 static void
-adw_toggle_group_set_property (GObject      *object,
+adap_toggle_group_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (object);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (object);
 
   switch (prop_id) {
   case PROP_ACTIVE:
-    adw_toggle_group_set_active (self, g_value_get_uint (value));
+    adap_toggle_group_set_active (self, g_value_get_uint (value));
     break;
   case PROP_ACTIVE_NAME:
-    adw_toggle_group_set_active_name (self, g_value_get_string (value));
+    adap_toggle_group_set_active_name (self, g_value_get_string (value));
     break;
   case PROP_HOMOGENEOUS:
-    adw_toggle_group_set_homogeneous (self, g_value_get_boolean (value));
+    adap_toggle_group_set_homogeneous (self, g_value_get_boolean (value));
     break;
   case PROP_CAN_SHRINK:
-    adw_toggle_group_set_can_shrink (self, g_value_get_boolean (value));
+    adap_toggle_group_set_can_shrink (self, g_value_get_boolean (value));
     break;
   case PROP_ORIENTATION:
     set_orientation (self, g_value_get_enum (value));
@@ -1005,9 +1005,9 @@ adw_toggle_group_set_property (GObject      *object,
 }
 
 static void
-adw_toggle_group_dispose (GObject *object)
+adap_toggle_group_dispose (GObject *object)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (object);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (object);
   int i;
 
   if (self->toggles_model) {
@@ -1018,7 +1018,7 @@ adw_toggle_group_dispose (GObject *object)
   }
 
   for (i = 0; i < self->toggles->len; i++) {
-    AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+    AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
     g_clear_pointer (&toggle->button, gtk_widget_unparent);
     g_clear_pointer (&toggle->separator, gtk_widget_unparent);
@@ -1028,68 +1028,68 @@ adw_toggle_group_dispose (GObject *object)
   g_clear_pointer (&self->toggles, g_ptr_array_unref);
   g_clear_pointer (&self->name_to_toggle, g_hash_table_unref);
 
-  G_OBJECT_CLASS (adw_toggle_group_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_toggle_group_parent_class)->dispose (object);
 }
 
 static void
-adw_toggle_group_finalize (GObject *object)
+adap_toggle_group_finalize (GObject *object)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (object);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (object);
 
   g_clear_weak_pointer (&self->toggles_model);
 
-  G_OBJECT_CLASS (adw_toggle_group_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_toggle_group_parent_class)->finalize (object);
 }
 
 static gboolean
-adw_toggle_group_focus (GtkWidget        *widget,
+adap_toggle_group_focus (GtkWidget        *widget,
                         GtkDirectionType  direction)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (widget);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (widget);
 
   if (!gtk_widget_get_focus_child (widget)) {
-    AdwToggle *toggle = adw_toggle_group_get_toggle (self, self->active);
+    AdapToggle *toggle = adap_toggle_group_get_toggle (self, self->active);
 
     if (toggle && toggle->button)
       return gtk_widget_child_focus (toggle->button, direction);
 
-    return adw_widget_focus_child (widget, direction);
+    return adap_widget_focus_child (widget, direction);
   }
 
   if (direction == GTK_DIR_TAB_FORWARD || direction == GTK_DIR_TAB_BACKWARD)
     return GDK_EVENT_PROPAGATE;
 
-  return adw_widget_focus_child (widget, direction);
+  return adap_widget_focus_child (widget, direction);
 }
 
 static gboolean
-adw_toggle_group_grab_focus (GtkWidget *widget)
+adap_toggle_group_grab_focus (GtkWidget *widget)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (widget);
-  AdwToggle *toggle = adw_toggle_group_get_toggle (self, self->active);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (widget);
+  AdapToggle *toggle = adap_toggle_group_get_toggle (self, self->active);
 
   if (toggle && toggle->button)
     return gtk_widget_grab_focus (toggle->button);
 
-  return adw_widget_grab_focus_child (widget);
+  return adap_widget_grab_focus_child (widget);
 }
 
 static void
-adw_toggle_group_class_init (AdwToggleGroupClass *klass)
+adap_toggle_group_class_init (AdapToggleGroupClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_toggle_group_get_property;
-  object_class->set_property = adw_toggle_group_set_property;
-  object_class->dispose = adw_toggle_group_dispose;
-  object_class->finalize = adw_toggle_group_finalize;
+  object_class->get_property = adap_toggle_group_get_property;
+  object_class->set_property = adap_toggle_group_set_property;
+  object_class->dispose = adap_toggle_group_dispose;
+  object_class->finalize = adap_toggle_group_finalize;
 
-  widget_class->focus = adw_toggle_group_focus;
-  widget_class->grab_focus = adw_toggle_group_grab_focus;
+  widget_class->focus = adap_toggle_group_focus;
+  widget_class->grab_focus = adap_toggle_group_grab_focus;
 
   /**
-   * AdwToggleGroup:n-toggles:
+   * AdapToggleGroup:n-toggles:
    *
    * The number of toggles within the group.
    *
@@ -1101,7 +1101,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
                        G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwToggleGroup:active:
+   * AdapToggleGroup:active:
    *
    * The index of the active toggle.
    *
@@ -1119,7 +1119,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggleGroup:active-name:
+   * AdapToggleGroup:active-name:
    *
    * The name of the active toggle.
    *
@@ -1136,7 +1136,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggleGroup:homogeneous:
+   * AdapToggleGroup:homogeneous:
    *
    * Whether all toggles take the same size.
    *
@@ -1148,7 +1148,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggleGroup:can-shrink:
+   * AdapToggleGroup:can-shrink:
    *
    * Whether the toggles can be smaller than the natural size of their contents.
    *
@@ -1164,7 +1164,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwToggleGroup:toggles:
+   * AdapToggleGroup:toggles:
    *
    * A selection model with the groups's toggles.
    *
@@ -1192,7 +1192,7 @@ adw_toggle_group_class_init (AdwToggleGroupClass *klass)
 }
 
 static void
-adw_toggle_group_init (AdwToggleGroup *self)
+adap_toggle_group_init (AdapToggleGroup *self)
 {
   self->active = GTK_INVALID_LIST_POSITION;
   self->toggles = g_ptr_array_new_full (0, g_object_unref);
@@ -1202,29 +1202,29 @@ adw_toggle_group_init (AdwToggleGroup *self)
 }
 
 static void
-adw_toggle_group_buildable_add_child (GtkBuildable *buildable,
+adap_toggle_group_buildable_add_child (GtkBuildable *buildable,
                                       GtkBuilder   *builder,
                                       GObject      *child,
                                       const char   *type)
 {
-  if (ADW_IS_TOGGLE (child)) {
-    adw_toggle_group_add (ADW_TOGGLE_GROUP (buildable),
-                          g_object_ref (ADW_TOGGLE (child)));
+  if (ADAP_IS_TOGGLE (child)) {
+    adap_toggle_group_add (ADAP_TOGGLE_GROUP (buildable),
+                          g_object_ref (ADAP_TOGGLE (child)));
   } else if (GTK_IS_WIDGET (child)) {
-    g_critical ("Trying to add %s as a child to an AdwToggleGroup, "
-                "but only AdwToggle is allowed", G_OBJECT_TYPE_NAME (child));
+    g_critical ("Trying to add %s as a child to an AdapToggleGroup, "
+                "but only AdapToggle is allowed", G_OBJECT_TYPE_NAME (child));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_toggle_group_buildable_set_buildable_property (GtkBuildable *buildable,
+adap_toggle_group_buildable_set_buildable_property (GtkBuildable *buildable,
                                                    GtkBuilder   *builder,
                                                    const char   *name,
                                                    const GValue *value)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (buildable);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (buildable);
 
   if (g_strcmp0 (name, "active") == 0)
     self->delayed_active = g_value_get_uint (value);
@@ -1235,49 +1235,49 @@ adw_toggle_group_buildable_set_buildable_property (GtkBuildable *buildable,
 }
 
 static void
-adw_toggle_group_buildable_parser_finished (GtkBuildable *buildable,
+adap_toggle_group_buildable_parser_finished (GtkBuildable *buildable,
                                             GtkBuilder   *builder)
 {
-  AdwToggleGroup *self = ADW_TOGGLE_GROUP (buildable);
+  AdapToggleGroup *self = ADAP_TOGGLE_GROUP (buildable);
 
   /* We set the active toggle after the toggles have been loaded */
   if (self->delayed_active != GTK_INVALID_LIST_POSITION)
-    adw_toggle_group_set_active (self, self->delayed_active);
+    adap_toggle_group_set_active (self, self->delayed_active);
 
   if (self->delayed_active_name != NULL)
-    adw_toggle_group_set_active_name (self, self->delayed_active_name);
+    adap_toggle_group_set_active_name (self, self->delayed_active_name);
 
   self->delayed_active = GTK_INVALID_LIST_POSITION;
   g_clear_pointer (&self->delayed_active_name, g_free);
 }
 
 static void
-adw_toggle_group_buildable_init (GtkBuildableIface *iface)
+adap_toggle_group_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_toggle_group_buildable_add_child;
-  iface->set_buildable_property = adw_toggle_group_buildable_set_buildable_property;
-  iface->parser_finished = adw_toggle_group_buildable_parser_finished;
+  iface->add_child = adap_toggle_group_buildable_add_child;
+  iface->set_buildable_property = adap_toggle_group_buildable_set_buildable_property;
+  iface->parser_finished = adap_toggle_group_buildable_parser_finished;
 }
 
 /**
- * adw_toggle_new:
+ * adap_toggle_new:
  *
- * Creates a new `AdwToggle`.
+ * Creates a new `AdapToggle`.
  *
- * Returns: the newly created `AdwToggle`
+ * Returns: the newly created `AdapToggle`
  *
  * Since: 1.7
  */
-AdwToggle *
-adw_toggle_new (void)
+AdapToggle *
+adap_toggle_new (void)
 {
-  return g_object_new (ADW_TYPE_TOGGLE, NULL);
+  return g_object_new (ADAP_TYPE_TOGGLE, NULL);
 }
 
 /**
- * adw_toggle_get_name:
+ * adap_toggle_get_name:
  * @self: a toggle
  *
  * Gets the name of @self.
@@ -1287,15 +1287,15 @@ adw_toggle_new (void)
  * Since: 1.7
  */
 const char *
-adw_toggle_get_name (AdwToggle *self)
+adap_toggle_get_name (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->name;
 }
 
 /**
- * adw_toggle_set_name:
+ * adap_toggle_set_name:
  * @self: a toggle
  * @name: (nullable): a name
  *
@@ -1308,13 +1308,13 @@ adw_toggle_get_name (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_name (AdwToggle  *self,
+adap_toggle_set_name (AdapToggle  *self,
                      const char *name)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
-  if (self->group && name && adw_toggle_group_get_toggle_by_name (self->group, name)) {
-    g_critical ("Duplicate toggle name in AdwToggleGroup: %s", name);
+  if (self->group && name && adap_toggle_group_get_toggle_by_name (self->group, name)) {
+    g_critical ("Duplicate toggle name in AdapToggleGroup: %s", name);
     return;
   }
 
@@ -1331,14 +1331,14 @@ adw_toggle_set_name (AdwToggle  *self,
 
   g_object_notify_by_pspec (G_OBJECT (self), toggle_props[TOGGLE_PROP_NAME]);
 
-  if (self->group && adw_toggle_group_get_active (self->group) == self->index) {
+  if (self->group && adap_toggle_group_get_active (self->group) == self->index) {
     g_object_notify_by_pspec (G_OBJECT (self->group),
                               props[PROP_ACTIVE_NAME]);
   }
 }
 
 /**
- * adw_toggle_get_label:
+ * adap_toggle_get_label:
  * @self: a toggle
  *
  * Gets the label of @self.
@@ -1348,15 +1348,15 @@ adw_toggle_set_name (AdwToggle  *self,
  * Since: 1.7
  */
 const char *
-adw_toggle_get_label (AdwToggle *self)
+adap_toggle_get_label (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->label;
 }
 
 /**
- * adw_toggle_set_label:
+ * adap_toggle_set_label:
  * @self: a toggle
  * @label: (nullable): a label
  *
@@ -1369,10 +1369,10 @@ adw_toggle_get_label (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_label (AdwToggle  *self,
+adap_toggle_set_label (AdapToggle  *self,
                       const char *label)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   if (!g_set_str (&self->label, label))
     return;
@@ -1383,7 +1383,7 @@ adw_toggle_set_label (AdwToggle  *self,
 }
 
 /**
- * adw_toggle_get_use_underline:
+ * adap_toggle_get_use_underline:
  * @self: a toggle
  *
  * Gets whether @self uses underlines.
@@ -1393,15 +1393,15 @@ adw_toggle_set_label (AdwToggle  *self,
  * Since: 1.7
  */
 gboolean
-adw_toggle_get_use_underline (AdwToggle *self)
+adap_toggle_get_use_underline (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), FALSE);
 
   return self->use_underline;
 }
 
 /**
- * adw_toggle_set_use_underline:
+ * adap_toggle_set_use_underline:
  * @self: a toggle
  * @use_underline: whether an underline in the label indicates a mnemonic
  *
@@ -1412,10 +1412,10 @@ adw_toggle_get_use_underline (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_use_underline (AdwToggle *self,
+adap_toggle_set_use_underline (AdapToggle *self,
                               gboolean   use_underline)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   use_underline = !!use_underline;
 
@@ -1430,7 +1430,7 @@ adw_toggle_set_use_underline (AdwToggle *self,
 }
 
 /**
- * adw_toggle_get_icon_name:
+ * adap_toggle_get_icon_name:
  * @self: a toggle
  *
  * Gets the icon name of @self.
@@ -1440,15 +1440,15 @@ adw_toggle_set_use_underline (AdwToggle *self,
  * Since: 1.7
  */
 const char *
-adw_toggle_get_icon_name (AdwToggle *self)
+adap_toggle_get_icon_name (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->icon_name;
 }
 
 /**
- * adw_toggle_set_icon_name:
+ * adap_toggle_set_icon_name:
  * @self: a toggle
  * @icon_name: (nullable): the icon name
  *
@@ -1460,10 +1460,10 @@ adw_toggle_get_icon_name (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_icon_name (AdwToggle  *self,
+adap_toggle_set_icon_name (AdapToggle  *self,
                           const char *icon_name)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   if (!g_set_str (&self->icon_name, icon_name))
     return;
@@ -1474,7 +1474,7 @@ adw_toggle_set_icon_name (AdwToggle  *self,
 }
 
 /**
- * adw_toggle_get_tooltip:
+ * adap_toggle_get_tooltip:
  * @self: a toggle
  *
  * Gets the tooltip of @self.
@@ -1484,15 +1484,15 @@ adw_toggle_set_icon_name (AdwToggle  *self,
  * Since: 1.7
  */
 const char *
-adw_toggle_get_tooltip (AdwToggle *self)
+adap_toggle_get_tooltip (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->tooltip;
 }
 
 /**
- * adw_toggle_set_tooltip:
+ * adap_toggle_set_tooltip:
  * @self: a toggle
  * @tooltip: the tooltip
  *
@@ -1506,10 +1506,10 @@ adw_toggle_get_tooltip (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_tooltip (AdwToggle  *self,
+adap_toggle_set_tooltip (AdapToggle  *self,
                         const char *tooltip)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   if (!g_set_str (&self->tooltip, tooltip))
     return;
@@ -1520,7 +1520,7 @@ adw_toggle_set_tooltip (AdwToggle  *self,
 }
 
 /**
- * adw_toggle_get_description:
+ * adap_toggle_get_description:
  * @self: a toggle
  *
  * Gets the description of @self.
@@ -1530,15 +1530,15 @@ adw_toggle_set_tooltip (AdwToggle  *self,
  * Since: 1.9
  */
 const char *
-adw_toggle_get_description (AdwToggle *self)
+adap_toggle_get_description (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->description;
 }
 
 /**
- * adw_toggle_set_description:
+ * adap_toggle_set_description:
  * @self: a toggle
  * @description: the description
  *
@@ -1552,10 +1552,10 @@ adw_toggle_get_description (AdwToggle *self)
  * Since: 1.9
  */
 void
-adw_toggle_set_description (AdwToggle  *self,
+adap_toggle_set_description (AdapToggle  *self,
                             const char *description)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   if (!g_set_str (&self->description, description ? description : ""))
     return;
@@ -1566,7 +1566,7 @@ adw_toggle_set_description (AdwToggle  *self,
 }
 
 /**
- * adw_toggle_get_child:
+ * adap_toggle_get_child:
  * @self: a toggle
  *
  * Gets the child widget of @self.
@@ -1576,15 +1576,15 @@ adw_toggle_set_description (AdwToggle  *self,
  * Since: 1.7
  */
 GtkWidget *
-adw_toggle_get_child (AdwToggle *self)
+adap_toggle_get_child (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), NULL);
 
   return self->child;
 }
 
 /**
- * adw_toggle_set_child:
+ * adap_toggle_set_child:
  * @self: a toggle
  * @child: (nullable): a child widget
  *
@@ -1598,10 +1598,10 @@ adw_toggle_get_child (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_child (AdwToggle *self,
+adap_toggle_set_child (AdapToggle *self,
                       GtkWidget *child)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
   g_return_if_fail (child == NULL || GTK_IS_WIDGET (child));
 
   if (child == self->child)
@@ -1617,7 +1617,7 @@ adw_toggle_set_child (AdwToggle *self,
 }
 
 /**
- * adw_toggle_get_enabled:
+ * adap_toggle_get_enabled:
  * @self: a toggle
  *
  * Gets whether @self is enabled.
@@ -1627,15 +1627,15 @@ adw_toggle_set_child (AdwToggle *self,
  * Since: 1.7
  */
 gboolean
-adw_toggle_get_enabled (AdwToggle *self)
+adap_toggle_get_enabled (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), FALSE);
 
   return self->enabled;
 }
 
 /**
- * adw_toggle_set_enabled:
+ * adap_toggle_set_enabled:
  * @self: a toggle
  * @enabled: whether the toggle should be enbled
  *
@@ -1644,10 +1644,10 @@ adw_toggle_get_enabled (AdwToggle *self)
  * Since: 1.7
  */
 void
-adw_toggle_set_enabled (AdwToggle *self,
+adap_toggle_set_enabled (AdapToggle *self,
                         gboolean   enabled)
 {
-  g_return_if_fail (ADW_IS_TOGGLE (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (self));
 
   enabled = !!enabled;
 
@@ -1666,7 +1666,7 @@ adw_toggle_set_enabled (AdwToggle *self,
 }
 
 /**
- * adw_toggle_get_index:
+ * adap_toggle_get_index:
  * @self: a toggle
  *
  * Gets the index of @self within its toggle group.
@@ -1676,30 +1676,30 @@ adw_toggle_set_enabled (AdwToggle *self,
  * Since: 1.7
  */
 guint
-adw_toggle_get_index (AdwToggle *self)
+adap_toggle_get_index (AdapToggle *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE (self), 0);
+  g_return_val_if_fail (ADAP_IS_TOGGLE (self), 0);
 
   return self->index;
 }
 
 /**
- * adw_toggle_group_new:
+ * adap_toggle_group_new:
  *
- * Creates a new `AdwToggleGroup`.
+ * Creates a new `AdapToggleGroup`.
  *
- * Returns: the newly created `AdwToggleGroup`
+ * Returns: the newly created `AdapToggleGroup`
  *
  * Since: 1.7
  */
 GtkWidget *
-adw_toggle_group_new (void)
+adap_toggle_group_new (void)
 {
-  return g_object_new (ADW_TYPE_TOGGLE_GROUP, NULL);
+  return g_object_new (ADAP_TYPE_TOGGLE_GROUP, NULL);
 }
 
 /**
- * adw_toggle_group_add:
+ * adap_toggle_group_add:
  * @self: a toggle group
  * @toggle: (transfer full): the toggle to add
  *
@@ -1708,18 +1708,18 @@ adw_toggle_group_new (void)
  * Since: 1.7
  */
 void
-adw_toggle_group_add (AdwToggleGroup *self,
-                      AdwToggle      *toggle)
+adap_toggle_group_add (AdapToggleGroup *self,
+                      AdapToggle      *toggle)
 {
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
-  g_return_if_fail (ADW_IS_TOGGLE (toggle));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (toggle));
   g_return_if_fail (toggle->group == NULL);
 
   add_toggle (self, toggle);
 }
 
 /**
- * adw_toggle_group_remove:
+ * adap_toggle_group_remove:
  * @self: a toggle group
  * @toggle: a toggle to remove
  *
@@ -1728,14 +1728,14 @@ adw_toggle_group_add (AdwToggleGroup *self,
  * Since: 1.7
  */
 void
-adw_toggle_group_remove (AdwToggleGroup *self,
-                         AdwToggle      *toggle)
+adap_toggle_group_remove (AdapToggleGroup *self,
+                         AdapToggle      *toggle)
 {
   GtkWidget *next_separator;
   guint i;
 
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
-  g_return_if_fail (ADW_IS_TOGGLE (toggle));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE (toggle));
   g_return_if_fail (toggle->group == self);
 
   next_separator = gtk_widget_get_next_sibling (toggle->button);
@@ -1758,7 +1758,7 @@ adw_toggle_group_remove (AdwToggleGroup *self,
     g_hash_table_remove (self->name_to_toggle, toggle->name);
 
   for (i = toggle->index; i < self->toggles->len; i++) {
-    AdwToggle *t = g_ptr_array_index (self->toggles, i);
+    AdapToggle *t = g_ptr_array_index (self->toggles, i);
 
     t->index--;
   }
@@ -1789,7 +1789,7 @@ adw_toggle_group_remove (AdwToggleGroup *self,
 }
 
 /**
- * adw_toggle_group_remove_all:
+ * adap_toggle_group_remove_all:
  * @self: a toggle group
  *
  * Removes all toggles from @self.
@@ -1797,17 +1797,17 @@ adw_toggle_group_remove (AdwToggleGroup *self,
  * Since: 1.7
  */
 void
-adw_toggle_group_remove_all (AdwToggleGroup *self)
+adap_toggle_group_remove_all (AdapToggleGroup *self)
 {
   int i;
 
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
 
   if (!self->toggles->len)
     return;
 
   for (i = 0; i < self->toggles->len; i++) {
-    AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+    AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
     if (self->size_group)
       gtk_size_group_remove_widget (self->size_group, toggle->button);
@@ -1836,7 +1836,7 @@ adw_toggle_group_remove_all (AdwToggleGroup *self)
 }
 
 /**
- * adw_toggle_group_get_toggle:
+ * adap_toggle_group_get_toggle:
  * @self: a toggle group
  * @index: toggle's index
  *
@@ -1846,11 +1846,11 @@ adw_toggle_group_remove_all (AdwToggleGroup *self)
  *
  * Since: 1.7
  */
-AdwToggle *
-adw_toggle_group_get_toggle (AdwToggleGroup *self,
+AdapToggle *
+adap_toggle_group_get_toggle (AdapToggleGroup *self,
                              guint           index)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), NULL);
 
   if (index >= self->toggles->len)
     return NULL;
@@ -1859,7 +1859,7 @@ adw_toggle_group_get_toggle (AdwToggleGroup *self,
 }
 
 /**
- * adw_toggle_group_get_toggle_by_name:
+ * adap_toggle_group_get_toggle_by_name:
  * @self: a toggle group
  * @name: toggle name
  *
@@ -1869,18 +1869,18 @@ adw_toggle_group_get_toggle (AdwToggleGroup *self,
  *
  * Since: 1.7
  */
-AdwToggle *
-adw_toggle_group_get_toggle_by_name (AdwToggleGroup *self,
+AdapToggle *
+adap_toggle_group_get_toggle_by_name (AdapToggleGroup *self,
                                      const char     *name)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), NULL);
   g_return_val_if_fail (name != NULL, NULL);
 
   return g_hash_table_lookup (self->name_to_toggle, name);
 }
 
 /**
- * adw_toggle_group_get_n_toggles:
+ * adap_toggle_group_get_n_toggles:
  * @self: a toggle group
  *
  * Gets the number of toggles within @self.
@@ -1890,15 +1890,15 @@ adw_toggle_group_get_toggle_by_name (AdwToggleGroup *self,
  * Since: 1.7
  */
 guint
-adw_toggle_group_get_n_toggles (AdwToggleGroup *self)
+adap_toggle_group_get_n_toggles (AdapToggleGroup *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), 0);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), 0);
 
   return self->toggles->len;
 }
 
 /**
- * adw_toggle_group_get_active:
+ * adap_toggle_group_get_active:
  * @self: a toggle group
  *
  * Gets the index of the active toggle in @self.
@@ -1910,15 +1910,15 @@ adw_toggle_group_get_n_toggles (AdwToggleGroup *self)
  * Since: 1.7
  */
 guint
-adw_toggle_group_get_active (AdwToggleGroup *self)
+adap_toggle_group_get_active (AdapToggleGroup *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), 0);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), 0);
 
   return self->active;
 }
 
 /**
- * adw_toggle_group_set_active:
+ * adap_toggle_group_set_active:
  * @self: a toggle group
  * @active: toggle index
  *
@@ -1930,20 +1930,20 @@ adw_toggle_group_get_active (AdwToggleGroup *self)
  * Since: 1.7
  */
 void
-adw_toggle_group_set_active (AdwToggleGroup *self,
+adap_toggle_group_set_active (AdapToggleGroup *self,
                              guint           active)
 {
-  AdwToggle *toggle;
+  AdapToggle *toggle;
 
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
 
-  toggle = adw_toggle_group_get_toggle (self, active);
+  toggle = adap_toggle_group_get_toggle (self, active);
 
   set_active_toggle (self, toggle);
 }
 
 /**
- * adw_toggle_group_get_active_name:
+ * adap_toggle_group_get_active_name:
  * @self: a toggle group
  *
  * Gets the name of the active toggle in @self.
@@ -1957,15 +1957,15 @@ adw_toggle_group_set_active (AdwToggleGroup *self,
  * Since: 1.7
  */
 const char *
-adw_toggle_group_get_active_name (AdwToggleGroup *self)
+adap_toggle_group_get_active_name (AdapToggleGroup *self)
 {
-  AdwToggle *toggle;
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), NULL);
+  AdapToggle *toggle;
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), NULL);
 
   if (self->active == GTK_INVALID_LIST_POSITION)
     return NULL;
 
-  toggle = adw_toggle_group_get_toggle (self, self->active);
+  toggle = adap_toggle_group_get_toggle (self, self->active);
 
   g_assert (toggle != NULL);
 
@@ -1973,7 +1973,7 @@ adw_toggle_group_get_active_name (AdwToggleGroup *self)
 }
 
 /**
- * adw_toggle_group_set_active_name:
+ * adap_toggle_group_set_active_name:
  * @self: a toggle group
  * @name: (nullable): toggle name
  *
@@ -1986,21 +1986,21 @@ adw_toggle_group_get_active_name (AdwToggleGroup *self)
  * Since: 1.7
  */
 void
-adw_toggle_group_set_active_name (AdwToggleGroup *self,
+adap_toggle_group_set_active_name (AdapToggleGroup *self,
                                   const char     *name)
 {
-  AdwToggle *toggle;
+  AdapToggle *toggle;
 
   if (!name) {
     set_active_toggle (self, NULL);
     return;
   }
 
-  toggle = adw_toggle_group_get_toggle_by_name (self, name);
+  toggle = adap_toggle_group_get_toggle_by_name (self, name);
 
   if (!toggle) {
     g_critical ("Trying to set an active toggle with the name '%s' in an "
-                "AdwToggleGroup, but such a toggle does not exist", name);
+                "AdapToggleGroup, but such a toggle does not exist", name);
     return;
   }
 
@@ -2008,7 +2008,7 @@ adw_toggle_group_set_active_name (AdwToggleGroup *self,
 }
 
 /**
- * adw_toggle_group_get_homogeneous:
+ * adap_toggle_group_get_homogeneous:
  * @self: a toggle group
  *
  * Gets whether all toggles take the same size.
@@ -2018,15 +2018,15 @@ adw_toggle_group_set_active_name (AdwToggleGroup *self,
  * Since: 1.7
  */
 gboolean
-adw_toggle_group_get_homogeneous (AdwToggleGroup *self)
+adap_toggle_group_get_homogeneous (AdapToggleGroup *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), FALSE);
 
   return self->size_group != NULL;
 }
 
 /**
- * adw_toggle_group_set_homogeneous:
+ * adap_toggle_group_set_homogeneous:
  * @self: a toggle group
  * @homogeneous: whether all toggles should take the same size
  *
@@ -2035,29 +2035,29 @@ adw_toggle_group_get_homogeneous (AdwToggleGroup *self)
  * Since: 1.7
  */
 void
-adw_toggle_group_set_homogeneous (AdwToggleGroup *self,
+adap_toggle_group_set_homogeneous (AdapToggleGroup *self,
                                   gboolean        homogeneous)
 {
   int i;
 
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
 
   homogeneous = !!homogeneous;
 
-  if (homogeneous == adw_toggle_group_get_homogeneous (self))
+  if (homogeneous == adap_toggle_group_get_homogeneous (self))
     return;
 
   if (homogeneous) {
     self->size_group = gtk_size_group_new (GTK_SIZE_GROUP_BOTH);
 
     for (i = 0; i < self->toggles->len; i++) {
-      AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+      AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
       gtk_size_group_add_widget (self->size_group, toggle->button);
     }
   } else {
     for (i = 0; i < self->toggles->len; i++) {
-      AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+      AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
       gtk_size_group_remove_widget (self->size_group, toggle->button);
     }
@@ -2069,7 +2069,7 @@ adw_toggle_group_set_homogeneous (AdwToggleGroup *self,
 }
 
 /**
- * adw_toggle_group_get_can_shrink:
+ * adap_toggle_group_get_can_shrink:
  * @self: a toggle group
  *
  * Gets whether the toggles can be smaller than the natural size of their
@@ -2080,15 +2080,15 @@ adw_toggle_group_set_homogeneous (AdwToggleGroup *self,
  * Since: 1.7
  */
 gboolean
-adw_toggle_group_get_can_shrink (AdwToggleGroup *self)
+adap_toggle_group_get_can_shrink (AdapToggleGroup *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), FALSE);
 
   return self->can_shrink;
 }
 
 /**
- * adw_toggle_group_set_can_shrink:
+ * adap_toggle_group_set_can_shrink:
  * @self: a toggle group
  * @can_shrink: whether the toggles can shrink
  *
@@ -2102,12 +2102,12 @@ adw_toggle_group_get_can_shrink (AdwToggleGroup *self)
  * Since: 1.7
  */
 void
-adw_toggle_group_set_can_shrink (AdwToggleGroup *self,
+adap_toggle_group_set_can_shrink (AdapToggleGroup *self,
                                  gboolean        can_shrink)
 {
   int i;
 
-  g_return_if_fail (ADW_IS_TOGGLE_GROUP (self));
+  g_return_if_fail (ADAP_IS_TOGGLE_GROUP (self));
 
   can_shrink = !!can_shrink;
 
@@ -2117,7 +2117,7 @@ adw_toggle_group_set_can_shrink (AdwToggleGroup *self,
   self->can_shrink = can_shrink;
 
   for (i = 0; i < self->toggles->len; i++) {
-    AdwToggle *toggle = g_ptr_array_index (self->toggles, i);
+    AdapToggle *toggle = g_ptr_array_index (self->toggles, i);
 
     gtk_button_set_can_shrink (GTK_BUTTON (toggle->button), can_shrink);
   }
@@ -2126,7 +2126,7 @@ adw_toggle_group_set_can_shrink (AdwToggleGroup *self,
 }
 
 /**
- * adw_toggle_group_get_toggles:
+ * adap_toggle_group_get_toggles:
  * @self: a toggle group
  *
  * Returns a [iface@Gio.ListModel] that contains the toggles of the group.
@@ -2138,15 +2138,15 @@ adw_toggle_group_set_can_shrink (AdwToggleGroup *self,
  * Returns: (transfer full): a `GtkSelectionModel` for the group's toggles
  */
 GtkSelectionModel *
-adw_toggle_group_get_toggles (AdwToggleGroup *self)
+adap_toggle_group_get_toggles (AdapToggleGroup *self)
 {
-  g_return_val_if_fail (ADW_IS_TOGGLE_GROUP (self), NULL);
+  g_return_val_if_fail (ADAP_IS_TOGGLE_GROUP (self), NULL);
 
   if (self->toggles_model)
     return g_object_ref (self->toggles_model);
 
   g_set_weak_pointer (&self->toggles_model,
-                      GTK_SELECTION_MODEL (adw_toggle_group_toggles_new (self)));
+                      GTK_SELECTION_MODEL (adap_toggle_group_toggles_new (self)));
 
   return self->toggles_model;
 }

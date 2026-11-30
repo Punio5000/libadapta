@@ -7,19 +7,19 @@
 
 #include "config.h"
 
-#include "adw-window.h"
+#include "adap-window.h"
 
-#include "adw-adaptive-preview-private.h"
-#include "adw-breakpoint-bin-private.h"
-#include "adw-dialog-host-private.h"
-#include "adw-dialog-private.h"
-#include "adw-gizmo-private.h"
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-main-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-adaptive-preview-private.h"
+#include "adap-breakpoint-bin-private.h"
+#include "adap-dialog-host-private.h"
+#include "adap-dialog-private.h"
+#include "adap-gizmo-private.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-main-private.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwWindow:
+ * AdapWindow:
  *
  * A freeform window.
  *
@@ -28,16 +28,16 @@
  *   <img src="window.png" alt="window">
  * </picture>
  *
- * The `AdwWindow` widget is a subclass of [class@Gtk.Window] which has no
+ * The `AdapWindow` widget is a subclass of [class@Gtk.Window] which has no
  * titlebar area. Instead, [class@ToolbarView] can be used together with
  * [class@HeaderBar] or [class@Gtk.HeaderBar] as follows:
  *
  * ```xml
- * <object class="AdwWindow">
+ * <object class="AdapWindow">
  *   <property name="content">
- *     <object class="AdwToolbarView">
+ *     <object class="AdapToolbarView">
  *       <child type="top">
- *         <object class="AdwHeaderBar"/>
+ *         <object class="AdapHeaderBar"/>
  *       </child>
  *       <property name="content">
  *         <!-- ... -->
@@ -53,22 +53,22 @@
  *
  * ## Dialogs
  *
- * `AdwWindow` can contain [class@Dialog]. Use [method@Dialog.present] with the
+ * `AdapWindow` can contain [class@Dialog]. Use [method@Dialog.present] with the
  * window or a widget within a window to show a dialog.
  *
  * ## Breakpoints
  *
- * `AdwWindow` can be used with [class@Breakpoint] the same way as
+ * `AdapWindow` can be used with [class@Breakpoint] the same way as
  * [class@BreakpointBin]. Refer to that widget's documentation for details.
  *
  * Example:
  *
  * ```xml
- * <object class="AdwWindow">
+ * <object class="AdapWindow">
  *   <property name="content">
- *     <object class="AdwToolbarView">
+ *     <object class="AdapToolbarView">
  *       <child type="top">
- *         <object class="AdwHeaderBar"/>
+ *         <object class="AdapHeaderBar"/>
  *       </child>
  *       <property name="content">
  *         <!-- ... -->
@@ -82,7 +82,7 @@
  *     </object>
  *   </property>
  *   <child>
- *     <object class="AdwBreakpoint">
+ *     <object class="AdapBreakpoint">
  *       <condition>max-width: 500px</condition>
  *       <setter object="bottom_bar" property="visible">True</setter>
  *     </object>
@@ -91,13 +91,13 @@
  * ```
  *
  * When breakpoints are used, the minimum size must be larger than the smallest
- * UI state. `AdwWindow` defaults to the minimum size of 360×200 px. If that's
+ * UI state. `AdapWindow` defaults to the minimum size of 360×200 px. If that's
  * too small, set the [property@Gtk.Widget:width-request] and
  * [property@Gtk.Widget:height-request] properties manually.
  *
  * ## Adaptive Preview
  *
- * `AdwWindow` has a debug tool called adaptive preview. It can be opened from
+ * `AdapWindow` has a debug tool called adaptive preview. It can be opened from
  * GTK Inspector or by pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>,
  * and controlled via the [property@Window:adaptive-preview] property.
  */
@@ -108,13 +108,13 @@ typedef struct
   GtkWidget *bin;
   GtkWidget *dialog_host;
   GtkWidget *adaptive_preview;
-} AdwWindowPrivate;
+} AdapWindowPrivate;
 
-static void adw_window_buildable_init (GtkBuildableIface *iface);
+static void adap_window_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_TYPE_WITH_CODE (AdwWindow, adw_window, GTK_TYPE_WINDOW,
-                         G_ADD_PRIVATE (AdwWindow)
-                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_window_buildable_init))
+G_DEFINE_TYPE_WITH_CODE (AdapWindow, adap_window, GTK_TYPE_WINDOW,
+                         G_ADD_PRIVATE (AdapWindow)
+                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_window_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -131,83 +131,83 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-notify_current_breakpoint_cb (AdwWindow *self)
+notify_current_breakpoint_cb (AdapWindow *self)
 {
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CURRENT_BREAKPOINT]);
 }
 
 static void
-notify_visible_dialog_cb (AdwWindow *self)
+notify_visible_dialog_cb (AdapWindow *self)
 {
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_VISIBLE_DIALOG]);
 }
 
 static void
-adaptive_preview_exit_cb (AdwWindow *self)
+adaptive_preview_exit_cb (AdapWindow *self)
 {
-  adw_window_set_adaptive_preview (self, FALSE);
+  adap_window_set_adaptive_preview (self, FALSE);
 }
 
 static gboolean
-toggle_adaptive_preview_cb (AdwWindow *self)
+toggle_adaptive_preview_cb (AdapWindow *self)
 {
-  if (!adw_get_inspector_keybinding_enabled ())
+  if (!adap_get_inspector_keybinding_enabled ())
     return GDK_EVENT_PROPAGATE;
 
-  gboolean open = adw_window_get_adaptive_preview (self);
+  gboolean open = adap_window_get_adaptive_preview (self);
 
-  adw_window_set_adaptive_preview (self, !open);
+  adap_window_set_adaptive_preview (self, !open);
 
   return GDK_EVENT_STOP;
 }
 
 static void
-adw_window_size_allocate (GtkWidget *widget,
+adap_window_size_allocate (GtkWidget *widget,
                           int        width,
                           int        height,
                           int        baseline)
 {
-  AdwWindow *self = ADW_WINDOW (widget);
-  AdwWindowPrivate *priv = adw_window_get_instance_private (self);
+  AdapWindow *self = ADAP_WINDOW (widget);
+  AdapWindowPrivate *priv = adap_window_get_instance_private (self);
   GtkWidget *child;
 
   /* We don't want to allow any other titlebar */
   if (gtk_window_get_titlebar (GTK_WINDOW (self)) != priv->titlebar)
-    g_error ("gtk_window_set_titlebar() is not supported for AdwWindow");
+    g_error ("gtk_window_set_titlebar() is not supported for AdapWindow");
 
   child = gtk_window_get_child (GTK_WINDOW (self));
   if (child != priv->dialog_host && child != priv->adaptive_preview)
-    g_error ("gtk_window_set_child() is not supported for AdwWindow");
+    g_error ("gtk_window_set_child() is not supported for AdapWindow");
 
-  GTK_WIDGET_CLASS (adw_window_parent_class)->size_allocate (widget,
+  GTK_WIDGET_CLASS (adap_window_parent_class)->size_allocate (widget,
                                                              width,
                                                              height,
                                                              baseline);
 }
 
 static void
-adw_window_get_property (GObject    *object,
+adap_window_get_property (GObject    *object,
                          guint       prop_id,
                          GValue     *value,
                          GParamSpec *pspec)
 {
-  AdwWindow *self = ADW_WINDOW (object);
+  AdapWindow *self = ADAP_WINDOW (object);
 
   switch (prop_id) {
   case PROP_CONTENT:
-    g_value_set_object (value, adw_window_get_content (self));
+    g_value_set_object (value, adap_window_get_content (self));
     break;
   case PROP_CURRENT_BREAKPOINT:
-    g_value_set_object (value, adw_window_get_current_breakpoint (self));
+    g_value_set_object (value, adap_window_get_current_breakpoint (self));
     break;
   case PROP_DIALOGS:
-    g_value_take_object (value, adw_window_get_dialogs (self));
+    g_value_take_object (value, adap_window_get_dialogs (self));
     break;
   case PROP_VISIBLE_DIALOG:
-    g_value_set_object (value, adw_window_get_visible_dialog (self));
+    g_value_set_object (value, adap_window_get_visible_dialog (self));
     break;
   case PROP_ADAPTIVE_PREVIEW:
-    g_value_set_boolean (value, adw_window_get_adaptive_preview (self));
+    g_value_set_boolean (value, adap_window_get_adaptive_preview (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -215,19 +215,19 @@ adw_window_get_property (GObject    *object,
 }
 
 static void
-adw_window_set_property (GObject      *object,
+adap_window_set_property (GObject      *object,
                          guint         prop_id,
                          const GValue *value,
                          GParamSpec   *pspec)
 {
-  AdwWindow *self = ADW_WINDOW (object);
+  AdapWindow *self = ADAP_WINDOW (object);
 
   switch (prop_id) {
   case PROP_CONTENT:
-    adw_window_set_content (self, g_value_get_object (value));
+    adap_window_set_content (self, g_value_get_object (value));
     break;
   case PROP_ADAPTIVE_PREVIEW:
-    adw_window_set_adaptive_preview (self, g_value_get_boolean (value));
+    adap_window_set_adaptive_preview (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -235,17 +235,17 @@ adw_window_set_property (GObject      *object,
 }
 
 static void
-adw_window_class_init (AdwWindowClass *klass)
+adap_window_class_init (AdapWindowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_window_get_property;
-  object_class->set_property = adw_window_set_property;
-  widget_class->size_allocate = adw_window_size_allocate;
+  object_class->get_property = adap_window_get_property;
+  object_class->set_property = adap_window_set_property;
+  widget_class->size_allocate = adap_window_size_allocate;
 
   /**
-   * AdwWindow:content:
+   * AdapWindow:content:
    *
    * The content widget.
    *
@@ -257,7 +257,7 @@ adw_window_class_init (AdwWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWindow:current-breakpoint:
+   * AdapWindow:current-breakpoint:
    *
    * The current breakpoint.
    *
@@ -265,11 +265,11 @@ adw_window_class_init (AdwWindowClass *klass)
    */
   props[PROP_CURRENT_BREAKPOINT] =
     g_param_spec_object ("current-breakpoint", NULL, NULL,
-                         ADW_TYPE_BREAKPOINT,
+                         ADAP_TYPE_BREAKPOINT,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwWindow:dialogs:
+   * AdapWindow:dialogs:
    *
    * The open dialogs.
    *
@@ -281,7 +281,7 @@ adw_window_class_init (AdwWindowClass *klass)
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwWindow:visible-dialog:
+   * AdapWindow:visible-dialog:
    *
    * The currently visible dialog
    *
@@ -289,11 +289,11 @@ adw_window_class_init (AdwWindowClass *klass)
    */
   props[PROP_VISIBLE_DIALOG] =
     g_param_spec_object ("visible-dialog", NULL, NULL,
-                         ADW_TYPE_DIALOG,
+                         ADAP_TYPE_DIALOG,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwWindow:adaptive-preview:
+   * AdapWindow:adaptive-preview:
    *
    * Whether adaptive preview is currently open.
    *
@@ -316,25 +316,25 @@ adw_window_class_init (AdwWindowClass *klass)
 }
 
 static void
-adw_window_init (AdwWindow *self)
+adap_window_init (AdapWindow *self)
 {
-  AdwWindowPrivate *priv = adw_window_get_instance_private (self);
+  AdapWindowPrivate *priv = adap_window_get_instance_private (self);
   GtkEventController *shortcut_controller;
   GtkShortcut *shortcut;
 
-  priv->titlebar = adw_gizmo_new_with_role ("nothing", GTK_ACCESSIBLE_ROLE_PRESENTATION,
+  priv->titlebar = adap_gizmo_new_with_role ("nothing", GTK_ACCESSIBLE_ROLE_PRESENTATION,
                                             NULL, NULL, NULL, NULL, NULL, NULL);
   gtk_widget_set_visible (priv->titlebar, FALSE);
   gtk_window_set_titlebar (GTK_WINDOW (self), priv->titlebar);
 
-  priv->dialog_host = adw_dialog_host_new ();
+  priv->dialog_host = adap_dialog_host_new ();
   gtk_window_set_child (GTK_WINDOW (self), priv->dialog_host);
-  adw_dialog_host_set_proxy (ADW_DIALOG_HOST (priv->dialog_host), GTK_WIDGET (self));
+  adap_dialog_host_set_proxy (ADAP_DIALOG_HOST (priv->dialog_host), GTK_WIDGET (self));
 
-  priv->bin = adw_breakpoint_bin_new ();
-  adw_breakpoint_bin_set_warning_widget (ADW_BREAKPOINT_BIN (priv->bin),
+  priv->bin = adap_breakpoint_bin_new ();
+  adap_breakpoint_bin_set_warning_widget (ADAP_BREAKPOINT_BIN (priv->bin),
                                          GTK_WIDGET (self));
-  adw_dialog_host_set_child (ADW_DIALOG_HOST (priv->dialog_host), priv->bin);
+  adap_dialog_host_set_child (ADAP_DIALOG_HOST (priv->dialog_host), priv->bin);
 
   g_signal_connect_swapped (priv->bin, "notify::current-breakpoint",
                             G_CALLBACK (notify_current_breakpoint_cb), self);
@@ -343,8 +343,8 @@ adw_window_init (AdwWindow *self)
 
   gtk_widget_set_size_request (GTK_WIDGET (self), 360, 200);
 
-  if (adw_is_adaptive_preview ())
-    adw_window_set_adaptive_preview (self, TRUE);
+  if (adap_is_adaptive_preview ())
+    adap_window_set_adaptive_preview (self, TRUE);
 
   shortcut = gtk_shortcut_new (gtk_keyval_trigger_new (GDK_KEY_M, GDK_CONTROL_MASK | GDK_SHIFT_MASK),
                                gtk_callback_action_new ((GtkShortcutFunc) toggle_adaptive_preview_cb, self, NULL));
@@ -356,7 +356,7 @@ adw_window_init (AdwWindow *self)
 }
 
 static void
-adw_window_buildable_add_child (GtkBuildable *buildable,
+adap_window_buildable_add_child (GtkBuildable *buildable,
                                 GtkBuilder   *builder,
                                 GObject      *child,
                                 const char   *type)
@@ -365,38 +365,38 @@ adw_window_buildable_add_child (GtkBuildable *buildable,
     GTK_BUILDER_WARN_INVALID_CHILD_TYPE (buildable, type);
   } else if (GTK_IS_WIDGET (child)) {
     gtk_buildable_child_deprecation_warning (buildable, builder, NULL, "content");
-    adw_window_set_content (ADW_WINDOW (buildable), GTK_WIDGET (child));
-  } else if (ADW_IS_BREAKPOINT (child)) {
-    adw_window_add_breakpoint (ADW_WINDOW (buildable),
-                               g_object_ref (ADW_BREAKPOINT (child)));
+    adap_window_set_content (ADAP_WINDOW (buildable), GTK_WIDGET (child));
+  } else if (ADAP_IS_BREAKPOINT (child)) {
+    adap_window_add_breakpoint (ADAP_WINDOW (buildable),
+                               g_object_ref (ADAP_BREAKPOINT (child)));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_window_buildable_init (GtkBuildableIface *iface)
+adap_window_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_window_buildable_add_child;
+  iface->add_child = adap_window_buildable_add_child;
 }
 
 /**
- * adw_window_new:
+ * adap_window_new:
  *
- * Creates a new `AdwWindow`.
+ * Creates a new `AdapWindow`.
  *
- * Returns: the newly created `AdwWindow`
+ * Returns: the newly created `AdapWindow`
  */
 GtkWidget *
-adw_window_new (void)
+adap_window_new (void)
 {
-  return g_object_new (ADW_TYPE_WINDOW, NULL);
+  return g_object_new (ADAP_TYPE_WINDOW, NULL);
 }
 
 /**
- * adw_window_set_content:
+ * adap_window_set_content:
  * @self: a window
  * @content: (nullable): the content widget
  *
@@ -405,29 +405,29 @@ adw_window_new (void)
  * This method should always be used instead of [method@Gtk.Window.set_child].
  */
 void
-adw_window_set_content (AdwWindow *self,
+adap_window_set_content (AdapWindow *self,
                         GtkWidget *content)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_if_fail (ADW_IS_WINDOW (self));
+  g_return_if_fail (ADAP_IS_WINDOW (self));
   g_return_if_fail (content == NULL || GTK_IS_WIDGET (content));
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  if (adw_window_get_content (self) == content)
+  if (adap_window_get_content (self) == content)
     return;
 
   if (content)
     g_return_if_fail (gtk_widget_get_parent (content) == NULL);
 
-  adw_breakpoint_bin_set_child (ADW_BREAKPOINT_BIN (priv->bin), content);
+  adap_breakpoint_bin_set_child (ADAP_BREAKPOINT_BIN (priv->bin), content);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CONTENT]);
 }
 
 /**
- * adw_window_get_content:
+ * adap_window_get_content:
  * @self: a window
  *
  * Gets the content widget of @self.
@@ -437,19 +437,19 @@ adw_window_set_content (AdwWindow *self,
  * Returns: (nullable) (transfer none): the content widget of @self
  */
 GtkWidget *
-adw_window_get_content (AdwWindow *self)
+adap_window_get_content (AdapWindow *self)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_WINDOW (self), NULL);
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  return adw_breakpoint_bin_get_child (ADW_BREAKPOINT_BIN (priv->bin));
+  return adap_breakpoint_bin_get_child (ADAP_BREAKPOINT_BIN (priv->bin));
 }
 
 /**
- * adw_window_add_breakpoint:
+ * adap_window_add_breakpoint:
  * @self: a window
  * @breakpoint: (transfer full): the breakpoint to add
  *
@@ -458,21 +458,21 @@ adw_window_get_content (AdwWindow *self)
  * Since: 1.4
  */
 void
-adw_window_add_breakpoint (AdwWindow     *self,
-                           AdwBreakpoint *breakpoint)
+adap_window_add_breakpoint (AdapWindow     *self,
+                           AdapBreakpoint *breakpoint)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_if_fail (ADW_IS_WINDOW (self));
-  g_return_if_fail (ADW_IS_BREAKPOINT (breakpoint));
+  g_return_if_fail (ADAP_IS_WINDOW (self));
+  g_return_if_fail (ADAP_IS_BREAKPOINT (breakpoint));
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  adw_breakpoint_bin_add_breakpoint (ADW_BREAKPOINT_BIN (priv->bin), breakpoint);
+  adap_breakpoint_bin_add_breakpoint (ADAP_BREAKPOINT_BIN (priv->bin), breakpoint);
 }
 
 /**
- * adw_window_get_current_breakpoint:
+ * adap_window_get_current_breakpoint:
  * @self: a window
  *
  * Gets the current breakpoint.
@@ -481,20 +481,20 @@ adw_window_add_breakpoint (AdwWindow     *self,
  *
  * Since: 1.4
  */
-AdwBreakpoint *
-adw_window_get_current_breakpoint (AdwWindow *self)
+AdapBreakpoint *
+adap_window_get_current_breakpoint (AdapWindow *self)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_WINDOW (self), NULL);
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  return adw_breakpoint_bin_get_current_breakpoint (ADW_BREAKPOINT_BIN (priv->bin));
+  return adap_breakpoint_bin_get_current_breakpoint (ADAP_BREAKPOINT_BIN (priv->bin));
 }
 
 /**
- * adw_window_get_dialogs:
+ * adap_window_get_dialogs:
  * @self: a window
  *
  * Returns a [iface@Gio.ListModel] that contains the open dialogs of @self.
@@ -506,19 +506,19 @@ adw_window_get_current_breakpoint (AdwWindow *self)
  * Since: 1.5
  */
 GListModel *
-adw_window_get_dialogs (AdwWindow *self)
+adap_window_get_dialogs (AdapWindow *self)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_WINDOW (self), NULL);
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  return adw_dialog_host_get_dialogs (ADW_DIALOG_HOST (priv->dialog_host));
+  return adap_dialog_host_get_dialogs (ADAP_DIALOG_HOST (priv->dialog_host));
 }
 
 /**
- * adw_window_get_visible_dialog:
+ * adap_window_get_visible_dialog:
  * @self: a window
  *
  * Returns the currently visible dialog in @self, if there's one.
@@ -527,20 +527,20 @@ adw_window_get_dialogs (AdwWindow *self)
  *
  * Since: 1.5
  */
-AdwDialog *
-adw_window_get_visible_dialog (AdwWindow *self)
+AdapDialog *
+adap_window_get_visible_dialog (AdapWindow *self)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_WINDOW (self), NULL);
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  return adw_dialog_host_get_visible_dialog (ADW_DIALOG_HOST (priv->dialog_host));
+  return adap_dialog_host_get_visible_dialog (ADAP_DIALOG_HOST (priv->dialog_host));
 }
 
 /**
- * adw_window_get_adaptive_preview:
+ * adap_window_get_adaptive_preview:
  * @self: a window
  *
  * Gets whether adaptive preview for @self is currently open.
@@ -550,19 +550,19 @@ adw_window_get_visible_dialog (AdwWindow *self)
  * Since: 1.7
  */
 gboolean
-adw_window_get_adaptive_preview (AdwWindow *self)
+adap_window_get_adaptive_preview (AdapWindow *self)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_WINDOW (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_WINDOW (self), FALSE);
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
   return priv->adaptive_preview != NULL;
 }
 
 /**
- * adw_window_set_adaptive_preview:
+ * adap_window_set_adaptive_preview:
  * @self: a window
  * @adaptive_preview: whether to open adaptive preview
  *
@@ -579,29 +579,29 @@ adw_window_get_adaptive_preview (AdwWindow *self)
  * Since: 1.7
  */
 void
-adw_window_set_adaptive_preview (AdwWindow *self,
+adap_window_set_adaptive_preview (AdapWindow *self,
                                  gboolean   adaptive_preview)
 {
-  AdwWindowPrivate *priv;
+  AdapWindowPrivate *priv;
 
-  g_return_if_fail (ADW_IS_WINDOW (self));
+  g_return_if_fail (ADAP_IS_WINDOW (self));
 
-  priv = adw_window_get_instance_private (self);
+  priv = adap_window_get_instance_private (self);
 
-  if (adaptive_preview == adw_window_get_adaptive_preview (self))
+  if (adaptive_preview == adap_window_get_adaptive_preview (self))
     return;
 
   g_object_ref (priv->dialog_host);
 
   if (adaptive_preview) {
-    priv->adaptive_preview = adw_adaptive_preview_new ();
+    priv->adaptive_preview = adap_adaptive_preview_new ();
     gtk_window_set_child (GTK_WINDOW (self), priv->adaptive_preview);
     g_signal_connect_swapped (priv->adaptive_preview, "exit",
                               G_CALLBACK (adaptive_preview_exit_cb), self);
-    adw_adaptive_preview_set_child (ADW_ADAPTIVE_PREVIEW (priv->adaptive_preview),
+    adap_adaptive_preview_set_child (ADAP_ADAPTIVE_PREVIEW (priv->adaptive_preview),
                                     priv->dialog_host);
   } else {
-    adw_adaptive_preview_set_child (ADW_ADAPTIVE_PREVIEW (priv->adaptive_preview),
+    adap_adaptive_preview_set_child (ADAP_ADAPTIVE_PREVIEW (priv->adaptive_preview),
                                     NULL);
     gtk_window_set_child (GTK_WINDOW (self), priv->dialog_host);
     priv->adaptive_preview = NULL;

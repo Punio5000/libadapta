@@ -1,17 +1,17 @@
-#include <adwaita.h>
+#include <adapta.h>
 #include <glib/gi18n.h>
 
 static void
 present_shortcuts_dialog (GtkWidget  *parent,
                           const char *name)
 {
-  char *path = g_strdup_printf ("/org/gnome/Adwaita1/Test/resources/shortcuts-dialog-%s.ui", name);
+  char *path = g_strdup_printf ("/org/gnome/Adapta1/Test/resources/shortcuts-dialog-%s.ui", name);
   GtkBuilder *builder = gtk_builder_new_from_resource (path);
   GObject *dialog = gtk_builder_get_object (builder, "shortcuts_dialog");
 
   g_assert (dialog);
 
-  adw_dialog_present (ADW_DIALOG (dialog), parent);
+  adap_dialog_present (ADAP_DIALOG (dialog), parent);
 
   g_object_unref (builder);
   g_free (path);
@@ -59,9 +59,9 @@ create_content (GtkWidget *parent)
                                                     TRUE);
   gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (swindow), box);
 
-  view = adw_toolbar_view_new ();
-  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (view), adw_header_bar_new ());
-  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (view), swindow);
+  view = adap_toolbar_view_new ();
+  adap_toolbar_view_add_top_bar (ADAP_TOOLBAR_VIEW (view), adap_header_bar_new ());
+  adap_toolbar_view_set_content (ADAP_TOOLBAR_VIEW (view), swindow);
 
   return view;
 }
@@ -79,14 +79,14 @@ main (int   argc,
   GtkWidget *window;
   gboolean done = FALSE;
 
-  adw_init ();
+  adap_init ();
 
-  window = adw_window_new ();
+  window = adap_window_new ();
   gtk_window_set_default_size (GTK_WINDOW (window), 800, 600);
   gtk_widget_set_size_request (window, 360, 294);
   g_signal_connect_swapped (window, "destroy", G_CALLBACK (close_cb), &done);
   gtk_window_set_title (GTK_WINDOW (window), "Shortcuts Dialogs");
-  adw_window_set_content (ADW_WINDOW (window), create_content (window));
+  adap_window_set_content (ADAP_WINDOW (window), create_content (window));
   gtk_window_present (GTK_WINDOW (window));
 
   while (!done)

@@ -11,7 +11,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>sidebar-show-right dock ui adw view-sidebar-end view-sidebar-start-symbolic-rtl view-sidebar-start-rtl widget-split-views-rtl widget-split-views-symbolic-rtl</rdf:li>
+            <rdf:li>sidebar-show-right dock ui adap view-sidebar-end view-sidebar-start-symbolic-rtl view-sidebar-start-rtl widget-split-views-rtl widget-split-views-symbolic-rtl</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

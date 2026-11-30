@@ -1,4 +1,4 @@
-#include <adwaita.h>
+#include <adapta.h>
 
 typedef enum {
   TOGGLE_MODE_LABELS,
@@ -15,7 +15,7 @@ create_group (GtkOrientation orientation,
               gboolean       round,
               gboolean       flat)
 {
-  GtkWidget *group = adw_toggle_group_new ();
+  GtkWidget *group = adap_toggle_group_new ();
   int i;
 
   gtk_orientable_set_orientation (GTK_ORIENTABLE (group), orientation);
@@ -30,36 +30,36 @@ create_group (GtkOrientation orientation,
     gtk_widget_add_css_class (group, "flat");
 
   for (i = 0; i < N_TOGGLES; i++) {
-    AdwToggle *toggle = adw_toggle_new ();
+    AdapToggle *toggle = adap_toggle_new ();
 
     if (mode == TOGGLE_MODE_ICONS || mode == TOGGLE_MODE_BOTH)
-      adw_toggle_set_icon_name (toggle, "adw-tab-icon-missing-symbolic");
+      adap_toggle_set_icon_name (toggle, "adap-tab-icon-missing-symbolic");
 
     if (mode == TOGGLE_MODE_LABELS || mode == TOGGLE_MODE_BOTH || mode == TOGGLE_MODE_CHILD) {
       char *label = g_strdup_printf ("Page %d", i + 1);
-      adw_toggle_set_label (toggle, label);
+      adap_toggle_set_label (toggle, label);
       g_free (label);
     }
 
     if (mode == TOGGLE_MODE_CHILD) {
-      GtkWidget *spinner = adw_spinner_new ();
+      GtkWidget *spinner = adap_spinner_new ();
 
       gtk_widget_set_halign (spinner, GTK_ALIGN_CENTER);
       gtk_widget_set_valign (spinner, GTK_ALIGN_CENTER);
 
-      adw_toggle_set_child (toggle, spinner);
+      adap_toggle_set_child (toggle, spinner);
     }
 
     {
       char *tooltip = g_strdup_printf ("Tooltip for page %d", i + 1);
-      adw_toggle_set_tooltip (toggle, tooltip);
+      adap_toggle_set_tooltip (toggle, tooltip);
       g_free (tooltip);
     }
 
     if (i == N_TOGGLES - 1)
-      adw_toggle_set_enabled (toggle, FALSE);
+      adap_toggle_set_enabled (toggle, FALSE);
 
-    adw_toggle_group_add (ADW_TOGGLE_GROUP (group), toggle);
+    adap_toggle_group_add (ADAP_TOGGLE_GROUP (group), toggle);
   }
 
   return group;
@@ -133,7 +133,7 @@ main (int   argc,
   GtkWidget *window;
   gboolean done = FALSE;
 
-  adw_init ();
+  adap_init ();
 
   window = gtk_window_new ();
   g_signal_connect_swapped (window, "destroy", G_CALLBACK (close_cb), &done);

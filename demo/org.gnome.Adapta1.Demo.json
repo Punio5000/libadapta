@@ -1,9 +1,9 @@
 {
-  "app-id": "org.gnome.Adwaita1.Demo",
+  "app-id": "org.gnome.Adapta1.Demo",
   "runtime": "org.gnome.Platform",
   "runtime-version": "master",
   "sdk": "org.gnome.Sdk",
-  "command": "adwaita-1-demo",
+  "command": "adapta-1-demo",
   "finish-args": [
     "--device=dri",
     "--share=ipc",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "libadwaita",
+      "name": "libadapta",
       "buildsystem": "meson",
       "builddir": true,
       "run-tests" : true,
@@ -52,7 +52,7 @@
       "sources": [
         {
           "type": "git",
-          "url": "https://gitlab.gnome.org/GNOME/libadwaita.git",
+          "url": "https://gitlab.gnome.org/GNOME/libadapta.git",
           "branch": "main"
         }
       ]

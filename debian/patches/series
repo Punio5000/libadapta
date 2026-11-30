@@ -4,4 +4,4 @@ ubuntu/accent-color-Return-return-orange-as-default-color.patch
 ubuntu/style-manager-Support-Yaru-accent-colors.patch
 ubuntu/accent-color-Always-expose-and-use-yaru-accent-colors-val.patch
 ubuntu/style-Add-wartybrown-accent-support.patch
-ubuntu/adw-spinner-paintable-design-and-animation.patch
+ubuntu/adap-spinner-paintable-design-and-animation.patch

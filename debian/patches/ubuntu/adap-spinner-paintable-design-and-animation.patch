@@ -1,24 +1,24 @@
 From: Vincent Renzo Quilon <kaurichannel@gmail.com>
 Date: Tue, 19 Aug 2025 15:36:28 +0800
-Subject: Align AdwSpinnerPaintable Design and Animation to
+Subject: Align AdapSpinnerPaintable Design and Animation to
  YaruCircularProgressIndicator
 
 Forwarded: no, ubuntu only.
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/2114778
 ---
- src/adw-spinner-paintable.c | 155 ++++++++++++++++++++++++++++++++++++++++++++
+ src/adap-spinner-paintable.c | 155 ++++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 155 insertions(+)
 
-diff --git a/src/adw-spinner-paintable.c b/src/adw-spinner-paintable.c
+diff --git a/src/adap-spinner-paintable.c b/src/adap-spinner-paintable.c
 index aaf0eac..74ed7d6 100644
---- a/src/adw-spinner-paintable.c
-+++ b/src/adw-spinner-paintable.c
+--- a/src/adap-spinner-paintable.c
++++ b/src/adap-spinner-paintable.c
 @@ -11,6 +11,7 @@
  
- #include "adw-animation-util.h"
- #include "adw-easing.h"
-+#include "adw-settings-private.h"
- #include "adw-timed-animation.h"
+ #include "adap-animation-util.h"
+ #include "adap-easing.h"
++#include "adap-settings-private.h"
+ #include "adap-timed-animation.h"
  
  #include <math.h>
 @@ -34,6 +35,17 @@
@@ -37,50 +37,50 @@ index aaf0eac..74ed7d6 100644
 +#define MAX_GAP_ANGLE 0.5
 +
  /**
-  * AdwSpinnerPaintable:
+  * AdapSpinnerPaintable:
   *
-@@ -194,6 +206,28 @@ widget_map_cb (AdwSpinnerPaintable *self)
-   adw_animation_play (self->animation);
+@@ -194,6 +206,28 @@ widget_map_cb (AdapSpinnerPaintable *self)
+   adap_animation_play (self->animation);
  }
  
 +static void
-+update_animation_style (AdwSpinnerPaintable *self)
++update_animation_style (AdapSpinnerPaintable *self)
 +{
-+  g_return_if_fail (ADW_IS_TIMED_ANIMATION (self->animation));
++  g_return_if_fail (ADAP_IS_TIMED_ANIMATION (self->animation));
 +
-+  if G_UNLIKELY (!adw_settings_get_yaru_accent (adw_settings_get_default ())) {
-+    adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->animation),
-+                                    ADW_LINEAR);
-+    adw_timed_animation_set_duration (ADW_TIMED_ANIMATION (self->animation),
-+                                      ADW_DURATION_INFINITE);
-+    adw_timed_animation_set_value_to (ADW_TIMED_ANIMATION (self->animation), 0);
++  if G_UNLIKELY (!adap_settings_get_yaru_accent (adap_settings_get_default ())) {
++    adap_timed_animation_set_easing (ADAP_TIMED_ANIMATION (self->animation),
++                                    ADAP_LINEAR);
++    adap_timed_animation_set_duration (ADAP_TIMED_ANIMATION (self->animation),
++                                      ADAP_DURATION_INFINITE);
++    adap_timed_animation_set_value_to (ADAP_TIMED_ANIMATION (self->animation), 0);
 +    return;
 +  }
 +
-+  adw_timed_animation_set_easing (ADW_TIMED_ANIMATION(self->animation),
-+                                  ADW_EASE_IN_OUT_SINE);
-+  adw_timed_animation_set_duration (ADW_TIMED_ANIMATION(self->animation),
++  adap_timed_animation_set_easing (ADAP_TIMED_ANIMATION(self->animation),
++                                  ADAP_EASE_IN_OUT_SINE);
++  adap_timed_animation_set_duration (ADAP_TIMED_ANIMATION(self->animation),
 +                                    YARU_SPIN_DURATION_MS);
-+  adw_timed_animation_set_value_to (ADW_TIMED_ANIMATION(self->animation),
++  adap_timed_animation_set_value_to (ADAP_TIMED_ANIMATION(self->animation),
 +                                    2 * YARU_N_CYCLES * G_PI);
 +}
 +
  static void
- adw_spinner_paintable_dispose (GObject *object)
+ adap_spinner_paintable_dispose (GObject *object)
  {
-@@ -282,6 +316,113 @@ adw_spinner_paintable_init (AdwSpinnerPaintable *self)
+@@ -282,6 +316,113 @@ adap_spinner_paintable_init (AdapSpinnerPaintable *self)
  {
  }
  
 +static void
-+adw_yaru_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
++adap_yaru_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
 +                                              GtkSnapshot          *snapshot,
 +                                              double                width,
 +                                              double                height,
 +                                              const GdkRGBA        *colors,
 +                                              gsize                 n_colors)
 +{
-+  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (paintable);
++  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (paintable);
 +  float radius, radius_t, line_width;
 +  GdkRGBA color;
 +  g_autoptr (GskPathBuilder) builder = NULL;
@@ -95,7 +95,7 @@ index aaf0eac..74ed7d6 100644
 +
 +  radius = MIN (floorf (MIN (width, height) / 2), MAX_RADIUS);
 +  radius_t = inverse_lerp (MIN_RADIUS, MAX_RADIUS, radius);
-+  line_width = adw_lerp (YARU_SMALL_WIDTH, YARU_LARGE_WIDTH,  radius_t);
++  line_width = adap_lerp (YARU_SMALL_WIDTH, YARU_LARGE_WIDTH,  radius_t);
 +
 +  if (radius < line_width / 2)
 +    return;
@@ -122,7 +122,7 @@ index aaf0eac..74ed7d6 100644
 +  /* Moving part */
 +
 +  if (self->animation)
-+    progress = adw_animation_get_value (self->animation);
++    progress = adap_animation_get_value (self->animation);
 +  else
 +    progress = START_ANGLE;
 +
@@ -130,10 +130,10 @@ index aaf0eac..74ed7d6 100644
 +  segment_counter = 0;
 +  base_angle = (float) progress;
 +
-+  min_gap_angle = adw_lerp(UPPER_MIN_GAP_ANGLE, LOWER_MIN_GAP_ANGLE, radius_t);
++  min_gap_angle = adap_lerp(UPPER_MIN_GAP_ANGLE, LOWER_MIN_GAP_ANGLE, radius_t);
 +  gap_angle_t_actual = inverse_lerp (0, 2 * G_PI * YARU_N_CYCLES, base_angle);
 +  gap_angle_t = 1 - fabs (2 * gap_angle_t_actual - 1);
-+  gap_angle = adw_lerp (min_gap_angle, MAX_GAP_ANGLE, gap_angle_t);
++  gap_angle = adap_lerp (min_gap_angle, MAX_GAP_ANGLE, gap_angle_t);
 +
 +  end_angle = base_angle + START_ANGLE - SEGMENT_ANGLE;
 +  start_angle = base_angle + START_ANGLE - gap_angle;
@@ -180,40 +180,40 @@ index aaf0eac..74ed7d6 100644
 +}
 +
  static void
- adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
+ adap_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
                                           GtkSnapshot          *snapshot,
-@@ -301,6 +442,13 @@ adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
+@@ -301,6 +442,13 @@ adap_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
    GskPathPoint start_point, end_point;
    GskPathMeasure *measure;
  
-+  if G_LIKELY (adw_settings_get_yaru_accent (adw_settings_get_default ())) {
-+    adw_yaru_spinner_paintable_snapshot_symbolic (paintable, snapshot,
++  if G_LIKELY (adap_settings_get_yaru_accent (adap_settings_get_default ())) {
++    adap_yaru_spinner_paintable_snapshot_symbolic (paintable, snapshot,
 +                                                  width, height,
 +                                                  colors, n_colors);
 +    return;
 +  }
 +
    radius = MIN (floorf (MIN (width, height) / 2), MAX_RADIUS);
-   line_width = adw_lerp (SMALL_WIDTH, LARGE_WIDTH,
+   line_width = adap_lerp (SMALL_WIDTH, LARGE_WIDTH,
                           inverse_lerp (MIN_RADIUS, MAX_RADIUS, radius));
-@@ -477,6 +625,8 @@ adw_spinner_paintable_set_widget (AdwSpinnerPaintable *self,
+@@ -477,6 +625,8 @@ adap_spinner_paintable_set_widget (AdapSpinnerPaintable *self,
      g_clear_object (&self->animation);
  
      g_signal_handlers_disconnect_by_func (self->widget, widget_map_cb, self);
-+    g_signal_handlers_disconnect_by_func (adw_settings_get_default (),
++    g_signal_handlers_disconnect_by_func (adap_settings_get_default (),
 +                                          update_animation_style, self);
  
      g_object_weak_unref (G_OBJECT (self->widget),
                           (GWeakNotify) widget_notify_cb,
-@@ -500,6 +650,11 @@ adw_spinner_paintable_set_widget (AdwSpinnerPaintable *self,
-     adw_timed_animation_set_repeat_count (ADW_TIMED_ANIMATION (self->animation), 0);
-     adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->animation), ADW_LINEAR);
+@@ -500,6 +650,11 @@ adap_spinner_paintable_set_widget (AdapSpinnerPaintable *self,
+     adap_timed_animation_set_repeat_count (ADAP_TIMED_ANIMATION (self->animation), 0);
+     adap_timed_animation_set_easing (ADAP_TIMED_ANIMATION (self->animation), ADAP_LINEAR);
  
 +    update_animation_style (self);
-+    g_signal_connect_object (adw_settings_get_default (), "notify::yaru-accent",
++    g_signal_connect_object (adap_settings_get_default (), "notify::yaru-accent",
 +                             G_CALLBACK (update_animation_style), self,
 +                             G_CONNECT_SWAPPED);
 +
      if (gtk_widget_get_mapped (self->widget))
-       adw_animation_play (self->animation);
+       adap_animation_play (self->animation);
  

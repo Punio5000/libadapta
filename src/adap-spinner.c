@@ -7,15 +7,15 @@
 #include "config.h"
 #include <glib/gi18n.h>
 
-#include "adw-spinner.h"
+#include "adap-spinner.h"
 
-#include "adw-spinner-paintable.h"
+#include "adap-spinner-paintable.h"
 
 #define MIN_SIZE 16
 #define MAX_SIZE 64
 
 /**
- * AdwSpinner:
+ * AdapSpinner:
  *
  * A widget showing a loading spinner.
  *
@@ -34,7 +34,7 @@
  * For example, the following snippet shows the spinner at 48×48 pixels:
  *
  * ```xml
- * <object class="AdwSpinner">
+ * <object class="AdapSpinner">
  *   <property name="halign">center</property>
  *   <property name="valign">center</property>
  *   <property name="width-request">48</property>
@@ -47,27 +47,27 @@
  *
  * ## CSS nodes
  *
- * `AdwSpinner` has a single node with the name `image` and the style class
+ * `AdapSpinner` has a single node with the name `image` and the style class
  * `.spinner`.
  *
  * ## Accessibility
  *
- * `AdwSpinner` uses the [enum@Gtk.AccessibleRole.progress-bar] role.
+ * `AdapSpinner` uses the [enum@Gtk.AccessibleRole.progress-bar] role.
  *
  * Since: 1.6
  */
 
-struct _AdwSpinner
+struct _AdapSpinner
 {
   GtkWidget parent_instance;
 
-  AdwSpinnerPaintable *paintable;
+  AdapSpinnerPaintable *paintable;
 };
 
-G_DEFINE_FINAL_TYPE (AdwSpinner, adw_spinner, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (AdapSpinner, adap_spinner, GTK_TYPE_WIDGET)
 
 static void
-adw_spinner_measure (GtkWidget      *widget,
+adap_spinner_measure (GtkWidget      *widget,
                      GtkOrientation  orientation,
                      int             for_size,
                      int            *minimum,
@@ -86,10 +86,10 @@ adw_spinner_measure (GtkWidget      *widget,
 }
 
 static void
-adw_spinner_snapshot (GtkWidget   *widget,
+adap_spinner_snapshot (GtkWidget   *widget,
                       GtkSnapshot *snapshot)
 {
-  AdwSpinner *self = ADW_SPINNER (widget);
+  AdapSpinner *self = ADAP_SPINNER (widget);
   int w, h;
 
   w = gtk_widget_get_width (widget);
@@ -100,36 +100,36 @@ adw_spinner_snapshot (GtkWidget   *widget,
 }
 
 static void
-adw_spinner_dispose (GObject *object)
+adap_spinner_dispose (GObject *object)
 {
-  AdwSpinner *self = ADW_SPINNER (object);
+  AdapSpinner *self = ADAP_SPINNER (object);
 
   g_clear_object (&self->paintable);
 
-  G_OBJECT_CLASS (adw_spinner_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_spinner_parent_class)->dispose (object);
 }
 
 static void
-adw_spinner_class_init (AdwSpinnerClass *klass)
+adap_spinner_class_init (AdapSpinnerClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_spinner_dispose;
+  object_class->dispose = adap_spinner_dispose;
 
-  widget_class->measure = adw_spinner_measure;
-  widget_class->snapshot = adw_spinner_snapshot;
+  widget_class->measure = adap_spinner_measure;
+  widget_class->snapshot = adap_spinner_snapshot;
 
   gtk_widget_class_set_css_name (widget_class, "image");
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_PROGRESS_BAR);
 }
 
 static void
-adw_spinner_init (AdwSpinner *self)
+adap_spinner_init (AdapSpinner *self)
 {
   gtk_widget_add_css_class (GTK_WIDGET (self), "spinner");
 
-  self->paintable = adw_spinner_paintable_new (GTK_WIDGET (self));
+  self->paintable = adap_spinner_paintable_new (GTK_WIDGET (self));
 
   g_signal_connect_swapped (self->paintable, "invalidate-size",
                             G_CALLBACK (gtk_widget_queue_resize), self);
@@ -142,16 +142,16 @@ adw_spinner_init (AdwSpinner *self)
 }
 
 /**
- * adw_spinner_new:
+ * adap_spinner_new:
  *
- * Creates a new `AdwSpinner`.
+ * Creates a new `AdapSpinner`.
  *
- * Returns: the newly created `AdwSpinner`
+ * Returns: the newly created `AdapSpinner`
  *
  * Since: 1.6
  */
 GtkWidget *
-adw_spinner_new (void)
+adap_spinner_new (void)
 {
-  return g_object_new (ADW_TYPE_SPINNER, NULL);
+  return g_object_new (ADAP_TYPE_SPINNER, NULL);
 }

@@ -8,14 +8,14 @@
 
 #include "config.h"
 
-#include "adw-dialog-host-private.h"
+#include "adap-dialog-host-private.h"
 
-#include "adw-bin.h"
-#include "adw-dialog-private.h"
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-bin.h"
+#include "adap-dialog-private.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-widget-utils-private.h"
 
-struct _AdwDialogHost
+struct _AdapDialogHost
 {
   GtkWidget parent_instance;
 
@@ -32,10 +32,10 @@ struct _AdwDialogHost
   GtkWidget *proxy;
 };
 
-static void adw_dialog_host_buildable_init (GtkBuildableIface *iface);
+static void adap_dialog_host_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwDialogHost, adw_dialog_host, GTK_TYPE_WIDGET,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_dialog_host_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapDialogHost, adap_dialog_host, GTK_TYPE_WIDGET,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_dialog_host_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -49,15 +49,15 @@ enum {
 
 static GParamSpec *props[LAST_PROP];
 
-#define ADW_TYPE_DIALOG_MODEL (adw_dialog_model_get_type ())
+#define ADAP_TYPE_DIALOG_MODEL (adap_dialog_model_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwDialogModel, adw_dialog_model, ADW, DIALOG_MODEL, GObject)
+G_DECLARE_FINAL_TYPE (AdapDialogModel, adap_dialog_model, ADAP, DIALOG_MODEL, GObject)
 
-struct _AdwDialogModel
+struct _AdapDialogModel
 {
   GObject parent_instance;
 
-  AdwDialogHost *host;
+  AdapDialogHost *host;
 };
 
 enum {
@@ -70,30 +70,30 @@ enum {
 static GParamSpec *model_props[N_MODEL_PROPS];
 
 static GType
-adw_dialog_model_get_item_type (GListModel *model)
+adap_dialog_model_get_item_type (GListModel *model)
 {
-  return ADW_TYPE_DIALOG;
+  return ADAP_TYPE_DIALOG;
 }
 
 static guint
-adw_dialog_model_get_n_items (GListModel *model)
+adap_dialog_model_get_n_items (GListModel *model)
 {
-  AdwDialogModel *self = ADW_DIALOG_MODEL (model);
+  AdapDialogModel *self = ADAP_DIALOG_MODEL (model);
 
-  if (G_UNLIKELY (!ADW_IS_DIALOG_HOST (self->host)))
+  if (G_UNLIKELY (!ADAP_IS_DIALOG_HOST (self->host)))
     return 0;
 
   return self->host->dialogs->len;
 }
 
 static gpointer
-adw_dialog_model_get_item (GListModel *model,
+adap_dialog_model_get_item (GListModel *model,
                            guint       position)
 {
-  AdwDialogModel *self = ADW_DIALOG_MODEL (model);
-  AdwDialog *dialog;
+  AdapDialogModel *self = ADAP_DIALOG_MODEL (model);
+  AdapDialog *dialog;
 
-  if (G_UNLIKELY (!ADW_IS_DIALOG_HOST (self->host)))
+  if (G_UNLIKELY (!ADAP_IS_DIALOG_HOST (self->host)))
     return NULL;
 
   dialog = g_ptr_array_index (self->host->dialogs, position);
@@ -105,45 +105,45 @@ adw_dialog_model_get_item (GListModel *model,
 }
 
 static void
-adw_dialog_model_list_model_init (GListModelInterface *iface)
+adap_dialog_model_list_model_init (GListModelInterface *iface)
 {
-  iface->get_item_type = adw_dialog_model_get_item_type;
-  iface->get_n_items = adw_dialog_model_get_n_items;
-  iface->get_item = adw_dialog_model_get_item;
+  iface->get_item_type = adap_dialog_model_get_item_type;
+  iface->get_n_items = adap_dialog_model_get_n_items;
+  iface->get_item = adap_dialog_model_get_item;
 }
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwDialogModel, adw_dialog_model, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adw_dialog_model_list_model_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapDialogModel, adap_dialog_model, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adap_dialog_model_list_model_init))
 
 static void
-adw_dialog_model_init (AdwDialogModel *self)
+adap_dialog_model_init (AdapDialogModel *self)
 {
 }
 
 static void
-adw_dialog_model_dispose (GObject *object)
+adap_dialog_model_dispose (GObject *object)
 {
-  AdwDialogModel *self = ADW_DIALOG_MODEL (object);
+  AdapDialogModel *self = ADAP_DIALOG_MODEL (object);
 
   g_clear_weak_pointer (&self->host);
 
-  G_OBJECT_CLASS (adw_dialog_model_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_dialog_model_parent_class)->dispose (object);
 }
 
 static void
-adw_dialog_model_get_property (GObject    *object,
+adap_dialog_model_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwDialogModel *self = ADW_DIALOG_MODEL (object);
+  AdapDialogModel *self = ADAP_DIALOG_MODEL (object);
 
   switch (prop_id) {
   case MODEL_PROP_ITEM_TYPE:
-    g_value_set_gtype (value, ADW_TYPE_DIALOG);
+    g_value_set_gtype (value, ADAP_TYPE_DIALOG);
     break;
   case MODEL_PROP_N_ITEMS:
-    g_value_set_uint (value, adw_dialog_model_get_n_items (G_LIST_MODEL (self)));
+    g_value_set_uint (value, adap_dialog_model_get_n_items (G_LIST_MODEL (self)));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -151,15 +151,15 @@ adw_dialog_model_get_property (GObject    *object,
 }
 
 static void
-adw_dialog_model_class_init (AdwDialogModelClass *klass)
+adap_dialog_model_class_init (AdapDialogModelClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_dialog_model_dispose;
-  object_class->get_property = adw_dialog_model_get_property;
+  object_class->dispose = adap_dialog_model_dispose;
+  object_class->get_property = adap_dialog_model_get_property;
 
   /**
-   * AdwDialogModel:item-type:
+   * AdapDialogModel:item-type:
    *
    * The type of the items. See [method@Gio.ListModel.get_item_type].
    *
@@ -167,11 +167,11 @@ adw_dialog_model_class_init (AdwDialogModelClass *klass)
    */
   model_props[MODEL_PROP_ITEM_TYPE] =
     g_param_spec_gtype ("item-type", NULL, NULL,
-                        ADW_TYPE_DIALOG,
+                        ADAP_TYPE_DIALOG,
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwDialogModel:n-items:
+   * AdapDialogModel:n-items:
    *
    * The number of items. See [method@Gio.ListModel.get_n_items].
    *
@@ -186,23 +186,23 @@ adw_dialog_model_class_init (AdwDialogModelClass *klass)
 }
 
 static GListModel *
-adw_dialog_model_new (AdwDialogHost *host)
+adap_dialog_model_new (AdapDialogHost *host)
 {
-  AdwDialogModel *model;
+  AdapDialogModel *model;
 
-  model = g_object_new (ADW_TYPE_DIALOG_MODEL, NULL);
+  model = g_object_new (ADAP_TYPE_DIALOG_MODEL, NULL);
   g_set_weak_pointer (&model->host, host);
 
   return G_LIST_MODEL (model);
 }
 
 static gboolean
-close_request_cb (AdwDialogHost *self)
+close_request_cb (AdapDialogHost *self)
 {
   if (self->dialogs->len > 0) {
-    AdwDialog *dialog = adw_dialog_host_get_visible_dialog (self);
+    AdapDialog *dialog = adap_dialog_host_get_visible_dialog (self);
 
-    adw_dialog_close (dialog);
+    adap_dialog_close (dialog);
 
     return GDK_EVENT_STOP;
   }
@@ -211,8 +211,8 @@ close_request_cb (AdwDialogHost *self)
 }
 
 static void
-dialog_closing_cb (AdwDialog     *dialog,
-                   AdwDialogHost *self)
+dialog_closing_cb (AdapDialog     *dialog,
+                   AdapDialogHost *self)
 
 {
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (self));
@@ -222,7 +222,7 @@ dialog_closing_cb (AdwDialog     *dialog,
 
   g_ptr_array_remove (self->dialogs, dialog);
 
-  adw_dialog_set_closing (dialog, TRUE);
+  adap_dialog_set_closing (dialog, TRUE);
 
   if (self->dialogs_model) {
     g_list_model_items_changed (self->dialogs_model, index, 1, 0);
@@ -238,24 +238,24 @@ dialog_closing_cb (AdwDialog     *dialog,
 
     g_clear_weak_pointer (&self->last_focus);
   } else {
-    AdwDialog *next_dialog = adw_dialog_host_get_visible_dialog (self);
+    AdapDialog *next_dialog = adap_dialog_host_get_visible_dialog (self);
 
-    adw_dialog_set_shadowed (next_dialog, FALSE);
+    adap_dialog_set_shadowed (next_dialog, FALSE);
   }
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_VISIBLE_DIALOG]);
 }
 
 static void
-dialog_remove_cb (AdwDialog     *dialog,
-                  AdwDialogHost *self)
+dialog_remove_cb (AdapDialog     *dialog,
+                  AdapDialogHost *self)
 {
-  if (!adw_dialog_get_closing (dialog))
+  if (!adap_dialog_get_closing (dialog))
     return;
 
-  adw_dialog_set_closing (dialog, FALSE);
+  adap_dialog_set_closing (dialog, FALSE);
 
-  adw_dialog_set_callbacks (dialog, NULL, NULL, NULL);
+  adap_dialog_set_callbacks (dialog, NULL, NULL, NULL);
 
   if (self->within_unmap)
     g_ptr_array_add (self->dialogs_closed_during_unmap, dialog);
@@ -264,12 +264,12 @@ dialog_remove_cb (AdwDialog     *dialog,
 }
 
 static void
-adw_dialog_host_root (GtkWidget *widget)
+adap_dialog_host_root (GtkWidget *widget)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (widget);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (widget);
   GtkRoot *root;
 
-  GTK_WIDGET_CLASS (adw_dialog_host_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_dialog_host_parent_class)->root (widget);
 
   root = gtk_widget_get_root (GTK_WIDGET (widget));
 
@@ -278,30 +278,30 @@ adw_dialog_host_root (GtkWidget *widget)
 }
 
 static void
-adw_dialog_host_unroot (GtkWidget *widget)
+adap_dialog_host_unroot (GtkWidget *widget)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (widget);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (widget);
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (widget));
 
   g_signal_handlers_disconnect_by_func (root, close_request_cb, self);
 
-  GTK_WIDGET_CLASS (adw_dialog_host_parent_class)->unroot (widget);
+  GTK_WIDGET_CLASS (adap_dialog_host_parent_class)->unroot (widget);
 }
 
 static void
-adw_dialog_host_unmap (GtkWidget *widget)
+adap_dialog_host_unmap (GtkWidget *widget)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (widget);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (widget);
   int i;
 
   self->within_unmap = TRUE;
 
-  GTK_WIDGET_CLASS (adw_dialog_host_parent_class)->unmap (widget);
+  GTK_WIDGET_CLASS (adap_dialog_host_parent_class)->unmap (widget);
 
   self->within_unmap = FALSE;
 
   for (i = 0; i < self->dialogs_closed_during_unmap->len; i++) {
-    AdwDialog *dialog = g_ptr_array_index (self->dialogs_closed_during_unmap, i);
+    AdapDialog *dialog = g_ptr_array_index (self->dialogs_closed_during_unmap, i);
 
     gtk_widget_unparent (GTK_WIDGET (dialog));
   }
@@ -311,15 +311,15 @@ adw_dialog_host_unmap (GtkWidget *widget)
 }
 
 static GtkSizeRequestMode
-adw_dialog_host_get_request_mode (GtkWidget *widget)
+adap_dialog_host_get_request_mode (GtkWidget *widget)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (widget);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (widget);
 
   return gtk_widget_get_request_mode (self->bin);
 }
 
 static void
-adw_dialog_host_measure (GtkWidget      *widget,
+adap_dialog_host_measure (GtkWidget      *widget,
                          GtkOrientation  orientation,
                          int             for_size,
                          int            *minimum,
@@ -327,7 +327,7 @@ adw_dialog_host_measure (GtkWidget      *widget,
                          int            *minimum_baseline,
                          int            *natural_baseline)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (widget);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (widget);
 
   /* Only measure the child, not any dialogs. In case a dialog is too
    * large to fit the screen (e.g. on a phone), we'd rather clip the
@@ -338,7 +338,7 @@ adw_dialog_host_measure (GtkWidget      *widget,
 }
 
 static void
-adw_dialog_host_size_allocate (GtkWidget *widget,
+adap_dialog_host_size_allocate (GtkWidget *widget,
                                int        width,
                                int        height,
                                int        baseline)
@@ -350,15 +350,15 @@ adw_dialog_host_size_allocate (GtkWidget *widget,
        child = gtk_widget_get_next_sibling (child)) {
     GtkAllocation child_allocation = { 0, 0, width, height };
 
-    adw_ensure_child_allocation_size (child, &child_allocation);
+    adap_ensure_child_allocation_size (child, &child_allocation);
     gtk_widget_size_allocate (child, &child_allocation, -1);
   }
 }
 
 static void
-adw_dialog_host_dispose (GObject *object)
+adap_dialog_host_dispose (GObject *object)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (object);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (object);
 
   if (self->dialogs_model) {
     g_list_model_items_changed (self->dialogs_model, 0, self->dialogs->len, 0);
@@ -369,9 +369,9 @@ adw_dialog_host_dispose (GObject *object)
     int i;
 
     for (i = 0; i < self->dialogs->len; i++) {
-      AdwDialog *dialog = g_ptr_array_index (self->dialogs, i);
+      AdapDialog *dialog = g_ptr_array_index (self->dialogs, i);
 
-      adw_dialog_set_callbacks (dialog, NULL, NULL, NULL);
+      adap_dialog_set_callbacks (dialog, NULL, NULL, NULL);
 
       gtk_widget_unparent (GTK_WIDGET (dialog));
     }
@@ -384,36 +384,36 @@ adw_dialog_host_dispose (GObject *object)
 
   g_clear_pointer (&self->bin, gtk_widget_unparent);
 
-  G_OBJECT_CLASS (adw_dialog_host_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_dialog_host_parent_class)->dispose (object);
 }
 
 static void
-adw_dialog_host_finalize (GObject *object)
+adap_dialog_host_finalize (GObject *object)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (object);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (object);
 
   g_clear_weak_pointer (&self->dialogs_model);
 
-  G_OBJECT_CLASS (adw_dialog_host_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_dialog_host_parent_class)->finalize (object);
 }
 
 static void
-adw_dialog_host_get_property (GObject    *object,
+adap_dialog_host_get_property (GObject    *object,
                               guint       prop_id,
                               GValue     *value,
                               GParamSpec *pspec)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (object);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (object);
 
   switch (prop_id) {
   case PROP_CHILD:
-    g_value_set_object (value, adw_dialog_host_get_child (self));
+    g_value_set_object (value, adap_dialog_host_get_child (self));
     break;
   case PROP_DIALOGS:
-    g_value_take_object (value, adw_dialog_host_get_dialogs (self));
+    g_value_take_object (value, adap_dialog_host_get_dialogs (self));
     break;
   case PROP_VISIBLE_DIALOG:
-    g_value_set_object (value, adw_dialog_host_get_visible_dialog (self));
+    g_value_set_object (value, adap_dialog_host_get_visible_dialog (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -421,16 +421,16 @@ adw_dialog_host_get_property (GObject    *object,
 }
 
 static void
-adw_dialog_host_set_property (GObject      *object,
+adap_dialog_host_set_property (GObject      *object,
                               guint         prop_id,
                               const GValue *value,
                               GParamSpec   *pspec)
 {
-  AdwDialogHost *self = ADW_DIALOG_HOST (object);
+  AdapDialogHost *self = ADAP_DIALOG_HOST (object);
 
   switch (prop_id) {
   case PROP_CHILD:
-    adw_dialog_host_set_child (self, g_value_get_object (value));
+    adap_dialog_host_set_child (self, g_value_get_object (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -438,23 +438,23 @@ adw_dialog_host_set_property (GObject      *object,
 }
 
 static void
-adw_dialog_host_class_init (AdwDialogHostClass *klass)
+adap_dialog_host_class_init (AdapDialogHostClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_dialog_host_dispose;
-  object_class->finalize = adw_dialog_host_finalize;
-  object_class->get_property = adw_dialog_host_get_property;
-  object_class->set_property = adw_dialog_host_set_property;
+  object_class->dispose = adap_dialog_host_dispose;
+  object_class->finalize = adap_dialog_host_finalize;
+  object_class->get_property = adap_dialog_host_get_property;
+  object_class->set_property = adap_dialog_host_set_property;
 
-  widget_class->root = adw_dialog_host_root;
-  widget_class->unroot = adw_dialog_host_unroot;
-  widget_class->unmap = adw_dialog_host_unmap;
-  widget_class->measure = adw_dialog_host_measure;
-  widget_class->size_allocate = adw_dialog_host_size_allocate;
-  widget_class->get_request_mode = adw_dialog_host_get_request_mode;
-  widget_class->compute_expand = adw_widget_compute_expand;
+  widget_class->root = adap_dialog_host_root;
+  widget_class->unroot = adap_dialog_host_unroot;
+  widget_class->unmap = adap_dialog_host_unmap;
+  widget_class->measure = adap_dialog_host_measure;
+  widget_class->size_allocate = adap_dialog_host_size_allocate;
+  widget_class->get_request_mode = adap_dialog_host_get_request_mode;
+  widget_class->compute_expand = adap_widget_compute_expand;
 
   props[PROP_CHILD] =
     g_param_spec_object ("child", NULL, NULL,
@@ -468,7 +468,7 @@ adw_dialog_host_class_init (AdwDialogHostClass *klass)
 
   props[PROP_VISIBLE_DIALOG] =
     g_param_spec_object ("visible-dialog", NULL, NULL,
-                         ADW_TYPE_DIALOG,
+                         ADAP_TYPE_DIALOG,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
@@ -477,100 +477,100 @@ adw_dialog_host_class_init (AdwDialogHostClass *klass)
 }
 
 static void
-adw_dialog_host_init (AdwDialogHost *self)
+adap_dialog_host_init (AdapDialogHost *self)
 {
   self->dialogs = g_ptr_array_new ();
 
   self->dialogs_closed_during_unmap = g_ptr_array_new ();
 
-  self->bin = adw_bin_new ();
+  self->bin = adap_bin_new ();
   gtk_widget_set_parent (self->bin, GTK_WIDGET (self));
 }
 
 static void
-adw_dialog_host_buildable_add_child (GtkBuildable *buildable,
+adap_dialog_host_buildable_add_child (GtkBuildable *buildable,
                                      GtkBuilder   *builder,
                                      GObject      *child,
                                      const char   *type)
 {
   if (GTK_IS_WIDGET (child)) {
     gtk_buildable_child_deprecation_warning (buildable, builder, NULL, "child");
-    adw_dialog_host_set_child (ADW_DIALOG_HOST (buildable), GTK_WIDGET (child));
+    adap_dialog_host_set_child (ADAP_DIALOG_HOST (buildable), GTK_WIDGET (child));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_dialog_host_buildable_init (GtkBuildableIface *iface)
+adap_dialog_host_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_dialog_host_buildable_add_child;
+  iface->add_child = adap_dialog_host_buildable_add_child;
 }
 
 GtkWidget *
-adw_dialog_host_new (void)
+adap_dialog_host_new (void)
 {
-  return g_object_new (ADW_TYPE_DIALOG_HOST, NULL);
+  return g_object_new (ADAP_TYPE_DIALOG_HOST, NULL);
 }
 
 GtkWidget *
-adw_dialog_host_get_child (AdwDialogHost *self)
+adap_dialog_host_get_child (AdapDialogHost *self)
 {
-  g_return_val_if_fail (ADW_IS_DIALOG_HOST (self), NULL);
+  g_return_val_if_fail (ADAP_IS_DIALOG_HOST (self), NULL);
 
-  return adw_bin_get_child (ADW_BIN (self->bin));
+  return adap_bin_get_child (ADAP_BIN (self->bin));
 }
 
 void
-adw_dialog_host_set_child (AdwDialogHost *self,
+adap_dialog_host_set_child (AdapDialogHost *self,
                            GtkWidget     *child)
 {
-  g_return_if_fail (ADW_IS_DIALOG_HOST (self));
+  g_return_if_fail (ADAP_IS_DIALOG_HOST (self));
   g_return_if_fail (child == NULL || GTK_IS_WIDGET (child));
 
-  if (adw_dialog_host_get_child (self) == child)
+  if (adap_dialog_host_get_child (self) == child)
     return;
 
   if (child)
     g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
-  adw_bin_set_child (ADW_BIN (self->bin), child);
+  adap_bin_set_child (ADAP_BIN (self->bin), child);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CHILD]);
 }
 
 GListModel *
-adw_dialog_host_get_dialogs (AdwDialogHost *self)
+adap_dialog_host_get_dialogs (AdapDialogHost *self)
 {
-  g_return_val_if_fail (ADW_IS_DIALOG_HOST (self), NULL);
+  g_return_val_if_fail (ADAP_IS_DIALOG_HOST (self), NULL);
 
   if (self->dialogs_model)
     return g_object_ref (self->dialogs_model);
 
-  g_set_weak_pointer (&self->dialogs_model, adw_dialog_model_new (self));
+  g_set_weak_pointer (&self->dialogs_model, adap_dialog_model_new (self));
 
   return self->dialogs_model;
 }
 
 void
-adw_dialog_host_present_dialog (AdwDialogHost *self,
-                                AdwDialog     *dialog)
+adap_dialog_host_present_dialog (AdapDialogHost *self,
+                                AdapDialog     *dialog)
 {
   GtkRoot *root;
   gboolean closing;
   guint index;
 
-  g_return_if_fail (ADW_IS_DIALOG_HOST (self));
-  g_return_if_fail (ADW_IS_DIALOG (dialog));
+  g_return_if_fail (ADAP_IS_DIALOG_HOST (self));
+  g_return_if_fail (ADAP_IS_DIALOG (dialog));
 
   root = gtk_widget_get_root (GTK_WIDGET (self));
 
   g_return_if_fail (GTK_IS_WINDOW (root));
 
   if (g_ptr_array_find (self->dialogs, dialog, &index)) {
-    AdwDialog *last_dialog = adw_dialog_host_get_visible_dialog (self);
+    AdapDialog *last_dialog = adap_dialog_host_get_visible_dialog (self);
 
     if (dialog == last_dialog)
       return;
@@ -578,8 +578,8 @@ adw_dialog_host_present_dialog (AdwDialogHost *self,
     /* Raise the dialog to the top */
     gtk_widget_insert_before (GTK_WIDGET (dialog), GTK_WIDGET (self), NULL);
 
-    adw_dialog_set_shadowed (last_dialog, TRUE);
-    adw_dialog_set_shadowed (dialog, FALSE);
+    adap_dialog_set_shadowed (last_dialog, TRUE);
+    adap_dialog_set_shadowed (dialog, FALSE);
 
     g_ptr_array_remove (self->dialogs, dialog);
     g_ptr_array_add (self->dialogs, dialog);
@@ -595,8 +595,8 @@ adw_dialog_host_present_dialog (AdwDialogHost *self,
     return;
   }
 
-  closing = adw_dialog_get_closing (dialog);
-  adw_dialog_set_closing (dialog, FALSE);
+  closing = adap_dialog_get_closing (dialog);
+  adap_dialog_set_closing (dialog, FALSE);
 
   if (self->dialogs->len == 0) {
     GtkWidget *focus = gtk_window_get_focus (GTK_WINDOW (root));
@@ -611,13 +611,13 @@ adw_dialog_host_present_dialog (AdwDialogHost *self,
     gtk_widget_set_can_target (self->bin, FALSE);
     gtk_window_set_focus (GTK_WINDOW (root), NULL);
   } else {
-    AdwDialog *last_dialog = adw_dialog_host_get_visible_dialog (self);
+    AdapDialog *last_dialog = adap_dialog_host_get_visible_dialog (self);
 
-    adw_dialog_set_shadowed (last_dialog, TRUE);
+    adap_dialog_set_shadowed (last_dialog, TRUE);
   }
 
   if (!closing) {
-    adw_dialog_set_callbacks (dialog,
+    adap_dialog_set_callbacks (dialog,
                               (GFunc) dialog_closing_cb,
                               (GFunc) dialog_remove_cb,
                               self);
@@ -638,10 +638,10 @@ adw_dialog_host_present_dialog (AdwDialogHost *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_VISIBLE_DIALOG]);
 }
 
-AdwDialog *
-adw_dialog_host_get_visible_dialog (AdwDialogHost *self)
+AdapDialog *
+adap_dialog_host_get_visible_dialog (AdapDialogHost *self)
 {
-  g_return_val_if_fail (ADW_IS_DIALOG_HOST (self), NULL);
+  g_return_val_if_fail (ADAP_IS_DIALOG_HOST (self), NULL);
 
   if (self->dialogs->len == 0)
     return NULL;
@@ -650,37 +650,37 @@ adw_dialog_host_get_visible_dialog (AdwDialogHost *self)
 }
 
 GtkWidget *
-adw_dialog_host_get_proxy (AdwDialogHost *self)
+adap_dialog_host_get_proxy (AdapDialogHost *self)
 {
-  g_return_val_if_fail (ADW_IS_DIALOG_HOST (self), NULL);
+  g_return_val_if_fail (ADAP_IS_DIALOG_HOST (self), NULL);
 
   return self->proxy;
 }
 
 void
-adw_dialog_host_set_proxy (AdwDialogHost *self,
+adap_dialog_host_set_proxy (AdapDialogHost *self,
                            GtkWidget     *proxy)
 {
-  g_return_if_fail (ADW_IS_DIALOG_HOST (self));
+  g_return_if_fail (ADAP_IS_DIALOG_HOST (self));
   g_return_if_fail (proxy == NULL || GTK_IS_WIDGET (proxy));
-  g_return_if_fail (adw_dialog_host_get_from_proxy (proxy) == NULL);
+  g_return_if_fail (adap_dialog_host_get_from_proxy (proxy) == NULL);
 
   if (self->proxy)
-    g_object_set_data (G_OBJECT (self->proxy), "-adw-dialog-host-proxy", NULL);
+    g_object_set_data (G_OBJECT (self->proxy), "-adap-dialog-host-proxy", NULL);
 
   self->proxy = proxy;
 
   if (self->proxy)
-    g_object_set_data (G_OBJECT (self->proxy), "-adw-dialog-host-proxy", self);
+    g_object_set_data (G_OBJECT (self->proxy), "-adap-dialog-host-proxy", self);
 }
 
-AdwDialogHost *
-adw_dialog_host_get_from_proxy (GtkWidget *widget)
+AdapDialogHost *
+adap_dialog_host_get_from_proxy (GtkWidget *widget)
 {
-  gpointer data = g_object_get_data (G_OBJECT (widget), "-adw-dialog-host-proxy");
+  gpointer data = g_object_get_data (G_OBJECT (widget), "-adap-dialog-host-proxy");
 
-  if (ADW_IS_DIALOG_HOST (data))
-    return ADW_DIALOG_HOST (data);
+  if (ADAP_IS_DIALOG_HOST (data))
+    return ADAP_DIALOG_HOST (data);
 
   return NULL;
 }

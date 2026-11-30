@@ -8,19 +8,19 @@
 
 #include "config.h"
 
-#include "adw-settings-impl-private.h"
+#include "adap-settings-impl-private.h"
 
 #include <gio/gio.h>
 
-struct _AdwSettingsImplGSettings
+struct _AdapSettingsImplGSettings
 {
-  AdwSettingsImpl parent_instance;
+  AdapSettingsImpl parent_instance;
 
   GSettings *interface_settings;
   GSettings *a11y_settings;
 };
 
-G_DEFINE_FINAL_TYPE (AdwSettingsImplGSettings, adw_settings_impl_gsettings, ADW_TYPE_SETTINGS_IMPL)
+G_DEFINE_FINAL_TYPE (AdapSettingsImplGSettings, adap_settings_impl_gsettings, ADAP_TYPE_SETTINGS_IMPL)
 
 static gboolean
 is_running_in_flatpak (void)
@@ -33,98 +33,98 @@ is_running_in_flatpak (void)
 }
 
 static void
-theme_name_changed_cb (AdwSettingsImplGSettings *self)
+theme_name_changed_cb (AdapSettingsImplGSettings *self)
 {
   char *theme_name = g_settings_get_string (self->interface_settings, "gtk-theme");
 
-  adw_settings_impl_set_theme_name (ADW_SETTINGS_IMPL (self), theme_name);
+  adap_settings_impl_set_theme_name (ADAP_SETTINGS_IMPL (self), theme_name);
 
   g_free (theme_name);
 }
 
 static void
-color_scheme_changed_cb (AdwSettingsImplGSettings *self)
+color_scheme_changed_cb (AdapSettingsImplGSettings *self)
 {
-  AdwSystemColorScheme color_scheme =
+  AdapSystemColorScheme color_scheme =
     g_settings_get_enum (self->interface_settings, "color-scheme");
 
-  adw_settings_impl_set_color_scheme (ADW_SETTINGS_IMPL (self), color_scheme);
+  adap_settings_impl_set_color_scheme (ADAP_SETTINGS_IMPL (self), color_scheme);
 }
 
 static void
-high_contrast_changed_cb (AdwSettingsImplGSettings *self)
+high_contrast_changed_cb (AdapSettingsImplGSettings *self)
 {
   gboolean high_contrast =
     g_settings_get_boolean (self->a11y_settings, "high-contrast");
 
-  adw_settings_impl_set_high_contrast (ADW_SETTINGS_IMPL (self), high_contrast);
+  adap_settings_impl_set_high_contrast (ADAP_SETTINGS_IMPL (self), high_contrast);
 }
 
 static void
-accent_color_changed_cb (AdwSettingsImplGSettings *self)
+accent_color_changed_cb (AdapSettingsImplGSettings *self)
 {
-  AdwAccentColor accent_color =
+  AdapAccentColor accent_color =
     g_settings_get_enum (self->interface_settings, "accent-color");
 
   GdkRGBA accent_rgb;
-  adw_accent_color_to_rgba (accent_color, &accent_rgb);
+  adap_accent_color_to_rgba (accent_color, &accent_rgb);
 
-  adw_settings_impl_set_accent_color (ADW_SETTINGS_IMPL (self), accent_rgb);
+  adap_settings_impl_set_accent_color (ADAP_SETTINGS_IMPL (self), accent_rgb);
 }
 
 static void
-document_font_name_changed_cb (AdwSettingsImplGSettings *self)
+document_font_name_changed_cb (AdapSettingsImplGSettings *self)
 {
   char *font_name = g_settings_get_string (self->interface_settings, "document-font-name");
 
-  adw_settings_impl_set_document_font_name (ADW_SETTINGS_IMPL (self), font_name);
+  adap_settings_impl_set_document_font_name (ADAP_SETTINGS_IMPL (self), font_name);
 
   g_free (font_name);
 }
 
 static void
-monospace_font_name_changed_cb (AdwSettingsImplGSettings *self)
+monospace_font_name_changed_cb (AdapSettingsImplGSettings *self)
 {
   char *font_name = g_settings_get_string (self->interface_settings, "monospace-font-name");
 
-  adw_settings_impl_set_monospace_font_name (ADW_SETTINGS_IMPL (self), font_name);
+  adap_settings_impl_set_monospace_font_name (ADAP_SETTINGS_IMPL (self), font_name);
 
   g_free (font_name);
 }
 
 static void
-adw_settings_impl_gsettings_dispose (GObject *object)
+adap_settings_impl_gsettings_dispose (GObject *object)
 {
-  AdwSettingsImplGSettings *self = ADW_SETTINGS_IMPL_GSETTINGS (object);
+  AdapSettingsImplGSettings *self = ADAP_SETTINGS_IMPL_GSETTINGS (object);
 
   g_clear_object (&self->interface_settings);
   g_clear_object (&self->a11y_settings);
 
-  G_OBJECT_CLASS (adw_settings_impl_gsettings_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_settings_impl_gsettings_parent_class)->dispose (object);
 }
 
 static void
-adw_settings_impl_gsettings_class_init (AdwSettingsImplGSettingsClass *klass)
+adap_settings_impl_gsettings_class_init (AdapSettingsImplGSettingsClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_settings_impl_gsettings_dispose;
+  object_class->dispose = adap_settings_impl_gsettings_dispose;
 }
 
 static void
-adw_settings_impl_gsettings_init (AdwSettingsImplGSettings *self)
+adap_settings_impl_gsettings_init (AdapSettingsImplGSettings *self)
 {
 }
 
-AdwSettingsImpl *
-adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
+AdapSettingsImpl *
+adap_settings_impl_gsettings_new (gboolean enable_color_scheme,
                                  gboolean enable_high_contrast,
                                  gboolean enable_accent_colors,
                                  gboolean enable_document_font_name,
                                  gboolean enable_monospace_font_name,
                                  gboolean enable_theme_name)
 {
-  AdwSettingsImplGSettings *self = g_object_new (ADW_TYPE_SETTINGS_IMPL_GSETTINGS, NULL);
+  AdapSettingsImplGSettings *self = g_object_new (ADAP_TYPE_SETTINGS_IMPL_GSETTINGS, NULL);
   GSettingsSchemaSource *source;
   gboolean found_color_scheme = FALSE;
   gboolean found_high_contrast = FALSE;
@@ -136,7 +136,7 @@ adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
   /* While we can access gsettings in flatpak, we can't do anything useful with
    * them as they aren't propagated from the system. */
   if (is_running_in_flatpak ())
-    return ADW_SETTINGS_IMPL (self);
+    return ADAP_SETTINGS_IMPL (self);
 
   source = g_settings_schema_source_get_default ();
 
@@ -152,7 +152,7 @@ adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
       self->interface_settings = g_settings_new ("org.gnome.desktop.interface");
 
       if (enable_color_scheme &&
-          adw_get_disable_portal () &&
+          adap_get_disable_portal () &&
           g_settings_schema_has_key (schema, "color-scheme")) {
         found_color_scheme = TRUE;
 
@@ -165,7 +165,7 @@ adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
       }
 
       if (enable_accent_colors &&
-          adw_get_disable_portal () &&
+          adap_get_disable_portal () &&
           g_settings_schema_has_key (schema, "accent-color")) {
         found_accent_colors = TRUE;
 
@@ -236,7 +236,7 @@ adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
     g_clear_pointer (&schema, g_settings_schema_unref);
   }
 
-  adw_settings_impl_set_features (ADW_SETTINGS_IMPL (self),
+  adap_settings_impl_set_features (ADAP_SETTINGS_IMPL (self),
                                   found_color_scheme,
                                   found_high_contrast,
                                   found_accent_colors,
@@ -244,5 +244,5 @@ adw_settings_impl_gsettings_new (gboolean enable_color_scheme,
                                   found_monospace_font_name,
                                   found_theme_name);
 
-  return ADW_SETTINGS_IMPL (self);
+  return ADAP_SETTINGS_IMPL (self);
 }

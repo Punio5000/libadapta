@@ -7,7 +7,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>preferences-system-details info information info-outline help-about adw widget-about</rdf:li>
+            <rdf:li>preferences-system-details info information info-outline help-about adap widget-about</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

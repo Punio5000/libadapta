@@ -8,109 +8,109 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
-#include "adw-enums.h"
-#include "adw-sidebar-section.h"
+#include "adap-enums.h"
+#include "adap-sidebar-section.h"
 
 G_BEGIN_DECLS
 
-typedef struct _AdwSidebarItem AdwSidebarItem;
-typedef struct _AdwSidebarSection AdwSidebarSection;
+typedef struct _AdapSidebarItem AdapSidebarItem;
+typedef struct _AdapSidebarSection AdapSidebarSection;
 
 typedef enum {
-  ADW_SIDEBAR_MODE_SIDEBAR,
-  ADW_SIDEBAR_MODE_PAGE,
-} AdwSidebarMode;
+  ADAP_SIDEBAR_MODE_SIDEBAR,
+  ADAP_SIDEBAR_MODE_PAGE,
+} AdapSidebarMode;
 
-#define ADW_TYPE_SIDEBAR (adw_sidebar_get_type ())
+#define ADAP_TYPE_SIDEBAR (adap_sidebar_get_type ())
 
-ADW_AVAILABLE_IN_1_9
-G_DECLARE_FINAL_TYPE (AdwSidebar, adw_sidebar, ADW, SIDEBAR, GtkWidget)
+ADAP_AVAILABLE_IN_1_9
+G_DECLARE_FINAL_TYPE (AdapSidebar, adap_sidebar, ADAP, SIDEBAR, GtkWidget)
 
-ADW_AVAILABLE_IN_1_9
-GtkWidget *adw_sidebar_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_9
+GtkWidget *adap_sidebar_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarMode adw_sidebar_get_mode (AdwSidebar     *self);
-ADW_AVAILABLE_IN_1_9
-void           adw_sidebar_set_mode (AdwSidebar     *self,
-                                     AdwSidebarMode  mode);
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarMode adap_sidebar_get_mode (AdapSidebar     *self);
+ADAP_AVAILABLE_IN_1_9
+void           adap_sidebar_set_mode (AdapSidebar     *self,
+                                     AdapSidebarMode  mode);
 
-ADW_AVAILABLE_IN_1_9
-guint adw_sidebar_get_selected (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void  adw_sidebar_set_selected (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+guint adap_sidebar_get_selected (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void  adap_sidebar_set_selected (AdapSidebar *self,
                                 guint       selected);
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarItem *adw_sidebar_get_selected_item (AdwSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarItem *adap_sidebar_get_selected_item (AdapSidebar *self);
 
-ADW_AVAILABLE_IN_1_9
-GtkFilter *adw_sidebar_get_filter (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void       adw_sidebar_set_filter (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+GtkFilter *adap_sidebar_get_filter (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void       adap_sidebar_set_filter (AdapSidebar *self,
                                    GtkFilter  *filter);
 
-ADW_AVAILABLE_IN_1_9
-GtkWidget *adw_sidebar_get_placeholder (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void       adw_sidebar_set_placeholder (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+GtkWidget *adap_sidebar_get_placeholder (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void       adap_sidebar_set_placeholder (AdapSidebar *self,
                                         GtkWidget  *placeholder);
 
-ADW_AVAILABLE_IN_1_9
-GtkSelectionModel *adw_sidebar_get_items    (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-GListModel        *adw_sidebar_get_sections (AdwSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+GtkSelectionModel *adap_sidebar_get_items    (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+GListModel        *adap_sidebar_get_sections (AdapSidebar *self);
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarItem *adw_sidebar_get_item (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarItem *adap_sidebar_get_item (AdapSidebar *self,
                                       guint       index);
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarSection *adw_sidebar_get_section (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarSection *adap_sidebar_get_section (AdapSidebar *self,
                                             guint       index);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_append  (AdwSidebar        *self,
-                          AdwSidebarSection *section);
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_prepend (AdwSidebar        *self,
-                          AdwSidebarSection *section);
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_insert  (AdwSidebar        *self,
-                          AdwSidebarSection *section,
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_append  (AdapSidebar        *self,
+                          AdapSidebarSection *section);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_prepend (AdapSidebar        *self,
+                          AdapSidebarSection *section);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_insert  (AdapSidebar        *self,
+                          AdapSidebarSection *section,
                           int                position);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_remove (AdwSidebar        *self,
-                         AdwSidebarSection *section);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_remove (AdapSidebar        *self,
+                         AdapSidebarSection *section);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_remove_all (AdwSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_remove_all (AdapSidebar *self);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_setup_drop_target (AdwSidebar    *self,
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_setup_drop_target (AdapSidebar    *self,
                                     GdkDragAction  actions,
                                     GType         *types,
                                     gsize          n_types);
 
-ADW_AVAILABLE_IN_1_9
-gboolean adw_sidebar_get_drop_preload (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void     adw_sidebar_set_drop_preload (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+gboolean adap_sidebar_get_drop_preload (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void     adap_sidebar_set_drop_preload (AdapSidebar *self,
                                        gboolean    preload);
 
-ADW_AVAILABLE_IN_1_9
-GMenuModel *adw_sidebar_get_menu_model (AdwSidebar *self);
-ADW_AVAILABLE_IN_1_9
-void        adw_sidebar_set_menu_model (AdwSidebar *self,
+ADAP_AVAILABLE_IN_1_9
+GMenuModel *adap_sidebar_get_menu_model (AdapSidebar *self);
+ADAP_AVAILABLE_IN_1_9
+void        adap_sidebar_set_menu_model (AdapSidebar *self,
                                         GMenuModel *menu_model);
 
 G_END_DECLS

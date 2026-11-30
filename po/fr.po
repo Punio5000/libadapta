@@ -12,7 +12,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: libhandy master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/libadwaita/issues\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/libadapta/issues\n"
 "POT-Creation-Date: 2026-02-03 19:01+0000\n"
 "PO-Revision-Date: 2026-02-12 23:31+0000\n"
 "Last-Translator: Julien Humbert <julroy67@gmail.com>\n"
@@ -24,104 +24,104 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.8\n"
 "X-DL-Team: fr\n"
-"X-DL-Module: libadwaita\n"
+"X-DL-Module: libadapta\n"
 "X-DL-Branch: main\n"
 "X-DL-Domain: po\n"
 "X-DL-State: Translating\n"
 "X-DL-Lang: fr\n"
 
-#: src/adw-about-dialog.c:214 src/adw-about-window.c:209
+#: src/adap-about-dialog.c:214 src/adap-about-window.c:209
 msgid "GNU General Public License, version 2 or later"
 msgstr "Licence publique générale GNU, version 2 ou ultérieure"
 
-#: src/adw-about-dialog.c:215 src/adw-about-window.c:210
+#: src/adap-about-dialog.c:215 src/adap-about-window.c:210
 msgid "GNU General Public License, version 3 or later"
 msgstr "Licence publique générale GNU, version 3 ou ultérieure"
 
-#: src/adw-about-dialog.c:216 src/adw-about-window.c:211
+#: src/adap-about-dialog.c:216 src/adap-about-window.c:211
 msgid "GNU Lesser General Public License, version 2.1 or later"
 msgstr "Licence publique générale limitée GNU, version 2.1 ou ultérieure"
 
-#: src/adw-about-dialog.c:217 src/adw-about-window.c:212
+#: src/adap-about-dialog.c:217 src/adap-about-window.c:212
 msgid "GNU Lesser General Public License, version 3 or later"
 msgstr "Licence publique générale limitée GNU, version 3 ou ultérieure"
 
-#: src/adw-about-dialog.c:218 src/adw-about-window.c:213
+#: src/adap-about-dialog.c:218 src/adap-about-window.c:213
 msgid "BSD 2-Clause License"
 msgstr "Licence BSD à 2 clauses"
 
-#: src/adw-about-dialog.c:219 src/adw-about-window.c:214
+#: src/adap-about-dialog.c:219 src/adap-about-window.c:214
 msgid "The MIT License (MIT)"
 msgstr "Licence MIT"
 
-#: src/adw-about-dialog.c:220 src/adw-about-window.c:215
+#: src/adap-about-dialog.c:220 src/adap-about-window.c:215
 msgid "Artistic License 2.0"
 msgstr "Licence artistique 2.0"
 
-#: src/adw-about-dialog.c:221 src/adw-about-window.c:216
+#: src/adap-about-dialog.c:221 src/adap-about-window.c:216
 msgid "GNU General Public License, version 2 only"
 msgstr "Licence publique générale GNU, version 2 uniquement"
 
-#: src/adw-about-dialog.c:222 src/adw-about-window.c:217
+#: src/adap-about-dialog.c:222 src/adap-about-window.c:217
 msgid "GNU General Public License, version 3 only"
 msgstr "Licence publique générale GNU, version 3 uniquement"
 
-#: src/adw-about-dialog.c:223 src/adw-about-window.c:218
+#: src/adap-about-dialog.c:223 src/adap-about-window.c:218
 msgid "GNU Lesser General Public License, version 2.1 only"
 msgstr "Licence publique générale limitée GNU, version 2.1 uniquement"
 
-#: src/adw-about-dialog.c:224 src/adw-about-window.c:219
+#: src/adap-about-dialog.c:224 src/adap-about-window.c:219
 msgid "GNU Lesser General Public License, version 3 only"
 msgstr "Licence publique générale limitée GNU, version 3 uniquement"
 
-#: src/adw-about-dialog.c:225 src/adw-about-window.c:220
+#: src/adap-about-dialog.c:225 src/adap-about-window.c:220
 msgid "GNU Affero General Public License, version 3 or later"
 msgstr "Licence publique générale GNU Affero, version 3 ou ultérieure"
 
-#: src/adw-about-dialog.c:226 src/adw-about-window.c:221
+#: src/adap-about-dialog.c:226 src/adap-about-window.c:221
 msgid "GNU Affero General Public License, version 3 only"
 msgstr "Licence publique générale GNU Affero, version 3 uniquement"
 
-#: src/adw-about-dialog.c:227 src/adw-about-window.c:222
+#: src/adap-about-dialog.c:227 src/adap-about-window.c:222
 msgid "BSD 3-Clause License"
 msgstr "Licence BSD à 3 clauses"
 
-#: src/adw-about-dialog.c:228 src/adw-about-window.c:223
+#: src/adap-about-dialog.c:228 src/adap-about-window.c:223
 msgid "Apache License, Version 2.0"
 msgstr "Licence Apache, version 2.0"
 
-#: src/adw-about-dialog.c:229 src/adw-about-window.c:224
+#: src/adap-about-dialog.c:229 src/adap-about-window.c:224
 msgid "Mozilla Public License 2.0"
 msgstr "Licence Publique Mozilla 2.0"
 
-#: src/adw-about-dialog.c:230 src/adw-about-window.c:225
+#: src/adap-about-dialog.c:230 src/adap-about-window.c:225
 msgid "BSD Zero-Clause License"
 msgstr "Licence BSD à 0 clause"
 
-#: src/adw-about-dialog.c:577 src/adw-about-window.c:567
+#: src/adap-about-dialog.c:577 src/adap-about-window.c:567
 msgid "Code by"
 msgstr "Code par"
 
-#: src/adw-about-dialog.c:578 src/adw-about-window.c:568
+#: src/adap-about-dialog.c:578 src/adap-about-window.c:568
 msgid "Design by"
 msgstr "Conception par"
 
-#: src/adw-about-dialog.c:579 src/adw-about-window.c:569
+#: src/adap-about-dialog.c:579 src/adap-about-window.c:569
 msgid "Artwork by"
 msgstr "Graphisme par"
 
-#: src/adw-about-dialog.c:580 src/adw-about-window.c:570
+#: src/adap-about-dialog.c:580 src/adap-about-window.c:570
 msgid "Documentation by"
 msgstr "Documentation par"
 
-#: src/adw-about-dialog.c:581 src/adw-about-window.c:571
+#: src/adap-about-dialog.c:581 src/adap-about-window.c:571
 msgid "Translated by"
 msgstr "Traduit par"
 
 #. Translators: this is the license preamble; the string at the end
 #. * contains the name of the license as link text.
 #.
-#: src/adw-about-dialog.c:610 src/adw-about-window.c:600
+#: src/adap-about-dialog.c:610 src/adap-about-window.c:600
 #, c-format
 msgid ""
 "This application comes with absolutely no warranty. See the <a "
@@ -130,104 +130,104 @@ msgstr ""
 "Ce programme est fourni sans aucune garantie. Pour plus de détails, visitez "
 "<a href=\"%s\">%s</a>."
 
-#: src/adw-about-dialog.c:688 src/adw-about-window.c:678
+#: src/adap-about-dialog.c:688 src/adap-about-window.c:678
 msgid "This Application"
 msgstr "Cette application"
 
-#: src/adw-about-dialog.c:990 src/adw-about-window.c:980
+#: src/adap-about-dialog.c:990 src/adap-about-window.c:980
 #, c-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: src/adw-about-dialog.c:1016 src/adw-about-window.c:1006
+#: src/adap-about-dialog.c:1016 src/adap-about-window.c:1006
 msgid "Unable to parse release notes:"
 msgstr "Impossible d’analyser les notes de version :"
 
-#: src/adw-about-dialog.c:1022 src/adw-about-window.c:1012
+#: src/adap-about-dialog.c:1022 src/adap-about-window.c:1012
 #, c-format
 msgid "Line: %d, character: %d"
 msgstr "Ligne : %d, caractère : %d"
 
-#: src/adw-about-dialog.c:1441 src/adw-about-window.c:1273
+#: src/adap-about-dialog.c:1441 src/adap-about-window.c:1273
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
 
-#: src/adw-about-dialog.c:1468 src/adw-about-window.c:1301
+#: src/adap-about-dialog.c:1468 src/adap-about-window.c:1301
 msgid "Unable to save debugging information"
 msgstr "Impossible d’enregistrer les informations de débogage"
 
-#: src/adw-about-dialog.c:1473 src/adw-about-window.c:1306
-#: src/adw-sheet-controls.c:127
+#: src/adap-about-dialog.c:1473 src/adap-about-window.c:1306
+#: src/adap-sheet-controls.c:127
 msgid "Close"
 msgstr "Fermer"
 
-#: src/adw-about-dialog.c:1490 src/adw-about-window.c:1322
+#: src/adap-about-dialog.c:1490 src/adap-about-window.c:1322
 msgid "Save debugging information"
 msgstr "Enregistrer les informations de débogage"
 
-#: src/adw-about-dialog.c:2333
+#: src/adap-about-dialog.c:2333
 #, c-format
 msgid "Other Apps by %s"
 msgstr "Autres applications par %s"
 
-#: src/adw-about-dialog.c:2339
+#: src/adap-about-dialog.c:2339
 msgid "Other Apps"
 msgstr "Autres applications"
 
-#: src/adw-about-dialog.ui:5 src/adw-about-window.ui:5
+#: src/adap-about-dialog.ui:5 src/adap-about-window.ui:5
 msgid "About"
 msgstr "À propos"
 
-#: src/adw-about-dialog.ui:88 src/adw-about-window.ui:91
+#: src/adap-about-dialog.ui:88 src/adap-about-window.ui:91
 msgid "What’s _New"
 msgstr "Quoi de _neuf"
 
-#: src/adw-about-dialog.ui:104 src/adw-about-window.ui:107
+#: src/adap-about-dialog.ui:104 src/adap-about-window.ui:107
 msgid "_Details"
 msgstr "_Détails"
 
-#: src/adw-about-dialog.ui:120 src/adw-about-dialog.ui:324
-#: src/adw-about-window.ui:123 src/adw-about-window.ui:322
+#: src/adap-about-dialog.ui:120 src/adap-about-dialog.ui:324
+#: src/adap-about-window.ui:123 src/adap-about-window.ui:322
 msgid "_Website"
 msgstr "Site _web"
 
-#: src/adw-about-dialog.ui:135 src/adw-about-window.ui:138
+#: src/adap-about-dialog.ui:135 src/adap-about-window.ui:138
 msgid "_Support Questions"
 msgstr "_Questions d’assistance"
 
-#: src/adw-about-dialog.ui:144 src/adw-about-window.ui:147
+#: src/adap-about-dialog.ui:144 src/adap-about-window.ui:147
 msgid "_Report an Issue"
 msgstr "_Signaler un problème"
 
-#: src/adw-about-dialog.ui:153 src/adw-about-window.ui:156
+#: src/adap-about-dialog.ui:153 src/adap-about-window.ui:156
 msgid "_Troubleshooting"
 msgstr "Dé_pannage"
 
-#: src/adw-about-dialog.ui:173 src/adw-about-window.ui:176
+#: src/adap-about-dialog.ui:173 src/adap-about-window.ui:176
 msgid "_Credits"
 msgstr "_Crédits"
 
-#: src/adw-about-dialog.ui:189 src/adw-about-window.ui:192
+#: src/adap-about-dialog.ui:189 src/adap-about-window.ui:192
 msgid "_Legal"
 msgstr "Mentions _légales"
 
-#: src/adw-about-dialog.ui:205 src/adw-about-window.ui:208
+#: src/adap-about-dialog.ui:205 src/adap-about-window.ui:208
 msgid "_Acknowledgements"
 msgstr "_Remerciements"
 
-#: src/adw-about-dialog.ui:240 src/adw-about-window.ui:238
+#: src/adap-about-dialog.ui:240 src/adap-about-window.ui:238
 msgid "What’s New"
 msgstr "Quoi de neuf"
 
-#: src/adw-about-dialog.ui:286 src/adw-about-window.ui:284
+#: src/adap-about-dialog.ui:286 src/adap-about-window.ui:284
 msgid "Details"
 msgstr "Détails"
 
-#: src/adw-about-dialog.ui:344 src/adw-about-window.ui:342
+#: src/adap-about-dialog.ui:344 src/adap-about-window.ui:342
 msgid "Troubleshooting"
 msgstr "Dépannage"
 
-#: src/adw-about-dialog.ui:367 src/adw-about-window.ui:365
+#: src/adap-about-dialog.ui:367 src/adap-about-window.ui:365
 msgid ""
 "To assist in troubleshooting, you can view your debugging information. "
 "Providing this information to the application developers can help diagnose "
@@ -238,260 +238,260 @@ msgstr ""
 "d’applications peut aider à diagnostiquer les problèmes que vous rencontrez "
 "lorsque vous signalez une anomalie."
 
-#: src/adw-about-dialog.ui:378 src/adw-about-window.ui:376
+#: src/adap-about-dialog.ui:378 src/adap-about-window.ui:376
 msgid "_Debugging Information"
 msgstr "Informations de dé_bogage"
 
-#: src/adw-about-dialog.ui:405 src/adw-about-window.ui:403
+#: src/adap-about-dialog.ui:405 src/adap-about-window.ui:403
 msgid "Debugging Information"
 msgstr "Informations de débogage"
 
-#: src/adw-about-dialog.ui:453 src/adw-about-window.ui:451
+#: src/adap-about-dialog.ui:453 src/adap-about-window.ui:451
 msgid "_Copy Text"
 msgstr "_Copier le texte"
 
-#: src/adw-about-dialog.ui:461 src/adw-about-window.ui:459
+#: src/adap-about-dialog.ui:461 src/adap-about-window.ui:459
 msgid "_Save As…"
 msgstr "Enregistrer _sous…"
 
-#: src/adw-about-dialog.ui:474 src/adw-about-window.ui:472
+#: src/adap-about-dialog.ui:474 src/adap-about-window.ui:472
 msgid "Credits"
 msgstr "Crédits"
 
-#: src/adw-about-dialog.ui:505 src/adw-about-window.ui:503
+#: src/adap-about-dialog.ui:505 src/adap-about-window.ui:503
 msgid "Legal"
 msgstr "Mentions légales"
 
-#: src/adw-about-dialog.ui:537 src/adw-about-window.ui:535
+#: src/adap-about-dialog.ui:537 src/adap-about-window.ui:535
 msgid "Acknowledgements"
 msgstr "Remerciements"
 
-#: src/adw-adaptive-preview.c:387
+#: src/adap-adaptive-preview.c:387
 msgid "Screenshot Copied to Clipboard"
 msgstr "Capture d’écran copiée dans le presse-papiers"
 
-#: src/adw-adaptive-preview.ui:19 src/adw-inspector-page.c:67
-#: src/adw-inspector-page.ui:88
+#: src/adap-adaptive-preview.ui:19 src/adap-inspector-page.c:67
+#: src/adap-inspector-page.ui:88
 msgid "Adaptive Preview"
 msgstr "Aperçu adaptatif"
 
-#: src/adw-adaptive-preview.ui:28
+#: src/adap-adaptive-preview.ui:28
 msgid "Display"
 msgstr "Affichage"
 
-#: src/adw-adaptive-preview.ui:31
+#: src/adap-adaptive-preview.ui:31
 msgid "Device"
 msgstr "Appareil"
 
-#: src/adw-adaptive-preview.ui:37
+#: src/adap-adaptive-preview.ui:37
 msgid "Width"
 msgstr "Largeur"
 
-#: src/adw-adaptive-preview.ui:51
+#: src/adap-adaptive-preview.ui:51
 msgid "Height"
 msgstr "Hauteur"
 
-#: src/adw-adaptive-preview.ui:65
+#: src/adap-adaptive-preview.ui:65
 msgid "Rotate"
 msgstr "Pivoter"
 
-#: src/adw-adaptive-preview.ui:68 src/adw-adaptive-preview.ui:70
+#: src/adap-adaptive-preview.ui:68 src/adap-adaptive-preview.ui:70
 msgid "Rotate Left"
 msgstr "Pivoter vers la gauche"
 
-#: src/adw-adaptive-preview.ui:80 src/adw-adaptive-preview.ui:82
+#: src/adap-adaptive-preview.ui:80 src/adap-adaptive-preview.ui:82
 msgid "Rotate Right"
 msgstr "Pivoter vers la droite"
 
-#: src/adw-adaptive-preview.ui:96
+#: src/adap-adaptive-preview.ui:96
 msgid "Shell"
 msgstr "Shell"
 
-#: src/adw-adaptive-preview.ui:99
+#: src/adap-adaptive-preview.ui:99
 msgid "Preset"
 msgstr "Préconfiguration"
 
-#: src/adw-adaptive-preview.ui:105
+#: src/adap-adaptive-preview.ui:105
 msgid "Top Bar"
 msgstr "Barre supérieure"
 
-#: src/adw-adaptive-preview.ui:119
+#: src/adap-adaptive-preview.ui:119
 msgid "Bottom Bar"
 msgstr "Barre inférieure"
 
-#: src/adw-adaptive-preview.ui:133
+#: src/adap-adaptive-preview.ui:133
 msgid "Window Controls"
 msgstr "Contrôles de la fenêtre"
 
-#: src/adw-adaptive-preview.ui:141
+#: src/adap-adaptive-preview.ui:141
 msgid "View"
 msgstr "Vue"
 
-#: src/adw-adaptive-preview.ui:144
+#: src/adap-adaptive-preview.ui:144
 msgid "Scale to Fit"
 msgstr "Mettre à l’échelle"
 
 #. Translators: screen bezel, e.g. on a phone
-#: src/adw-adaptive-preview.ui:151
+#: src/adap-adaptive-preview.ui:151
 msgid "Highlight Bezel"
 msgstr "Mettre en évidence le cadre"
 
-#: src/adw-adaptive-preview.ui:177
+#: src/adap-adaptive-preview.ui:177
 msgid "Toggle Sidebar"
 msgstr "Basculer la barre latérale"
 
-#: src/adw-adaptive-preview.ui:187
+#: src/adap-adaptive-preview.ui:187
 msgid "Exit"
 msgstr "Quitter"
 
-#: src/adw-adaptive-preview.ui:197
+#: src/adap-adaptive-preview.ui:197
 msgid "Take Screenshot"
 msgstr "Prendre une capture d’écran"
 
-#: src/adw-adaptive-preview-presets-private.h:24
+#: src/adap-adaptive-preview-presets-private.h:24
 msgctxt "Shell preset"
 msgid "Desktop Shell"
 msgstr "Shell de bureau"
 
-#: src/adw-adaptive-preview-presets-private.h:25
+#: src/adap-adaptive-preview-presets-private.h:25
 msgctxt "Shell preset"
 msgid "Mobile Shell"
 msgstr "Shell mobile"
 
-#: src/adw-adaptive-preview-presets-private.h:26
+#: src/adap-adaptive-preview-presets-private.h:26
 msgctxt "Shell preset"
 msgid "Phosh"
 msgstr "Phosh"
 
-#: src/adw-adaptive-preview-presets-private.h:27
+#: src/adap-adaptive-preview-presets-private.h:27
 msgctxt "Shell preset"
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: src/adw-adaptive-preview-presets-private.h:28
+#: src/adap-adaptive-preview-presets-private.h:28
 msgctxt "Shell preset"
 msgid "Custom"
 msgstr "Personnalisée"
 
-#: src/adw-adaptive-preview-presets-private.h:90
+#: src/adap-adaptive-preview-presets-private.h:90
 msgctxt "Device preset"
 msgid "Generic Phone"
 msgstr "Téléphone générique"
 
-#: src/adw-adaptive-preview-presets-private.h:99
+#: src/adap-adaptive-preview-presets-private.h:99
 msgctxt "Device preset"
 msgid "Generic Tablet"
 msgstr "Tablette générique"
 
-#: src/adw-adaptive-preview-presets-private.h:108
+#: src/adap-adaptive-preview-presets-private.h:108
 msgctxt "Device preset"
 msgid "OnePlus 6"
 msgstr "OnePlus 6"
 
-#: src/adw-adaptive-preview-presets-private.h:117
+#: src/adap-adaptive-preview-presets-private.h:117
 msgctxt "Device preset"
 msgid "OnePlus 6T"
 msgstr "OnePlus 6T"
 
-#: src/adw-adaptive-preview-presets-private.h:126
+#: src/adap-adaptive-preview-presets-private.h:126
 msgctxt "Device preset"
 msgid "Custom"
 msgstr "Personnalisée"
 
-#: src/adw-avatar.c:159
+#: src/adap-avatar.c:159
 #, c-format
 msgid "Avatar of %s"
 msgstr "Avatar de %s"
 
-#: src/adw-back-button.c:313 src/adw-back-button.c:411
-#: src/adw-back-button.c:521
+#: src/adap-back-button.c:313 src/adap-back-button.c:411
+#: src/adap-back-button.c:521
 msgid "Back"
 msgstr "Retour"
 
-#. Translators: This is a placeholder text of the search entry from AdwComboRow. It should be phrased as a verb.
-#: src/adw-combo-row.ui:50 src/adw-preferences-dialog.ui:86
-#: src/adw-preferences-window.ui:97
+#. Translators: This is a placeholder text of the search entry from AdapComboRow. It should be phrased as a verb.
+#: src/adap-combo-row.ui:50 src/adap-preferences-dialog.ui:86
+#: src/adap-preferences-window.ui:97
 msgid "Search"
 msgstr "Recherche"
 
-#: src/adw-entry-row.ui:96
+#: src/adap-entry-row.ui:96
 msgid "Apply"
 msgstr "Appliquer"
 
-#: src/adw-indicator-bin.c:78
+#: src/adap-indicator-bin.c:78
 msgctxt "view switcher button badge"
 msgid "Attention requested."
 msgstr "Demande d’attention."
 
-#: src/adw-indicator-bin.c:81
+#: src/adap-indicator-bin.c:81
 msgctxt "view switcher button badge"
 msgid "Has a badge: more than 999."
 msgstr "Possède un badge : plus de 999."
 
-#: src/adw-indicator-bin.c:83
+#: src/adap-indicator-bin.c:83
 #, c-format
 msgctxt "view switcher button badge"
 msgid "Has a badge: %u."
 msgstr "Possède un badge : %u."
 
-#: src/adw-inspector-page.c:131
+#: src/adap-inspector-page.c:131
 msgid "No Preference"
 msgstr "Aucune préférence"
 
-#: src/adw-inspector-page.c:133
+#: src/adap-inspector-page.c:133
 msgid "Prefer Dark"
 msgstr "Préférer le sombre"
 
-#: src/adw-inspector-page.c:135
+#: src/adap-inspector-page.c:135
 msgid "Prefer Light"
 msgstr "Préférer le clair"
 
-#: src/adw-inspector-page.c:148
+#: src/adap-inspector-page.c:148
 msgid "Blue"
 msgstr "Bleu"
 
-#: src/adw-inspector-page.c:150
+#: src/adap-inspector-page.c:150
 msgid "Teal"
 msgstr "Turquoise"
 
-#: src/adw-inspector-page.c:152
+#: src/adap-inspector-page.c:152
 msgid "Green"
 msgstr "Vert"
 
-#: src/adw-inspector-page.c:154
+#: src/adap-inspector-page.c:154
 msgid "Yellow"
 msgstr "Jaune"
 
-#: src/adw-inspector-page.c:156
+#: src/adap-inspector-page.c:156
 msgid "Orange"
 msgstr "Orange"
 
-#: src/adw-inspector-page.c:158
+#: src/adap-inspector-page.c:158
 msgid "Red"
 msgstr "Rouge"
 
-#: src/adw-inspector-page.c:160
+#: src/adap-inspector-page.c:160
 msgid "Pink"
 msgstr "Rose"
 
-#: src/adw-inspector-page.c:162
+#: src/adap-inspector-page.c:162
 msgid "Purple"
 msgstr "Violet"
 
-#: src/adw-inspector-page.c:164
+#: src/adap-inspector-page.c:164
 msgid "Slate"
 msgstr "Ardoise"
 
 #. Translators: The name of the library, not the stylesheet
-#: src/adw-inspector-page.c:303
-msgid "Adwaita"
-msgstr "Adwaita"
+#: src/adap-inspector-page.c:303
+msgid "Adapta"
+msgstr "Adapta"
 
-#: src/adw-inspector-page.ui:10
+#: src/adap-inspector-page.ui:10
 msgid "System Appearance"
 msgstr "Apparence système"
 
-#: src/adw-inspector-page.ui:11
+#: src/adap-inspector-page.ui:11
 msgid ""
 "Override settings for this application. They will be reset upon closing the "
 "inspector."
@@ -499,35 +499,35 @@ msgstr ""
 "Surcharger les réglages pour cette application. Ils seront réinitialisés dès "
 "la fermeture de l’inspecteur."
 
-#: src/adw-inspector-page.ui:14
+#: src/adap-inspector-page.ui:14
 msgid "System Supports Color Schemes"
 msgstr "Le système prend en charge les jeux de couleurs"
 
-#: src/adw-inspector-page.ui:20
+#: src/adap-inspector-page.ui:20
 msgid "Preferred Color Scheme"
 msgstr "Jeu de couleurs préféré"
 
-#: src/adw-inspector-page.ui:39
+#: src/adap-inspector-page.ui:39
 msgid "Accent Color"
 msgstr "Couleur d’accentuation"
 
-#: src/adw-inspector-page.ui:42
+#: src/adap-inspector-page.ui:42
 msgid "System Supports Accent Colors"
 msgstr "Le système prend en charge les couleurs d’accentuations"
 
-#: src/adw-inspector-page.ui:48
+#: src/adap-inspector-page.ui:48
 msgid "Preferred Accent Color"
 msgstr "Couleur d’accentuation préférée"
 
-#: src/adw-inspector-page.ui:77
+#: src/adap-inspector-page.ui:77
 msgid "Accessibility"
 msgstr "Accessibilité"
 
-#: src/adw-inspector-page.ui:80
+#: src/adap-inspector-page.ui:80
 msgid "High Contrast"
 msgstr "Contraste élevé"
 
-#: src/adw-inspector-page.ui:89
+#: src/adap-inspector-page.ui:89
 msgid ""
 "Test the app at specific screen sizes to simulate a mobile environment. Open "
 "the preview directly on any supported window using Shift+Ctrl+M"
@@ -536,57 +536,57 @@ msgstr ""
 "environnement mobile. Utiliser Maj+Ctrl+M pour ouvrir directement l’aperçu "
 "sur n’importe quelle fenêtre prise en charge"
 
-#: src/adw-link-row.c:327
+#: src/adap-link-row.c:327
 msgid "_Open Link"
 msgstr "_Ouvrir le lien"
 
-#: src/adw-link-row.c:328
+#: src/adap-link-row.c:328
 msgid "Copy _Link Address"
 msgstr "Copier l’adresse du _lien"
 
-#: src/adw-password-entry-row.c:70
+#: src/adap-password-entry-row.c:70
 msgid "Hide Password"
 msgstr "Cacher le mot de passe"
 
-#: src/adw-password-entry-row.c:74
+#: src/adap-password-entry-row.c:74
 msgid "Show Password"
 msgstr "Afficher le mot de passe"
 
-#: src/adw-password-entry-row.c:168
+#: src/adap-password-entry-row.c:168
 msgid "Caps Lock is on"
 msgstr "Le verrouillage des majuscules est activé"
 
-#: src/adw-password-entry-row.c:176
+#: src/adap-password-entry-row.c:176
 msgid "_Show Password"
 msgstr "_Afficher le mot de passe"
 
-#: src/adw-preferences-dialog.c:217 src/adw-preferences-window.c:218
+#: src/adap-preferences-dialog.c:217 src/adap-preferences-window.c:218
 msgid "Untitled page"
 msgstr "Page sans titre"
 
-#: src/adw-preferences-dialog.ui:5 src/adw-preferences-window.ui:8
+#: src/adap-preferences-dialog.ui:5 src/adap-preferences-window.ui:8
 msgid "Preferences"
 msgstr "Préférences"
 
-#: src/adw-preferences-dialog.ui:70 src/adw-preferences-window.ui:81
+#: src/adap-preferences-dialog.ui:70 src/adap-preferences-window.ui:81
 msgid "Search preferences"
 msgstr "Rechercher des préférences"
 
-#: src/adw-preferences-dialog.ui:154 src/adw-preferences-window.ui:164
-#: src/adw-shortcuts-dialog.ui:79
+#: src/adap-preferences-dialog.ui:154 src/adap-preferences-window.ui:164
+#: src/adap-shortcuts-dialog.ui:79
 msgid "No Results Found"
 msgstr "Aucun résultat trouvé"
 
-#: src/adw-preferences-dialog.ui:155 src/adw-shortcuts-dialog.ui:80
-#: src/adw-tab-overview.ui:111
+#: src/adap-preferences-dialog.ui:155 src/adap-shortcuts-dialog.ui:80
+#: src/adap-tab-overview.ui:111
 msgid "Try a different search"
 msgstr "Essayer une recherche différente"
 
-#: src/adw-preferences-window.ui:165
+#: src/adap-preferences-window.ui:165
 msgid "Try a different search."
 msgstr "Essayer une recherche différente."
 
-#: src/adw-sheet-controls.c:129
+#: src/adap-sheet-controls.c:129
 msgid "Close the window"
 msgstr "Fermer la fenêtre"
 
@@ -595,7 +595,7 @@ msgstr "Fermer la fenêtre"
 #. * this string very short, ideally just a single character, since it will
 #. * be rendered as part of the key.
 #.
-#: src/adw-shortcut-label.c:133
+#: src/adap-shortcut-label.c:133
 msgctxt "keyboard side marker"
 msgid "L"
 msgstr "G"
@@ -605,82 +605,82 @@ msgstr "G"
 #. * this string very short, ideally just a single character, since it will
 #. * be rendered as part of the key.
 #.
-#: src/adw-shortcut-label.c:146
+#: src/adap-shortcut-label.c:146
 msgctxt "keyboard side marker"
 msgid "R"
 msgstr "D"
 
-#: src/adw-shortcuts-dialog.ui:5
+#: src/adap-shortcuts-dialog.ui:5
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: src/adw-shortcuts-dialog.ui:20 src/adw-shortcuts-dialog.ui:22
+#: src/adap-shortcuts-dialog.ui:20 src/adap-shortcuts-dialog.ui:22
 msgid "Search shortcuts"
 msgstr "Rechercher des raccourcis"
 
-#: src/adw-shortcut-row.c:257
+#: src/adap-shortcut-row.c:257
 msgid "No Shortcut"
 msgstr "Aucun raccourci"
 
-#: src/adw-split-button.c:531 src/adw-split-button.c:1048
+#: src/adap-split-button.c:531 src/adap-split-button.c:1048
 msgid "More Options"
 msgstr "Plus d’options"
 
-#: src/adw-tab-button.ui:7
+#: src/adap-tab-button.ui:7
 msgid "View Open Tabs"
 msgstr "Voir les onglets ouverts"
 
 #. Translators: Tab overview title, %u is the number of open tabs
-#: src/adw-tab-overview.c:965
+#: src/adap-tab-overview.c:965
 #, c-format
 msgid "%u Tab"
 msgid_plural "%u Tabs"
 msgstr[0] "%u onglet"
 msgstr[1] "%u onglets"
 
-#: src/adw-tab-overview.ui:20
+#: src/adap-tab-overview.ui:20
 msgid "Search Tabs"
 msgstr "Rechercher dans les onglets"
 
-#: src/adw-tab-overview.ui:50
+#: src/adap-tab-overview.ui:50
 msgid "Search tabs"
 msgstr "Rechercher dans les onglets"
 
-#: src/adw-tab-overview.ui:97
+#: src/adap-tab-overview.ui:97
 msgid "No Open Tabs"
 msgstr "Aucun onglet ouvert"
 
-#: src/adw-tab-overview.ui:110
+#: src/adap-tab-overview.ui:110
 msgid "No Tabs Found"
 msgstr "Aucun onglet trouvé"
 
-#: src/adw-tab-overview.ui:131
+#: src/adap-tab-overview.ui:131
 msgid "New _Tab"
 msgstr "Nouvel _onglet"
 
-#: src/adw-tab-thumbnail.ui:39 src/adw-tab.ui:75
+#: src/adap-tab-thumbnail.ui:39 src/adap-tab.ui:75
 msgid "Close Tab"
 msgstr "Fermer l’onglet"
 
-#: src/adw-toast-overlay.c:286
+#: src/adap-toast-overlay.c:286
 #, c-format
 msgid "A toast appeared: %s, has a button: %s"
 msgstr "Un toast est apparu : %s, avec un bouton : %s"
 
-#: src/adw-toast-overlay.c:289
+#: src/adap-toast-overlay.c:289
 #, c-format
 msgid "A toast appeared: %s"
 msgstr "Un toast est apparu : %s"
 
-#: src/adw-toast-overlay.c:291
+#: src/adap-toast-overlay.c:291
 #, c-format
 msgid "A toast appeared, has a button: %s"
 msgstr "Un toast est apparu, avec un bouton : %s"
 
-#: src/adw-toast-overlay.c:294
+#: src/adap-toast-overlay.c:294
 msgid "A toast appeared"
 msgstr "Un toast est apparu"
 
-#: src/adw-toast-widget.ui:66
+#: src/adap-toast-widget.ui:66
 msgid "Dismiss"
 msgstr "Ignorer"

@@ -8,7 +8,7 @@ expand_content_md_files = [
   'build-howto.md',
   'css-variables.md',
   'initialization.md',
-  'migrating-libhandy-1-4-to-libadwaita.md',
+  'migrating-libhandy-1-4-to-libadapta.md',
   'migrating-to-adaptive-dialogs.md',
   'migrating-to-breakpoints.md',
   'styles-and-appearance.md',
@@ -19,9 +19,9 @@ expand_content_md_files = [
 toml_data = configuration_data()
 toml_data.set('VERSION', meson.project_version())
 
-libadwaita_toml = configure_file(
-  input: 'libadwaita.toml.in',
-  output: 'libadwaita.toml',
+libadapta_toml = configure_file(
+  input: 'libadapta.toml.in',
+  output: 'libadapta.toml',
   configuration: toml_data
 )
 
@@ -34,9 +34,9 @@ gidocgen = find_program('gi-docgen')
 
 docs_dir = datadir / 'doc'
 
-custom_target('libadwaita-doc',
-  input: [ libadwaita_toml, libadwaita_gir[0] ],
-  output: 'libadwaita-@0@'.format(apiversion),
+custom_target('libadapta-doc',
+  input: [ libadapta_toml, libadapta_gir[0] ],
+  output: 'libadapta-@0@'.format(apiversion),
   command: [
     gidocgen,
     'generate',
@@ -57,11 +57,11 @@ test('Validate docs',
   gidocgen,
   args: [
     'check',
-    '--config', libadwaita_toml,
+    '--config', libadapta_toml,
     '--add-include-path=@0@'.format(meson.current_build_dir() / '../src'),
-    libadwaita_gir[0],
+    libadapta_gir[0],
   ],
-  depends: libadwaita_gir[0],
+  depends: libadapta_gir[0],
   suite: ['doc'],
 )
 

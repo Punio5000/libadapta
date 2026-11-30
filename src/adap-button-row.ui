@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwButtonRow" parent="AdwPreferencesRow">
+  <template class="AdapButtonRow" parent="AdapPreferencesRow">
     <property name="activatable">True</property>
     <property name="accessible-role">button</property>
     <accessibility>
@@ -15,7 +15,7 @@
         <property name="halign">center</property>
         <child>
           <object class="GtkImage" id="start_image">
-            <property name="icon-name" bind-source="AdwButtonRow" bind-property="start-icon-name" bind-flags="sync-create"/>
+            <property name="icon-name" bind-source="AdapButtonRow" bind-property="start-icon-name" bind-flags="sync-create"/>
             <property name="accessible-role">presentation</property>
             <binding name="visible">
               <closure function="string_is_not_empty" type="gboolean">
@@ -36,13 +36,13 @@
                 <lookup name="label">title</lookup>
               </closure>
             </binding>
-            <property name="label" bind-source="AdwButtonRow" bind-property="title" bind-flags="sync-create"/>
+            <property name="label" bind-source="AdapButtonRow" bind-property="title" bind-flags="sync-create"/>
             <property name="ellipsize">end</property>
-            <property name="mnemonic-widget">AdwButtonRow</property>
-            <property name="use-underline" bind-source="AdwButtonRow" bind-property="use-underline" bind-flags="sync-create"/>
+            <property name="mnemonic-widget">AdapButtonRow</property>
+            <property name="use-underline" bind-source="AdapButtonRow" bind-property="use-underline" bind-flags="sync-create"/>
             <property name="xalign">0.5</property>
             <property name="justify">center</property>
-            <property name="use-markup" bind-source="AdwButtonRow" bind-property="use-markup" bind-flags="sync-create"/>
+            <property name="use-markup" bind-source="AdapButtonRow" bind-property="use-markup" bind-flags="sync-create"/>
             <style>
               <class name="title"/>
             </style>
@@ -50,7 +50,7 @@
         </child>
         <child>
           <object class="GtkImage" id="end_image">
-            <property name="icon-name" bind-source="AdwButtonRow" bind-property="end-icon-name" bind-flags="sync-create"/>
+            <property name="icon-name" bind-source="AdapButtonRow" bind-property="end-icon-name" bind-flags="sync-create"/>
             <property name="accessible-role">presentation</property>
             <binding name="visible">
               <closure function="string_is_not_empty" type="gboolean">

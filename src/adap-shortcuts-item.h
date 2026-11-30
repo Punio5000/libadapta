@@ -8,57 +8,57 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_SHORTCUTS_ITEM (adw_shortcuts_item_get_type())
+#define ADAP_TYPE_SHORTCUTS_ITEM (adap_shortcuts_item_get_type())
 
-ADW_AVAILABLE_IN_1_8
-G_DECLARE_FINAL_TYPE (AdwShortcutsItem, adw_shortcuts_item, ADW, SHORTCUTS_ITEM, GObject)
+ADAP_AVAILABLE_IN_1_8
+G_DECLARE_FINAL_TYPE (AdapShortcutsItem, adap_shortcuts_item, ADAP, SHORTCUTS_ITEM, GObject)
 
-ADW_AVAILABLE_IN_1_8
-AdwShortcutsItem *adw_shortcuts_item_new (const char *title,
+ADAP_AVAILABLE_IN_1_8
+AdapShortcutsItem *adap_shortcuts_item_new (const char *title,
                                           const char *accelerator) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_8
-AdwShortcutsItem *adw_shortcuts_item_new_from_action (const char *title,
+ADAP_AVAILABLE_IN_1_8
+AdapShortcutsItem *adap_shortcuts_item_new_from_action (const char *title,
                                                       const char *action_name) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_8
-const char *adw_shortcuts_item_get_title (AdwShortcutsItem *self);
-ADW_AVAILABLE_IN_1_8
-void        adw_shortcuts_item_set_title (AdwShortcutsItem *self,
+ADAP_AVAILABLE_IN_1_8
+const char *adap_shortcuts_item_get_title (AdapShortcutsItem *self);
+ADAP_AVAILABLE_IN_1_8
+void        adap_shortcuts_item_set_title (AdapShortcutsItem *self,
                                           const char       *title);
 
-ADW_AVAILABLE_IN_1_8
-const char *adw_shortcuts_item_get_subtitle (AdwShortcutsItem *self);
-ADW_AVAILABLE_IN_1_8
-void        adw_shortcuts_item_set_subtitle (AdwShortcutsItem *self,
+ADAP_AVAILABLE_IN_1_8
+const char *adap_shortcuts_item_get_subtitle (AdapShortcutsItem *self);
+ADAP_AVAILABLE_IN_1_8
+void        adap_shortcuts_item_set_subtitle (AdapShortcutsItem *self,
                                              const char       *subtitle);
 
-ADW_AVAILABLE_IN_1_8
-const char *adw_shortcuts_item_get_accelerator (AdwShortcutsItem *self);
-ADW_AVAILABLE_IN_1_8
-void        adw_shortcuts_item_set_accelerator (AdwShortcutsItem *self,
+ADAP_AVAILABLE_IN_1_8
+const char *adap_shortcuts_item_get_accelerator (AdapShortcutsItem *self);
+ADAP_AVAILABLE_IN_1_8
+void        adap_shortcuts_item_set_accelerator (AdapShortcutsItem *self,
                                                 const char       *accelerator);
 
-ADW_AVAILABLE_IN_1_8
-const char *adw_shortcuts_item_get_action_name (AdwShortcutsItem *self);
-ADW_AVAILABLE_IN_1_8
-void        adw_shortcuts_item_set_action_name (AdwShortcutsItem *self,
+ADAP_AVAILABLE_IN_1_8
+const char *adap_shortcuts_item_get_action_name (AdapShortcutsItem *self);
+ADAP_AVAILABLE_IN_1_8
+void        adap_shortcuts_item_set_action_name (AdapShortcutsItem *self,
                                                 const char       *action_name);
 
-ADW_AVAILABLE_IN_1_8
-GtkTextDirection adw_shortcuts_item_get_direction (AdwShortcutsItem  *self);
-ADW_AVAILABLE_IN_1_8
-void             adw_shortcuts_item_set_direction (AdwShortcutsItem  *self,
+ADAP_AVAILABLE_IN_1_8
+GtkTextDirection adap_shortcuts_item_get_direction (AdapShortcutsItem  *self);
+ADAP_AVAILABLE_IN_1_8
+void             adap_shortcuts_item_set_direction (AdapShortcutsItem  *self,
                                                    GtkTextDirection   direction);
 
 G_END_DECLS

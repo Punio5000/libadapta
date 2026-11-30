@@ -8,34 +8,34 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
-#include "adw-shortcuts-item.h"
+#include "adap-shortcuts-item.h"
 
 #include <glib-object.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_SHORTCUTS_SECTION (adw_shortcuts_section_get_type())
+#define ADAP_TYPE_SHORTCUTS_SECTION (adap_shortcuts_section_get_type())
 
-ADW_AVAILABLE_IN_1_8
-G_DECLARE_FINAL_TYPE (AdwShortcutsSection, adw_shortcuts_section, ADW, SHORTCUTS_SECTION, GObject)
+ADAP_AVAILABLE_IN_1_8
+G_DECLARE_FINAL_TYPE (AdapShortcutsSection, adap_shortcuts_section, ADAP, SHORTCUTS_SECTION, GObject)
 
-ADW_AVAILABLE_IN_1_8
-AdwShortcutsSection *adw_shortcuts_section_new (const char *title) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_8
+AdapShortcutsSection *adap_shortcuts_section_new (const char *title) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_8
-const char *adw_shortcuts_section_get_title (AdwShortcutsSection *self);
-ADW_AVAILABLE_IN_1_8
-void        adw_shortcuts_section_set_title (AdwShortcutsSection *self,
+ADAP_AVAILABLE_IN_1_8
+const char *adap_shortcuts_section_get_title (AdapShortcutsSection *self);
+ADAP_AVAILABLE_IN_1_8
+void        adap_shortcuts_section_set_title (AdapShortcutsSection *self,
                                              const char          *title);
 
-ADW_AVAILABLE_IN_1_8
-void adw_shortcuts_section_add (AdwShortcutsSection *self,
-                                AdwShortcutsItem    *item);
+ADAP_AVAILABLE_IN_1_8
+void adap_shortcuts_section_add (AdapShortcutsSection *self,
+                                AdapShortcutsItem    *item);
 
 G_END_DECLS

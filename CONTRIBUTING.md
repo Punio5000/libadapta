@@ -100,30 +100,30 @@ line preceding its prototype.
 *Good*:
 
 ```c
-ADW_AVAILABLE_IN_ALL
-AdwFoo *adw_foo_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_ALL
+AdapFoo *adap_foo_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_ALL
-AdwBar *adw_foo_get_bar (AdwFoo *self);
-ADW_AVAILABLE_IN_ALL
-void    adw_foo_set_bar (AdwFoo *self,
-                         AdwBar *bar);
+ADAP_AVAILABLE_IN_ALL
+AdapBar *adap_foo_get_bar (AdapFoo *self);
+ADAP_AVAILABLE_IN_ALL
+void    adap_foo_set_bar (AdapFoo *self,
+                         AdapBar *bar);
 
-ADW_AVAILABLE_IN_ALL
-gboolean adw_foo_get_bit (AdwFoo   *self);
-ADW_AVAILABLE_IN_ALL
-void     adw_foo_set_bit (AdwFoo   *self,
+ADAP_AVAILABLE_IN_ALL
+gboolean adap_foo_get_bit (AdapFoo   *self);
+ADAP_AVAILABLE_IN_ALL
+void     adap_foo_set_bit (AdapFoo   *self,
                           gboolean  bit);
 
-ADW_AVAILABLE_IN_ALL
-void adw_foo_add_baz    (AdwFoo *self,
-                         AdwBaz *baz);
-ADW_AVAILABLE_IN_ALL
-void adw_foo_remove_baz (AdwFoo *self,
-                         AdwBaz *baz);
+ADAP_AVAILABLE_IN_ALL
+void adap_foo_add_baz    (AdapFoo *self,
+                         AdapBaz *baz);
+ADAP_AVAILABLE_IN_ALL
+void adap_foo_remove_baz (AdapFoo *self,
+                         AdapBaz *baz);
 
-ADW_AVAILABLE_IN_ALL
-void adw_foo_frobnicate (AdwFoo *self);
+ADAP_AVAILABLE_IN_ALL
+void adap_foo_frobnicate (AdapFoo *self);
 ```
 
 If the function transfers a new handle to a resource, like a reference, a
@@ -136,25 +136,25 @@ a handle to the resource, e.g. in methods incrementing a reference counter.
 *Good*:
 
 ```c
-ADW_AVAILABLE_IN_ALL
-AdwFoo *adw_foo_new (void) G_GNUC_WARN_UNUSED_RESULT;
-ADW_AVAILABLE_IN_ALL
-AdwFoo *adw_foo_ref (AdwFoo *self);
+ADAP_AVAILABLE_IN_ALL
+AdapFoo *adap_foo_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_ALL
+AdapFoo *adap_foo_ref (AdapFoo *self);
 
-ADW_AVAILABLE_IN_ALL
-char *adw_foo_to_string (AdwFoo *self) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_ALL
+char *adap_foo_to_string (AdapFoo *self) G_GNUC_WARN_UNUSED_RESULT;
 ```
 
 *Bad*:
 
 ```c
-ADW_AVAILABLE_IN_ALL
-AdwFoo *adw_foo_new (void);
-ADW_AVAILABLE_IN_ALL
-AdwFoo *adw_foo_ref (AdwFoo *self) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_ALL
+AdapFoo *adap_foo_new (void);
+ADAP_AVAILABLE_IN_ALL
+AdapFoo *adap_foo_ref (AdapFoo *self) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_ALL
-char *adw_foo_to_string (AdwFoo *self);
+ADAP_AVAILABLE_IN_ALL
+char *adap_foo_to_string (AdapFoo *self);
 ```
 
 ### Braces
@@ -258,8 +258,8 @@ Internal headers (for consistency, whether they need to be installed or not)
 should contain the following guard to prevent users from directly including
 them:
 ```c
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 ```
 
@@ -344,7 +344,7 @@ Static functions don't need the class prefix.  E.g. with a type foo_bar:
 
 ```c
 static void
-selection_changed_cb (AdwViewSwitcher   *self,
+selection_changed_cb (AdapViewSwitcher   *self,
                       guint              position,
                       guint              n_items)
 ```
@@ -353,7 +353,7 @@ selection_changed_cb (AdwViewSwitcher   *self,
 
 ```c
 static void
-adw_view_switcher_selection_changed_cb (AdwViewSwitcher   *self,
+adap_view_switcher_selection_changed_cb (AdapViewSwitcher   *self,
                                         guint              position,
                                         guint              n_items)
 ```
@@ -420,7 +420,7 @@ Use minus signs instead of underscores in property names:
 
 ## Docs
 
-Libadwaita documentation uses gi-docgen and should follow its conventions, as
+Libadapta documentation uses gi-docgen and should follow its conventions, as
 described in [gi-docgen docs](https://gnome.pages.gitlab.gnome.org/gi-docgen/tutorial.html).
 
 ### Summaries
@@ -467,8 +467,8 @@ using it and stick to gi-docgen syntax instead.
 
 ```md
 %TRUE
-%AdwDialog
-adw_dialog_present()
+%AdapDialog
+adap_dialog_present()
 ```
 
 ### Parameters and Return Values
@@ -488,13 +488,13 @@ type.
 *Bad*:
 
 ```md
- * @self: an `AdwWindow`
- * @breakpoint: (transfer full): an `AdwBreakpoint`
+ * @self: an `AdapWindow`
+ * @breakpoint: (transfer full): an `AdapBreakpoint`
 ```
 
 ### Linking to Symbols
 
-When linking to other libadwaita symbols, don't include the namespace when
+When linking to other libadapta symbols, don't include the namespace when
 possible.
 
 *Good*:
@@ -511,17 +511,17 @@ Linking to enum members needs a namespace, see
 https://gitlab.gnome.org/GNOME/gi-docgen/-/issues/186
 
 ```md
-[enum@Adw.AnimationState.playing]
+[enum@Adap.AnimationState.playing]
 ```
 
 *Bad*:
 
 ```xml
-[class@Adw.NavigationView]
-[property@Adw.Banner:title]
-[method@Adw.Dialog.present]
-[signal@Adw.AlertDialog::response]
-[enum@Adw.AnimationState]
+[class@Adap.NavigationView]
+[property@Adap.Banner:title]
+[method@Adap.Dialog.present]
+[signal@Adap.AlertDialog::response]
+[enum@Adap.AnimationState]
 ```
 
 ### Headings
@@ -579,7 +579,7 @@ from GTK need to be reworded and expanded.
 
 ### Standalone Pages
 
-Libadwaita has a number of standalone doc pages. Keep them up to date when
+Libadapta has a number of standalone doc pages. Keep them up to date when
 making changes.
 
 - [adaptive-layouts.md](./doc/adaptive-layouts.md) lists adaptive patterns with
@@ -591,8 +591,8 @@ making changes.
   provide sidebar contents on their own, include sidebar contents into the
   screenshots, rather than leaving the panes empty.
 
-  Patterns can also span multiple widgets. For example, `AdwTabView`, `AdwTabBar`,
-  `AdwTabOverview` and `AdwTabButton` comprise a single pattern and are meant to
+  Patterns can also span multiple widgets. For example, `AdapTabView`, `AdapTabBar`,
+  `AdapTabOverview` and `AdapTabButton` comprise a single pattern and are meant to
   be used together, so they are all mentioned in a single section.
 
 - [boxed-lists.md](./doc/boxed-lists.md) lists widgets implementing boxed lists:
@@ -603,7 +603,7 @@ making changes.
   the variables.
 
 - [style-classes.md](./doc/style-classes.md) lists the available style classes
-  along with their screenshots, both unique to libadwaita and inherited from
+  along with their screenshots, both unique to libadapta and inherited from
   GTK. It should be updated whenever adding a new style class, making an
   existing one work for more widgets, or adding a new widget that can use
   existing classes.
@@ -617,7 +617,7 @@ making changes.
 
 ### Screenshots
 
-Libadwaita docs use screenshots generated from UI files.
+Libadapta docs use screenshots generated from UI files.
 
 #### Adding a screenshot
 
@@ -628,7 +628,7 @@ Libadwaita docs use screenshots generated from UI files.
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
+  <requires lib="libadapta" version="1.0"/>
   <object class="GtkButton" id="widget">
     <property name="label">Example</property>
   </object>
@@ -646,7 +646,7 @@ If you need special styles, add them to
 
 When demoing widgets that don't have a background and may look confusing in the
 middle of a doc page, use the `.docs-background` CSS class. It will add a faint
-grey background under the screenshot, like in the `AdwStatusPage` screenshot.
+grey background under the screenshot, like in the `AdapStatusPage` screenshot.
 
 3. From the build directory, run:
 
@@ -655,7 +655,7 @@ grey background under the screenshot, like in the `AdwStatusPage` screenshot.
 ```
 
 4. The generator will create `IMAGE.png` and `IMAGE-dark.png` images. Add them
-to [`doc/libadwaita.toml.in`](./doc/libadwaita.toml.in).
+to [`doc/libadapta.toml.in`](./doc/libadapta.toml.in).
 5. Use them in the docs as follows:
 
 ```html
@@ -667,13 +667,13 @@ to [`doc/libadwaita.toml.in`](./doc/libadwaita.toml.in).
 
 #### Regenerating Screenshots
 
-Make sure your system has Adwaita Sans and Adwaita Mono fonts installed on your
+Make sure your system has Adapta Sans and Adapta Mono fonts installed on your
 system, otherwise the screenshots may have wrong fonts.
 
 Make sure your system document and monospace fonts are set to:
 
-- `org.gnome.desktop.interface` `document-font-name`: `Adwaita Sans 11`
-- `org.gnome.desktop.interface` `monospace-font-name`: `Adwaita Mono 11`
+- `org.gnome.desktop.interface` `document-font-name`: `Adapta Sans 11`
+- `org.gnome.desktop.interface` `monospace-font-name`: `Adapta Mono 11`
 
 To regenerate all screenshots, run:
 

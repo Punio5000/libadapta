@@ -8,24 +8,24 @@
 
 #include "config.h"
 
-#include "adw-settings-private.h"
+#include "adap-settings-private.h"
 
-#include "adw-settings-impl-private.h"
+#include "adap-settings-impl-private.h"
 
 #include <gtk/gtk.h>
 
 #define DEFAULT_DOCUMENT_FONT "Sans 10"
 #define DEFAULT_MONOSPACE_FONT "Monospace 10"
 
-struct _AdwSettings
+struct _AdapSettings
 {
   GObject parent_instance;
 
-  AdwSettingsImpl *platform_impl;
-  AdwSettingsImpl *gsettings_impl;
-  AdwSettingsImpl *legacy_impl;
+  AdapSettingsImpl *platform_impl;
+  AdapSettingsImpl *gsettings_impl;
+  AdapSettingsImpl *legacy_impl;
 
-  AdwSystemColorScheme color_scheme;
+  AdapSystemColorScheme color_scheme;
   gboolean high_contrast;
   gboolean system_supports_color_schemes;
   GdkRGBA accent_color;
@@ -36,13 +36,13 @@ struct _AdwSettings
 
   gboolean override;
   gboolean system_supports_color_schemes_override;
-  AdwSystemColorScheme color_scheme_override;
+  AdapSystemColorScheme color_scheme_override;
   gboolean high_contrast_override;
   gboolean system_supports_accent_colors_override;
   GdkRGBA accent_color_override;
 };
 
-G_DEFINE_FINAL_TYPE (AdwSettings, adw_settings, G_TYPE_OBJECT);
+G_DEFINE_FINAL_TYPE (AdapSettings, adap_settings, G_TYPE_OBJECT);
 
 enum {
   PROP_0,
@@ -59,11 +59,11 @@ enum {
 
 static GParamSpec *props[LAST_PROP];
 
-static AdwSettings *default_instance;
+static AdapSettings *default_instance;
 static GdkRGBA fallback_accent_rgba;
 
 static void
-set_theme_name (AdwSettings *self,
+set_theme_name (AdapSettings *self,
                 const gchar *theme_name)
 {
   if (g_strcmp0 (self->theme_name, theme_name) == 0)
@@ -77,8 +77,8 @@ set_theme_name (AdwSettings *self,
 }
 
 static void
-set_color_scheme (AdwSettings          *self,
-                  AdwSystemColorScheme  color_scheme)
+set_color_scheme (AdapSettings          *self,
+                  AdapSystemColorScheme  color_scheme)
 {
   if (color_scheme == self->color_scheme)
     return;
@@ -90,7 +90,7 @@ set_color_scheme (AdwSettings          *self,
 }
 
 static void
-set_high_contrast (AdwSettings *self,
+set_high_contrast (AdapSettings *self,
                    gboolean     high_contrast)
 {
   if (high_contrast == self->high_contrast)
@@ -103,7 +103,7 @@ set_high_contrast (AdwSettings *self,
 }
 
 static void
-set_accent_color (AdwSettings    *self,
+set_accent_color (AdapSettings    *self,
                   GdkRGBA        *accent_rgba)
 {
   if (gdk_rgba_equal (accent_rgba, &self->accent_color))
@@ -117,7 +117,7 @@ set_accent_color (AdwSettings    *self,
 }
 
 static void
-set_document_font_name (AdwSettings *self,
+set_document_font_name (AdapSettings *self,
                         const char  *document_font_name)
 {
   if (!g_set_str (&self->document_font_name, document_font_name))
@@ -127,7 +127,7 @@ set_document_font_name (AdwSettings *self,
 }
 
 static void
-set_monospace_font_name (AdwSettings *self,
+set_monospace_font_name (AdapSettings *self,
                          const char  *monospace_font_name)
 {
   if (!g_set_str (&self->monospace_font_name, monospace_font_name))
@@ -137,13 +137,13 @@ set_monospace_font_name (AdwSettings *self,
 }
 
 static void
-init_debug (AdwSettings *self,
+init_debug (AdapSettings *self,
             gboolean    *found_color_scheme,
             gboolean    *found_high_contrast,
             gboolean    *found_accent_colors,
             gboolean    *found_theme_name)
 {
-  const char *env = g_getenv ("ADW_DEBUG_HIGH_CONTRAST");
+  const char *env = g_getenv ("ADAP_DEBUG_HIGH_CONTRAST");
   if (env && *env) {
     if (!g_strcmp0 (env, "1")) {
       *found_high_contrast = TRUE;
@@ -152,54 +152,54 @@ init_debug (AdwSettings *self,
       *found_high_contrast = TRUE;
       self->high_contrast = FALSE;
     } else {
-      g_warning ("Invalid value for ADW_DEBUG_HIGH_CONTRAST: %s (Expected 0 or 1)", env);
+      g_warning ("Invalid value for ADAP_DEBUG_HIGH_CONTRAST: %s (Expected 0 or 1)", env);
     }
   }
 
-  env = g_getenv ("ADW_DEBUG_COLOR_SCHEME");
+  env = g_getenv ("ADAP_DEBUG_COLOR_SCHEME");
   if (env) {
     if (!g_strcmp0 (env, "default")) {
       *found_color_scheme = TRUE;
-      self->color_scheme = ADW_SYSTEM_COLOR_SCHEME_DEFAULT;
+      self->color_scheme = ADAP_SYSTEM_COLOR_SCHEME_DEFAULT;
     } else if (!g_strcmp0 (env, "prefer-dark")) {
       *found_color_scheme = TRUE;
-      self->color_scheme = ADW_SYSTEM_COLOR_SCHEME_PREFER_DARK;
+      self->color_scheme = ADAP_SYSTEM_COLOR_SCHEME_PREFER_DARK;
     } else if (!g_strcmp0 (env, "prefer-light")) {
       *found_color_scheme = TRUE;
-      self->color_scheme = ADW_SYSTEM_COLOR_SCHEME_PREFER_LIGHT;
+      self->color_scheme = ADAP_SYSTEM_COLOR_SCHEME_PREFER_LIGHT;
     } else {
       g_warning ("Invalid color scheme %s (Expected one of: default, prefer-dark, prefer-light)", env);
     }
   }
 
-  env = g_getenv ("ADW_DEBUG_ACCENT_COLOR");
+  env = g_getenv ("ADAP_DEBUG_ACCENT_COLOR");
   if (env) {
     *found_accent_colors = TRUE;
     if (!g_strcmp0 (env, "blue")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_BLUE, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_BLUE, &self->accent_color);
     } else if (!g_strcmp0 (env, "teal")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_TEAL, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_TEAL, &self->accent_color);
     } else if (!g_strcmp0 (env, "green")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_GREEN, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_GREEN, &self->accent_color);
     } else if (!g_strcmp0 (env, "yellow")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_YELLOW, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_YELLOW, &self->accent_color);
     } else if (!g_strcmp0 (env, "orange")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_ORANGE, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_ORANGE, &self->accent_color);
     } else if (!g_strcmp0 (env, "red")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_RED, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_RED, &self->accent_color);
     } else if (!g_strcmp0 (env, "pink")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_PINK, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_PINK, &self->accent_color);
     } else if (!g_strcmp0 (env, "purple")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_PURPLE, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_PURPLE, &self->accent_color);
     } else if (!g_strcmp0 (env, "slate")) {
-      adw_accent_color_to_rgba (ADW_ACCENT_COLOR_SLATE, &self->accent_color);
+      adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_SLATE, &self->accent_color);
     } else {
       g_warning ("Invalid accent color %s (Expected one of: blue, teal, green,"
                  "yellow, orange, red, pink, purple, slate)", env);
     }
   }
 
-  env = g_getenv ("ADW_DEBUG_THEME_NAME");
+  env = g_getenv ("ADAP_DEBUG_THEME_NAME");
   if (env) {
     *found_theme_name = TRUE;
     self->theme_name = g_strdup (env);
@@ -207,8 +207,8 @@ init_debug (AdwSettings *self,
 }
 
 static void
-register_impl (AdwSettings     *self,
-               AdwSettingsImpl *impl,
+register_impl (AdapSettings     *self,
+               AdapSettingsImpl *impl,
                gboolean        *found_color_scheme,
                gboolean        *found_high_contrast,
                gboolean        *found_accent_colors,
@@ -216,56 +216,56 @@ register_impl (AdwSettings     *self,
                gboolean        *found_monospace_font_name,
                gboolean        *found_theme_name)
 {
-  if (adw_settings_impl_get_has_color_scheme (impl)) {
+  if (adap_settings_impl_get_has_color_scheme (impl)) {
     *found_color_scheme = TRUE;
 
-    set_color_scheme (self, adw_settings_impl_get_color_scheme (impl));
+    set_color_scheme (self, adap_settings_impl_get_color_scheme (impl));
 
     g_signal_connect_swapped (impl, "color-scheme-changed",
                               G_CALLBACK (set_color_scheme), self);
   }
 
-  if (adw_settings_impl_get_has_high_contrast (impl)) {
+  if (adap_settings_impl_get_has_high_contrast (impl)) {
     *found_high_contrast = TRUE;
 
-    set_high_contrast (self, adw_settings_impl_get_high_contrast (impl));
+    set_high_contrast (self, adap_settings_impl_get_high_contrast (impl));
 
     g_signal_connect_swapped (impl, "high-contrast-changed",
                               G_CALLBACK (set_high_contrast), self);
   }
 
-  if (adw_settings_impl_get_has_accent_colors (impl)) {
+  if (adap_settings_impl_get_has_accent_colors (impl)) {
     *found_accent_colors = TRUE;
 
-    GdkRGBA accent_rgba = adw_settings_impl_get_accent_color (impl);
+    GdkRGBA accent_rgba = adap_settings_impl_get_accent_color (impl);
     set_accent_color (self, &accent_rgba);
 
     g_signal_connect_swapped (impl, "accent-color-changed",
                               G_CALLBACK (set_accent_color), self);
   }
 
-  if (adw_settings_impl_get_has_document_font_name (impl)) {
+  if (adap_settings_impl_get_has_document_font_name (impl)) {
     *found_document_font_name = TRUE;
 
-    set_document_font_name (self, adw_settings_impl_get_document_font_name (impl));
+    set_document_font_name (self, adap_settings_impl_get_document_font_name (impl));
 
     g_signal_connect_swapped (impl, "document-font-name-changed",
                               G_CALLBACK (set_document_font_name), self);
   }
 
-  if (adw_settings_impl_get_has_monospace_font_name (impl)) {
+  if (adap_settings_impl_get_has_monospace_font_name (impl)) {
     *found_monospace_font_name = TRUE;
 
-    set_monospace_font_name (self, adw_settings_impl_get_monospace_font_name (impl));
+    set_monospace_font_name (self, adap_settings_impl_get_monospace_font_name (impl));
 
     g_signal_connect_swapped (impl, "monospace-font-name-changed",
                               G_CALLBACK (set_monospace_font_name), self);
   }
 
-  if (adw_settings_impl_get_has_theme_name (impl)) {
+  if (adap_settings_impl_get_has_theme_name (impl)) {
     *found_theme_name = TRUE;
 
-    set_theme_name (self, adw_settings_impl_get_theme_name (impl));
+    set_theme_name (self, adap_settings_impl_get_theme_name (impl));
 
     g_signal_connect_swapped (impl, "theme-name-changed",
                               G_CALLBACK (set_theme_name), self);
@@ -273,9 +273,9 @@ register_impl (AdwSettings     *self,
 }
 
 static void
-adw_settings_constructed (GObject *object)
+adap_settings_constructed (GObject *object)
 {
-  AdwSettings *self = ADW_SETTINGS (object);
+  AdapSettings *self = ADAP_SETTINGS (object);
   gboolean found_color_scheme = FALSE;
   gboolean found_high_contrast = FALSE;
   gboolean found_accent_colors = FALSE;
@@ -283,27 +283,27 @@ adw_settings_constructed (GObject *object)
   gboolean found_monospace_font_name = FALSE;
   gboolean found_theme_name = FALSE;
 
-  G_OBJECT_CLASS (adw_settings_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_settings_parent_class)->constructed (object);
 
   init_debug (self, &found_color_scheme, &found_high_contrast, &found_accent_colors,
               &found_theme_name);
 
 #ifdef __APPLE__
-  self->platform_impl = adw_settings_impl_macos_new (!found_color_scheme,
+  self->platform_impl = adap_settings_impl_macos_new (!found_color_scheme,
                                                      !found_high_contrast,
                                                      !found_accent_colors,
                                                      !found_document_font_name,
                                                      !found_monospace_font_name,
                                                      !found_theme_name);
 #elif defined(G_OS_WIN32)
-  self->platform_impl = adw_settings_impl_win32_new (!found_color_scheme,
+  self->platform_impl = adap_settings_impl_win32_new (!found_color_scheme,
                                                      !found_high_contrast,
                                                      !found_accent_colors,
                                                      !found_document_font_name,
                                                      !found_monospace_font_name,
                                                      !found_theme_name);
 #else
-  self->platform_impl = adw_settings_impl_portal_new (!found_color_scheme,
+  self->platform_impl = adap_settings_impl_portal_new (!found_color_scheme,
                                                       !found_high_contrast,
                                                       !found_accent_colors,
                                                       !found_document_font_name,
@@ -322,7 +322,7 @@ adw_settings_constructed (GObject *object)
       !found_document_font_name ||
       !found_monospace_font_name ||
       !found_theme_name) {
-    self->gsettings_impl = adw_settings_impl_gsettings_new (!found_color_scheme,
+    self->gsettings_impl = adap_settings_impl_gsettings_new (!found_color_scheme,
                                                             !found_high_contrast,
                                                             !found_accent_colors,
                                                             !found_document_font_name,
@@ -335,7 +335,7 @@ adw_settings_constructed (GObject *object)
   }
 
   if (!found_color_scheme || !found_high_contrast || !found_accent_colors) {
-    self->legacy_impl = adw_settings_impl_legacy_new (!found_color_scheme,
+    self->legacy_impl = adap_settings_impl_legacy_new (!found_color_scheme,
                                                       !found_high_contrast,
                                                       !found_accent_colors,
                                                       !found_document_font_name,
@@ -352,9 +352,9 @@ adw_settings_constructed (GObject *object)
 }
 
 static void
-adw_settings_dispose (GObject *object)
+adap_settings_dispose (GObject *object)
 {
-  AdwSettings *self = ADW_SETTINGS (object);
+  AdapSettings *self = ADAP_SETTINGS (object);
 
   g_clear_object (&self->platform_impl);
   g_clear_object (&self->gsettings_impl);
@@ -363,49 +363,49 @@ adw_settings_dispose (GObject *object)
   g_clear_pointer (&self->monospace_font_name, g_free);
   g_clear_pointer (&self->theme_name, g_free);
 
-  G_OBJECT_CLASS (adw_settings_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_settings_parent_class)->dispose (object);
 }
 
 static void
-adw_settings_get_property (GObject    *object,
+adap_settings_get_property (GObject    *object,
                            guint       prop_id,
                            GValue     *value,
                            GParamSpec *pspec)
 {
-  AdwSettings *self = ADW_SETTINGS (object);
+  AdapSettings *self = ADAP_SETTINGS (object);
 
   switch (prop_id) {
   case PROP_SYSTEM_SUPPORTS_COLOR_SCHEMES:
-    g_value_set_boolean (value, adw_settings_get_system_supports_color_schemes (self));
+    g_value_set_boolean (value, adap_settings_get_system_supports_color_schemes (self));
     break;
 
   case PROP_COLOR_SCHEME:
-    g_value_set_enum (value, adw_settings_get_color_scheme (self));
+    g_value_set_enum (value, adap_settings_get_color_scheme (self));
     break;
 
   case PROP_HIGH_CONTRAST:
-    g_value_set_boolean (value, adw_settings_get_high_contrast (self));
+    g_value_set_boolean (value, adap_settings_get_high_contrast (self));
     break;
 
   case PROP_SYSTEM_SUPPORTS_ACCENT_COLORS:
-    g_value_set_boolean (value, adw_settings_get_system_supports_accent_colors (self));
+    g_value_set_boolean (value, adap_settings_get_system_supports_accent_colors (self));
     break;
 
   case PROP_ACCENT_COLOR:
-    GdkRGBA rgba = adw_settings_get_accent_color (self);
+    GdkRGBA rgba = adap_settings_get_accent_color (self);
     g_value_set_boxed (value, &rgba);
     break;
 
   case PROP_DOCUMENT_FONT_NAME:
-    g_value_set_string (value, adw_settings_get_document_font_name (self));
+    g_value_set_string (value, adap_settings_get_document_font_name (self));
     break;
 
   case PROP_MONOSPACE_FONT_NAME:
-    g_value_set_string (value, adw_settings_get_monospace_font_name (self));
+    g_value_set_string (value, adap_settings_get_monospace_font_name (self));
     break;
 
   case PROP_THEME_NAME:
-    g_value_set_string (value, adw_settings_get_theme_name (self));
+    g_value_set_string (value, adap_settings_get_theme_name (self));
     break;
 
   default:
@@ -414,13 +414,13 @@ adw_settings_get_property (GObject    *object,
 }
 
 static void
-adw_settings_class_init (AdwSettingsClass *klass)
+adap_settings_class_init (AdapSettingsClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->constructed = adw_settings_constructed;
-  object_class->dispose = adw_settings_dispose;
-  object_class->get_property = adw_settings_get_property;
+  object_class->constructed = adap_settings_constructed;
+  object_class->dispose = adap_settings_dispose;
+  object_class->get_property = adap_settings_get_property;
 
   props[PROP_SYSTEM_SUPPORTS_COLOR_SCHEMES] =
     g_param_spec_boolean ("system-supports-color-schemes", NULL, NULL,
@@ -429,8 +429,8 @@ adw_settings_class_init (AdwSettingsClass *klass)
 
   props[PROP_COLOR_SCHEME] =
     g_param_spec_enum ("color-scheme", NULL, NULL,
-                       ADW_TYPE_SYSTEM_COLOR_SCHEME,
-                       ADW_SYSTEM_COLOR_SCHEME_DEFAULT,
+                       ADAP_TYPE_SYSTEM_COLOR_SCHEME,
+                       ADAP_SYSTEM_COLOR_SCHEME_DEFAULT,
                        G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   props[PROP_HIGH_CONTRAST] =
@@ -465,27 +465,27 @@ adw_settings_class_init (AdwSettingsClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  adw_accent_color_to_rgba (ADW_ACCENT_COLOR_BLUE, &fallback_accent_rgba);
+  adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_BLUE, &fallback_accent_rgba);
 }
 
 static void
-adw_settings_init (AdwSettings *self)
+adap_settings_init (AdapSettings *self)
 {
 }
 
-AdwSettings *
-adw_settings_get_default (void)
+AdapSettings *
+adap_settings_get_default (void)
 {
   if (!default_instance)
-    default_instance = g_object_new (ADW_TYPE_SETTINGS, NULL);
+    default_instance = g_object_new (ADAP_TYPE_SETTINGS, NULL);
 
   return default_instance;
 }
 
 gboolean
-adw_settings_get_system_supports_color_schemes (AdwSettings *self)
+adap_settings_get_system_supports_color_schemes (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), FALSE);
 
   if (self->override)
     return self->system_supports_color_schemes_override;
@@ -493,10 +493,10 @@ adw_settings_get_system_supports_color_schemes (AdwSettings *self)
   return self->system_supports_color_schemes;
 }
 
-AdwSystemColorScheme
-adw_settings_get_color_scheme (AdwSettings *self)
+AdapSystemColorScheme
+adap_settings_get_color_scheme (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), ADW_SYSTEM_COLOR_SCHEME_DEFAULT);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), ADAP_SYSTEM_COLOR_SCHEME_DEFAULT);
 
   if (self->override)
     return self->color_scheme_override;
@@ -505,9 +505,9 @@ adw_settings_get_color_scheme (AdwSettings *self)
 }
 
 gboolean
-adw_settings_get_high_contrast (AdwSettings *self)
+adap_settings_get_high_contrast (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), FALSE);
 
   if (self->override)
     return self->high_contrast_override;
@@ -516,9 +516,9 @@ adw_settings_get_high_contrast (AdwSettings *self)
 }
 
 gboolean
-adw_settings_get_system_supports_accent_colors (AdwSettings *self)
+adap_settings_get_system_supports_accent_colors (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), FALSE);
 
   if (self->override)
     return self->system_supports_accent_colors_override;
@@ -527,9 +527,9 @@ adw_settings_get_system_supports_accent_colors (AdwSettings *self)
 }
 
 GdkRGBA
-adw_settings_get_accent_color (AdwSettings *self)
+adap_settings_get_accent_color (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), fallback_accent_rgba);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), fallback_accent_rgba);
 
   if (self->override)
     return self->accent_color_override;
@@ -538,36 +538,36 @@ adw_settings_get_accent_color (AdwSettings *self)
 }
 
 const char *
-adw_settings_get_document_font_name (AdwSettings *self)
+adap_settings_get_document_font_name (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), NULL);
 
   return self->document_font_name;
 }
 
 const char *
-adw_settings_get_monospace_font_name (AdwSettings *self)
+adap_settings_get_monospace_font_name (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), NULL);
 
   return self->monospace_font_name;
 }
 
 const gchar *
-adw_settings_get_theme_name (AdwSettings *self)
+adap_settings_get_theme_name (AdapSettings *self)
 {
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), NULL);
 
   return self->theme_name;
 }
 
 gboolean
-adw_settings_get_theme_is_dark (AdwSettings *self)
+adap_settings_get_theme_is_dark (AdapSettings *self)
 {
   g_autofree gchar *theme_utf8 = NULL;
   g_autofree gchar *lowered = NULL;
 
-  g_return_val_if_fail (ADW_IS_SETTINGS (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SETTINGS (self), FALSE);
 
   if (!self->theme_name)
     return FALSE;
@@ -580,9 +580,9 @@ adw_settings_get_theme_is_dark (AdwSettings *self)
 }
 
 void
-adw_settings_start_override (AdwSettings *self)
+adap_settings_start_override (AdapSettings *self)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
 
   if (self->override)
     return;
@@ -597,12 +597,12 @@ adw_settings_start_override (AdwSettings *self)
 }
 
 void
-adw_settings_end_override (AdwSettings *self)
+adap_settings_end_override (AdapSettings *self)
 {
   gboolean notify_system_supports_color_scheme, notify_color_scheme, notify_hc,
            notify_system_supports_accent_colors, notify_accent_color;
 
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
 
   if (!self->override)
     return;
@@ -615,10 +615,10 @@ adw_settings_end_override (AdwSettings *self)
 
   self->override = FALSE;
   self->system_supports_color_schemes_override = FALSE;
-  self->color_scheme_override = ADW_SYSTEM_COLOR_SCHEME_DEFAULT;
+  self->color_scheme_override = ADAP_SYSTEM_COLOR_SCHEME_DEFAULT;
   self->high_contrast_override = FALSE;
   self->system_supports_accent_colors_override = FALSE;
-  adw_accent_color_to_rgba (ADW_ACCENT_COLOR_BLUE, &self->accent_color_override);
+  adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_BLUE, &self->accent_color_override);
 
   if (notify_system_supports_color_scheme)
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SYSTEM_SUPPORTS_COLOR_SCHEMES]);
@@ -633,10 +633,10 @@ adw_settings_end_override (AdwSettings *self)
 }
 
 void
-adw_settings_override_system_supports_color_schemes (AdwSettings *self,
+adap_settings_override_system_supports_color_schemes (AdapSettings *self,
                                                      gboolean     system_supports_color_schemes)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
   g_return_if_fail (self->override);
 
   system_supports_color_schemes = !!system_supports_color_schemes;
@@ -645,7 +645,7 @@ adw_settings_override_system_supports_color_schemes (AdwSettings *self,
     return;
 
   if (!system_supports_color_schemes)
-    adw_settings_override_color_scheme (self, ADW_SYSTEM_COLOR_SCHEME_DEFAULT);
+    adap_settings_override_color_scheme (self, ADAP_SYSTEM_COLOR_SCHEME_DEFAULT);
 
   self->system_supports_color_schemes_override = system_supports_color_schemes;
 
@@ -653,10 +653,10 @@ adw_settings_override_system_supports_color_schemes (AdwSettings *self,
 }
 
 void
-adw_settings_override_color_scheme (AdwSettings          *self,
-                                    AdwSystemColorScheme  color_scheme)
+adap_settings_override_color_scheme (AdapSettings          *self,
+                                    AdapSystemColorScheme  color_scheme)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
   g_return_if_fail (self->override);
 
   if (color_scheme == self->color_scheme_override ||
@@ -669,10 +669,10 @@ adw_settings_override_color_scheme (AdwSettings          *self,
 }
 
 void
-adw_settings_override_high_contrast (AdwSettings *self,
+adap_settings_override_high_contrast (AdapSettings *self,
                                      gboolean     high_contrast)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
   g_return_if_fail (self->override);
 
   high_contrast = !!high_contrast;
@@ -686,10 +686,10 @@ adw_settings_override_high_contrast (AdwSettings *self,
 }
 
 void
-adw_settings_override_system_supports_accent_colors (AdwSettings *self,
+adap_settings_override_system_supports_accent_colors (AdapSettings *self,
                                                      gboolean     system_supports_accent_colors)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
   g_return_if_fail (self->override);
 
   system_supports_accent_colors = !!system_supports_accent_colors;
@@ -699,8 +699,8 @@ adw_settings_override_system_supports_accent_colors (AdwSettings *self,
 
   if (!system_supports_accent_colors) {
     GdkRGBA accent_rgba;
-    adw_accent_color_to_rgba (ADW_ACCENT_COLOR_BLUE, &accent_rgba);
-    adw_settings_override_accent_color (self, accent_rgba);
+    adap_accent_color_to_rgba (ADAP_ACCENT_COLOR_BLUE, &accent_rgba);
+    adap_settings_override_accent_color (self, accent_rgba);
   }
 
   self->system_supports_accent_colors_override = system_supports_accent_colors;
@@ -709,10 +709,10 @@ adw_settings_override_system_supports_accent_colors (AdwSettings *self,
 }
 
 void
-adw_settings_override_accent_color (AdwSettings    *self,
+adap_settings_override_accent_color (AdapSettings    *self,
                                     GdkRGBA         accent_rgba)
 {
-  g_return_if_fail (ADW_IS_SETTINGS (self));
+  g_return_if_fail (ADAP_IS_SETTINGS (self));
   g_return_if_fail (self->override);
 
   if (gdk_rgba_equal (&accent_rgba, &self->accent_color_override) ||

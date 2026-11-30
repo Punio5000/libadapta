@@ -9,7 +9,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>bell sound alarm noise ring preferences-system-notifications adw widget-toast</rdf:li>
+            <rdf:li>bell sound alarm noise ring preferences-system-notifications adap widget-toast</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

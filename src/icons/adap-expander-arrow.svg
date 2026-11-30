@@ -9,7 +9,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>arrow down adw-expander-arrow-up</rdf:li>
+            <rdf:li>arrow down adap-expander-arrow-up</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

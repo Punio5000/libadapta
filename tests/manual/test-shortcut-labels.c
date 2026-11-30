@@ -1,4 +1,4 @@
-#include <adwaita.h>
+#include <adapta.h>
 
 static const char *shortcuts[] = {
   "<Control>A <primary>B",
@@ -31,7 +31,7 @@ create_content (void)
   gtk_widget_set_margin_end (box, 18);
 
   for (i = 0; i < G_N_ELEMENTS (shortcuts); i++) {
-    GtkWidget *label = adw_shortcut_label_new (shortcuts[i]);
+    GtkWidget *label = adap_shortcut_label_new (shortcuts[i]);
 
     gtk_widget_set_focusable (label, TRUE);
     gtk_widget_set_halign (label, GTK_ALIGN_START);
@@ -55,7 +55,7 @@ main (int   argc,
   GtkWidget *window;
   gboolean done = FALSE;
 
-  adw_init ();
+  adap_init ();
 
   window = gtk_window_new ();
   g_signal_connect_swapped (window, "destroy", G_CALLBACK (close_cb), &done);

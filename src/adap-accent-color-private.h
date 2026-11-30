@@ -6,14 +6,14 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-accent-color.h"
+#include "adap-accent-color.h"
 
 G_BEGIN_DECLS
 
-AdwAccentColor adw_accent_color_nearest_from_rgba (GdkRGBA *original_color);
+AdapAccentColor adap_accent_color_nearest_from_rgba (GdkRGBA *original_color);
 
 G_END_DECLS

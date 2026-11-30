@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwWindow" id="window">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapWindow" id="window">
     <property name="default-width">650</property>
     <property name="default-height">650</property>
     <property name="content">
-      <object class="AdwToolbarView">
+      <object class="AdapToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar">
+          <object class="AdapHeaderBar">
             <property name="show-title">False</property>
           </object>
         </child>
       </object>
     </property>
   </object>
-  <object class="AdwShortcutsDialog" id="widget">
+  <object class="AdapShortcutsDialog" id="widget">
     <child>
-      <object class="AdwShortcutsSection">
+      <object class="AdapShortcutsSection">
         <property name="title" translatable="yes">Section</property>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 1</property>
             <property name="accelerator">&lt;Control&gt;1</property>
           </object>
         </child>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 2</property>
             <property name="accelerator">&lt;Control&gt;2</property>
           </object>
@@ -34,15 +34,15 @@
       </object>
     </child>
     <child>
-      <object class="AdwShortcutsSection">
+      <object class="AdapShortcutsSection">
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 3</property>
             <property name="accelerator">&lt;Control&gt;3</property>
           </object>
         </child>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 4</property>
             <property name="accelerator">&lt;Control&gt;4</property>
           </object>
@@ -50,16 +50,16 @@
       </object>
     </child>
     <child>
-      <object class="AdwShortcutsSection">
+      <object class="AdapShortcutsSection">
           <property name="title" translatable="yes">Section</property>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 5</property>
             <property name="accelerator">&lt;Control&gt;5</property>
           </object>
         </child>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 6</property>
             <property name="accelerator">&lt;Control&gt;6</property>
           </object>
@@ -67,15 +67,15 @@
       </object>
     </child>
     <child>
-      <object class="AdwShortcutsSection">
+      <object class="AdapShortcutsSection">
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 7</property>
             <property name="accelerator">&lt;Control&gt;7</property>
           </object>
         </child>
         <child>
-          <object class="AdwShortcutsItem">
+          <object class="AdapShortcutsItem">
             <property name="title" translatable="yes">Shortcut 8</property>
             <property name="accelerator">&lt;Control&gt;8</property>
           </object>

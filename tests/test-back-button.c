@@ -6,16 +6,16 @@
  * Author: Alice Mikhaylenko <alicem@gnome.org>
  */
 
-#include <adwaita.h>
+#include <adapta.h>
 
-#include "adw-back-button-private.h"
+#include "adap-back-button-private.h"
 
 static void
-check_history (AdwBackButton *button,
+check_history (AdapBackButton *button,
                int            n_pages,
                ...)
 {
-  GPtrArray *history = adw_back_button_gather_navigation_history (button);
+  GPtrArray *history = adap_back_button_gather_navigation_history (button);
   va_list args;
   guint i;
 
@@ -24,10 +24,10 @@ check_history (AdwBackButton *button,
   va_start (args, n_pages);
 
   for (i = 0; i < n_pages; i++) {
-    AdwNavigationPage *page = g_ptr_array_index (history, i);
+    AdapNavigationPage *page = g_ptr_array_index (history, i);
     const char *tag = va_arg (args, const char *);
 
-    g_assert_cmpstr (adw_navigation_page_get_tag (page), ==, tag);
+    g_assert_cmpstr (adap_navigation_page_get_tag (page), ==, tag);
   }
 
   va_end (args);
@@ -36,43 +36,43 @@ check_history (AdwBackButton *button,
 }
 
 static inline void
-push_page (AdwNavigationView *view,
+push_page (AdapNavigationView *view,
            const char        *tag,
            GtkWidget         *child)
 {
   if (!child)
-    child = adw_bin_new ();
+    child = adap_bin_new ();
 
-  adw_navigation_view_push (view, adw_navigation_page_new_with_tag (child, tag, tag));
+  adap_navigation_view_push (view, adap_navigation_page_new_with_tag (child, tag, tag));
 }
 
 static inline void
-set_sidebar (AdwNavigationSplitView *view,
+set_sidebar (AdapNavigationSplitView *view,
              const char             *tag,
              GtkWidget              *child)
 {
   if (!child)
-    child = adw_bin_new ();
+    child = adap_bin_new ();
 
-  adw_navigation_split_view_set_sidebar (view, adw_navigation_page_new_with_tag (child, tag, tag));
+  adap_navigation_split_view_set_sidebar (view, adap_navigation_page_new_with_tag (child, tag, tag));
 }
 
 static inline void
-set_content (AdwNavigationSplitView *view,
+set_content (AdapNavigationSplitView *view,
              const char             *tag,
              GtkWidget              *child)
 {
   if (!child)
-    child = adw_bin_new ();
+    child = adap_bin_new ();
 
-  adw_navigation_split_view_set_content (view, adw_navigation_page_new_with_tag (child, tag, tag));
+  adap_navigation_split_view_set_content (view, adap_navigation_page_new_with_tag (child, tag, tag));
 }
 
 static void
-test_adw_back_button_test_simple (void)
+test_adap_back_button_test_simple (void)
 {
-  AdwNavigationView *view = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationView *view = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
   push_page (view, "page1", NULL);
@@ -95,13 +95,13 @@ test_adw_back_button_test_simple (void)
 }
 
 static void
-test_adw_back_button_test_nested (void)
+test_adap_back_button_test_nested (void)
 {
-  AdwNavigationView *view = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwNavigationView *view1 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwNavigationView *view2 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwNavigationView *view3 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationView *view = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapNavigationView *view1 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapNavigationView *view2 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapNavigationView *view3 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
   push_page (view1, "page11", NULL);
@@ -146,13 +146,13 @@ test_adw_back_button_test_nested (void)
 }
 
 static void
-test_adw_back_button_test_split_view_simple (void)
+test_adap_back_button_test_split_view_simple (void)
 {
-  AdwNavigationSplitView *split_view = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationSplitView *split_view = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_show_content (split_view, TRUE);
+  adap_navigation_split_view_set_show_content (split_view, TRUE);
 
   set_sidebar (split_view, "sidebar", NULL);
   set_content (split_view, "content", GTK_WIDGET (button));
@@ -175,20 +175,20 @@ test_adw_back_button_test_split_view_simple (void)
    *   content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view, TRUE);
   check_history (button, 1, "sidebar");
 
   g_assert_finalize_object (window);
 }
 
 static void
-test_adw_back_button_test_split_view_inverted (void)
+test_adap_back_button_test_split_view_inverted (void)
 {
-  AdwNavigationSplitView *split_view = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationSplitView *split_view = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_sidebar_position (split_view, GTK_PACK_END);
+  adap_navigation_split_view_set_sidebar_position (split_view, GTK_PACK_END);
 
   set_sidebar (split_view, "sidebar", GTK_WIDGET (button));
   set_content (split_view, "content", NULL);
@@ -211,22 +211,22 @@ test_adw_back_button_test_split_view_inverted (void)
    *   sidebar: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view, TRUE);
   check_history (button, 1, "content");
 
   g_assert_finalize_object (window);
 }
 
 static void
-test_adw_back_button_test_split_view_nested_sidebar (void)
+test_adap_back_button_test_split_view_nested_sidebar (void)
 {
-  AdwNavigationSplitView *split_view1 = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwNavigationSplitView *split_view2 = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationSplitView *split_view1 = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapNavigationSplitView *split_view2 = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_show_content (split_view1, TRUE);
-  adw_navigation_split_view_set_show_content (split_view2, TRUE);
+  adap_navigation_split_view_set_show_content (split_view1, TRUE);
+  adap_navigation_split_view_set_show_content (split_view2, TRUE);
 
   set_sidebar (split_view1, "outer-sidebar", GTK_WIDGET (split_view2));
   set_content (split_view1, "outer-content", GTK_WIDGET (button));
@@ -258,7 +258,7 @@ test_adw_back_button_test_split_view_nested_sidebar (void)
    *   outer-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view1, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view1, TRUE);
   check_history (button, 1, "outer-sidebar");
 
   /*
@@ -269,7 +269,7 @@ test_adw_back_button_test_split_view_nested_sidebar (void)
    *   outer-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view2, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view2, TRUE);
   check_history (button, 2, "inner-content", "inner-sidebar");
 
   /*
@@ -281,22 +281,22 @@ test_adw_back_button_test_split_view_nested_sidebar (void)
    *   outer-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view1, FALSE);
+  adap_navigation_split_view_set_collapsed (split_view1, FALSE);
   check_history (button, 0);
 
   g_assert_finalize_object (window);
 }
 
 static void
-test_adw_back_button_test_split_view_nested_content (void)
+test_adap_back_button_test_split_view_nested_content (void)
 {
-  AdwNavigationSplitView *split_view1 = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwNavigationSplitView *split_view2 = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationSplitView *split_view1 = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapNavigationSplitView *split_view2 = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_show_content (split_view1, TRUE);
-  adw_navigation_split_view_set_show_content (split_view2, TRUE);
+  adap_navigation_split_view_set_show_content (split_view1, TRUE);
+  adap_navigation_split_view_set_show_content (split_view2, TRUE);
 
   set_sidebar (split_view1, "outer-sidebar", NULL);
   set_content (split_view1, "outer-content", GTK_WIDGET (split_view2));
@@ -328,7 +328,7 @@ test_adw_back_button_test_split_view_nested_content (void)
    *     inner-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view1, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view1, TRUE);
   check_history (button, 1, "outer-sidebar");
 
   /*
@@ -339,7 +339,7 @@ test_adw_back_button_test_split_view_nested_content (void)
    *     inner-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view2, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view2, TRUE);
   check_history (button, 2, "inner-sidebar", "outer-sidebar");
 
   /*
@@ -351,22 +351,22 @@ test_adw_back_button_test_split_view_nested_content (void)
    *     inner-content: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view1, FALSE);
+  adap_navigation_split_view_set_collapsed (split_view1, FALSE);
   check_history (button, 1, "inner-sidebar");
 
   g_assert_finalize_object (window);
 }
 
 static void
-test_adw_back_button_test_split_view_with_nav_views (void)
+test_adap_back_button_test_split_view_with_nav_views (void)
 {
-  AdwNavigationSplitView *split_view = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwNavigationView *view1 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwNavigationView *view2 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationSplitView *split_view = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapNavigationView *view1 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapNavigationView *view2 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_show_content (split_view, TRUE);
+  adap_navigation_split_view_set_show_content (split_view, TRUE);
 
   set_sidebar (split_view, "sidebar", GTK_WIDGET (view1));
   set_content (split_view, "content", GTK_WIDGET (view2));
@@ -403,22 +403,22 @@ test_adw_back_button_test_split_view_with_nav_views (void)
    *     content2: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view, TRUE);
   check_history (button, 3, "content1", "sidebar2", "sidebar1");
 
   g_assert_finalize_object (window);
 }
 
 static void
-test_adw_back_button_test_split_view_inside_nav_view (void)
+test_adap_back_button_test_split_view_inside_nav_view (void)
 {
-  AdwNavigationView *view1 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwNavigationSplitView *split_view = ADW_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_new ());
-  AdwNavigationView *view2 = ADW_NAVIGATION_VIEW (adw_navigation_view_new ());
-  AdwBackButton *button = ADW_BACK_BUTTON (adw_back_button_new ());
+  AdapNavigationView *view1 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapNavigationSplitView *split_view = ADAP_NAVIGATION_SPLIT_VIEW (adap_navigation_split_view_new ());
+  AdapNavigationView *view2 = ADAP_NAVIGATION_VIEW (adap_navigation_view_new ());
+  AdapBackButton *button = ADAP_BACK_BUTTON (adap_back_button_new ());
   GtkWidget *window = gtk_window_new ();
 
-  adw_navigation_split_view_set_show_content (split_view, TRUE);
+  adap_navigation_split_view_set_show_content (split_view, TRUE);
 
   push_page (view1, "split-view", GTK_WIDGET (split_view));
 
@@ -449,7 +449,7 @@ test_adw_back_button_test_split_view_inside_nav_view (void)
    *       content1: back button
    */
 
-  adw_navigation_split_view_set_collapsed (split_view, TRUE);
+  adap_navigation_split_view_set_collapsed (split_view, TRUE);
   check_history (button, 1, "sidebar");
 
   g_assert_finalize_object (window);
@@ -460,16 +460,16 @@ main (int   argc,
       char *argv[])
 {
   gtk_test_init (&argc, &argv, NULL);
-  adw_init ();
+  adap_init ();
 
-  g_test_add_func ("/Adwaita/BackButton/simple", test_adw_back_button_test_simple);
-  g_test_add_func ("/Adwaita/BackButton/nested", test_adw_back_button_test_nested);
-  g_test_add_func ("/Adwaita/BackButton/split_view_simple", test_adw_back_button_test_split_view_simple);
-  g_test_add_func ("/Adwaita/BackButton/split_view_inverted", test_adw_back_button_test_split_view_inverted);
-  g_test_add_func ("/Adwaita/BackButton/split_view_nested_sidebar", test_adw_back_button_test_split_view_nested_sidebar);
-  g_test_add_func ("/Adwaita/BackButton/split_view_nested_content", test_adw_back_button_test_split_view_nested_content);
-  g_test_add_func ("/Adwaita/BackButton/split_view_with_nav_views", test_adw_back_button_test_split_view_with_nav_views);
-  g_test_add_func ("/Adwaita/BackButton/split_view_inside_nav_view", test_adw_back_button_test_split_view_inside_nav_view);
+  g_test_add_func ("/Adapta/BackButton/simple", test_adap_back_button_test_simple);
+  g_test_add_func ("/Adapta/BackButton/nested", test_adap_back_button_test_nested);
+  g_test_add_func ("/Adapta/BackButton/split_view_simple", test_adap_back_button_test_split_view_simple);
+  g_test_add_func ("/Adapta/BackButton/split_view_inverted", test_adap_back_button_test_split_view_inverted);
+  g_test_add_func ("/Adapta/BackButton/split_view_nested_sidebar", test_adap_back_button_test_split_view_nested_sidebar);
+  g_test_add_func ("/Adapta/BackButton/split_view_nested_content", test_adap_back_button_test_split_view_nested_content);
+  g_test_add_func ("/Adapta/BackButton/split_view_with_nav_views", test_adap_back_button_test_split_view_with_nav_views);
+  g_test_add_func ("/Adapta/BackButton/split_view_inside_nav_view", test_adap_back_button_test_split_view_inside_nav_view);
 
   return g_test_run ();
 }

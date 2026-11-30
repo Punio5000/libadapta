@@ -8,30 +8,30 @@
 
 #include "config.h"
 
-#include "adw-shortcut-row-private.h"
+#include "adap-shortcut-row-private.h"
 
-#include "adw-shortcut-label-private.h"
-#include "adw-preferences-group.h"
-#include "adw-preferences-page.h"
-#include "adw-preferences-row.h"
-#include "adw-view-stack.h"
-#include "adw-widget-utils-private.h"
-#include "adw-wrap-box.h"
+#include "adap-shortcut-label-private.h"
+#include "adap-preferences-group.h"
+#include "adap-preferences-page.h"
+#include "adap-preferences-row.h"
+#include "adap-view-stack.h"
+#include "adap-widget-utils-private.h"
+#include "adap-wrap-box.h"
 
 #include <glib/gi18n.h>
 
-struct _AdwShortcutRow
+struct _AdapShortcutRow
 {
-  AdwPreferencesRow parent_instance;
+  AdapPreferencesRow parent_instance;
 
-  AdwShortcutsItem *item;
+  AdapShortcutsItem *item;
 
   GtkWidget *title;
   GtkWidget *subtitle;
   GtkWidget *accel_label;
 };
 
-G_DEFINE_FINAL_TYPE (AdwShortcutRow, adw_shortcut_row, ADW_TYPE_PREFERENCES_ROW)
+G_DEFINE_FINAL_TYPE (AdapShortcutRow, adap_shortcut_row, ADAP_TYPE_PREFERENCES_ROW)
 
 enum {
   PROP_0,
@@ -55,10 +55,10 @@ string_is_not_empty (GBinding     *binding,
 }
 
 static void
-update_accel (AdwShortcutRow *self)
+update_accel (AdapShortcutRow *self)
 {
-  const char *accel = adw_shortcuts_item_get_accelerator (self->item);
-  const char *action_name = adw_shortcuts_item_get_action_name (self->item);
+  const char *accel = adap_shortcuts_item_get_accelerator (self->item);
+  const char *action_name = adap_shortcuts_item_get_action_name (self->item);
   char *action_accel = NULL;
 
   if (action_name && *action_name) {
@@ -87,20 +87,20 @@ update_accel (AdwShortcutRow *self)
   }
 
   if (action_accel && *action_accel)
-    adw_shortcut_label_set_accelerator (ADW_SHORTCUT_LABEL (self->accel_label), action_accel);
+    adap_shortcut_label_set_accelerator (ADAP_SHORTCUT_LABEL (self->accel_label), action_accel);
   else
-    adw_shortcut_label_set_accelerator (ADW_SHORTCUT_LABEL (self->accel_label), accel);
+    adap_shortcut_label_set_accelerator (ADAP_SHORTCUT_LABEL (self->accel_label), accel);
 
   g_free (action_accel);
 }
 
 static void
-adw_shortcut_row_root (GtkWidget *widget)
+adap_shortcut_row_root (GtkWidget *widget)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (widget);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (widget);
   GtkRoot *root;
 
-  GTK_WIDGET_CLASS (adw_shortcut_row_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_shortcut_row_parent_class)->root (widget);
 
   root = gtk_widget_get_root (widget);
 
@@ -112,23 +112,23 @@ adw_shortcut_row_root (GtkWidget *widget)
 }
 
 static void
-adw_shortcut_row_unroot (GtkWidget *widget)
+adap_shortcut_row_unroot (GtkWidget *widget)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (widget);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (widget);
   GtkRoot *root = gtk_widget_get_root (widget);
 
   if (GTK_IS_WINDOW (root))
     g_signal_handlers_disconnect_by_func (root, update_accel, self);
 
-  GTK_WIDGET_CLASS (adw_shortcut_row_parent_class)->unroot (widget);
+  GTK_WIDGET_CLASS (adap_shortcut_row_parent_class)->unroot (widget);
 }
 
 static void
-adw_shortcut_row_constructed (GObject *object)
+adap_shortcut_row_constructed (GObject *object)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (object);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (object);
 
-  G_OBJECT_CLASS (adw_shortcut_row_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_shortcut_row_parent_class)->constructed (object);
 
   g_object_bind_property (self->item, "title", self, "title", G_BINDING_SYNC_CREATE);
   g_object_bind_property (self->item, "title", self->title, "label", G_BINDING_SYNC_CREATE);
@@ -145,9 +145,9 @@ adw_shortcut_row_constructed (GObject *object)
 }
 
 static void
-adw_shortcut_row_dispose (GObject *object)
+adap_shortcut_row_dispose (GObject *object)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (object);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (object);
 
   g_clear_object (&self->item);
 
@@ -155,16 +155,16 @@ adw_shortcut_row_dispose (GObject *object)
   self->subtitle = NULL;
   self->accel_label = NULL;
 
-  G_OBJECT_CLASS (adw_shortcut_row_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_shortcut_row_parent_class)->dispose (object);
 }
 
 static void
-adw_shortcut_row_get_property (GObject    *object,
+adap_shortcut_row_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (object);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (object);
 
   switch (prop_id) {
   case PROP_ITEM:
@@ -176,12 +176,12 @@ adw_shortcut_row_get_property (GObject    *object,
 }
 
 static void
-adw_shortcut_row_set_property (GObject      *object,
+adap_shortcut_row_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwShortcutRow *self = ADW_SHORTCUT_ROW (object);
+  AdapShortcutRow *self = ADAP_SHORTCUT_ROW (object);
 
   switch (prop_id) {
   case PROP_ITEM:
@@ -193,44 +193,44 @@ adw_shortcut_row_set_property (GObject      *object,
 }
 
 static void
-adw_shortcut_row_class_init (AdwShortcutRowClass *klass)
+adap_shortcut_row_class_init (AdapShortcutRowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->constructed = adw_shortcut_row_constructed;
-  object_class->dispose = adw_shortcut_row_dispose;
-  object_class->get_property = adw_shortcut_row_get_property;
-  object_class->set_property = adw_shortcut_row_set_property;
+  object_class->constructed = adap_shortcut_row_constructed;
+  object_class->dispose = adap_shortcut_row_dispose;
+  object_class->get_property = adap_shortcut_row_get_property;
+  object_class->set_property = adap_shortcut_row_set_property;
 
-  widget_class->root = adw_shortcut_row_root;
-  widget_class->unroot = adw_shortcut_row_unroot;
+  widget_class->root = adap_shortcut_row_root;
+  widget_class->unroot = adap_shortcut_row_unroot;
 
   props[PROP_ITEM] =
     g_param_spec_object ("item", NULL, NULL,
-                         ADW_TYPE_SHORTCUTS_ITEM,
+                         ADAP_TYPE_SHORTCUTS_ITEM,
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 }
 
 static void
-adw_shortcut_row_init (AdwShortcutRow *self)
+adap_shortcut_row_init (AdapShortcutRow *self)
 {
   GtkWidget *box, *title_box;
 
   gtk_widget_add_css_class (GTK_WIDGET (self), "shortcut-row");
 
-  box = adw_wrap_box_new ();
-  adw_wrap_box_set_child_spacing (ADW_WRAP_BOX (box), 9);
-  adw_wrap_box_set_line_spacing (ADW_WRAP_BOX (box), 6);
+  box = adap_wrap_box_new ();
+  adap_wrap_box_set_child_spacing (ADAP_WRAP_BOX (box), 9);
+  adap_wrap_box_set_line_spacing (ADAP_WRAP_BOX (box), 6);
   gtk_widget_set_valign (box, GTK_ALIGN_CENTER);
   gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (self), box);
 
   title_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_widget_add_css_class (title_box, "title-box");
   gtk_widget_set_valign (title_box, GTK_ALIGN_CENTER);
-  adw_wrap_box_append (ADW_WRAP_BOX (box), title_box);
+  adap_wrap_box_append (ADAP_WRAP_BOX (box), title_box);
 
   self->title = gtk_label_new (NULL);
   gtk_widget_add_css_class (self->title, "title");
@@ -252,25 +252,25 @@ adw_shortcut_row_init (AdwShortcutRow *self)
   gtk_label_set_wrap_mode (GTK_LABEL (self->subtitle), PANGO_WRAP_WORD_CHAR);
   gtk_box_append (GTK_BOX (title_box), self->subtitle);
 
-  self->accel_label = adw_shortcut_label_new ("");
+  self->accel_label = adap_shortcut_label_new ("");
   gtk_widget_set_valign (self->accel_label, GTK_ALIGN_CENTER);
-  adw_shortcut_label_set_disabled_text (ADW_SHORTCUT_LABEL (self->accel_label), _("No Shortcut"));
-  adw_shortcut_label_set_wrap (ADW_SHORTCUT_LABEL (self->accel_label), TRUE);
-  adw_wrap_box_append (ADW_WRAP_BOX (box), self->accel_label);
+  adap_shortcut_label_set_disabled_text (ADAP_SHORTCUT_LABEL (self->accel_label), _("No Shortcut"));
+  adap_shortcut_label_set_wrap (ADAP_SHORTCUT_LABEL (self->accel_label), TRUE);
+  adap_wrap_box_append (ADAP_WRAP_BOX (box), self->accel_label);
 }
 
 GtkWidget *
-adw_shortcut_row_new (AdwShortcutsItem *item)
+adap_shortcut_row_new (AdapShortcutsItem *item)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (item), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (item), NULL);
 
-  return g_object_new (ADW_TYPE_SHORTCUT_ROW, "item", item, NULL);
+  return g_object_new (ADAP_TYPE_SHORTCUT_ROW, "item", item, NULL);
 }
 
-AdwShortcutsItem *
-adw_shortcut_row_get_item (AdwShortcutRow *self)
+AdapShortcutsItem *
+adap_shortcut_row_get_item (AdapShortcutRow *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUT_ROW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUT_ROW (self), NULL);
 
   return self->item;
 }

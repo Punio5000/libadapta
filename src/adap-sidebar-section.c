@@ -8,21 +8,21 @@
 
 #include "config.h"
 
-#include "adw-sidebar-section-private.h"
+#include "adap-sidebar-section-private.h"
 
-#include "adw-sidebar-item-private.h"
+#include "adap-sidebar-item-private.h"
 
 /**
- * AdwSidebarSection:
+ * AdapSidebarSection:
  *
  * A section within [class@Sidebar].
  *
- * `AdwSidebarSection` contains [class@SidebarItem] objects.
+ * `AdapSidebarSection` contains [class@SidebarItem] objects.
  *
  * Section can optionally have a title, set with the
  * [property@SidebarSection:title] property. If a title is not set, the section
  * will have a separator in front of it, or just spacing in the
- * [enum@Adw.SidebarMode.page] mode.
+ * [enum@Adap.SidebarMode.page] mode.
  *
  * To add items, use [method@SidebarSection.append],
  * [method@SidebarSection.prepend] or [method@SidebarSection.insert].
@@ -37,7 +37,7 @@
  *
  * ## Binding models
  *
- * `AdwSidebarSection` can show items from a provided [iface@Gio.ListModel],
+ * `AdapSidebarSection` can show items from a provided [iface@Gio.ListModel],
  * using [method@SidebarSection.bind_model]. It works the same way as
  * [method@Gtk.ListBox.bind_model], except the provided function creates an
  * [class@SidebarItem] rather than a [class@Gtk.ListBoxRow].
@@ -45,29 +45,29 @@
  * While a model is bound, adding or removing items manually is not allowed.
  * Inspecting them is still allowed, but discouraged.
  *
- * ## `AdwSidebarSection` as `GtkBuildable`
+ * ## `AdapSidebarSection` as `GtkBuildable`
  *
- * `AdwSidebarSection` allows adding items as children.
+ * `AdapSidebarSection` allows adding items as children.
  *
- * Example of an `AdwSidebarSection` UI definition:
+ * Example of an `AdapSidebarSection` UI definition:
  *
  * ```xml
- * <object class="AdwSidebarSection">
+ * <object class="AdapSidebarSection">
  *   <property name="title" translatable="yes">Places</property>
  *   <child>
- *     <object class="AdwSidebarItem">
+ *     <object class="AdapSidebarItem">
  *       <property name="title" translatable="yes">Music</property>
  *       <property name="icon-name">folder-music-symbolic</property>
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwSidebarItem">
+ *     <object class="AdapSidebarItem">
  *       <property name="title" translatable="yes">Pictures</property>
  *       <property name="icon-name">folder-pictures-symbolic</property>
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwSidebarItem">
+ *     <object class="AdapSidebarItem">
  *       <property name="title" translatable="yes">Videos</property>
  *       <property name="icon-name">folder-videos-symbolic</property>
  *     </object>
@@ -85,7 +85,7 @@
  * Since: 1.9
  */
 
-struct _AdwSidebarSection
+struct _AdapSidebarSection
 {
   GObject parent_instance;
 
@@ -98,17 +98,17 @@ struct _AdwSidebarSection
   guint first_index;
 
   GListModel *bound_model;
-  AdwSidebarSectionCreateItemFunc create_item_func;
+  AdapSidebarSectionCreateItemFunc create_item_func;
   gpointer create_item_func_data;
   GDestroyNotify create_item_func_data_destroy;
 
-  AdwSidebar *sidebar;
+  AdapSidebar *sidebar;
 };
 
-static void adw_sidebar_section_buildable_init (GtkBuildableIface *iface);
+static void adap_sidebar_section_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSidebarSection, adw_sidebar_section, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_sidebar_section_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSidebarSection, adap_sidebar_section, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_sidebar_section_buildable_init))
 
 enum {
   PROP_0,
@@ -121,21 +121,21 @@ enum {
 
 static GParamSpec *props[LAST_PROP];
 
-#define ADW_TYPE_SIDEBAR_SECTION_ITEMS (adw_sidebar_section_items_get_type ())
+#define ADAP_TYPE_SIDEBAR_SECTION_ITEMS (adap_sidebar_section_items_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwSidebarSectionItems, adw_sidebar_section_items, ADW, SIDEBAR_SECTION_ITEMS, GObject)
+G_DECLARE_FINAL_TYPE (AdapSidebarSectionItems, adap_sidebar_section_items, ADAP, SIDEBAR_SECTION_ITEMS, GObject)
 
-struct _AdwSidebarSectionItems
+struct _AdapSidebarSectionItems
 {
   GObject parent_instance;
 
-  AdwSidebarSection *section;
+  AdapSidebarSection *section;
 };
 
-static void adw_sidebar_section_items_list_model_init (GListModelInterface *iface);
+static void adap_sidebar_section_items_list_model_init (GListModelInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSidebarSectionItems, adw_sidebar_section_items, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adw_sidebar_section_items_list_model_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSidebarSectionItems, adap_sidebar_section_items, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adap_sidebar_section_items_list_model_init))
 
 enum {
   ITEMS_PROP_0,
@@ -147,26 +147,26 @@ enum {
 static GParamSpec *items_props[N_ITEMS_PROPS];
 
 static void
-adw_sidebar_section_items_dispose (GObject *object)
+adap_sidebar_section_items_dispose (GObject *object)
 {
-  AdwSidebarSectionItems *self = ADW_SIDEBAR_SECTION_ITEMS (object);
+  AdapSidebarSectionItems *self = ADAP_SIDEBAR_SECTION_ITEMS (object);
 
   g_clear_weak_pointer (&self->section);
 
-  G_OBJECT_CLASS (adw_sidebar_section_items_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_section_items_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_section_items_get_property (GObject    *object,
+adap_sidebar_section_items_get_property (GObject    *object,
                                         guint       prop_id,
                                         GValue     *value,
                                         GParamSpec *pspec)
 {
-  AdwSidebarSectionItems *self = ADW_SIDEBAR_SECTION_ITEMS (object);
+  AdapSidebarSectionItems *self = ADAP_SIDEBAR_SECTION_ITEMS (object);
 
   switch (prop_id) {
   case ITEMS_PROP_ITEM_TYPE:
-    g_value_set_gtype (value, ADW_TYPE_SIDEBAR_ITEM);
+    g_value_set_gtype (value, ADAP_TYPE_SIDEBAR_ITEM);
     break;
   case ITEMS_PROP_N_ITEMS:
     g_value_set_uint (value, g_list_model_get_n_items (G_LIST_MODEL (self)));
@@ -177,15 +177,15 @@ adw_sidebar_section_items_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_section_items_class_init (AdwSidebarSectionItemsClass *klass)
+adap_sidebar_section_items_class_init (AdapSidebarSectionItemsClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_section_items_dispose;
-  object_class->get_property = adw_sidebar_section_items_get_property;
+  object_class->dispose = adap_sidebar_section_items_dispose;
+  object_class->get_property = adap_sidebar_section_items_get_property;
 
   /**
-   * AdwSidebarSectionItems:item-type:
+   * AdapSidebarSectionItems:item-type:
    *
    * The type of the items. See [method@Gio.ListModel.get_item_type].
    *
@@ -193,11 +193,11 @@ adw_sidebar_section_items_class_init (AdwSidebarSectionItemsClass *klass)
    */
   items_props[ITEMS_PROP_ITEM_TYPE] =
     g_param_spec_gtype ("item-type", NULL, NULL,
-                        ADW_TYPE_SIDEBAR_ITEM,
+                        ADAP_TYPE_SIDEBAR_ITEM,
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebarSectionItems:n-items:
+   * AdapSidebarSectionItems:n-items:
    *
    * The number of items. See [method@Gio.ListModel.get_n_items].
    *
@@ -212,35 +212,35 @@ adw_sidebar_section_items_class_init (AdwSidebarSectionItemsClass *klass)
 }
 
 static void
-adw_sidebar_section_items_init (AdwSidebarSectionItems *self)
+adap_sidebar_section_items_init (AdapSidebarSectionItems *self)
 {
 }
 
 static GType
-adw_sidebar_section_items_get_item_type (GListModel *model)
+adap_sidebar_section_items_get_item_type (GListModel *model)
 {
-  return ADW_TYPE_SIDEBAR_ITEM;
+  return ADAP_TYPE_SIDEBAR_ITEM;
 }
 
 static guint
-adw_sidebar_section_items_get_n_items (GListModel *model)
+adap_sidebar_section_items_get_n_items (GListModel *model)
 {
-  AdwSidebarSectionItems *self = ADW_SIDEBAR_SECTION_ITEMS (model);
+  AdapSidebarSectionItems *self = ADAP_SIDEBAR_SECTION_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR_SECTION (self->section)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR_SECTION (self->section)))
     return 0;
 
   return self->section->items->len;
 }
 
 static gpointer
-adw_sidebar_section_items_get_item (GListModel *model,
+adap_sidebar_section_items_get_item (GListModel *model,
                                     guint       position)
 {
-  AdwSidebarSectionItems *self = ADW_SIDEBAR_SECTION_ITEMS (model);
-  AdwSidebarItem *item;
+  AdapSidebarSectionItems *self = ADAP_SIDEBAR_SECTION_ITEMS (model);
+  AdapSidebarItem *item;
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR_SECTION (self->section)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR_SECTION (self->section)))
     return NULL;
 
   if (position >= g_list_model_get_n_items (model))
@@ -252,26 +252,26 @@ adw_sidebar_section_items_get_item (GListModel *model,
 }
 
 static void
-adw_sidebar_section_items_list_model_init (GListModelInterface *iface)
+adap_sidebar_section_items_list_model_init (GListModelInterface *iface)
 {
-  iface->get_item_type = adw_sidebar_section_items_get_item_type;
-  iface->get_n_items = adw_sidebar_section_items_get_n_items;
-  iface->get_item = adw_sidebar_section_items_get_item;
+  iface->get_item_type = adap_sidebar_section_items_get_item_type;
+  iface->get_n_items = adap_sidebar_section_items_get_n_items;
+  iface->get_item = adap_sidebar_section_items_get_item;
 }
 
-static AdwSidebarSectionItems *
-adw_sidebar_section_items_new (AdwSidebarSection *section)
+static AdapSidebarSectionItems *
+adap_sidebar_section_items_new (AdapSidebarSection *section)
 {
-  AdwSidebarSectionItems *items;
+  AdapSidebarSectionItems *items;
 
-  items = g_object_new (ADW_TYPE_SIDEBAR_SECTION_ITEMS, NULL);
+  items = g_object_new (ADAP_TYPE_SIDEBAR_SECTION_ITEMS, NULL);
   g_set_weak_pointer (&items->section, section);
 
   return items;
 }
 
 static void
-sidebar_weak_notify_cb (AdwSidebarSection *self,
+sidebar_weak_notify_cb (AdapSidebarSection *self,
                         GObject           *object)
 {
   self->sidebar = NULL;
@@ -280,7 +280,7 @@ sidebar_weak_notify_cb (AdwSidebarSection *self,
 }
 
 static void
-bound_model_changed_cb (AdwSidebarSection *self,
+bound_model_changed_cb (AdapSidebarSection *self,
                         guint              position,
                         guint              removed,
                         guint              added)
@@ -288,30 +288,30 @@ bound_model_changed_cb (AdwSidebarSection *self,
   guint i;
 
   for (i = position; i < position + removed; i++) {
-    AdwSidebarItem *item = g_ptr_array_index (self->items, i);
+    AdapSidebarItem *item = g_ptr_array_index (self->items, i);
 
-    adw_sidebar_item_set_section (item, NULL);
-    adw_sidebar_item_set_index (item, 0);
+    adap_sidebar_item_set_section (item, NULL);
+    adap_sidebar_item_set_index (item, 0);
   }
 
   g_ptr_array_remove_range (self->items, position, removed);
 
   for (i = 0; i < added; i++) {
     GObject *model_item = g_list_model_get_item (self->bound_model, position + i);
-    AdwSidebarItem *item = self->create_item_func (model_item, self->create_item_func_data);
+    AdapSidebarItem *item = self->create_item_func (model_item, self->create_item_func_data);
 
     g_ptr_array_insert (self->items, position + i, item);
 
-    adw_sidebar_item_set_section (item, self);
+    adap_sidebar_item_set_section (item, self);
 
     g_object_unref (model_item);
   }
 
   /* Update index on the subsequent items */
   for (i = position; i < self->items->len; i++) {
-    AdwSidebarItem *item = g_ptr_array_index (self->items, i);
+    AdapSidebarItem *item = g_ptr_array_index (self->items, i);
 
-    adw_sidebar_item_set_index (item, i);
+    adap_sidebar_item_set_index (item, i);
   }
 
   if (self->items_model) {
@@ -323,9 +323,9 @@ bound_model_changed_cb (AdwSidebarSection *self,
 }
 
 static void
-adw_sidebar_section_dispose (GObject *object)
+adap_sidebar_section_dispose (GObject *object)
 {
-  AdwSidebarSection *self = ADW_SIDEBAR_SECTION (object);
+  AdapSidebarSection *self = ADAP_SIDEBAR_SECTION (object);
 
   if (self->sidebar)
     g_object_weak_unref (G_OBJECT (self->sidebar), (GWeakNotify) sidebar_weak_notify_cb, self);
@@ -349,40 +349,40 @@ adw_sidebar_section_dispose (GObject *object)
   g_clear_object (&self->menu_model);
   g_clear_pointer (&self->items, g_ptr_array_unref);
 
-  G_OBJECT_CLASS (adw_sidebar_section_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_section_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_section_finalize (GObject *object)
+adap_sidebar_section_finalize (GObject *object)
 {
-  AdwSidebarSection *self = ADW_SIDEBAR_SECTION (object);
+  AdapSidebarSection *self = ADAP_SIDEBAR_SECTION (object);
 
   g_free (self->title);
   g_clear_weak_pointer (&self->items_model);
 
-  G_OBJECT_CLASS (adw_sidebar_section_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_sidebar_section_parent_class)->finalize (object);
 }
 
 static void
-adw_sidebar_section_get_property (GObject    *object,
+adap_sidebar_section_get_property (GObject    *object,
                                   guint       prop_id,
                                   GValue     *value,
                                   GParamSpec *pspec)
 {
-  AdwSidebarSection *self = ADW_SIDEBAR_SECTION (object);
+  AdapSidebarSection *self = ADAP_SIDEBAR_SECTION (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    g_value_set_string (value, adw_sidebar_section_get_title (self));
+    g_value_set_string (value, adap_sidebar_section_get_title (self));
     break;
   case PROP_MENU_MODEL:
-    g_value_set_object (value, adw_sidebar_section_get_menu_model (self));
+    g_value_set_object (value, adap_sidebar_section_get_menu_model (self));
     break;
   case PROP_ITEMS:
-    g_value_set_object (value, adw_sidebar_section_get_items (self));
+    g_value_set_object (value, adap_sidebar_section_get_items (self));
     break;
   case PROP_SIDEBAR:
-    g_value_set_object (value, adw_sidebar_section_get_sidebar (self));
+    g_value_set_object (value, adap_sidebar_section_get_sidebar (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -391,19 +391,19 @@ adw_sidebar_section_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_section_set_property (GObject      *object,
+adap_sidebar_section_set_property (GObject      *object,
                                   guint         prop_id,
                                   const GValue *value,
                                   GParamSpec   *pspec)
 {
-  AdwSidebarSection *self = ADW_SIDEBAR_SECTION (object);
+  AdapSidebarSection *self = ADAP_SIDEBAR_SECTION (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    adw_sidebar_section_set_title (self, g_value_get_string (value));
+    adap_sidebar_section_set_title (self, g_value_get_string (value));
     break;
   case PROP_MENU_MODEL:
-    adw_sidebar_section_set_menu_model (self, g_value_get_object (value));
+    adap_sidebar_section_set_menu_model (self, g_value_get_object (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -412,17 +412,17 @@ adw_sidebar_section_set_property (GObject      *object,
 }
 
 static void
-adw_sidebar_section_class_init (AdwSidebarSectionClass *klass)
+adap_sidebar_section_class_init (AdapSidebarSectionClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_section_dispose;
-  object_class->finalize = adw_sidebar_section_finalize;
-  object_class->get_property = adw_sidebar_section_get_property;
-  object_class->set_property = adw_sidebar_section_set_property;
+  object_class->dispose = adap_sidebar_section_dispose;
+  object_class->finalize = adap_sidebar_section_finalize;
+  object_class->get_property = adap_sidebar_section_get_property;
+  object_class->set_property = adap_sidebar_section_set_property;
 
   /**
-   * AdwSidebarSection:title:
+   * AdapSidebarSection:title:
    *
    * Title of the section.
    *
@@ -436,7 +436,7 @@ adw_sidebar_section_class_init (AdwSidebarSectionClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarSection:menu-model:
+   * AdapSidebarSection:menu-model:
    *
    * Context menu model for the section items.
    *
@@ -454,7 +454,7 @@ adw_sidebar_section_class_init (AdwSidebarSectionClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebarSection:items:
+   * AdapSidebarSection:items:
    *
    * A list model with the section's items.
    *
@@ -468,7 +468,7 @@ adw_sidebar_section_class_init (AdwSidebarSectionClass *klass)
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebarSection:sidebar:
+   * AdapSidebarSection:sidebar:
    *
    * The sidebar the section is in.
    *
@@ -476,57 +476,57 @@ adw_sidebar_section_class_init (AdwSidebarSectionClass *klass)
    */
   props[PROP_SIDEBAR] =
     g_param_spec_object ("sidebar", NULL, NULL,
-                         ADW_TYPE_SIDEBAR,
+                         ADAP_TYPE_SIDEBAR,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 }
 
 static void
-adw_sidebar_section_init (AdwSidebarSection *self)
+adap_sidebar_section_init (AdapSidebarSection *self)
 {
   self->title = g_strdup ("");
   self->items = g_ptr_array_new_with_free_func (g_object_unref);
 }
 
 static void
-adw_sidebar_section_add_child (GtkBuildable *buildable,
+adap_sidebar_section_add_child (GtkBuildable *buildable,
                                GtkBuilder   *builder,
                                GObject      *child,
                                const char   *type)
 {
-  if (ADW_IS_SIDEBAR_ITEM (child)) {
-    adw_sidebar_section_append (ADW_SIDEBAR_SECTION (buildable),
-                                ADW_SIDEBAR_ITEM (g_object_ref (child)));
+  if (ADAP_IS_SIDEBAR_ITEM (child)) {
+    adap_sidebar_section_append (ADAP_SIDEBAR_SECTION (buildable),
+                                ADAP_SIDEBAR_ITEM (g_object_ref (child)));
   } else {
-    g_warning ("Cannot add an object of type %s to AdwSidebarSection",
+    g_warning ("Cannot add an object of type %s to AdapSidebarSection",
                g_type_name (G_OBJECT_TYPE (child)));
   }
 }
 
 static void
-adw_sidebar_section_buildable_init (GtkBuildableIface *iface)
+adap_sidebar_section_buildable_init (GtkBuildableIface *iface)
 {
-  iface->add_child = adw_sidebar_section_add_child;
+  iface->add_child = adap_sidebar_section_add_child;
 }
 
 /**
- * adw_sidebar_section_new:
+ * adap_sidebar_section_new:
  *
- * Creates a new `AdwSidebarSection`.
+ * Creates a new `AdapSidebarSection`.
  *
- * Returns: the newly created `AdwSidebarSection`
+ * Returns: the newly created `AdapSidebarSection`
  *
  * Since: 1.9
  */
-AdwSidebarSection *
-adw_sidebar_section_new (void)
+AdapSidebarSection *
+adap_sidebar_section_new (void)
 {
-  return g_object_new (ADW_TYPE_SIDEBAR_SECTION, NULL);
+  return g_object_new (ADAP_TYPE_SIDEBAR_SECTION, NULL);
 }
 
 /**
- * adw_sidebar_section_get_title:
+ * adap_sidebar_section_get_title:
  * @self: a sidebar section
  *
  * Gets the title of @self.
@@ -536,15 +536,15 @@ adw_sidebar_section_new (void)
  * Since: 1.9
  */
 const char *
-adw_sidebar_section_get_title (AdwSidebarSection *self)
+adap_sidebar_section_get_title (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), NULL);
 
   return self->title;
 }
 
 /**
- * adw_sidebar_section_set_title:
+ * adap_sidebar_section_set_title:
  * @self: a sidebar section
  * @title: (nullable): the title
  *
@@ -555,10 +555,10 @@ adw_sidebar_section_get_title (AdwSidebarSection *self)
  * Since: 1.9
  */
 void
-adw_sidebar_section_set_title (AdwSidebarSection *self,
+adap_sidebar_section_set_title (AdapSidebarSection *self,
                                const char        *title)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
 
   if (!g_set_str (&self->title, title))
     return;
@@ -567,7 +567,7 @@ adw_sidebar_section_set_title (AdwSidebarSection *self,
 }
 
 /**
- * adw_sidebar_section_get_menu_model:
+ * adap_sidebar_section_get_menu_model:
  * @self: a sidebar section
  *
  * Gets the context menu model for @self's items.
@@ -577,15 +577,15 @@ adw_sidebar_section_set_title (AdwSidebarSection *self,
  * Since: 1.9
  */
 GMenuModel *
-adw_sidebar_section_get_menu_model (AdwSidebarSection *self)
+adap_sidebar_section_get_menu_model (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), NULL);
 
   return self->menu_model;
 }
 
 /**
- * adw_sidebar_section_set_menu_model:
+ * adap_sidebar_section_set_menu_model:
  * @self: a sidebar section
  * @menu_model: (nullable): a menu model
  *
@@ -600,10 +600,10 @@ adw_sidebar_section_get_menu_model (AdwSidebarSection *self)
  * Since: 1.9
  */
 void
-adw_sidebar_section_set_menu_model (AdwSidebarSection *self,
+adap_sidebar_section_set_menu_model (AdapSidebarSection *self,
                                     GMenuModel        *menu_model)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
   g_return_if_fail (menu_model == NULL || G_IS_MENU_MODEL (menu_model));
 
   if (self->menu_model == menu_model)
@@ -615,7 +615,7 @@ adw_sidebar_section_set_menu_model (AdwSidebarSection *self,
 }
 
 /**
- * adw_sidebar_section_get_items:
+ * adap_sidebar_section_get_items:
  * @self: a sidebar section
  *
  * Gets a list model with @self's items.
@@ -627,21 +627,21 @@ adw_sidebar_section_set_menu_model (AdwSidebarSection *self,
  * Since: 1.9
  */
 GListModel *
-adw_sidebar_section_get_items (AdwSidebarSection *self)
+adap_sidebar_section_get_items (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), NULL);
 
   if (self->items_model)
     return g_object_ref (self->items_model);
 
   g_set_weak_pointer (&self->items_model,
-                      G_LIST_MODEL (adw_sidebar_section_items_new (self)));
+                      G_LIST_MODEL (adap_sidebar_section_items_new (self)));
 
   return self->items_model;
 }
 
 /**
- * adw_sidebar_section_get_item:
+ * adap_sidebar_section_get_item:
  * @self: a sidebar section
  * @index: index of the item
  *
@@ -656,11 +656,11 @@ adw_sidebar_section_get_items (AdwSidebarSection *self)
  *
  * Since: 1.9
  */
-AdwSidebarItem *
-adw_sidebar_section_get_item (AdwSidebarSection *self,
+AdapSidebarItem *
+adap_sidebar_section_get_item (AdapSidebarSection *self,
                               guint              index)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), NULL);
 
   if (index >= self->items->len)
     return NULL;
@@ -669,7 +669,7 @@ adw_sidebar_section_get_item (AdwSidebarSection *self,
 }
 
 /**
- * adw_sidebar_section_append:
+ * adap_sidebar_section_append:
  * @self: a sidebar section
  * @item: (transfer full): an item to append
  *
@@ -680,14 +680,14 @@ adw_sidebar_section_get_item (AdwSidebarSection *self,
  * Since: 1.9
  */
 void
-adw_sidebar_section_append (AdwSidebarSection *self,
-                            AdwSidebarItem    *item)
+adap_sidebar_section_append (AdapSidebarSection *self,
+                            AdapSidebarItem    *item)
 {
-  adw_sidebar_section_insert (self, item, -1);
+  adap_sidebar_section_insert (self, item, -1);
 }
 
 /**
- * adw_sidebar_section_prepend:
+ * adap_sidebar_section_prepend:
  * @self: a sidebar section
  * @item: (transfer full): an item to prepend
  *
@@ -698,14 +698,14 @@ adw_sidebar_section_append (AdwSidebarSection *self,
  * Since: 1.9
  */
 void
-adw_sidebar_section_prepend (AdwSidebarSection *self,
-                             AdwSidebarItem    *item)
+adap_sidebar_section_prepend (AdapSidebarSection *self,
+                             AdapSidebarItem    *item)
 {
-  adw_sidebar_section_insert (self, item, 0);
+  adap_sidebar_section_insert (self, item, 0);
 }
 
 /**
- * adw_sidebar_section_insert:
+ * adap_sidebar_section_insert:
  * @self: a sidebar section
  * @item: (transfer full): an item to insert
  * @position: position to insert @item at
@@ -720,22 +720,22 @@ adw_sidebar_section_prepend (AdwSidebarSection *self,
  * Since: 1.9
  */
 void
-adw_sidebar_section_insert (AdwSidebarSection *self,
-                            AdwSidebarItem    *item,
+adap_sidebar_section_insert (AdapSidebarSection *self,
+                            AdapSidebarItem    *item,
                             int                position)
 {
   guint i;
 
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (item));
-  g_return_if_fail (adw_sidebar_item_get_section (item) == NULL);
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (item));
+  g_return_if_fail (adap_sidebar_item_get_section (item) == NULL);
   g_return_if_fail (self->bound_model == NULL);
 
   if (position < 0 || position >= self->items->len) {
     g_ptr_array_add (self->items, item);
 
-    adw_sidebar_item_set_section (item, self);
-    adw_sidebar_item_set_index (item, self->items->len - 1);
+    adap_sidebar_item_set_section (item, self);
+    adap_sidebar_item_set_index (item, self->items->len - 1);
 
     if (self->items_model) {
       g_list_model_items_changed (self->items_model, self->items->len - 1, 0, 1);
@@ -745,14 +745,14 @@ adw_sidebar_section_insert (AdwSidebarSection *self,
     return;
   }
 
-  adw_sidebar_item_set_section (item, self);
+  adap_sidebar_item_set_section (item, self);
   g_ptr_array_insert (self->items, position, item);
 
   /* Update index on the subsequent items since we removed one */
   for (i = position; i < self->items->len; i++) {
-    AdwSidebarItem *item2 = g_ptr_array_index (self->items, i);
+    AdapSidebarItem *item2 = g_ptr_array_index (self->items, i);
 
-    adw_sidebar_item_set_index (item2, i);
+    adap_sidebar_item_set_index (item2, i);
   }
 
   if (self->items_model) {
@@ -762,7 +762,7 @@ adw_sidebar_section_insert (AdwSidebarSection *self,
 }
 
 /**
- * adw_sidebar_section_remove:
+ * adap_sidebar_section_remove:
  * @self: a sidebar section
  * @item: an item to remove
  *
@@ -773,17 +773,17 @@ adw_sidebar_section_insert (AdwSidebarSection *self,
  * Since: 1.9
  */
 void
-adw_sidebar_section_remove (AdwSidebarSection *self,
-                            AdwSidebarItem    *item)
+adap_sidebar_section_remove (AdapSidebarSection *self,
+                            AdapSidebarItem    *item)
 {
   guint index, i;
 
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
-  g_return_if_fail (ADW_IS_SIDEBAR_ITEM (item));
-  g_return_if_fail (adw_sidebar_item_get_section (item) == self);
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_ITEM (item));
+  g_return_if_fail (adap_sidebar_item_get_section (item) == self);
   g_return_if_fail (self->bound_model == NULL);
 
-  index = adw_sidebar_item_get_index (item) - self->first_index;
+  index = adap_sidebar_item_get_index (item) - self->first_index;
 
   g_object_ref (item);
 
@@ -791,9 +791,9 @@ adw_sidebar_section_remove (AdwSidebarSection *self,
 
   /* Update index on the subsequent items since we removed one */
   for (i = index; i < self->items->len; i++) {
-    AdwSidebarItem *item2 = g_ptr_array_index (self->items, i);
+    AdapSidebarItem *item2 = g_ptr_array_index (self->items, i);
 
-    adw_sidebar_item_set_index (item2, i);
+    adap_sidebar_item_set_index (item2, i);
   }
 
   if (self->items_model) {
@@ -801,13 +801,13 @@ adw_sidebar_section_remove (AdwSidebarSection *self,
     g_object_notify_by_pspec (G_OBJECT (self->items_model), items_props[ITEMS_PROP_N_ITEMS]);
   }
 
-  adw_sidebar_item_set_section (item, NULL);
-  adw_sidebar_item_set_index (item, 0);
+  adap_sidebar_item_set_section (item, NULL);
+  adap_sidebar_item_set_index (item, 0);
   g_object_unref (item);
 }
 
 /**
- * adw_sidebar_section_remove_all:
+ * adap_sidebar_section_remove_all:
  * @self: a sidebar section
  *
  * Removes all items from @self.
@@ -817,12 +817,12 @@ adw_sidebar_section_remove (AdwSidebarSection *self,
  * Since: 1.9
  */
 void
-adw_sidebar_section_remove_all (AdwSidebarSection *self)
+adap_sidebar_section_remove_all (AdapSidebarSection *self)
 {
   guint i, len;
   GPtrArray *old_items;
 
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
   g_return_if_fail (self->bound_model == NULL);
 
   len = self->items->len;
@@ -836,17 +836,17 @@ adw_sidebar_section_remove_all (AdwSidebarSection *self)
   }
 
   for (i = 0; i < len; i++) {
-    AdwSidebarItem *item = g_ptr_array_index (old_items, i);
+    AdapSidebarItem *item = g_ptr_array_index (old_items, i);
 
-    adw_sidebar_item_set_section (item, NULL);
-    adw_sidebar_item_set_index (item, 0);
+    adap_sidebar_item_set_section (item, NULL);
+    adap_sidebar_item_set_index (item, 0);
   }
 
   g_ptr_array_unref (old_items);
 }
 
 /**
- * adw_sidebar_section_bind_model:
+ * adap_sidebar_section_bind_model:
  * @self: a sidebar section
  * @model: (nullable): the model to be bound
  * @create_item_func: (nullable) (scope notified) (closure user_data) (destroy user_data_free_func):
@@ -875,13 +875,13 @@ adw_sidebar_section_remove_all (AdwSidebarSection *self)
  * Since: 1.9
  */
 void
-adw_sidebar_section_bind_model (AdwSidebarSection               *self,
+adap_sidebar_section_bind_model (AdapSidebarSection               *self,
                                 GListModel                      *model,
-                                AdwSidebarSectionCreateItemFunc  create_item_func,
+                                AdapSidebarSectionCreateItemFunc  create_item_func,
                                 gpointer                         user_data,
                                 GDestroyNotify                   user_data_free_func)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
   g_return_if_fail (model == NULL || G_IS_LIST_MODEL (model));
   g_return_if_fail (model == NULL || create_item_func != NULL);
 
@@ -893,7 +893,7 @@ adw_sidebar_section_bind_model (AdwSidebarSection               *self,
     g_clear_object (&self->bound_model);
   }
 
-  adw_sidebar_section_remove_all (self);
+  adap_sidebar_section_remove_all (self);
 
   if (!model)
     return;
@@ -908,7 +908,7 @@ adw_sidebar_section_bind_model (AdwSidebarSection               *self,
 }
 
 /**
- * adw_sidebar_section_get_sidebar:
+ * adap_sidebar_section_get_sidebar:
  * @self: a sidebar section
  *
  * Gets the sidebar @self is in.
@@ -917,35 +917,35 @@ adw_sidebar_section_bind_model (AdwSidebarSection               *self,
  *
  * Since: 1.9
  */
-AdwSidebar *
-adw_sidebar_section_get_sidebar (AdwSidebarSection *self)
+AdapSidebar *
+adap_sidebar_section_get_sidebar (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), NULL);
 
   return self->sidebar;
 }
 
 guint
-adw_sidebar_section_get_n_items (AdwSidebarSection *self)
+adap_sidebar_section_get_n_items (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), 0);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), 0);
 
   return self->items->len;
 }
 
 guint
-adw_sidebar_section_get_first_index (AdwSidebarSection *self)
+adap_sidebar_section_get_first_index (AdapSidebarSection *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR_SECTION (self), 0);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR_SECTION (self), 0);
 
   return self->first_index;
 }
 
 void
-adw_sidebar_section_set_first_index (AdwSidebarSection *self,
+adap_sidebar_section_set_first_index (AdapSidebarSection *self,
                                      guint              index)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
 
   if (self->first_index == index)
     return;
@@ -954,11 +954,11 @@ adw_sidebar_section_set_first_index (AdwSidebarSection *self,
 }
 
 void
-adw_sidebar_section_set_sidebar (AdwSidebarSection *self,
-                                 AdwSidebar        *sidebar)
+adap_sidebar_section_set_sidebar (AdapSidebarSection *self,
+                                 AdapSidebar        *sidebar)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (self));
-  g_return_if_fail (sidebar == NULL || ADW_IS_SIDEBAR (sidebar));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (self));
+  g_return_if_fail (sidebar == NULL || ADAP_IS_SIDEBAR (sidebar));
 
   if (self->sidebar) {
     g_object_weak_unref (G_OBJECT (self->sidebar),

@@ -9,118 +9,118 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
-#include "adw-length-unit.h"
+#include "adap-length-unit.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_WRAP_LAYOUT (adw_wrap_layout_get_type())
+#define ADAP_TYPE_WRAP_LAYOUT (adap_wrap_layout_get_type())
 
-ADW_AVAILABLE_IN_1_7
-G_DECLARE_FINAL_TYPE (AdwWrapLayout, adw_wrap_layout, ADW, WRAP_LAYOUT, GtkLayoutManager)
-
-typedef enum {
-  ADW_JUSTIFY_NONE,
-  ADW_JUSTIFY_FILL,
-  ADW_JUSTIFY_SPREAD,
-} AdwJustifyMode;
+ADAP_AVAILABLE_IN_1_7
+G_DECLARE_FINAL_TYPE (AdapWrapLayout, adap_wrap_layout, ADAP, WRAP_LAYOUT, GtkLayoutManager)
 
 typedef enum {
-  ADW_PACK_START_TO_END,
-  ADW_PACK_END_TO_START,
-} AdwPackDirection;
+  ADAP_JUSTIFY_NONE,
+  ADAP_JUSTIFY_FILL,
+  ADAP_JUSTIFY_SPREAD,
+} AdapJustifyMode;
 
 typedef enum {
-  ADW_WRAP_MINIMUM,
-  ADW_WRAP_NATURAL,
-} AdwWrapPolicy;
+  ADAP_PACK_START_TO_END,
+  ADAP_PACK_END_TO_START,
+} AdapPackDirection;
 
-ADW_AVAILABLE_IN_1_7
-GtkLayoutManager *adw_wrap_layout_new (void) G_GNUC_WARN_UNUSED_RESULT;
+typedef enum {
+  ADAP_WRAP_MINIMUM,
+  ADAP_WRAP_NATURAL,
+} AdapWrapPolicy;
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_layout_get_child_spacing (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_layout_set_child_spacing (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+GtkLayoutManager *adap_wrap_layout_new (void) G_GNUC_WARN_UNUSED_RESULT;
+
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_layout_get_child_spacing (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_layout_set_child_spacing (AdapWrapLayout *self,
                                         int            child_spacing);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_layout_get_child_spacing_unit (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_layout_set_child_spacing_unit (AdwWrapLayout *self,
-                                                      AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_layout_get_child_spacing_unit (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_layout_set_child_spacing_unit (AdapWrapLayout *self,
+                                                      AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-AdwPackDirection adw_wrap_layout_get_pack_direction (AdwWrapLayout    *self);
-ADW_AVAILABLE_IN_1_7
-void             adw_wrap_layout_set_pack_direction (AdwWrapLayout    *self,
-                                                     AdwPackDirection  pack_direction);
+ADAP_AVAILABLE_IN_1_7
+AdapPackDirection adap_wrap_layout_get_pack_direction (AdapWrapLayout    *self);
+ADAP_AVAILABLE_IN_1_7
+void             adap_wrap_layout_set_pack_direction (AdapWrapLayout    *self,
+                                                     AdapPackDirection  pack_direction);
 
-ADW_AVAILABLE_IN_1_7
-float adw_wrap_layout_get_align (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void  adw_wrap_layout_set_align (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+float adap_wrap_layout_get_align (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void  adap_wrap_layout_set_align (AdapWrapLayout *self,
                                  float          align);
 
-ADW_AVAILABLE_IN_1_7
-AdwJustifyMode adw_wrap_layout_get_justify (AdwWrapLayout  *self);
-ADW_AVAILABLE_IN_1_7
-void           adw_wrap_layout_set_justify (AdwWrapLayout  *self,
-                                            AdwJustifyMode  justify);
+ADAP_AVAILABLE_IN_1_7
+AdapJustifyMode adap_wrap_layout_get_justify (AdapWrapLayout  *self);
+ADAP_AVAILABLE_IN_1_7
+void           adap_wrap_layout_set_justify (AdapWrapLayout  *self,
+                                            AdapJustifyMode  justify);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_layout_get_justify_last_line (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_layout_set_justify_last_line (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_layout_get_justify_last_line (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_layout_set_justify_last_line (AdapWrapLayout *self,
                                                 gboolean       justify_last_line);
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_layout_get_line_spacing (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_layout_set_line_spacing (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_layout_get_line_spacing (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_layout_set_line_spacing (AdapWrapLayout *self,
                                        int            line_spacing);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_layout_get_line_spacing_unit (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_layout_set_line_spacing_unit (AdwWrapLayout *self,
-                                                     AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_layout_get_line_spacing_unit (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_layout_set_line_spacing_unit (AdapWrapLayout *self,
+                                                     AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_layout_get_line_homogeneous (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_layout_set_line_homogeneous (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_layout_get_line_homogeneous (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_layout_set_line_homogeneous (AdapWrapLayout *self,
                                                gboolean       homogeneous);
 
-ADW_AVAILABLE_IN_1_7
-int  adw_wrap_layout_get_natural_line_length (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void adw_wrap_layout_set_natural_line_length (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+int  adap_wrap_layout_get_natural_line_length (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void adap_wrap_layout_set_natural_line_length (AdapWrapLayout *self,
                                               int            natural_line_length);
 
-ADW_AVAILABLE_IN_1_7
-AdwLengthUnit adw_wrap_layout_get_natural_line_length_unit (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_layout_set_natural_line_length_unit (AdwWrapLayout *self,
-                                                            AdwLengthUnit  unit);
+ADAP_AVAILABLE_IN_1_7
+AdapLengthUnit adap_wrap_layout_get_natural_line_length_unit (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_layout_set_natural_line_length_unit (AdapWrapLayout *self,
+                                                            AdapLengthUnit  unit);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_wrap_layout_get_wrap_reverse (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void     adw_wrap_layout_set_wrap_reverse (AdwWrapLayout *self,
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_wrap_layout_get_wrap_reverse (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void     adap_wrap_layout_set_wrap_reverse (AdapWrapLayout *self,
                                            gboolean       wrap_reverse);
 
-ADW_AVAILABLE_IN_1_7
-AdwWrapPolicy adw_wrap_layout_get_wrap_policy (AdwWrapLayout *self);
-ADW_AVAILABLE_IN_1_7
-void          adw_wrap_layout_set_wrap_policy (AdwWrapLayout *self,
-                                               AdwWrapPolicy  wrap_policy);
+ADAP_AVAILABLE_IN_1_7
+AdapWrapPolicy adap_wrap_layout_get_wrap_policy (AdapWrapLayout *self);
+ADAP_AVAILABLE_IN_1_7
+void          adap_wrap_layout_set_wrap_policy (AdapWrapLayout *self,
+                                               AdapWrapPolicy  wrap_policy);
 
 G_END_DECLS

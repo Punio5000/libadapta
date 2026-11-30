@@ -8,20 +8,20 @@
 #include <glib/gi18n-lib.h>
 #include <appstream.h>
 
-#include "adw-about-window.h"
+#include "adap-about-window.h"
 
-#include "adw-action-row.h"
-#include "adw-header-bar.h"
-#include "adw-link-row-private.h"
-#include "adw-marshalers.h"
-#include "adw-message-dialog.h"
-#include "adw-navigation-view.h"
-#include "adw-preferences-group.h"
-#include "adw-style-manager.h"
-#include "adw-toast-overlay.h"
+#include "adap-action-row.h"
+#include "adap-header-bar.h"
+#include "adap-link-row-private.h"
+#include "adap-marshalers.h"
+#include "adap-message-dialog.h"
+#include "adap-navigation-view.h"
+#include "adap-preferences-group.h"
+#include "adap-style-manager.h"
+#include "adap-toast-overlay.h"
 
 /**
- * AdwAboutWindow:
+ * AdapAboutWindow:
  *
  * A window showing information about the application.
  *
@@ -35,7 +35,7 @@
  *
  * ## Main page
  *
- * `AdwAboutWindow` prominently displays the application's icon, name, developer
+ * `AdapAboutWindow` prominently displays the application's icon, name, developer
  * name and version. They can be set with the [property@AboutWindow:application-icon],
  * [property@AboutWindow:application-name],
  * [property@AboutWindow:developer-name] and [property@AboutWindow:version]
@@ -43,7 +43,7 @@
  *
  * ## What's New
  *
- * `AdwAboutWindow` provides a way for applications to display their release
+ * `AdapAboutWindow` provides a way for applications to display their release
  * notes, set with the [property@AboutWindow:release-notes] property.
  *
  * Release notes are formatted the same way as
@@ -83,7 +83,7 @@
  *
  * ## Troubleshooting
  *
- * `AdwAboutWindow` displays the following two links on the main page:
+ * `AdapAboutWindow` displays the following two links on the main page:
  *
  * * Support Questions, set with the [property@AboutWindow:support-url] property,
  * * Report an Issue, set with the [property@AboutWindow:issue-url] property.
@@ -95,7 +95,7 @@
  * It's intended to be attached to issue reports when reporting issues against
  * the application. As such, it cannot contain markup or links.
  *
- * `AdwAboutWindow` provides a quick way to save debug information to a file.
+ * `AdapAboutWindow` provides a quick way to save debug information to a file.
  * When saving, [property@AboutWindow:debug-info-filename] would be used as
  * the suggested filename.
  *
@@ -152,7 +152,7 @@
  *
  * ## Constructing
  *
- * To make constructing an `AdwAboutWindow` as convenient as possible, you can
+ * To make constructing an `AdapAboutWindow` as convenient as possible, you can
  * use the function [func@show_about_window] which constructs and shows a
  * window.
  *
@@ -170,7 +170,7 @@
  *     NULL
  *   };
  *
- *   adw_show_about_window (gtk_application_get_active_window (app),
+ *   adap_show_about_window (gtk_application_get_active_window (app),
  *                          "application-name", _("Example"),
  *                          "application-icon", "org.example.App",
  *                          "version", "1.2.3",
@@ -186,7 +186,7 @@
  *
  * ## CSS nodes
  *
- * `AdwAboutWindow` has a main CSS node with the name `window` and the
+ * `AdapAboutWindow` has a main CSS node with the name `window` and the
  * style class `.about`.
  *
  * Since: 1.2
@@ -252,8 +252,8 @@ typedef struct {
   GtkLicense license_type;
 } LegalSection;
 
-struct _AdwAboutWindow {
-  AdwWindow parent_instance;
+struct _AdapAboutWindow {
+  AdapWindow parent_instance;
 
   GtkWidget *navigation_view;
   GtkWidget *toast_overlay;
@@ -278,7 +278,7 @@ struct _AdwAboutWindow {
   GtkWidget *support_row;
   GtkWidget *issue_row;
   GtkWidget *troubleshooting_row;
-  AdwNavigationPage *debug_info_page;
+  AdapNavigationPage *debug_info_page;
 
   GtkWidget *credits_legal_group;
   GtkWidget *credits_box;
@@ -312,7 +312,7 @@ struct _AdwAboutWindow {
   guint legal_showing_idle_id;
 };
 
-G_DEFINE_FINAL_TYPE (AdwAboutWindow, adw_about_window, ADW_TYPE_WINDOW)
+G_DEFINE_FINAL_TYPE (AdapAboutWindow, adap_about_window, ADAP_TYPE_WINDOW)
 
 enum {
   PROP_0,
@@ -366,18 +366,18 @@ free_legal_section (LegalSection *section)
 }
 
 static void
-update_headerbar_cb (AdwAboutWindow *self)
+update_headerbar_cb (AdapAboutWindow *self)
 {
   GtkAdjustment *adj;
 
   adj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (self->main_scrolled_window));
 
-  adw_header_bar_set_show_title (ADW_HEADER_BAR (self->main_headerbar),
+  adap_header_bar_set_show_title (ADAP_HEADER_BAR (self->main_headerbar),
                                  gtk_adjustment_get_value (adj) > 0);
 }
 
 static gboolean
-activate_link_cb (AdwAboutWindow *self,
+activate_link_cb (AdapAboutWindow *self,
                   const char     *uri)
 {
   gboolean ret = FALSE;
@@ -388,29 +388,29 @@ activate_link_cb (AdwAboutWindow *self,
 }
 
 static gboolean
-row_activate_link_cb (AdwAboutWindow *self,
-                      AdwLinkRow     *row)
+row_activate_link_cb (AdapAboutWindow *self,
+                      AdapLinkRow     *row)
 {
-  const char *uri = adw_link_row_get_uri (row);
+  const char *uri = adap_link_row_get_uri (row);
   gboolean ret = FALSE;
 
   g_signal_emit (self, signals[SIGNAL_ACTIVATE_LINK], 0, uri, &ret);
 
   if (ret)
-    adw_link_row_set_visited (row, TRUE);
+    adap_link_row_set_visited (row, TRUE);
 
   return ret;
 }
 
 static gboolean
-activate_link_default_cb (AdwAboutWindow *self,
+activate_link_default_cb (AdapAboutWindow *self,
                           const char     *uri)
 {
   return GDK_EVENT_PROPAGATE;
 }
 
 static void
-legal_showing_idle_cb (AdwAboutWindow *self)
+legal_showing_idle_cb (AdapAboutWindow *self)
 {
   GtkWidget *focus = gtk_window_get_focus (GTK_WINDOW (self));
 
@@ -421,7 +421,7 @@ legal_showing_idle_cb (AdwAboutWindow *self)
 }
 
 static void
-legal_showing_cb (AdwAboutWindow *self)
+legal_showing_cb (AdapAboutWindow *self)
 {
   self->legal_showing_idle_id =
     g_idle_add_once ((GSourceOnceFunc) legal_showing_idle_cb, self);
@@ -435,7 +435,7 @@ get_release_for_version (AsRelease  *rel,
 }
 
 static void
-update_credits_legal_group (AdwAboutWindow *self)
+update_credits_legal_group (AdapAboutWindow *self)
 {
   gtk_widget_set_visible (self->credits_legal_group,
                           gtk_widget_get_visible (self->credits_box) ||
@@ -491,7 +491,7 @@ parse_person (char      *person,
 }
 
 static void
-add_credits_section (AdwAboutWindow  *self,
+add_credits_section (AdapAboutWindow  *self,
                      GtkWidget       *box,
                      const char      *title,
                      char           **people)
@@ -502,8 +502,8 @@ add_credits_section (AdwAboutWindow  *self,
   if (!people || !*people)
     return;
 
-  group = adw_preferences_group_new ();
-  adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (group), title);
+  group = adap_preferences_group_new ();
+  adap_preferences_group_set_title (ADAP_PREFERENCES_GROUP (group), title);
 
   for (person = people; *person; person++) {
     GtkWidget *row;
@@ -517,23 +517,23 @@ add_credits_section (AdwAboutWindow  *self,
     parse_person (*person, &name, &link, &is_email);
 
     if (link)
-      row = adw_link_row_new ();
+      row = adap_link_row_new ();
     else
-      row = adw_action_row_new ();
+      row = adap_action_row_new ();
 
-    adw_preferences_row_set_use_markup (ADW_PREFERENCES_ROW (row), FALSE);
-    adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), name);
-    adw_preferences_group_add (ADW_PREFERENCES_GROUP (group), row);
+    adap_preferences_row_set_use_markup (ADAP_PREFERENCES_ROW (row), FALSE);
+    adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), name);
+    adap_preferences_group_add (ADAP_PREFERENCES_GROUP (group), row);
 
     if (link) {
       if (is_email) {
         char *mailto = g_strconcat ("mailto:", link, NULL);
 
-        adw_link_row_set_uri (ADW_LINK_ROW (row), mailto);
+        adap_link_row_set_uri (ADAP_LINK_ROW (row), mailto);
 
         g_free (mailto);
       } else {
-        adw_link_row_set_uri (ADW_LINK_ROW (row), link);
+        adap_link_row_set_uri (ADAP_LINK_ROW (row), link);
       }
 
       g_signal_connect_swapped (row, "activate-link",
@@ -548,7 +548,7 @@ add_credits_section (AdwAboutWindow  *self,
 }
 
 static void
-update_credits (AdwAboutWindow *self)
+update_credits (AdapAboutWindow *self)
 {
   GtkWidget *widget;
   char **translators;
@@ -603,7 +603,7 @@ get_license_text (GtkLicense  license_type,
 }
 
 static void
-append_legal_section (AdwAboutWindow *self,
+append_legal_section (AdapAboutWindow *self,
                       LegalSection   *section,
                       gboolean        force_title)
 {
@@ -664,7 +664,7 @@ append_legal_section (AdwAboutWindow *self,
 }
 
 static void
-update_legal (AdwAboutWindow *self)
+update_legal (AdapAboutWindow *self)
 {
   LegalSection default_section;
   GtkWidget *widget;
@@ -952,7 +952,7 @@ static const GMarkupParser markup_parser =
 };
 
 static void
-update_release_notes (AdwAboutWindow *self)
+update_release_notes (AdapAboutWindow *self)
 {
   GMarkupParseContext *context;
   ReleaseNotesParserData pdata;
@@ -1032,7 +1032,7 @@ update_release_notes (AdwAboutWindow *self)
 }
 
 static void
-update_details (AdwAboutWindow *self)
+update_details (AdapAboutWindow *self)
 {
   gboolean has_website = self->website && *self->website;
   gboolean has_comments = self->comments && *self->comments;
@@ -1051,7 +1051,7 @@ update_details (AdwAboutWindow *self)
 }
 
 static void
-update_support (AdwAboutWindow *self)
+update_support (AdapAboutWindow *self)
 {
   gboolean has_support_url = self->support_url && *self->support_url;
   gboolean has_issue_url = self->issue_url && *self->issue_url;
@@ -1065,73 +1065,73 @@ update_support (AdwAboutWindow *self)
 }
 
 static void
-adw_about_window_get_property (GObject    *object,
+adap_about_window_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwAboutWindow *self = ADW_ABOUT_WINDOW (object);
+  AdapAboutWindow *self = ADAP_ABOUT_WINDOW (object);
 
   switch (prop_id) {
   case PROP_APPLICATION_ICON:
-    g_value_set_string (value, adw_about_window_get_application_icon (self));
+    g_value_set_string (value, adap_about_window_get_application_icon (self));
     break;
   case PROP_APPLICATION_NAME:
-    g_value_set_string (value, adw_about_window_get_application_name (self));
+    g_value_set_string (value, adap_about_window_get_application_name (self));
     break;
   case PROP_DEVELOPER_NAME:
-    g_value_set_string (value, adw_about_window_get_developer_name (self));
+    g_value_set_string (value, adap_about_window_get_developer_name (self));
     break;
   case PROP_VERSION:
-    g_value_set_string (value, adw_about_window_get_version (self));
+    g_value_set_string (value, adap_about_window_get_version (self));
     break;
   case PROP_RELEASE_NOTES_VERSION:
-    g_value_set_string (value, adw_about_window_get_release_notes_version (self));
+    g_value_set_string (value, adap_about_window_get_release_notes_version (self));
     break;
   case PROP_RELEASE_NOTES:
-    g_value_set_string (value, adw_about_window_get_release_notes (self));
+    g_value_set_string (value, adap_about_window_get_release_notes (self));
     break;
   case PROP_COMMENTS:
-    g_value_set_string (value, adw_about_window_get_comments (self));
+    g_value_set_string (value, adap_about_window_get_comments (self));
     break;
   case PROP_WEBSITE:
-    g_value_set_string (value, adw_about_window_get_website (self));
+    g_value_set_string (value, adap_about_window_get_website (self));
     break;
   case PROP_SUPPORT_URL:
-    g_value_set_string (value, adw_about_window_get_support_url (self));
+    g_value_set_string (value, adap_about_window_get_support_url (self));
     break;
   case PROP_ISSUE_URL:
-    g_value_set_string (value, adw_about_window_get_issue_url (self));
+    g_value_set_string (value, adap_about_window_get_issue_url (self));
     break;
   case PROP_DEBUG_INFO:
-    g_value_set_string (value, adw_about_window_get_debug_info (self));
+    g_value_set_string (value, adap_about_window_get_debug_info (self));
     break;
   case PROP_DEBUG_INFO_FILENAME:
-    g_value_set_string (value, adw_about_window_get_debug_info_filename (self));
+    g_value_set_string (value, adap_about_window_get_debug_info_filename (self));
     break;
   case PROP_DEVELOPERS:
-    g_value_set_boxed (value, adw_about_window_get_developers (self));
+    g_value_set_boxed (value, adap_about_window_get_developers (self));
     break;
   case PROP_DESIGNERS:
-    g_value_set_boxed (value, adw_about_window_get_designers (self));
+    g_value_set_boxed (value, adap_about_window_get_designers (self));
     break;
   case PROP_ARTISTS:
-    g_value_set_boxed (value, adw_about_window_get_artists (self));
+    g_value_set_boxed (value, adap_about_window_get_artists (self));
     break;
   case PROP_DOCUMENTERS:
-    g_value_set_boxed (value, adw_about_window_get_documenters (self));
+    g_value_set_boxed (value, adap_about_window_get_documenters (self));
     break;
   case PROP_TRANSLATOR_CREDITS:
-    g_value_set_string (value, adw_about_window_get_translator_credits (self));
+    g_value_set_string (value, adap_about_window_get_translator_credits (self));
     break;
   case PROP_COPYRIGHT:
-    g_value_set_string (value, adw_about_window_get_copyright (self));
+    g_value_set_string (value, adap_about_window_get_copyright (self));
     break;
   case PROP_LICENSE_TYPE:
-    g_value_set_enum (value, adw_about_window_get_license_type (self));
+    g_value_set_enum (value, adap_about_window_get_license_type (self));
     break;
   case PROP_LICENSE:
-    g_value_set_string (value, adw_about_window_get_license (self));
+    g_value_set_string (value, adap_about_window_get_license (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1139,73 +1139,73 @@ adw_about_window_get_property (GObject    *object,
 }
 
 static void
-adw_about_window_set_property (GObject      *object,
+adap_about_window_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwAboutWindow *self = ADW_ABOUT_WINDOW (object);
+  AdapAboutWindow *self = ADAP_ABOUT_WINDOW (object);
 
   switch (prop_id) {
   case PROP_APPLICATION_ICON:
-    adw_about_window_set_application_icon (self, g_value_get_string (value));
+    adap_about_window_set_application_icon (self, g_value_get_string (value));
     break;
   case PROP_APPLICATION_NAME:
-    adw_about_window_set_application_name (self, g_value_get_string (value));
+    adap_about_window_set_application_name (self, g_value_get_string (value));
     break;
   case PROP_DEVELOPER_NAME:
-    adw_about_window_set_developer_name (self, g_value_get_string (value));
+    adap_about_window_set_developer_name (self, g_value_get_string (value));
     break;
   case PROP_VERSION:
-    adw_about_window_set_version (self, g_value_get_string (value));
+    adap_about_window_set_version (self, g_value_get_string (value));
     break;
   case PROP_RELEASE_NOTES_VERSION:
-    adw_about_window_set_release_notes_version (self, g_value_get_string (value));
+    adap_about_window_set_release_notes_version (self, g_value_get_string (value));
     break;
   case PROP_RELEASE_NOTES:
-    adw_about_window_set_release_notes (self, g_value_get_string (value));
+    adap_about_window_set_release_notes (self, g_value_get_string (value));
     break;
   case PROP_COMMENTS:
-    adw_about_window_set_comments (self, g_value_get_string (value));
+    adap_about_window_set_comments (self, g_value_get_string (value));
     break;
   case PROP_WEBSITE:
-    adw_about_window_set_website (self, g_value_get_string (value));
+    adap_about_window_set_website (self, g_value_get_string (value));
     break;
   case PROP_SUPPORT_URL:
-    adw_about_window_set_support_url (self, g_value_get_string (value));
+    adap_about_window_set_support_url (self, g_value_get_string (value));
     break;
   case PROP_ISSUE_URL:
-    adw_about_window_set_issue_url (self, g_value_get_string (value));
+    adap_about_window_set_issue_url (self, g_value_get_string (value));
     break;
   case PROP_DEBUG_INFO:
-    adw_about_window_set_debug_info (self, g_value_get_string (value));
+    adap_about_window_set_debug_info (self, g_value_get_string (value));
     break;
   case PROP_DEBUG_INFO_FILENAME:
-    adw_about_window_set_debug_info_filename (self, g_value_get_string (value));
+    adap_about_window_set_debug_info_filename (self, g_value_get_string (value));
     break;
   case PROP_DEVELOPERS:
-    adw_about_window_set_developers (self, g_value_get_boxed (value));
+    adap_about_window_set_developers (self, g_value_get_boxed (value));
     break;
   case PROP_DESIGNERS:
-    adw_about_window_set_designers (self, g_value_get_boxed (value));
+    adap_about_window_set_designers (self, g_value_get_boxed (value));
     break;
   case PROP_DOCUMENTERS:
-    adw_about_window_set_documenters (self, g_value_get_boxed (value));
+    adap_about_window_set_documenters (self, g_value_get_boxed (value));
     break;
   case PROP_ARTISTS:
-    adw_about_window_set_artists (self, g_value_get_boxed (value));
+    adap_about_window_set_artists (self, g_value_get_boxed (value));
     break;
   case PROP_TRANSLATOR_CREDITS:
-    adw_about_window_set_translator_credits (self, g_value_get_string (value));
+    adap_about_window_set_translator_credits (self, g_value_get_string (value));
     break;
   case PROP_COPYRIGHT:
-    adw_about_window_set_copyright (self, g_value_get_string (value));
+    adap_about_window_set_copyright (self, g_value_get_string (value));
     break;
   case PROP_LICENSE_TYPE:
-    adw_about_window_set_license_type (self, g_value_get_enum (value));
+    adap_about_window_set_license_type (self, g_value_get_enum (value));
     break;
   case PROP_LICENSE:
-    adw_about_window_set_license (self, g_value_get_string (value));
+    adap_about_window_set_license (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1213,19 +1213,19 @@ adw_about_window_set_property (GObject      *object,
 }
 
 static void
-adw_about_window_dispose (GObject *object)
+adap_about_window_dispose (GObject *object)
 {
-  AdwAboutWindow *self = ADW_ABOUT_WINDOW (object);
+  AdapAboutWindow *self = ADAP_ABOUT_WINDOW (object);
 
   g_clear_handle_id (&self->legal_showing_idle_id, g_source_remove);
 
-  G_OBJECT_CLASS (adw_about_window_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_about_window_parent_class)->dispose (object);
 }
 
 static void
-adw_about_window_finalize (GObject *object)
+adap_about_window_finalize (GObject *object)
 {
-  AdwAboutWindow *self = ADW_ABOUT_WINDOW (object);
+  AdapAboutWindow *self = ADAP_ABOUT_WINDOW (object);
 
   g_free (self->application_icon);
   g_free (self->application_name);
@@ -1251,11 +1251,11 @@ adw_about_window_finalize (GObject *object)
   g_free (self->license);
   g_slist_free_full (self->legal_sections, (GDestroyNotify) free_legal_section);
 
-  G_OBJECT_CLASS (adw_about_window_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_about_window_parent_class)->finalize (object);
 }
 
 static void
-copy_property_cb (AdwAboutWindow *self,
+copy_property_cb (AdapAboutWindow *self,
                   const char     *action_name,
                   GVariant       *params)
 {
@@ -1269,8 +1269,8 @@ copy_property_cb (AdwAboutWindow *self,
 
     gdk_clipboard_set_text (clipboard, value);
 
-    adw_toast_overlay_add_toast (ADW_TOAST_OVERLAY (self->toast_overlay),
-                                 adw_toast_new (_("Copied to clipboard")));
+    adap_toast_overlay_add_toast (ADAP_TOAST_OVERLAY (self->toast_overlay),
+                                 adap_toast_new (_("Copied to clipboard")));
   }
 
   g_free (value);
@@ -1279,7 +1279,7 @@ copy_property_cb (AdwAboutWindow *self,
 static void
 save_debug_info_dialog_cb (GtkFileDialog  *dialog,
                            GAsyncResult   *result,
-                           AdwAboutWindow *self)
+                           AdapAboutWindow *self)
 {
   GFile *file = gtk_file_dialog_save_finish (dialog, result, NULL);
 
@@ -1297,12 +1297,12 @@ save_debug_info_dialog_cb (GtkFileDialog  *dialog,
                              &error);
 
     if (error) {
-      GtkWidget *message = adw_message_dialog_new (GTK_WINDOW (self),
+      GtkWidget *message = adap_message_dialog_new (GTK_WINDOW (self),
                                                   _("Unable to save debugging information"),
                                                   NULL);
-      adw_message_dialog_format_body (ADW_MESSAGE_DIALOG (message),
+      adap_message_dialog_format_body (ADAP_MESSAGE_DIALOG (message),
                                       "%s", error->message);
-      adw_message_dialog_add_response (ADW_MESSAGE_DIALOG (message),
+      adap_message_dialog_add_response (ADAP_MESSAGE_DIALOG (message),
                                        "close", _("Close"));
 
       gtk_window_present (GTK_WINDOW (message));
@@ -1315,7 +1315,7 @@ save_debug_info_dialog_cb (GtkFileDialog  *dialog,
 }
 
 static void
-save_debug_info_cb (AdwAboutWindow *self)
+save_debug_info_cb (AdapAboutWindow *self)
 {
   GtkFileDialog *dialog = gtk_file_dialog_new ();
 
@@ -1334,9 +1334,9 @@ save_debug_info_shortcut_cb (GtkWidget *widget,
                              GVariant  *args,
                              gpointer   user_data)
 {
-  AdwAboutWindow *self = ADW_ABOUT_WINDOW (widget);
+  AdapAboutWindow *self = ADAP_ABOUT_WINDOW (widget);
 
-  if (adw_navigation_view_get_visible_page (ADW_NAVIGATION_VIEW (self->navigation_view)) != self->debug_info_page)
+  if (adap_navigation_view_get_visible_page (ADAP_NAVIGATION_VIEW (self->navigation_view)) != self->debug_info_page)
     return GDK_EVENT_PROPAGATE;
 
   save_debug_info_cb (self);
@@ -1345,18 +1345,18 @@ save_debug_info_shortcut_cb (GtkWidget *widget,
 }
 
 static void
-adw_about_window_class_init (AdwAboutWindowClass *klass)
+adap_about_window_class_init (AdapAboutWindowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_about_window_dispose;
-  object_class->finalize = adw_about_window_finalize;
-  object_class->get_property = adw_about_window_get_property;
-  object_class->set_property = adw_about_window_set_property;
+  object_class->dispose = adap_about_window_dispose;
+  object_class->finalize = adap_about_window_finalize;
+  object_class->get_property = adap_about_window_get_property;
+  object_class->set_property = adap_about_window_set_property;
 
   /**
-   * AdwAboutWindow:application-icon:
+   * AdapAboutWindow:application-icon:
    *
    * The name of the application icon.
    *
@@ -1371,7 +1371,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:application-name:
+   * AdapAboutWindow:application-name:
    *
    * The name of the application.
    *
@@ -1386,7 +1386,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:developer-name:
+   * AdapAboutWindow:developer-name:
    *
    * The developer name.
    *
@@ -1408,7 +1408,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:version:
+   * AdapAboutWindow:version:
    *
    * The version of the application.
    *
@@ -1426,7 +1426,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:release-notes-version:
+   * AdapAboutWindow:release-notes-version:
    *
    * The version described by the application's release notes.
    *
@@ -1450,7 +1450,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:release-notes:
+   * AdapAboutWindow:release-notes:
    *
    * The release notes of the application.
    *
@@ -1473,7 +1473,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
    *
    * Nested lists are not supported.
    *
-   * `AdwAboutWindow` displays the version above the release notes. If set, the
+   * `AdapAboutWindow` displays the version above the release notes. If set, the
    * [property@AboutWindow:release-notes-version] of the property will be used
    * as the version; otherwise, [property@AboutWindow:version] is used.
    *
@@ -1486,7 +1486,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:comments:
+   * AdapAboutWindow:comments:
    *
    * The comments about the application.
    *
@@ -1504,7 +1504,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:website:
+   * AdapAboutWindow:website:
    *
    * The URL of the application's website.
    *
@@ -1522,7 +1522,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:support-url:
+   * AdapAboutWindow:support-url:
    *
    * The URL of the application's support page.
    *
@@ -1537,7 +1537,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:issue-url:
+   * AdapAboutWindow:issue-url:
    *
    * The URL for the application's issue tracker.
    *
@@ -1552,7 +1552,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:debug-info:
+   * AdapAboutWindow:debug-info:
    *
    * The debug information.
    *
@@ -1560,7 +1560,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
    * to be attached to issue reports when reporting issues against the
    * application.
    *
-   * `AdwAboutWindow` provides a quick way to save debug information to a file.
+   * `AdapAboutWindow` provides a quick way to save debug information to a file.
    * When saving, [property@AboutWindow:debug-info-filename] would be used as
    * the suggested filename.
    *
@@ -1575,7 +1575,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:debug-info-filename:
+   * AdapAboutWindow:debug-info-filename:
    *
    * The debug information filename.
    *
@@ -1593,7 +1593,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:developers:
+   * AdapAboutWindow:developers:
    *
    * The list of developers of the application.
    *
@@ -1620,7 +1620,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutWindow:designers:
+   * AdapAboutWindow:designers:
    *
    * The list of designers of the application.
    *
@@ -1647,7 +1647,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutWindow:artists:
+   * AdapAboutWindow:artists:
    *
    * The list of artists of the application.
    *
@@ -1674,7 +1674,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutWindow:documenters:
+   * AdapAboutWindow:documenters:
    *
    * The list of documenters of the application.
    *
@@ -1701,7 +1701,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:translator-credits:
+   * AdapAboutWindow:translator-credits:
    *
    * The translator credits string.
    *
@@ -1731,7 +1731,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                            G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:copyright:
+   * AdapAboutWindow:copyright:
    *
    * The copyright information.
    *
@@ -1753,7 +1753,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:license-type:
+   * AdapAboutWindow:license-type:
    *
    * The license type.
    *
@@ -1784,7 +1784,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutWindow:license:
+   * AdapAboutWindow:license:
    *
    * The license text.
    *
@@ -1813,7 +1813,7 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwAboutWindow::activate-link:
+   * AdapAboutWindow::activate-link:
    * @self: an about window
    * @uri: the URI to activate
    *
@@ -1834,49 +1834,49 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
                   0,
                   g_signal_accumulator_true_handled,
                   NULL,
-                  adw_marshal_BOOLEAN__STRING,
+                  adap_marshal_BOOLEAN__STRING,
                   G_TYPE_BOOLEAN,
                   1,
                   G_TYPE_STRING);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATE_LINK],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_BOOLEAN__STRINGv);
+                              adap_marshal_BOOLEAN__STRINGv);
 
   g_signal_override_class_handler ("activate-link",
                                    G_TYPE_FROM_CLASS (klass),
                                    G_CALLBACK (activate_link_default_cb));
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-about-window.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, navigation_view);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, toast_overlay);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, main_scrolled_window);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, main_headerbar);
+                                               "/org/gnome/Adapta/ui/adap-about-window.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, navigation_view);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, toast_overlay);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, main_scrolled_window);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, main_headerbar);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, app_icon_image);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, app_name_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, developer_name_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, version_button);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, app_icon_image);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, app_name_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, developer_name_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, version_button);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, details_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, whats_new_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, comments_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, website_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, links_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, details_website_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, details_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, release_notes_buffer);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, details_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, whats_new_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, comments_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, website_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, links_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, details_website_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, details_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, release_notes_buffer);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, support_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, support_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, issue_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, troubleshooting_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, debug_info_page);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, support_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, support_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, issue_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, troubleshooting_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, debug_info_page);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, credits_legal_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, credits_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, legal_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutWindow, acknowledgements_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, credits_legal_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, credits_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, legal_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutWindow, acknowledgements_box);
 
   gtk_widget_class_bind_template_callback (widget_class, activate_link_cb);
   gtk_widget_class_bind_template_callback (widget_class, row_activate_link_cb);
@@ -1891,14 +1891,14 @@ adw_about_window_class_init (AdwAboutWindowClass *klass)
   gtk_widget_class_add_binding (widget_class, GDK_KEY_S, GDK_CONTROL_MASK,
                                 save_debug_info_shortcut_cb, NULL);
 
-  g_type_ensure (ADW_TYPE_LINK_ROW);
+  g_type_ensure (ADAP_TYPE_LINK_ROW);
 }
 
 static void
-adw_about_window_init (AdwAboutWindow *self)
+adap_about_window_init (AdapAboutWindow *self)
 {
   GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (self));
-  AdwStyleManager *manager = adw_style_manager_get_for_display (display);
+  AdapStyleManager *manager = adap_style_manager_get_for_display (display);
   GtkTextTag *code_tag;
   GtkAdjustment *adj;
 
@@ -1946,27 +1946,27 @@ adw_about_window_init (AdwAboutWindow *self)
 }
 
 /**
- * adw_about_window_new:
+ * adap_about_window_new:
  *
- * Creates a new `AdwAboutWindow`.
+ * Creates a new `AdapAboutWindow`.
  *
- * Returns: the newly created `AdwAboutWindow`
+ * Returns: the newly created `AdapAboutWindow`
  *
  * Since: 1.2
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 GtkWidget *
-adw_about_window_new (void)
+adap_about_window_new (void)
 {
-  return g_object_new (ADW_TYPE_ABOUT_WINDOW, NULL);
+  return g_object_new (ADAP_TYPE_ABOUT_WINDOW, NULL);
 }
 
 /**
- * adw_about_window_new_from_appdata:
+ * adap_about_window_new_from_appdata:
  * @resource_path: The resource to use
  * @release_notes_version: (nullable): The version to retrieve release notes for
  *
- * Creates a new `AdwAboutWindow` using AppStream metadata.
+ * Creates a new `AdapAboutWindow` using AppStream metadata.
  *
  * This automatically sets the following properties with the following AppStream
  * values:
@@ -1988,16 +1988,16 @@ adw_about_window_new (void)
  * [property@AboutWindow:release-notes] is set from the AppStream release
  * description for that version.
  *
- * Returns: the newly created `AdwAboutWindow`
+ * Returns: the newly created `AdapAboutWindow`
  *
  * Since: 1.4
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 GtkWidget *
-adw_about_window_new_from_appdata (const char *resource_path,
+adap_about_window_new_from_appdata (const char *resource_path,
                                    const char *release_notes_version)
 {
-  AdwAboutWindow *self;
+  AdapAboutWindow *self;
   GFile *appdata_file;
   char *appdata_uri;
   AsMetadata *metadata;
@@ -2013,7 +2013,7 @@ adw_about_window_new_from_appdata (const char *resource_path,
   appdata_uri = g_strconcat ("resource://", resource_path, NULL);
   appdata_file = g_file_new_for_uri (appdata_uri);
 
-  self = ADW_ABOUT_WINDOW (adw_about_window_new ());
+  self = ADAP_ABOUT_WINDOW (adap_about_window_new ());
   metadata = as_metadata_new ();
 
   if (!as_metadata_parse_file (metadata, appdata_file, AS_FORMAT_KIND_UNKNOWN, &error)) {
@@ -2069,8 +2069,8 @@ adw_about_window_new_from_appdata (const char *resource_path,
       version = as_release_get_version (notes_release);
 
       if (release_notes && version) {
-        adw_about_window_set_release_notes (self, release_notes);
-        adw_about_window_set_release_notes_version (self, version);
+        adap_about_window_set_release_notes (self, release_notes);
+        adap_about_window_set_release_notes_version (self, version);
       }
     } else {
       g_critical ("No valid release found for version %s", release_notes_version);
@@ -2082,7 +2082,7 @@ adw_about_window_new_from_appdata (const char *resource_path,
     const char *version = as_release_get_version (latest_release);
 
     if (version)
-      adw_about_window_set_version (self, version);
+      adap_about_window_set_version (self, version);
   }
 
   name = as_component_get_name (component);
@@ -2097,20 +2097,20 @@ adw_about_window_new_from_appdata (const char *resource_path,
   developer_name = as_component_get_developer_name (component);
 #endif
 
-  adw_about_window_set_application_icon (self, application_id);
+  adap_about_window_set_application_icon (self, application_id);
 
   if (name)
-    adw_about_window_set_application_name (self, name);
+    adap_about_window_set_application_name (self, name);
 
   if (developer_name)
-    adw_about_window_set_developer_name (self, developer_name);
+    adap_about_window_set_developer_name (self, developer_name);
 
   if (project_license) {
     int i;
 
     for (i = 0; i < G_N_ELEMENTS (gtk_license_info); i++) {
       if (g_strcmp0 (gtk_license_info[i].spdx_id, project_license) == 0) {
-        adw_about_window_set_license_type (self, (GtkLicense) i);
+        adap_about_window_set_license_type (self, (GtkLicense) i);
         break;
       }
     }
@@ -2118,23 +2118,23 @@ adw_about_window_new_from_appdata (const char *resource_path,
     /* Handle deprecated SPDX IDs */
     for (i = 0; i < G_N_ELEMENTS (license_aliases); i++) {
       if (g_strcmp0 (license_aliases[i].spdx_id, project_license) == 0) {
-        adw_about_window_set_license_type (self, license_aliases[i].license);
+        adap_about_window_set_license_type (self, license_aliases[i].license);
         break;
       }
     }
 
-    if (adw_about_window_get_license_type (self) == GTK_LICENSE_UNKNOWN)
-      adw_about_window_set_license_type (self, GTK_LICENSE_CUSTOM);
+    if (adap_about_window_get_license_type (self) == GTK_LICENSE_UNKNOWN)
+      adap_about_window_set_license_type (self, GTK_LICENSE_CUSTOM);
   }
 
   if (issue_url)
-    adw_about_window_set_issue_url (self, issue_url);
+    adap_about_window_set_issue_url (self, issue_url);
 
   if (support_url)
-    adw_about_window_set_support_url (self, support_url);
+    adap_about_window_set_support_url (self, support_url);
 
   if (website_url)
-    adw_about_window_set_website (self, website_url);
+    adap_about_window_set_website (self, website_url);
 
   g_object_unref (appdata_file);
   g_object_unref (metadata);
@@ -2145,7 +2145,7 @@ adw_about_window_new_from_appdata (const char *resource_path,
 }
 
 /**
- * adw_about_window_get_application_icon:
+ * adap_about_window_get_application_icon:
  * @self: an about window
  *
  * Gets the name of the application icon for @self.
@@ -2156,15 +2156,15 @@ adw_about_window_new_from_appdata (const char *resource_path,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_application_icon (AdwAboutWindow *self)
+adap_about_window_get_application_icon (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->application_icon;
 }
 
 /**
- * adw_about_window_set_application_icon:
+ * adap_about_window_set_application_icon:
  * @self: an about window
  * @application_icon: the application icon name
  *
@@ -2176,10 +2176,10 @@ adw_about_window_get_application_icon (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_application_icon (AdwAboutWindow *self,
+adap_about_window_set_application_icon (AdapAboutWindow *self,
                                        const char     *application_icon)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (application_icon != NULL);
 
   if (!g_set_str (&self->application_icon, application_icon))
@@ -2192,7 +2192,7 @@ adw_about_window_set_application_icon (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_application_name:
+ * adap_about_window_get_application_name:
  * @self: an about window
  *
  * Gets the application name for @self.
@@ -2203,15 +2203,15 @@ adw_about_window_set_application_icon (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_application_name (AdwAboutWindow *self)
+adap_about_window_get_application_name (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->application_name;
 }
 
 /**
- * adw_about_window_set_application_name:
+ * adap_about_window_set_application_name:
  * @self: an about window
  * @application_name: the application name
  *
@@ -2223,10 +2223,10 @@ adw_about_window_get_application_name (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_application_name (AdwAboutWindow *self,
+adap_about_window_set_application_name (AdapAboutWindow *self,
                                        const char     *application_name)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (application_name != NULL);
 
   if (!g_set_str (&self->application_name, application_name))
@@ -2239,7 +2239,7 @@ adw_about_window_set_application_name (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_developer_name:
+ * adap_about_window_get_developer_name:
  * @self: an about window
  *
  * Gets the developer name for @self.
@@ -2250,15 +2250,15 @@ adw_about_window_set_application_name (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_developer_name (AdwAboutWindow *self)
+adap_about_window_get_developer_name (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->developer_name;
 }
 
 /**
- * adw_about_window_set_developer_name:
+ * adap_about_window_set_developer_name:
  * @self: an about window
  * @developer_name: the developer name
  *
@@ -2275,10 +2275,10 @@ adw_about_window_get_developer_name (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_developer_name (AdwAboutWindow *self,
+adap_about_window_set_developer_name (AdapAboutWindow *self,
                                      const char     *developer_name)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (developer_name != NULL);
 
   if (!g_set_str (&self->developer_name, developer_name))
@@ -2291,7 +2291,7 @@ adw_about_window_set_developer_name (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_version:
+ * adap_about_window_get_version:
  * @self: an about window
  *
  * Gets the version for @self.
@@ -2302,15 +2302,15 @@ adw_about_window_set_developer_name (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_version (AdwAboutWindow *self)
+adap_about_window_get_version (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->version;
 }
 
 /**
- * adw_about_window_set_version:
+ * adap_about_window_set_version:
  * @self: an about window
  * @version: the version
  *
@@ -2325,10 +2325,10 @@ adw_about_window_get_version (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_version (AdwAboutWindow *self,
+adap_about_window_set_version (AdapAboutWindow *self,
                               const char     *version)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (version != NULL);
 
   if (!g_set_str (&self->version, version))
@@ -2340,7 +2340,7 @@ adw_about_window_set_version (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_release_notes_version:
+ * adap_about_window_get_release_notes_version:
  * @self: an about window
  *
  * Gets the version described by the application's release notes.
@@ -2351,15 +2351,15 @@ adw_about_window_set_version (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_release_notes_version (AdwAboutWindow *self)
+adap_about_window_get_release_notes_version (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->release_notes_version;
 }
 
 /**
- * adw_about_window_set_release_notes_version:
+ * adap_about_window_set_release_notes_version:
  * @self: an about window
  * @version: the release notes version
  *
@@ -2380,10 +2380,10 @@ adw_about_window_get_release_notes_version (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_release_notes_version (AdwAboutWindow *self,
+adap_about_window_set_release_notes_version (AdapAboutWindow *self,
                                             const char     *version)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (version != NULL);
 
   if (!g_set_str (&self->release_notes_version, version))
@@ -2396,7 +2396,7 @@ adw_about_window_set_release_notes_version (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_release_notes:
+ * adap_about_window_get_release_notes:
  * @self: an about window
  *
  * Gets the release notes for @self.
@@ -2407,15 +2407,15 @@ adw_about_window_set_release_notes_version (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_release_notes (AdwAboutWindow *self)
+adap_about_window_get_release_notes (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->release_notes;
 }
 
 /**
- * adw_about_window_set_release_notes:
+ * adap_about_window_set_release_notes:
  * @self: an about window
  * @release_notes: the release notes
  *
@@ -2440,7 +2440,7 @@ adw_about_window_get_release_notes (AdwAboutWindow *self)
  *
  * Nested lists are not supported.
  *
- * `AdwAboutWindow` displays the version above the release notes. If set, the
+ * `AdapAboutWindow` displays the version above the release notes. If set, the
  * [property@AboutWindow:release-notes-version] of the property will be used
  * as the version; otherwise, [property@AboutWindow:version] is used.
  *
@@ -2448,10 +2448,10 @@ adw_about_window_get_release_notes (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_release_notes (AdwAboutWindow *self,
+adap_about_window_set_release_notes (AdapAboutWindow *self,
                                     const char     *release_notes)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (release_notes != NULL);
 
   if (!g_set_str (&self->release_notes, release_notes))
@@ -2464,7 +2464,7 @@ adw_about_window_set_release_notes (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_comments:
+ * adap_about_window_get_comments:
  * @self: an about window
  *
  * Gets the comments about the application.
@@ -2475,15 +2475,15 @@ adw_about_window_set_release_notes (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_comments (AdwAboutWindow *self)
+adap_about_window_get_comments (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->comments;
 }
 
 /**
- * adw_about_window_set_comments:
+ * adap_about_window_set_comments:
  * @self: an about window
  * @comments: the comments
  *
@@ -2498,10 +2498,10 @@ adw_about_window_get_comments (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_comments (AdwAboutWindow *self,
+adap_about_window_set_comments (AdapAboutWindow *self,
                                const char     *comments)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (comments != NULL);
 
   if (!g_set_str (&self->comments, comments))
@@ -2513,7 +2513,7 @@ adw_about_window_set_comments (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_website:
+ * adap_about_window_get_website:
  * @self: an about window
  *
  * Gets the application website URL for @self.
@@ -2524,15 +2524,15 @@ adw_about_window_set_comments (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_website (AdwAboutWindow *self)
+adap_about_window_get_website (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->website;
 }
 
 /**
- * adw_about_window_set_website:
+ * adap_about_window_set_website:
  * @self: an about window
  * @website: the website URL
  *
@@ -2547,10 +2547,10 @@ adw_about_window_get_website (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_website (AdwAboutWindow *self,
+adap_about_window_set_website (AdapAboutWindow *self,
                               const char     *website)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (website != NULL);
 
   if (!g_set_str (&self->website, website))
@@ -2562,7 +2562,7 @@ adw_about_window_set_website (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_support_url:
+ * adap_about_window_get_support_url:
  * @self: an about window
  *
  * Gets the URL of the support page for @self.
@@ -2573,15 +2573,15 @@ adw_about_window_set_website (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_support_url (AdwAboutWindow *self)
+adap_about_window_get_support_url (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->support_url;
 }
 
 /**
- * adw_about_window_set_support_url:
+ * adap_about_window_set_support_url:
  * @self: an about window
  * @support_url: the support page URL
  *
@@ -2593,10 +2593,10 @@ adw_about_window_get_support_url (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_support_url (AdwAboutWindow *self,
+adap_about_window_set_support_url (AdapAboutWindow *self,
                                   const char     *support_url)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (support_url != NULL);
 
   if (!g_set_str (&self->support_url, support_url))
@@ -2608,7 +2608,7 @@ adw_about_window_set_support_url (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_issue_url:
+ * adap_about_window_get_issue_url:
  * @self: an about window
  *
  * Gets the issue tracker URL for @self.
@@ -2619,15 +2619,15 @@ adw_about_window_set_support_url (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_issue_url (AdwAboutWindow *self)
+adap_about_window_get_issue_url (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->issue_url;
 }
 
 /**
- * adw_about_window_set_issue_url:
+ * adap_about_window_set_issue_url:
  * @self: an about window
  * @issue_url: the issue tracker URL
  *
@@ -2639,10 +2639,10 @@ adw_about_window_get_issue_url (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_issue_url (AdwAboutWindow *self,
+adap_about_window_set_issue_url (AdapAboutWindow *self,
                                 const char     *issue_url)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (issue_url != NULL);
 
   if (!g_set_str (&self->issue_url, issue_url))
@@ -2654,7 +2654,7 @@ adw_about_window_set_issue_url (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_add_link:
+ * adap_about_window_add_link:
  * @self: an about window
  * @title: the link title
  * @url: the link URL
@@ -2671,25 +2671,25 @@ adw_about_window_set_issue_url (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_add_link (AdwAboutWindow *self,
+adap_about_window_add_link (AdapAboutWindow *self,
                            const char     *title,
                            const char     *url)
 {
   GtkWidget *row;
 
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (title != NULL);
   g_return_if_fail (url != NULL);
 
-  row = adw_link_row_new ();
-  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), title);
-  adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (row), TRUE);
-  adw_link_row_set_uri (ADW_LINK_ROW (row), url);
+  row = adap_link_row_new ();
+  adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), title);
+  adap_preferences_row_set_use_underline (ADAP_PREFERENCES_ROW (row), TRUE);
+  adap_link_row_set_uri (ADAP_LINK_ROW (row), url);
 
   g_signal_connect_swapped (row, "activate-link",
                             G_CALLBACK (row_activate_link_cb), self);
 
-  adw_preferences_group_add (ADW_PREFERENCES_GROUP (self->links_group), row);
+  adap_preferences_group_add (ADAP_PREFERENCES_GROUP (self->links_group), row);
 
   self->has_custom_links = TRUE;
 
@@ -2697,7 +2697,7 @@ adw_about_window_add_link (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_debug_info:
+ * adap_about_window_get_debug_info:
  * @self: an about window
  *
  * Gets the debug information for @self.
@@ -2708,15 +2708,15 @@ adw_about_window_add_link (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_debug_info (AdwAboutWindow *self)
+adap_about_window_get_debug_info (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->debug_info;
 }
 
 /**
- * adw_about_window_set_debug_info:
+ * adap_about_window_set_debug_info:
  * @self: an about window
  * @debug_info: the debug information
  *
@@ -2726,7 +2726,7 @@ adw_about_window_get_debug_info (AdwAboutWindow *self)
  * to be attached to issue reports when reporting issues against the
  * application.
  *
- * `AdwAboutWindow` provides a quick way to save debug information to a file.
+ * `AdapAboutWindow` provides a quick way to save debug information to a file.
  * When saving, [property@AboutWindow:debug-info-filename] would be used as
  * the suggested filename.
  *
@@ -2736,10 +2736,10 @@ adw_about_window_get_debug_info (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_debug_info (AdwAboutWindow *self,
+adap_about_window_set_debug_info (AdapAboutWindow *self,
                                  const char     *debug_info)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (debug_info != NULL);
 
   if (!g_set_str (&self->debug_info, debug_info))
@@ -2751,7 +2751,7 @@ adw_about_window_set_debug_info (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_debug_info_filename:
+ * adap_about_window_get_debug_info_filename:
  * @self: an about window
  *
  * Gets the debug information filename for @self.
@@ -2762,15 +2762,15 @@ adw_about_window_set_debug_info (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_debug_info_filename (AdwAboutWindow *self)
+adap_about_window_get_debug_info_filename (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->debug_info_filename;
 }
 
 /**
- * adw_about_window_set_debug_info_filename:
+ * adap_about_window_set_debug_info_filename:
  * @self: an about window
  * @filename: the debug info filename
  *
@@ -2785,10 +2785,10 @@ adw_about_window_get_debug_info_filename (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_debug_info_filename (AdwAboutWindow *self,
+adap_about_window_set_debug_info_filename (AdapAboutWindow *self,
                                           const char     *filename)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (filename != NULL);
 
   if (!g_set_str (&self->debug_info_filename, filename))
@@ -2798,7 +2798,7 @@ adw_about_window_set_debug_info_filename (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_developers:
+ * adap_about_window_get_developers:
  * @self: an about window
  *
  * Gets the list of developers of the application.
@@ -2809,15 +2809,15 @@ adw_about_window_set_debug_info_filename (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char * const *
-adw_about_window_get_developers (AdwAboutWindow *self)
+adap_about_window_get_developers (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return (const char * const *) self->developers;
 }
 
 /**
- * adw_about_window_set_developers:
+ * adap_about_window_set_developers:
  * @self: an about window
  * @developers: (nullable) (transfer none) (array zero-terminated=1): the list of developers
  *
@@ -2841,10 +2841,10 @@ adw_about_window_get_developers (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_developers (AdwAboutWindow  *self,
+adap_about_window_set_developers (AdapAboutWindow  *self,
                                  const char     **developers)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
 
   if ((const char **) self->developers == developers)
     return;
@@ -2858,7 +2858,7 @@ adw_about_window_set_developers (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_get_designers:
+ * adap_about_window_get_designers:
  * @self: an about window
  *
  * Gets the list of designers of the application.
@@ -2869,15 +2869,15 @@ adw_about_window_set_developers (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char * const *
-adw_about_window_get_designers (AdwAboutWindow *self)
+adap_about_window_get_designers (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return (const char * const *) self->designers;
 }
 
 /**
- * adw_about_window_set_designers:
+ * adap_about_window_set_designers:
  * @self: an about window
  * @designers: (nullable) (transfer none) (array zero-terminated=1): the list of designers
  *
@@ -2901,10 +2901,10 @@ adw_about_window_get_designers (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_designers (AdwAboutWindow  *self,
+adap_about_window_set_designers (AdapAboutWindow  *self,
                                 const char     **designers)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
 
   if ((const char **) self->designers == designers)
     return;
@@ -2918,7 +2918,7 @@ adw_about_window_set_designers (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_get_artists:
+ * adap_about_window_get_artists:
  * @self: an about window
  *
  * Gets the list of artists of the application.
@@ -2929,15 +2929,15 @@ adw_about_window_set_designers (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char * const *
-adw_about_window_get_artists (AdwAboutWindow *self)
+adap_about_window_get_artists (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return (const char * const *) self->artists;
 }
 
 /**
- * adw_about_window_set_artists:
+ * adap_about_window_set_artists:
  * @self: an about window
  * @artists: (nullable) (transfer none) (array zero-terminated=1): the list of artists
  *
@@ -2961,10 +2961,10 @@ adw_about_window_get_artists (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_artists (AdwAboutWindow  *self,
+adap_about_window_set_artists (AdapAboutWindow  *self,
                               const char     **artists)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
 
   if ((const char **) self->artists == artists)
     return;
@@ -2978,7 +2978,7 @@ adw_about_window_set_artists (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_get_documenters:
+ * adap_about_window_get_documenters:
  * @self: an about window
  *
  * Gets the list of documenters of the application.
@@ -2989,15 +2989,15 @@ adw_about_window_set_artists (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char * const *
-adw_about_window_get_documenters (AdwAboutWindow *self)
+adap_about_window_get_documenters (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return (const char * const *) self->documenters;
 }
 
 /**
- * adw_about_window_set_documenters:
+ * adap_about_window_set_documenters:
  * @self: an about window
  * @documenters: (nullable) (transfer none) (array zero-terminated=1): the list of documenters
  *
@@ -3021,10 +3021,10 @@ adw_about_window_get_documenters (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_documenters (AdwAboutWindow  *self,
+adap_about_window_set_documenters (AdapAboutWindow  *self,
                                   const char     **documenters)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
 
   if ((const char **) self->documenters == documenters)
     return;
@@ -3038,7 +3038,7 @@ adw_about_window_set_documenters (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_get_translator_credits:
+ * adap_about_window_get_translator_credits:
  * @self: an about window
  *
  * Gets the translator credits string.
@@ -3049,15 +3049,15 @@ adw_about_window_set_documenters (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_translator_credits (AdwAboutWindow *self)
+adap_about_window_get_translator_credits (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->translator_credits;
 }
 
 /**
- * adw_about_window_set_translator_credits:
+ * adap_about_window_set_translator_credits:
  * @self: an about window
  * @translator_credits: the translator credits
  *
@@ -3085,10 +3085,10 @@ adw_about_window_get_translator_credits (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_translator_credits (AdwAboutWindow *self,
+adap_about_window_set_translator_credits (AdapAboutWindow *self,
                                          const char     *translator_credits)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (translator_credits != NULL);
 
   if (!g_set_str (&self->translator_credits, translator_credits))
@@ -3100,7 +3100,7 @@ adw_about_window_set_translator_credits (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_add_credit_section:
+ * adap_about_window_add_credit_section:
  * @self: an about window
  * @name: (nullable): the section name
  * @people: (array zero-terminated=1): the list of names
@@ -3125,13 +3125,13 @@ adw_about_window_set_translator_credits (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_add_credit_section (AdwAboutWindow  *self,
+adap_about_window_add_credit_section (AdapAboutWindow  *self,
                                      const char      *name,
                                      const char     **people)
 {
   CreditsSection *section;
 
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (people != NULL);
 
   section = g_new0 (CreditsSection, 1);
@@ -3148,7 +3148,7 @@ adw_about_window_add_credit_section (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_add_acknowledgement_section:
+ * adap_about_window_add_acknowledgement_section:
  * @self: an about window
  * @name: (nullable): the section name
  * @people: (array zero-terminated=1): the list of names
@@ -3175,11 +3175,11 @@ adw_about_window_add_credit_section (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_add_acknowledgement_section (AdwAboutWindow  *self,
+adap_about_window_add_acknowledgement_section (AdapAboutWindow  *self,
                                               const char      *name,
                                               const char     **people)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (people != NULL);
 
   add_credits_section (self, self->acknowledgements_box, name, (char **) people);
@@ -3190,7 +3190,7 @@ adw_about_window_add_acknowledgement_section (AdwAboutWindow  *self,
 }
 
 /**
- * adw_about_window_get_copyright:
+ * adap_about_window_get_copyright:
  * @self: an about window
  *
  * Gets the copyright information for @self.
@@ -3201,15 +3201,15 @@ adw_about_window_add_acknowledgement_section (AdwAboutWindow  *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_copyright (AdwAboutWindow *self)
+adap_about_window_get_copyright (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->copyright;
 }
 
 /**
- * adw_about_window_set_copyright:
+ * adap_about_window_set_copyright:
  * @self: an about window
  * @copyright: the copyright information
  *
@@ -3228,10 +3228,10 @@ adw_about_window_get_copyright (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_copyright (AdwAboutWindow *self,
+adap_about_window_set_copyright (AdapAboutWindow *self,
                                 const char     *copyright)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (copyright != NULL);
 
   if (!g_set_str (&self->copyright, copyright))
@@ -3243,7 +3243,7 @@ adw_about_window_set_copyright (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_license_type:
+ * adap_about_window_get_license_type:
  * @self: an about window
  *
  * Gets the license type for @self.
@@ -3254,15 +3254,15 @@ adw_about_window_set_copyright (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 GtkLicense
-adw_about_window_get_license_type (AdwAboutWindow *self)
+adap_about_window_get_license_type (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), GTK_LICENSE_UNKNOWN);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), GTK_LICENSE_UNKNOWN);
 
   return self->license_type;
 }
 
 /**
- * adw_about_window_set_license_type:
+ * adap_about_window_set_license_type:
  * @self: an about window
  * @license_type: the license type
  *
@@ -3287,10 +3287,10 @@ adw_about_window_get_license_type (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_license_type (AdwAboutWindow *self,
+adap_about_window_set_license_type (AdapAboutWindow *self,
                                    GtkLicense      license_type)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (license_type >= GTK_LICENSE_UNKNOWN &&
                     license_type < G_N_ELEMENTS (gtk_license_info));
 
@@ -3309,7 +3309,7 @@ adw_about_window_set_license_type (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_get_license:
+ * adap_about_window_get_license:
  * @self: an about window
  *
  * Gets the license for @self.
@@ -3320,15 +3320,15 @@ adw_about_window_set_license_type (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 const char *
-adw_about_window_get_license (AdwAboutWindow *self)
+adap_about_window_get_license (AdapAboutWindow *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_WINDOW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_WINDOW (self), NULL);
 
   return self->license;
 }
 
 /**
- * adw_about_window_set_license:
+ * adap_about_window_set_license:
  * @self: an about window
  * @license: the license
  *
@@ -3352,10 +3352,10 @@ adw_about_window_get_license (AdwAboutWindow *self)
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_set_license (AdwAboutWindow *self,
+adap_about_window_set_license (AdapAboutWindow *self,
                               const char     *license)
 {
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (license != NULL);
 
   if (g_strcmp0 (self->license, license) == 0)
@@ -3375,7 +3375,7 @@ adw_about_window_set_license (AdwAboutWindow *self,
 }
 
 /**
- * adw_about_window_add_legal_section:
+ * adap_about_window_add_legal_section:
  * @self: an about window
  * @title: the name of the section
  * @copyright: (nullable): a copyright string
@@ -3398,25 +3398,25 @@ adw_about_window_set_license (AdwAboutWindow *self,
  * Examples:
  *
  * ```c
- * adw_about_window_add_legal_section (ADW_ABOUT_WINDOW (about),
+ * adap_about_window_add_legal_section (ADAP_ABOUT_WINDOW (about),
  *                                     _("Copyright and a known license"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_LGPL_2_1,
  *                                     NULL);
  *
- * adw_about_window_add_legal_section (ADW_ABOUT_WINDOW (about),
+ * adap_about_window_add_legal_section (ADAP_ABOUT_WINDOW (about),
  *                                     _("Copyright and custom license"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_CUSTOM,
  *                                     "Custom license text");
  *
- * adw_about_window_add_legal_section (ADW_ABOUT_WINDOW (about),
+ * adap_about_window_add_legal_section (ADAP_ABOUT_WINDOW (about),
  *                                     _("Copyright only"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_UNKNOWN,
  *                                     NULL);
  *
- * adw_about_window_add_legal_section (ADW_ABOUT_WINDOW (about),
+ * adap_about_window_add_legal_section (ADAP_ABOUT_WINDOW (about),
  *                                     _("Custom license only"),
  *                                     NULL,
  *                                     GTK_LICENSE_CUSTOM,
@@ -3427,7 +3427,7 @@ adw_about_window_set_license (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [class@AboutDialog].
  */
 void
-adw_about_window_add_legal_section (AdwAboutWindow *self,
+adap_about_window_add_legal_section (AdapAboutWindow *self,
                                     const char     *title,
                                     const char     *copyright,
                                     GtkLicense      license_type,
@@ -3435,7 +3435,7 @@ adw_about_window_add_legal_section (AdwAboutWindow *self,
 {
   LegalSection *section;
 
-  g_return_if_fail (ADW_IS_ABOUT_WINDOW (self));
+  g_return_if_fail (ADAP_IS_ABOUT_WINDOW (self));
   g_return_if_fail (title != NULL);
   g_return_if_fail (license_type >= GTK_LICENSE_UNKNOWN &&
                     license_type < G_N_ELEMENTS (gtk_license_info));
@@ -3456,7 +3456,7 @@ adw_about_window_add_legal_section (AdwAboutWindow *self,
 }
 
 /**
- * adw_show_about_window: (skip)
+ * adap_show_about_window: (skip)
  * @parent: (nullable): the parent top-level window
  * @first_property_name: the name of the first property
  * @...: value of first property, followed by more pairs of property name and
@@ -3468,14 +3468,14 @@ adw_about_window_add_legal_section (AdwAboutWindow *self,
  * Deprecated: 1.6: Use [func@show_about_dialog].
  */
 void
-adw_show_about_window (GtkWindow  *parent,
+adap_show_about_window (GtkWindow  *parent,
                        const char *first_property_name,
                        ...)
 {
   GtkWidget *window;
   va_list var_args;
 
-  window = adw_about_window_new ();
+  window = adap_about_window_new ();
 
   va_start (var_args, first_property_name);
   g_object_set_valist (G_OBJECT (window), first_property_name, var_args);
@@ -3488,7 +3488,7 @@ adw_show_about_window (GtkWindow  *parent,
 }
 
 /**
- * adw_show_about_window_from_appdata: (skip)
+ * adap_show_about_window_from_appdata: (skip)
  * @parent: (nullable): the parent top-level window
  * @resource_path: The resource to use
  * @release_notes_version: (nullable): The version to retrieve release notes for
@@ -3505,7 +3505,7 @@ adw_show_about_window (GtkWindow  *parent,
  * Deprecated: 1.6: Use [func@show_about_dialog_from_appdata].
  */
 void
-adw_show_about_window_from_appdata (GtkWindow  *parent,
+adap_show_about_window_from_appdata (GtkWindow  *parent,
                                     const char *resource_path,
                                     const char *release_notes_version,
                                     const char *first_property_name,
@@ -3514,7 +3514,7 @@ adw_show_about_window_from_appdata (GtkWindow  *parent,
   GtkWidget *window;
   va_list var_args;
 
-  window = adw_about_window_new_from_appdata (resource_path,
+  window = adap_about_window_new_from_appdata (resource_path,
                                               release_notes_version);
 
   va_start (var_args, first_property_name);

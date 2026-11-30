@@ -8,37 +8,37 @@
 
 #include "config.h"
 
-#include "adw-style-manager-private.h"
+#include "adap-style-manager-private.h"
 
-#include "adw-accent-color-private.h"
-#include "adw-main-private.h"
-#include "adw-settings-private.h"
+#include "adap-accent-color-private.h"
+#include "adap-main-private.h"
+#include "adap-settings-private.h"
 #include <gtk/gtk.h>
 #include <glib/gstdio.h>
 
 #define SWITCH_DURATION 250
 
 /**
- * AdwColorScheme:
- * @ADW_COLOR_SCHEME_DEFAULT: Inherit the parent color-scheme. When set on the
- *   `AdwStyleManager` returned by [func@StyleManager.get_default], it's
- *   equivalent to [enum@Adw.ColorScheme.prefer-light].
- * @ADW_COLOR_SCHEME_FORCE_LIGHT: Always use light appearance.
- * @ADW_COLOR_SCHEME_PREFER_LIGHT: Use light appearance unless the system
+ * AdapColorScheme:
+ * @ADAP_COLOR_SCHEME_DEFAULT: Inherit the parent color-scheme. When set on the
+ *   `AdapStyleManager` returned by [func@StyleManager.get_default], it's
+ *   equivalent to [enum@Adap.ColorScheme.prefer-light].
+ * @ADAP_COLOR_SCHEME_FORCE_LIGHT: Always use light appearance.
+ * @ADAP_COLOR_SCHEME_PREFER_LIGHT: Use light appearance unless the system
  *   prefers dark colors.
- * @ADW_COLOR_SCHEME_PREFER_DARK: Use dark appearance unless the system prefers
+ * @ADAP_COLOR_SCHEME_PREFER_DARK: Use dark appearance unless the system prefers
  *   prefers light colors.
- * @ADW_COLOR_SCHEME_FORCE_DARK: Always use dark appearance.
+ * @ADAP_COLOR_SCHEME_FORCE_DARK: Always use dark appearance.
  *
  * Application color schemes for [property@StyleManager:color-scheme].
  */
 
 /**
- * AdwStyleManager:
+ * AdapStyleManager:
  *
  * A class for managing application-wide styling.
  *
- * `AdwStyleManager` provides a way to query and influence the application
+ * `AdapStyleManager` provides a way to query and influence the application
  * styles, such as whether to use dark style, the system accent color or high
  * contrast appearance.
  *
@@ -59,18 +59,18 @@
 #define DEFAULT_DOCUMENT_FONT (DEFAULT_DOCUMENT_FONT_FAMILY " " DEFAULT_DOCUMENT_FONT_SIZE_STR)
 #define DEFAULT_MONOSPACE_FONT (DEFAULT_MONOSPACE_FONT_FAMILY " " DEFAULT_MONOSPACE_FONT_SIZE_STR)
 
-struct _AdwStyleManager
+struct _AdapStyleManager
 {
   GObject parent_instance;
 
   GdkDisplay *display;
-  AdwSettings *settings;
+  AdapSettings *settings;
   GtkSettings *gtk_settings;
   GtkCssProvider *provider;
   GtkCssProvider *accent_provider;
   GtkCssProvider *fonts_provider;
 
-  AdwColorScheme color_scheme;
+  AdapColorScheme color_scheme;
   gboolean dark;
   char *document_font_name;
   char *monospace_font_name;
@@ -83,7 +83,7 @@ struct _AdwStyleManager
 #endif
 };
 
-G_DEFINE_FINAL_TYPE (AdwStyleManager, adw_style_manager, G_TYPE_OBJECT);
+G_DEFINE_FINAL_TYPE (AdapStyleManager, adap_style_manager, G_TYPE_OBJECT);
 
 enum {
   PROP_0,
@@ -103,7 +103,7 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static GHashTable *display_style_managers = NULL;
-static AdwStyleManager *default_instance = NULL;
+static AdapStyleManager *default_instance = NULL;
 
 typedef enum {
   UPDATE_CONTRAST       = 1 << 0,
@@ -125,7 +125,7 @@ debug_theme_valist (const gchar *format,
 
   if (g_once_init_enter (&init))
     {
-      debug = !!g_getenv ("ADW_DEBUG_THEMES");
+      debug = !!g_getenv ("ADAP_DEBUG_THEMES");
       g_once_init_leave (&init, 1);
     }
 
@@ -171,7 +171,7 @@ find_theme_css_each (const gchar  *dir,
   if (!g_file_test (parent_dir, G_FILE_TEST_EXISTS))
     return FALSE;
 
-  version_dir = g_strdup_printf ("libadwaita-%d.%d", ADW_MAJOR_VERSION, ADW_MINOR_VERSION);
+  version_dir = g_strdup_printf ("libadapta-%d.%d", ADAP_MAJOR_VERSION, ADAP_MINOR_VERSION);
   css_path = g_build_filename (parent_dir, version_dir, "gtk.css", NULL);
 
   if (g_file_test (css_path, G_FILE_TEST_EXISTS)) {
@@ -206,14 +206,14 @@ find_theme_css (const gchar  *name,
 }
 
 static void
-warn_prefer_dark_theme (AdwStyleManager *self)
+warn_prefer_dark_theme (AdapStyleManager *self)
 {
   if (self->changing_gtk_settings)
     return;
 
   g_warning ("Using GtkSettings:gtk-application-prefer-dark-theme with "
-             "libadwaita is unsupported. Please use "
-             "AdwStyleManager:color-scheme instead.");
+             "libadapta is unsupported. Please use "
+             "AdapStyleManager:color-scheme instead.");
 }
 #endif
 
@@ -229,9 +229,9 @@ static void
 register_display (GdkDisplayManager *display_manager,
                   GdkDisplay        *display)
 {
-  AdwStyleManager *style_manager;
+  AdapStyleManager *style_manager;
 
-  style_manager = g_object_new (ADW_TYPE_STYLE_MANAGER,
+  style_manager = g_object_new (ADAP_TYPE_STYLE_MANAGER,
                                 "display", display,
                                 NULL);
 
@@ -246,7 +246,7 @@ register_display (GdkDisplayManager *display_manager,
 }
 
 static void
-enable_animations_cb (AdwStyleManager *self)
+enable_animations_cb (AdapStyleManager *self)
 {
   gtk_style_context_remove_provider_for_display (self->display,
                                                  GTK_STYLE_PROVIDER (self->animations_provider));
@@ -255,9 +255,9 @@ enable_animations_cb (AdwStyleManager *self)
 }
 
 static char*
-generate_accent_css (AdwStyleManager *self)
+generate_accent_css (AdapStyleManager *self)
 {
-  GdkRGBA accent_color = adw_settings_get_accent_color (self->settings);
+  GdkRGBA accent_color = adap_settings_get_accent_color (self->settings);
 
   GString *str = g_string_new ("");
   char *rgba_str;
@@ -273,7 +273,7 @@ generate_accent_css (AdwStyleManager *self)
 }
 
 static char*
-generate_fonts_css (AdwStyleManager *self)
+generate_fonts_css (AdapStyleManager *self)
 {
   PangoFontDescription *document_desc = pango_font_description_from_string (self->document_font_name);
   PangoFontDescription *monospace_desc = pango_font_description_from_string (self->monospace_font_name);
@@ -332,7 +332,7 @@ generate_fonts_css (AdwStyleManager *self)
 }
 
 static void
-update_stylesheet (AdwStyleManager       *self,
+update_stylesheet (AdapStyleManager       *self,
                    StylesheetUpdateFlags  flags)
 {
   if (!self->display)
@@ -347,15 +347,15 @@ update_stylesheet (AdwStyleManager       *self,
 
   if (flags & UPDATE_BASE && self->provider) {
     g_autofree gchar *found_css_path = NULL;
-    const gchar *theme_name = adw_settings_get_theme_name (self->settings);
+    const gchar *theme_name = adap_settings_get_theme_name (self->settings);
 
     if (find_theme_css (theme_name, &found_css_path)) {
       debug_theme ("Using theme '%s' gtk.css from %s.", theme_name, found_css_path);
       gtk_css_provider_load_from_path (self->provider, found_css_path);
     } else {
-      debug_theme ("No libadwaita support in system theme, using default style.");
+      debug_theme ("No libadapta support in system theme, using default style.");
       gtk_css_provider_load_from_resource (self->provider,
-                                           "/org/gnome/Adwaita/styles/gtk.css");
+                                           "/org/gnome/Adapta/styles/gtk.css");
     }
   }
 
@@ -401,7 +401,7 @@ update_stylesheet (AdwStyleManager       *self,
   if (flags & UPDATE_CONTRAST) {
     GtkInterfaceContrast contrast;
 
-    if (adw_settings_get_high_contrast (self->settings))
+    if (adap_settings_get_high_contrast (self->settings))
       contrast = GTK_INTERFACE_CONTRAST_MORE;
     else
       contrast = GTK_INTERFACE_CONTRAST_NO_PREFERENCE;
@@ -432,27 +432,27 @@ update_stylesheet (AdwStyleManager       *self,
 }
 
 static gboolean
-get_is_dark (AdwStyleManager *self)
+get_is_dark (AdapStyleManager *self)
 {
-  AdwSystemColorScheme system_scheme = adw_settings_get_color_scheme (self->settings);
+  AdapSystemColorScheme system_scheme = adap_settings_get_color_scheme (self->settings);
 
   switch (self->color_scheme) {
-  case ADW_COLOR_SCHEME_DEFAULT:
+  case ADAP_COLOR_SCHEME_DEFAULT:
     if (self->display)
       return get_is_dark (default_instance);
-    if (adw_settings_get_theme_is_dark (self->settings)) {
+    if (adap_settings_get_theme_is_dark (self->settings)) {
       debug_theme ("Theme '%s' is dark, so preferring dark color scheme.",
-                   adw_settings_get_theme_name (self->settings));
+                   adap_settings_get_theme_name (self->settings));
       return TRUE;
     }
-    return (system_scheme == ADW_SYSTEM_COLOR_SCHEME_PREFER_DARK);
-  case ADW_COLOR_SCHEME_FORCE_LIGHT:
+    return (system_scheme == ADAP_SYSTEM_COLOR_SCHEME_PREFER_DARK);
+  case ADAP_COLOR_SCHEME_FORCE_LIGHT:
     return FALSE;
-  case ADW_COLOR_SCHEME_PREFER_LIGHT:
-    return system_scheme == ADW_SYSTEM_COLOR_SCHEME_PREFER_DARK;
-  case ADW_COLOR_SCHEME_PREFER_DARK:
-    return system_scheme != ADW_SYSTEM_COLOR_SCHEME_PREFER_LIGHT;
-  case ADW_COLOR_SCHEME_FORCE_DARK:
+  case ADAP_COLOR_SCHEME_PREFER_LIGHT:
+    return system_scheme == ADAP_SYSTEM_COLOR_SCHEME_PREFER_DARK;
+  case ADAP_COLOR_SCHEME_PREFER_DARK:
+    return system_scheme != ADAP_SYSTEM_COLOR_SCHEME_PREFER_LIGHT;
+  case ADAP_COLOR_SCHEME_FORCE_DARK:
     return TRUE;
   default:
     g_assert_not_reached ();
@@ -460,7 +460,7 @@ get_is_dark (AdwStyleManager *self)
 }
 
 static void
-update_dark (AdwStyleManager *self)
+update_dark (AdapStyleManager *self)
 {
   gboolean dark = get_is_dark (self);
 
@@ -475,13 +475,13 @@ update_dark (AdwStyleManager *self)
 }
 
 static void
-update_fonts (AdwStyleManager *self)
+update_fonts (AdapStyleManager *self)
 {
   gboolean document_changed = FALSE;
   gboolean monospace_changed = FALSE;
 
-  const char *new_document_font_name = adw_settings_get_document_font_name (self->settings);
-  const char *new_monospace_font_name = adw_settings_get_monospace_font_name (self->settings);
+  const char *new_document_font_name = adap_settings_get_document_font_name (self->settings);
+  const char *new_monospace_font_name = adap_settings_get_monospace_font_name (self->settings);
 
   if (new_document_font_name) {
     if (g_set_str (&self->document_font_name, new_document_font_name))
@@ -543,19 +543,19 @@ update_fonts (AdwStyleManager *self)
 }
 
 static void
-notify_reduced_motion_cb (AdwStyleManager *self)
+notify_reduced_motion_cb (AdapStyleManager *self)
 {
   update_stylesheet (self, UPDATE_REDUCED_MOTION);
 }
 
 static void
-notify_system_supports_color_schemes_cb (AdwStyleManager *self)
+notify_system_supports_color_schemes_cb (AdapStyleManager *self)
 {
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SYSTEM_SUPPORTS_COLOR_SCHEMES]);
 }
 
 static void
-notify_accent_color_cb (AdwStyleManager *self)
+notify_accent_color_cb (AdapStyleManager *self)
 {
   update_stylesheet (self, UPDATE_ACCENT_COLOR);
 
@@ -564,13 +564,13 @@ notify_accent_color_cb (AdwStyleManager *self)
 }
 
 static void
-notify_system_supports_accent_colors_cb (AdwStyleManager *self)
+notify_system_supports_accent_colors_cb (AdapStyleManager *self)
 {
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SYSTEM_SUPPORTS_ACCENT_COLORS]);
 }
 
 static void
-notify_high_contrast_cb (AdwStyleManager *self)
+notify_high_contrast_cb (AdapStyleManager *self)
 {
   update_stylesheet (self, UPDATE_CONTRAST);
 
@@ -578,18 +578,18 @@ notify_high_contrast_cb (AdwStyleManager *self)
 }
 
 static void
-notify_theme_name_cb (AdwStyleManager *self)
+notify_theme_name_cb (AdapStyleManager *self)
 {
   self->dark = get_is_dark (self);
   update_stylesheet (self, UPDATE_BASE | UPDATE_COLOR_SCHEME | UPDATE_ACCENT_COLOR);
 }
 
 static void
-adw_style_manager_constructed (GObject *object)
+adap_style_manager_constructed (GObject *object)
 {
-  AdwStyleManager *self = ADW_STYLE_MANAGER (object);
+  AdapStyleManager *self = ADAP_STYLE_MANAGER (object);
 
-  G_OBJECT_CLASS (adw_style_manager_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_style_manager_parent_class)->constructed (object);
 
   if (self->display) {
     self->gtk_settings = gtk_settings_get_for_display (self->display);
@@ -611,9 +611,9 @@ adw_style_manager_constructed (GObject *object)
                              G_CONNECT_SWAPPED);
 #endif
 
-    if (!adw_is_granite_present () && !g_getenv ("GTK_THEME")) {
+    if (!adap_is_granite_present () && !g_getenv ("GTK_THEME")) {
       g_object_set (self->gtk_settings,
-                    "gtk-theme-name", "Adwaita-empty",
+                    "gtk-theme-name", "Adapta-empty",
                     NULL);
 
       self->provider = gtk_css_provider_new ();
@@ -648,7 +648,7 @@ adw_style_manager_constructed (GObject *object)
                            self,
                            G_CONNECT_SWAPPED);
 
-  self->settings = adw_settings_get_default ();
+  self->settings = adap_settings_get_default ();
 
   g_signal_connect_object (self->settings,
                            "notify::system-supports-color-schemes",
@@ -697,9 +697,9 @@ adw_style_manager_constructed (GObject *object)
 }
 
 static void
-adw_style_manager_dispose (GObject *object)
+adap_style_manager_dispose (GObject *object)
 {
-  AdwStyleManager *self = ADW_STYLE_MANAGER (object);
+  AdapStyleManager *self = ADAP_STYLE_MANAGER (object);
 
   g_clear_handle_id (&self->animation_timeout_id, g_source_remove);
   g_clear_object (&self->provider);
@@ -709,56 +709,56 @@ adw_style_manager_dispose (GObject *object)
   g_clear_pointer (&self->document_font_name, g_free);
   g_clear_pointer (&self->monospace_font_name, g_free);
 
-  G_OBJECT_CLASS (adw_style_manager_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_style_manager_parent_class)->dispose (object);
 }
 
 static void
-adw_style_manager_get_property (GObject    *object,
+adap_style_manager_get_property (GObject    *object,
                                 guint       prop_id,
                                 GValue     *value,
                                 GParamSpec *pspec)
 {
-  AdwStyleManager *self = ADW_STYLE_MANAGER (object);
+  AdapStyleManager *self = ADAP_STYLE_MANAGER (object);
 
   switch (prop_id) {
   case PROP_DISPLAY:
-    g_value_set_object (value, adw_style_manager_get_display (self));
+    g_value_set_object (value, adap_style_manager_get_display (self));
     break;
 
   case PROP_COLOR_SCHEME:
-    g_value_set_enum (value, adw_style_manager_get_color_scheme (self));
+    g_value_set_enum (value, adap_style_manager_get_color_scheme (self));
     break;
 
   case PROP_SYSTEM_SUPPORTS_COLOR_SCHEMES:
-    g_value_set_boolean (value, adw_style_manager_get_system_supports_color_schemes (self));
+    g_value_set_boolean (value, adap_style_manager_get_system_supports_color_schemes (self));
     break;
 
   case PROP_DARK:
-    g_value_set_boolean (value, adw_style_manager_get_dark (self));
+    g_value_set_boolean (value, adap_style_manager_get_dark (self));
     break;
 
   case PROP_HIGH_CONTRAST:
-    g_value_set_boolean (value, adw_style_manager_get_high_contrast (self));
+    g_value_set_boolean (value, adap_style_manager_get_high_contrast (self));
     break;
 
   case PROP_SYSTEM_SUPPORTS_ACCENT_COLORS:
-    g_value_set_boolean (value, adw_style_manager_get_system_supports_accent_colors (self));
+    g_value_set_boolean (value, adap_style_manager_get_system_supports_accent_colors (self));
     break;
 
   case PROP_ACCENT_COLOR:
-    g_value_set_enum (value, adw_style_manager_get_accent_color (self));
+    g_value_set_enum (value, adap_style_manager_get_accent_color (self));
     break;
 
   case PROP_ACCENT_COLOR_RGBA:
-    g_value_take_boxed (value, adw_style_manager_get_accent_color_rgba (self));
+    g_value_take_boxed (value, adap_style_manager_get_accent_color_rgba (self));
     break;
 
   case PROP_DOCUMENT_FONT_NAME:
-    g_value_set_string (value, adw_style_manager_get_document_font_name (self));
+    g_value_set_string (value, adap_style_manager_get_document_font_name (self));
     break;
 
   case PROP_MONOSPACE_FONT_NAME:
-    g_value_set_string (value, adw_style_manager_get_monospace_font_name (self));
+    g_value_set_string (value, adap_style_manager_get_monospace_font_name (self));
     break;
 
   default:
@@ -767,12 +767,12 @@ adw_style_manager_get_property (GObject    *object,
 }
 
 static void
-adw_style_manager_set_property (GObject      *object,
+adap_style_manager_set_property (GObject      *object,
                                 guint         prop_id,
                                 const GValue *value,
                                 GParamSpec   *pspec)
 {
-  AdwStyleManager *self = ADW_STYLE_MANAGER (object);
+  AdapStyleManager *self = ADAP_STYLE_MANAGER (object);
 
   switch (prop_id) {
   case PROP_DISPLAY:
@@ -780,7 +780,7 @@ adw_style_manager_set_property (GObject      *object,
     break;
 
   case PROP_COLOR_SCHEME:
-    adw_style_manager_set_color_scheme (self, g_value_get_enum (value));
+    adap_style_manager_set_color_scheme (self, g_value_get_enum (value));
     break;
 
   default:
@@ -789,17 +789,17 @@ adw_style_manager_set_property (GObject      *object,
 }
 
 static void
-adw_style_manager_class_init (AdwStyleManagerClass *klass)
+adap_style_manager_class_init (AdapStyleManagerClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->constructed = adw_style_manager_constructed;
-  object_class->dispose = adw_style_manager_dispose;
-  object_class->get_property = adw_style_manager_get_property;
-  object_class->set_property = adw_style_manager_set_property;
+  object_class->constructed = adap_style_manager_constructed;
+  object_class->dispose = adap_style_manager_dispose;
+  object_class->get_property = adap_style_manager_get_property;
+  object_class->set_property = adap_style_manager_set_property;
 
   /**
-   * AdwStyleManager:display:
+   * AdapStyleManager:display:
    *
    * The display the style manager is associated with.
    *
@@ -812,7 +812,7 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:color-scheme:
+   * AdapStyleManager:color-scheme:
    *
    * The requested application color scheme.
    *
@@ -821,27 +821,27 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
    * [property@StyleManager:dark] property can be used to query the current
    * effective appearance.
    *
-   * The [enum@Adw.ColorScheme.prefer-light] color scheme results in the
+   * The [enum@Adap.ColorScheme.prefer-light] color scheme results in the
    * application using light appearance unless the system prefers dark colors.
    * This is the default value.
    *
-   * The [enum@Adw.ColorScheme.prefer-dark] color scheme results in the
+   * The [enum@Adap.ColorScheme.prefer-dark] color scheme results in the
    * application using dark appearance, but can still switch to the light
    * appearance if the system can prefers it, for example, when the high
    * contrast preference is
    * enabled.
    *
-   * The [enum@Adw.ColorScheme.force-light] and [enum@Adw.ColorScheme.force-dark]
+   * The [enum@Adap.ColorScheme.force-light] and [enum@Adap.ColorScheme.force-dark]
    * values ignore the system preference entirely. They are useful if the
    * application wants to match its UI to its content or to provide a separate
    * color scheme switcher.
    *
    * If a per-[class@Gdk.Display] style manager has its color scheme set to
-   * [enum@Adw.ColorScheme.default], it will inherit the color scheme from the
+   * [enum@Adap.ColorScheme.default], it will inherit the color scheme from the
    * default style manager.
    *
-   * For the default style manager, [enum@Adw.ColorScheme.default] is equivalent
-   * to [enum@Adw.ColorScheme.prefer-light].
+   * For the default style manager, [enum@Adap.ColorScheme.default] is equivalent
+   * to [enum@Adap.ColorScheme.prefer-light].
    *
    * The [property@StyleManager:system-supports-color-schemes] property can be
    * used to check if the current environment provides a color scheme
@@ -849,12 +849,12 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
    */
   props[PROP_COLOR_SCHEME] =
     g_param_spec_enum ("color-scheme", NULL, NULL,
-                       ADW_TYPE_COLOR_SCHEME,
-                       ADW_COLOR_SCHEME_DEFAULT,
+                       ADAP_TYPE_COLOR_SCHEME,
+                       ADAP_COLOR_SCHEME_DEFAULT,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwStyleManager:system-supports-color-schemes:
+   * AdapStyleManager:system-supports-color-schemes:
    *
    * Whether the system supports color schemes.
    *
@@ -870,7 +870,7 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:dark:
+   * AdapStyleManager:dark:
    *
    * Whether the application is using dark appearance.
    *
@@ -883,7 +883,7 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:high-contrast:
+   * AdapStyleManager:high-contrast:
    *
    * Whether the application is using high contrast appearance.
    *
@@ -895,7 +895,7 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:system-supports-accent-colors:
+   * AdapStyleManager:system-supports-accent-colors:
    *
    * Whether the system supports accent colors.
    *
@@ -913,7 +913,7 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                           G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:accent-color:
+   * AdapStyleManager:accent-color:
    *
    * The current system accent color.
    *
@@ -923,12 +923,12 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
    */
   props[PROP_ACCENT_COLOR] =
     g_param_spec_enum ("accent-color", NULL, NULL,
-                       ADW_TYPE_ACCENT_COLOR,
-                       ADW_ACCENT_COLOR_BLUE,
+                       ADAP_TYPE_ACCENT_COLOR,
+                       ADAP_ACCENT_COLOR_BLUE,
                        G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:accent-color-rgba:
+   * AdapStyleManager:accent-color-rgba:
    *
    * The current system accent color as a `GdkRGBA`.
    *
@@ -945,12 +945,12 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:document-font-name:
+   * AdapStyleManager:document-font-name:
    *
    * The system document font.
    *
    * The font is in the same format as [property@Gtk.Settings:gtk-font-name],
-   * e.g. "Adwaita Sans 12".
+   * e.g. "Adapta Sans 12".
    *
    * Use [func@Pango.FontDescription.from_string] to parse it.
    *
@@ -962,12 +962,12 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwStyleManager:monospace-font-name:
+   * AdapStyleManager:monospace-font-name:
    *
    * The system monospace font.
    *
    * The font is in the same format as [property@Gtk.Settings:gtk-font-name],
-   * e.g. "Adwaita Mono 11".
+   * e.g. "Adapta Mono 11".
    *
    * Use [func@Pango.FontDescription.from_string] to parse it.
    *
@@ -982,13 +982,13 @@ adw_style_manager_class_init (AdwStyleManagerClass *klass)
 }
 
 static void
-adw_style_manager_init (AdwStyleManager *self)
+adap_style_manager_init (AdapStyleManager *self)
 {
-  self->color_scheme = ADW_COLOR_SCHEME_DEFAULT;
+  self->color_scheme = ADAP_COLOR_SCHEME_DEFAULT;
 }
 
 void
-adw_style_manager_ensure (void)
+adap_style_manager_ensure (void)
 {
   GdkDisplayManager *display_manager = gdk_display_manager_get ();
   GSList *displays;
@@ -997,7 +997,7 @@ adw_style_manager_ensure (void)
   if (display_style_managers)
     return;
 
-  default_instance = g_object_new (ADW_TYPE_STYLE_MANAGER, NULL);
+  default_instance = g_object_new (ADAP_TYPE_STYLE_MANAGER, NULL);
   display_style_managers = g_hash_table_new_full (g_direct_hash,
                                                   g_direct_equal,
                                                   NULL,
@@ -1017,9 +1017,9 @@ adw_style_manager_ensure (void)
 }
 
 /**
- * adw_style_manager_get_default:
+ * adap_style_manager_get_default:
  *
- * Gets the default `AdwStyleManager` instance.
+ * Gets the default `AdapStyleManager` instance.
  *
  * It manages all [class@Gdk.Display] instances unless the style manager for
  * that display has an override.
@@ -1028,20 +1028,20 @@ adw_style_manager_ensure (void)
  *
  * Returns: (transfer none): the default style manager
  */
-AdwStyleManager *
-adw_style_manager_get_default (void)
+AdapStyleManager *
+adap_style_manager_get_default (void)
 {
   if (!default_instance)
-    adw_style_manager_ensure ();
+    adap_style_manager_ensure ();
 
   return default_instance;
 }
 
 /**
- * adw_style_manager_get_for_display:
+ * adap_style_manager_get_for_display:
  * @display: a `GdkDisplay`
  *
- * Gets the `AdwStyleManager` instance managing @display.
+ * Gets the `AdapStyleManager` instance managing @display.
  *
  * It can be used to override styles for that specific display instead of the
  * whole application.
@@ -1050,13 +1050,13 @@ adw_style_manager_get_default (void)
  *
  * Returns: (transfer none): the style manager for @display
  */
-AdwStyleManager *
-adw_style_manager_get_for_display (GdkDisplay *display)
+AdapStyleManager *
+adap_style_manager_get_for_display (GdkDisplay *display)
 {
   g_return_val_if_fail (GDK_IS_DISPLAY (display), NULL);
 
   if (!display_style_managers)
-    adw_style_manager_ensure ();
+    adap_style_manager_ensure ();
 
   g_return_val_if_fail (g_hash_table_contains (display_style_managers, display), NULL);
 
@@ -1064,7 +1064,7 @@ adw_style_manager_get_for_display (GdkDisplay *display)
 }
 
 /**
- * adw_style_manager_get_display:
+ * adap_style_manager_get_display:
  * @self: a style manager
  *
  * Gets the display the style manager is associated with.
@@ -1075,31 +1075,31 @@ adw_style_manager_get_for_display (GdkDisplay *display)
  * Returns: (transfer none) (nullable): the display
  */
 GdkDisplay *
-adw_style_manager_get_display (AdwStyleManager *self)
+adap_style_manager_get_display (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), NULL);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), NULL);
 
   return self->display;
 }
 
 /**
- * adw_style_manager_get_color_scheme:
+ * adap_style_manager_get_color_scheme:
  * @self: a style manager
  *
  * Gets the requested application color scheme.
  *
  * Returns: the color scheme
  */
-AdwColorScheme
-adw_style_manager_get_color_scheme (AdwStyleManager *self)
+AdapColorScheme
+adap_style_manager_get_color_scheme (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), ADW_COLOR_SCHEME_DEFAULT);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), ADAP_COLOR_SCHEME_DEFAULT);
 
   return self->color_scheme;
 }
 
 /**
- * adw_style_manager_set_color_scheme:
+ * adap_style_manager_set_color_scheme:
  * @self: a style manager
  * @color_scheme: the color scheme
  *
@@ -1110,36 +1110,36 @@ adw_style_manager_get_color_scheme (AdwStyleManager *self)
  * [property@StyleManager:dark] property can be used to query the current
  * effective appearance.
  *
- * The [enum@Adw.ColorScheme.prefer-light] color scheme results in the
+ * The [enum@Adap.ColorScheme.prefer-light] color scheme results in the
  * application using light appearance unless the system prefers dark colors.
  * This is the default value.
  *
- * The [enum@Adw.ColorScheme.prefer-dark] color scheme results in the
+ * The [enum@Adap.ColorScheme.prefer-dark] color scheme results in the
  * application using dark appearance, but can still switch to the light
  * appearance if the system can prefers it, for example, when the high contrast
  * preference is enabled.
  *
- * The [enum@Adw.ColorScheme.force-light] and [enum@Adw.ColorScheme.force-dark]
+ * The [enum@Adap.ColorScheme.force-light] and [enum@Adap.ColorScheme.force-dark]
  * values ignore the system preference entirely. They are useful if the
  * application wants to match its UI to its content or to provide a separate
  * color scheme switcher.
  *
  * If a per-[class@Gdk.Display] style manager has its color scheme set to
- * [enum@Adw.ColorScheme.default], it will inherit the color scheme from the
+ * [enum@Adap.ColorScheme.default], it will inherit the color scheme from the
  * default style manager.
  *
- * For the default style manager, [enum@Adw.ColorScheme.default] is equivalent
- * to [enum@Adw.ColorScheme.prefer-light].
+ * For the default style manager, [enum@Adap.ColorScheme.default] is equivalent
+ * to [enum@Adap.ColorScheme.prefer-light].
  *
  * The [property@StyleManager:system-supports-color-schemes] property can be
  * used to check if the current environment provides a color scheme
  * preference.
  */
 void
-adw_style_manager_set_color_scheme (AdwStyleManager *self,
-                                    AdwColorScheme   color_scheme)
+adap_style_manager_set_color_scheme (AdapStyleManager *self,
+                                    AdapColorScheme   color_scheme)
 {
-  g_return_if_fail (ADW_IS_STYLE_MANAGER (self));
+  g_return_if_fail (ADAP_IS_STYLE_MANAGER (self));
 
   if (color_scheme == self->color_scheme)
     return;
@@ -1156,18 +1156,18 @@ adw_style_manager_set_color_scheme (AdwStyleManager *self,
 
   if (!self->display) {
     GHashTableIter iter;
-    AdwStyleManager *manager;
+    AdapStyleManager *manager;
 
     g_hash_table_iter_init (&iter, display_style_managers);
 
     while (g_hash_table_iter_next (&iter, NULL, (gpointer) &manager))
-      if (manager->color_scheme == ADW_COLOR_SCHEME_DEFAULT)
+      if (manager->color_scheme == ADAP_COLOR_SCHEME_DEFAULT)
         update_dark (manager);
   }
 }
 
 /**
- * adw_style_manager_get_system_supports_color_schemes:
+ * adap_style_manager_get_system_supports_color_schemes:
  * @self: a style manager
  *
  * Gets whether the system supports color schemes.
@@ -1179,15 +1179,15 @@ adw_style_manager_set_color_scheme (AdwStyleManager *self,
  * Returns: whether the system supports color schemes
  */
 gboolean
-adw_style_manager_get_system_supports_color_schemes (AdwStyleManager *self)
+adap_style_manager_get_system_supports_color_schemes (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), FALSE);
 
-  return adw_settings_get_system_supports_color_schemes (self->settings);
+  return adap_settings_get_system_supports_color_schemes (self->settings);
 }
 
 /**
- * adw_style_manager_get_dark:
+ * adap_style_manager_get_dark:
  * @self: a style manager
  *
  * Gets whether the application is using dark appearance.
@@ -1198,15 +1198,15 @@ adw_style_manager_get_system_supports_color_schemes (AdwStyleManager *self)
  * Returns: whether the application is using dark appearance
  */
 gboolean
-adw_style_manager_get_dark (AdwStyleManager *self)
+adap_style_manager_get_dark (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), FALSE);
 
   return self->dark;
 }
 
 /**
- * adw_style_manager_get_high_contrast:
+ * adap_style_manager_get_high_contrast:
  * @self: a style manager
  *
  * Gets whether the application is using high contrast appearance.
@@ -1216,15 +1216,15 @@ adw_style_manager_get_dark (AdwStyleManager *self)
  * Returns: whether the application is using high contrast appearance
  */
 gboolean
-adw_style_manager_get_high_contrast (AdwStyleManager *self)
+adap_style_manager_get_high_contrast (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), FALSE);
 
-  return adw_settings_get_high_contrast (self->settings);
+  return adap_settings_get_high_contrast (self->settings);
 }
 
 /**
- * adw_style_manager_get_system_supports_accent_colors:
+ * adap_style_manager_get_system_supports_accent_colors:
  * @self: a style manager
  *
  * Gets whether the system supports accent colors.
@@ -1240,15 +1240,15 @@ adw_style_manager_get_high_contrast (AdwStyleManager *self)
  * Since: 1.6
  */
 gboolean
-adw_style_manager_get_system_supports_accent_colors (AdwStyleManager *self)
+adap_style_manager_get_system_supports_accent_colors (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), FALSE);
 
-  return adw_settings_get_system_supports_accent_colors (self->settings);
+  return adap_settings_get_system_supports_accent_colors (self->settings);
 }
 
 /**
- * adw_style_manager_get_accent_color:
+ * adap_style_manager_get_accent_color:
  * @self: a style manager
  *
  * Gets the current system accent color.
@@ -1259,18 +1259,18 @@ adw_style_manager_get_system_supports_accent_colors (AdwStyleManager *self)
  *
  * Since: 1.6
  */
-AdwAccentColor
-adw_style_manager_get_accent_color (AdwStyleManager *self)
+AdapAccentColor
+adap_style_manager_get_accent_color (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), ADW_ACCENT_COLOR_BLUE);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), ADAP_ACCENT_COLOR_BLUE);
 
   GdkRGBA rgba;
-  rgba = adw_settings_get_accent_color (self->settings);
-  return adw_accent_color_nearest_from_rgba (&rgba);
+  rgba = adap_settings_get_accent_color (self->settings);
+  return adap_accent_color_nearest_from_rgba (&rgba);
 }
 
 /**
- * adw_style_manager_get_accent_color_rgba:
+ * adap_style_manager_get_accent_color_rgba:
  * @self: a style manager
  *
  * Gets the current system accent color as a `GdkRGBA`.
@@ -1285,22 +1285,22 @@ adw_style_manager_get_accent_color (AdwStyleManager *self)
  * Since: 1.6
  */
 GdkRGBA *
-adw_style_manager_get_accent_color_rgba (AdwStyleManager *self)
+adap_style_manager_get_accent_color_rgba (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), NULL);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), NULL);
 
-  GdkRGBA accent_color = adw_settings_get_accent_color (self->settings);
+  GdkRGBA accent_color = adap_settings_get_accent_color (self->settings);
   return gdk_rgba_copy (&accent_color);
 }
 
 /**
- * adw_style_manager_get_document_font_name:
+ * adap_style_manager_get_document_font_name:
  * @self: a style manager
  *
  * Gets the system document font.
  *
  * The font is in the same format as [property@Gtk.Settings:gtk-font-name],
- * e.g. "Adwaita Sans 12".
+ * e.g. "Adapta Sans 12".
  *
  * Use [func@Pango.FontDescription.from_string] to parse it.
  *
@@ -1309,9 +1309,9 @@ adw_style_manager_get_accent_color_rgba (AdwStyleManager *self)
  * Since: 1.7
  */
 const char *
-adw_style_manager_get_document_font_name (AdwStyleManager *self)
+adap_style_manager_get_document_font_name (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), NULL);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), NULL);
 
   if (!self->document_font_name)
     return DEFAULT_DOCUMENT_FONT;
@@ -1320,13 +1320,13 @@ adw_style_manager_get_document_font_name (AdwStyleManager *self)
 }
 
 /**
- * adw_style_manager_get_monospace_font_name:
+ * adap_style_manager_get_monospace_font_name:
  * @self: a style manager
  *
  * Gets the system monospace font.
  *
  * The font is in the same format as [property@Gtk.Settings:gtk-font-name],
- * e.g. "Adwaita Mono 11".
+ * e.g. "Adapta Mono 11".
  *
  * Use [func@Pango.FontDescription.from_string] to parse it.
  *
@@ -1335,9 +1335,9 @@ adw_style_manager_get_document_font_name (AdwStyleManager *self)
  * Since: 1.7
  */
 const char *
-adw_style_manager_get_monospace_font_name (AdwStyleManager *self)
+adap_style_manager_get_monospace_font_name (AdapStyleManager *self)
 {
-  g_return_val_if_fail (ADW_IS_STYLE_MANAGER (self), NULL);
+  g_return_val_if_fail (ADAP_IS_STYLE_MANAGER (self), NULL);
 
   if (!self->document_font_name)
     return DEFAULT_MONOSPACE_FONT;

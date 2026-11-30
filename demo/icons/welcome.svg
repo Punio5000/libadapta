@@ -22,14 +22,14 @@
         </dc:creator>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>libadwaita triangles</rdf:li>
+            <rdf:li>libadapta triangles</rdf:li>
           </rdf:Bag>
         </dc:subject>
       </cc:Work>
     </rdf:RDF>
   </metadata>
   <path
-          id='libadwaita'
+          id='libadapta'
           fill='none'
           stroke='url(#gpa:foreground) rgb(0,0,0)'
           stroke-opacity='1'

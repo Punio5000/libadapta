@@ -11,10 +11,10 @@
 
 #include "config.h"
 
-#include "adw-shortcut-label-private.h"
+#include "adap-shortcut-label-private.h"
 
-#include "adw-widget-utils-private.h"
-#include "adw-wrap-layout.h"
+#include "adap-widget-utils-private.h"
+#include "adap-wrap-layout.h"
 
 #include <glib/gi18n.h>
 
@@ -22,7 +22,7 @@
 #define GTK_KEY_LABEL(str) (g_dpgettext2 (GETTEXT_PACKAGE_GTK, "keyboard label", (str)))
 
 /**
- * AdwShortcutLabel:
+ * AdapShortcutLabel:
  *
  * A widget that displays a keyboard shortcut.
  *
@@ -34,7 +34,7 @@
  * The shown shortcut can be set using the [property@ShortcutLabel:accelerator]
  * property.
  *
- * Optionally, if no shortcut is set, `AdwShortcutLabel` will display a
+ * Optionally, if no shortcut is set, `AdapShortcutLabel` will display a
  * placeholder set with the [property@ShortcutLabel:disabled-text] property.
  *
  * The following types of shortcuts can be displayed:
@@ -79,20 +79,20 @@
  *
  * ## CSS nodes
  *
- * `AdwShortcutLabel` has a single CSS node with name `shortcut-label`. The
+ * `AdapShortcutLabel` has a single CSS node with name `shortcut-label`. The
  * individual keycap labels each have the `.keycap` style class, while the
  * labels separating them have the `.dimmed` style class.
  *
  * ## Accessibility
  *
- * `AdwShortcutLabel` uses the [enum@Gtk.AccessibleRole.label] role.
+ * `AdapShortcutLabel` uses the [enum@Gtk.AccessibleRole.label] role.
  *
  * See also: [class@ShortcutsDialog].
  *
  * Since: 1.8
  */
 
-struct _AdwShortcutLabel
+struct _AdapShortcutLabel
 {
   GtkWidget parent_instance;
 
@@ -101,7 +101,7 @@ struct _AdwShortcutLabel
   gboolean wrap;
 };
 
-G_DEFINE_FINAL_TYPE (AdwShortcutLabel, adw_shortcut_label, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (AdapShortcutLabel, adap_shortcut_label, GTK_TYPE_WIDGET)
 
 enum {
   PROP_0,
@@ -340,7 +340,7 @@ display_shortcut (GtkWidget       *self,
 }
 
 static gboolean
-parse_combination (AdwShortcutLabel *self,
+parse_combination (AdapShortcutLabel *self,
                    const char       *str,
                    GString          *accessible_label_string)
 {
@@ -377,7 +377,7 @@ parse_combination (AdwShortcutLabel *self,
 }
 
 static gboolean
-parse_sequence (AdwShortcutLabel *self,
+parse_sequence (AdapShortcutLabel *self,
                 const char       *str,
                 GString          *accessible_label_string)
 {
@@ -406,7 +406,7 @@ parse_sequence (AdwShortcutLabel *self,
 }
 
 static gboolean
-parse_range (AdwShortcutLabel *self,
+parse_range (AdapShortcutLabel *self,
              const char       *str,
              GString          *accessible_label_string)
 {
@@ -430,7 +430,7 @@ parse_range (AdwShortcutLabel *self,
 }
 
 static void
-clear_children (AdwShortcutLabel *self)
+clear_children (AdapShortcutLabel *self)
 {
   GtkWidget *child;
 
@@ -446,7 +446,7 @@ clear_children (AdwShortcutLabel *self)
 }
 
 static void
-rebuild (AdwShortcutLabel *self)
+rebuild (AdapShortcutLabel *self)
 {
   char **accels;
   int k;
@@ -489,40 +489,40 @@ rebuild (AdwShortcutLabel *self)
 }
 
 static void
-adw_shortcut_label_dispose (GObject *object)
+adap_shortcut_label_dispose (GObject *object)
 {
-  AdwShortcutLabel *self = ADW_SHORTCUT_LABEL (object);
+  AdapShortcutLabel *self = ADAP_SHORTCUT_LABEL (object);
 
   clear_children (self);
 
-  G_OBJECT_CLASS (adw_shortcut_label_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_shortcut_label_parent_class)->dispose (object);
 }
 
 static void
-adw_shortcut_label_finalize (GObject *object)
+adap_shortcut_label_finalize (GObject *object)
 {
-  AdwShortcutLabel *self = ADW_SHORTCUT_LABEL (object);
+  AdapShortcutLabel *self = ADAP_SHORTCUT_LABEL (object);
 
   g_free (self->accelerator);
   g_free (self->disabled_text);
 
-  G_OBJECT_CLASS (adw_shortcut_label_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_shortcut_label_parent_class)->finalize (object);
 }
 
 static void
-adw_shortcut_label_get_property (GObject    *object,
+adap_shortcut_label_get_property (GObject    *object,
                                  guint       prop_id,
                                  GValue     *value,
                                  GParamSpec *pspec)
 {
-  AdwShortcutLabel *self = ADW_SHORTCUT_LABEL (object);
+  AdapShortcutLabel *self = ADAP_SHORTCUT_LABEL (object);
 
   switch (prop_id) {
   case PROP_ACCELERATOR:
-    g_value_set_string (value, adw_shortcut_label_get_accelerator (self));
+    g_value_set_string (value, adap_shortcut_label_get_accelerator (self));
     break;
   case PROP_DISABLED_TEXT:
-    g_value_set_string (value, adw_shortcut_label_get_disabled_text (self));
+    g_value_set_string (value, adap_shortcut_label_get_disabled_text (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -530,19 +530,19 @@ adw_shortcut_label_get_property (GObject    *object,
 }
 
 static void
-adw_shortcut_label_set_property (GObject      *object,
+adap_shortcut_label_set_property (GObject      *object,
                                  guint         prop_id,
                                  const GValue *value,
                                  GParamSpec   *pspec)
 {
-  AdwShortcutLabel *self = ADW_SHORTCUT_LABEL (object);
+  AdapShortcutLabel *self = ADAP_SHORTCUT_LABEL (object);
 
   switch (prop_id) {
   case PROP_ACCELERATOR:
-    adw_shortcut_label_set_accelerator (self, g_value_get_string (value));
+    adap_shortcut_label_set_accelerator (self, g_value_get_string (value));
     break;
   case PROP_DISABLED_TEXT:
-    adw_shortcut_label_set_disabled_text (self, g_value_get_string (value));
+    adap_shortcut_label_set_disabled_text (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -550,29 +550,29 @@ adw_shortcut_label_set_property (GObject      *object,
 }
 
 static void
-adw_shortcut_label_direction_changed (GtkWidget        *widget,
+adap_shortcut_label_direction_changed (GtkWidget        *widget,
                                       GtkTextDirection  previous_direction)
 {
-  AdwShortcutLabel *self = ADW_SHORTCUT_LABEL (widget);
+  AdapShortcutLabel *self = ADAP_SHORTCUT_LABEL (widget);
 
   rebuild (self);
 }
 
 static void
-adw_shortcut_label_class_init (AdwShortcutLabelClass *klass)
+adap_shortcut_label_class_init (AdapShortcutLabelClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_shortcut_label_dispose;
-  object_class->finalize = adw_shortcut_label_finalize;
-  object_class->get_property = adw_shortcut_label_get_property;
-  object_class->set_property = adw_shortcut_label_set_property;
+  object_class->dispose = adap_shortcut_label_dispose;
+  object_class->finalize = adap_shortcut_label_finalize;
+  object_class->get_property = adap_shortcut_label_get_property;
+  object_class->set_property = adap_shortcut_label_set_property;
 
-  widget_class->direction_changed = adw_shortcut_label_direction_changed;
+  widget_class->direction_changed = adap_shortcut_label_direction_changed;
 
   /**
-   * AdwShortcutLabel:accelerator:
+   * AdapShortcutLabel:accelerator:
    *
    * The displayed accelerator.
    *
@@ -584,7 +584,7 @@ adw_shortcut_label_class_init (AdwShortcutLabelClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwShortcutLabel:disabled-text:
+   * AdapShortcutLabel:disabled-text:
    *
    * The text displayed when no accelerator is set.
    *
@@ -604,7 +604,7 @@ adw_shortcut_label_class_init (AdwShortcutLabelClass *klass)
 }
 
 static void
-adw_shortcut_label_init (AdwShortcutLabel *self)
+adap_shortcut_label_init (AdapShortcutLabel *self)
 {
   self->accelerator = g_strdup ("");
   self->disabled_text = g_strdup ("");
@@ -613,27 +613,27 @@ adw_shortcut_label_init (AdwShortcutLabel *self)
 }
 
 /**
- * adw_shortcut_label_new:
+ * adap_shortcut_label_new:
  * @accelerator: the accelerator to show
  *
- * Creates a new `AdwShortcutLabel` showing @accelerator.
+ * Creates a new `AdapShortcutLabel` showing @accelerator.
  *
- * Returns: the newly created `AdwShortcutLabel`
+ * Returns: the newly created `AdapShortcutLabel`
  *
  * Since: 1.8
  */
 GtkWidget *
-adw_shortcut_label_new (const char *accelerator)
+adap_shortcut_label_new (const char *accelerator)
 {
   g_return_val_if_fail (accelerator != NULL, NULL);
 
-  return g_object_new (ADW_TYPE_SHORTCUT_LABEL,
+  return g_object_new (ADAP_TYPE_SHORTCUT_LABEL,
                        "accelerator", accelerator,
                        NULL);
 }
 
 /**
- * adw_shortcut_label_get_accelerator:
+ * adap_shortcut_label_get_accelerator:
  * @self: a shortcut label
  *
  * Gets the accelerator displayed by @self.
@@ -643,15 +643,15 @@ adw_shortcut_label_new (const char *accelerator)
  * Since: 1.8
  */
 const char *
-adw_shortcut_label_get_accelerator (AdwShortcutLabel *self)
+adap_shortcut_label_get_accelerator (AdapShortcutLabel *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUT_LABEL (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUT_LABEL (self), NULL);
 
   return self->accelerator;
 }
 
 /**
- * adw_shortcut_label_set_accelerator:
+ * adap_shortcut_label_set_accelerator:
  * @self: a shortcut label
  * @accelerator: the accelerator to be displayed
  *
@@ -660,10 +660,10 @@ adw_shortcut_label_get_accelerator (AdwShortcutLabel *self)
  * Since: 1.8
  */
 void
-adw_shortcut_label_set_accelerator (AdwShortcutLabel *self,
+adap_shortcut_label_set_accelerator (AdapShortcutLabel *self,
                                     const char       *accelerator)
 {
-  g_return_if_fail (ADW_IS_SHORTCUT_LABEL (self));
+  g_return_if_fail (ADAP_IS_SHORTCUT_LABEL (self));
   g_return_if_fail (accelerator != NULL);
 
   if (!g_set_str (&self->accelerator, accelerator))
@@ -675,7 +675,7 @@ adw_shortcut_label_set_accelerator (AdwShortcutLabel *self,
 }
 
 /**
- * adw_shortcut_label_get_disabled_text:
+ * adap_shortcut_label_get_disabled_text:
  * @self: a shortcut label
  *
  * Gets the text displayed by @self when no accelerator is set.
@@ -685,15 +685,15 @@ adw_shortcut_label_set_accelerator (AdwShortcutLabel *self,
  * Since: 1.8
  */
 const char *
-adw_shortcut_label_get_disabled_text (AdwShortcutLabel *self)
+adap_shortcut_label_get_disabled_text (AdapShortcutLabel *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUT_LABEL (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUT_LABEL (self), NULL);
 
   return self->disabled_text;
 }
 
 /**
- * adw_shortcut_label_set_disabled_text:
+ * adap_shortcut_label_set_disabled_text:
  * @self: a shortcut label
  * @disabled_text: the text displayed when no accelerator is set
  *
@@ -702,10 +702,10 @@ adw_shortcut_label_get_disabled_text (AdwShortcutLabel *self)
  * Since: 1.8
  */
 void
-adw_shortcut_label_set_disabled_text (AdwShortcutLabel *self,
+adap_shortcut_label_set_disabled_text (AdapShortcutLabel *self,
                                       const char       *disabled_text)
 {
-  g_return_if_fail (ADW_IS_SHORTCUT_LABEL (self));
+  g_return_if_fail (ADAP_IS_SHORTCUT_LABEL (self));
   g_return_if_fail (disabled_text != NULL);
 
   if (!g_set_str (&self->disabled_text, disabled_text))
@@ -717,12 +717,12 @@ adw_shortcut_label_set_disabled_text (AdwShortcutLabel *self,
 }
 
 void
-adw_shortcut_label_set_wrap (AdwShortcutLabel *self,
+adap_shortcut_label_set_wrap (AdapShortcutLabel *self,
                              gboolean          wrap)
 {
   GtkLayoutManager *layout;
 
-  g_return_if_fail (ADW_IS_SHORTCUT_LABEL (self));
+  g_return_if_fail (ADAP_IS_SHORTCUT_LABEL (self));
 
   wrap = !!wrap;
 
@@ -732,9 +732,9 @@ adw_shortcut_label_set_wrap (AdwShortcutLabel *self,
   self->wrap = wrap;
 
   if (wrap) {
-    layout = adw_wrap_layout_new ();
-    adw_wrap_layout_set_child_spacing (ADW_WRAP_LAYOUT (layout), 6);
-    adw_wrap_layout_set_line_spacing (ADW_WRAP_LAYOUT (layout), 6);
+    layout = adap_wrap_layout_new ();
+    adap_wrap_layout_set_child_spacing (ADAP_WRAP_LAYOUT (layout), 6);
+    adap_wrap_layout_set_line_spacing (ADAP_WRAP_LAYOUT (layout), 6);
   } else {
     layout = gtk_box_layout_new (GTK_ORIENTATION_HORIZONTAL);
   }

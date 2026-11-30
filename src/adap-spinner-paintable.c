@@ -7,11 +7,11 @@
 #include "config.h"
 #include <glib/gi18n.h>
 
-#include "adw-spinner-paintable.h"
+#include "adap-spinner-paintable.h"
 
-#include "adw-animation-util.h"
-#include "adw-easing.h"
-#include "adw-timed-animation.h"
+#include "adap-animation-util.h"
+#include "adap-easing.h"
+#include "adap-timed-animation.h"
 
 #include <math.h>
 
@@ -35,7 +35,7 @@
 #define N_CYCLES 53
 
 /**
- * AdwSpinnerPaintable:
+ * AdapSpinnerPaintable:
  *
  * A paintable showing a loading spinner.
  *
@@ -44,22 +44,22 @@
  *   <img src="spinner.png" alt="spinner">
  * </picture>
  *
- * `AdwSpinnerPaintable` size varies depending on the available space, but is
+ * `AdapSpinnerPaintable` size varies depending on the available space, but is
  * capped at 64×64 pixels.
  *
- * To be able to animate, `AdwSpinnerPaintable` needs a widget. It will be
+ * To be able to animate, `AdapSpinnerPaintable` needs a widget. It will be
  * animated according to that widget's frame clock, and only if that widget is
  * mapped. Ideally it should be the same widget the paintable is displayed in,
  * but that's not a requirement.
  *
  * Most applications should be using [class@Spinner] instead.
- * `AdwSpinnerPaintable` is provided for the cases where using a widget is
+ * `AdapSpinnerPaintable` is provided for the cases where using a widget is
  * impractical or impossible, such as [property@StatusPage:paintable]:
  *
  * ```xml
- * <object class="AdwStatusPage" id="status_page">
+ * <object class="AdapStatusPage" id="status_page">
  *   <property name="paintable">
- *     <object class="AdwSpinnerPaintable">
+ *     <object class="AdapSpinnerPaintable">
  *       <property name="widget">status_page</property>
  *     </object>
  *   </property>
@@ -70,23 +70,23 @@
  * Since: 1.6
  */
 
-struct _AdwSpinnerPaintable
+struct _AdapSpinnerPaintable
 {
   GObject parent_instance;
 
-  AdwAnimation *animation;
+  AdapAnimation *animation;
   GtkWidget *widget;
   guint invalidate_source_id;
 };
 
-static void adw_spinner_paintable_iface_init (GdkPaintableInterface *iface);
-static void adw_spinner_symbolic_paintable_iface_init (GtkSymbolicPaintableInterface *iface);
+static void adap_spinner_paintable_iface_init (GdkPaintableInterface *iface);
+static void adap_spinner_symbolic_paintable_iface_init (GtkSymbolicPaintableInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSpinnerPaintable, adw_spinner_paintable, G_TYPE_OBJECT,
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSpinnerPaintable, adap_spinner_paintable, G_TYPE_OBJECT,
                                G_IMPLEMENT_INTERFACE (GDK_TYPE_PAINTABLE,
-                                                      adw_spinner_paintable_iface_init)
+                                                      adap_spinner_paintable_iface_init)
                                G_IMPLEMENT_INTERFACE (GTK_TYPE_SYMBOLIC_PAINTABLE,
-                                                      adw_spinner_symbolic_paintable_iface_init))
+                                                      adap_spinner_symbolic_paintable_iface_init))
 
 enum {
   PROP_0,
@@ -128,10 +128,10 @@ get_arc_start (float angle)
     t = 1;
   } else {
     t = angle / EXTEND_DISTANCE;
-    t = adw_easing_ease (ADW_EASE_IN_OUT_SINE, t);
+    t = adap_easing_ease (ADAP_EASE_IN_OUT_SINE, t);
   }
 
-  return adw_lerp (MIN_ARC_LENGTH, MAX_ARC_LENGTH, t) - angle * MAX_ARC_LENGTH / l;
+  return adap_lerp (MIN_ARC_LENGTH, MAX_ARC_LENGTH, t) - angle * MAX_ARC_LENGTH / l;
 }
 
 static float
@@ -148,21 +148,21 @@ get_arc_end (float angle)
     t = 1;
   } else {
     t = (angle - EXTEND_DISTANCE + OVERLAP_DISTANCE) / CONTRACT_DISTANCE;
-    t = adw_easing_ease (ADW_EASE_IN_OUT_SINE, t);
+    t = adap_easing_ease (ADAP_EASE_IN_OUT_SINE, t);
   }
 
-  return adw_lerp (0, MAX_ARC_LENGTH - MIN_ARC_LENGTH, t) - angle * MAX_ARC_LENGTH / l;
+  return adap_lerp (0, MAX_ARC_LENGTH - MIN_ARC_LENGTH, t) - angle * MAX_ARC_LENGTH / l;
 }
 
 static void
 animation_cb (double               value,
-              AdwSpinnerPaintable *self)
+              AdapSpinnerPaintable *self)
 {
   gdk_paintable_invalidate_contents (GDK_PAINTABLE (self));
 }
 
 static void
-invalidate_cb (AdwSpinnerPaintable *self)
+invalidate_cb (AdapSpinnerPaintable *self)
 {
   g_clear_object (&self->animation);
   gdk_paintable_invalidate_contents (GDK_PAINTABLE (self));
@@ -171,36 +171,36 @@ invalidate_cb (AdwSpinnerPaintable *self)
 }
 
 static void
-widget_notify_cb (AdwSpinnerPaintable *self)
+widget_notify_cb (AdapSpinnerPaintable *self)
 {
   self->widget = NULL;
 
   /* FIXME: This idle callback is a workaround for https://gitlab.gnome.org/GNOME/glib/-/issues/3434
    *
-   * 1. self->widget (an AdwSpinner) is destroyed
-   * 2. In this weak notify, AdwSpinnerPaintable destroys the AdwAnimation self->animation
-   * 3. AdwAnimation attempts to unregister its weak pointer on the same AdwSpinner but fails due to the GLib bug
-   * 4. AdwAnimation's weak notify executes unexpectedly after AdwAnimation is destroyed and corrupts heap memory
+   * 1. self->widget (an AdapSpinner) is destroyed
+   * 2. In this weak notify, AdapSpinnerPaintable destroys the AdapAnimation self->animation
+   * 3. AdapAnimation attempts to unregister its weak pointer on the same AdapSpinner but fails due to the GLib bug
+   * 4. AdapAnimation's weak notify executes unexpectedly after AdapAnimation is destroyed and corrupts heap memory
    *
-   * Using an idle avoids the problem by deferring destruction of AdwAnimation to the next main context iteration.
+   * Using an idle avoids the problem by deferring destruction of AdapAnimation to the next main context iteration.
    * This workaround can be removed once the GLib bug is fixed.
    */
   self->invalidate_source_id = g_idle_add_once ((GSourceOnceFunc) invalidate_cb, self);
 }
 
 static void
-widget_map_cb (AdwSpinnerPaintable *self)
+widget_map_cb (AdapSpinnerPaintable *self)
 {
-  adw_animation_play (self->animation);
+  adap_animation_play (self->animation);
 }
 
 static void
-adw_spinner_paintable_dispose (GObject *object)
+adap_spinner_paintable_dispose (GObject *object)
 {
-  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (object);
+  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (object);
 
   if (self->animation)
-    adw_animation_reset (self->animation);
+    adap_animation_reset (self->animation);
 
   g_clear_object (&self->animation);
 
@@ -216,20 +216,20 @@ adw_spinner_paintable_dispose (GObject *object)
 
   g_clear_handle_id (&self->invalidate_source_id, g_source_remove);
 
-  G_OBJECT_CLASS (adw_spinner_paintable_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_spinner_paintable_parent_class)->dispose (object);
 }
 
 static void
-adw_spinner_paintable_get_property (GObject    *object,
+adap_spinner_paintable_get_property (GObject    *object,
                                     guint       prop_id,
                                     GValue     *value,
                                     GParamSpec *pspec)
 {
-  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (object);
+  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (object);
 
   switch (prop_id) {
   case PROP_WIDGET:
-    g_value_set_object (value, adw_spinner_paintable_get_widget (self));
+    g_value_set_object (value, adap_spinner_paintable_get_widget (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -237,16 +237,16 @@ adw_spinner_paintable_get_property (GObject    *object,
 }
 
 static void
-adw_spinner_paintable_set_property (GObject      *object,
+adap_spinner_paintable_set_property (GObject      *object,
                                     guint         prop_id,
                                     const GValue *value,
                                     GParamSpec   *pspec)
 {
-  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (object);
+  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (object);
 
   switch (prop_id) {
   case PROP_WIDGET:
-    adw_spinner_paintable_set_widget (self, g_value_get_object (value));
+    adap_spinner_paintable_set_widget (self, g_value_get_object (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -254,16 +254,16 @@ adw_spinner_paintable_set_property (GObject      *object,
 }
 
 static void
-adw_spinner_paintable_class_init (AdwSpinnerPaintableClass *klass)
+adap_spinner_paintable_class_init (AdapSpinnerPaintableClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_spinner_paintable_dispose;
-  object_class->get_property = adw_spinner_paintable_get_property;
-  object_class->set_property = adw_spinner_paintable_set_property;
+  object_class->dispose = adap_spinner_paintable_dispose;
+  object_class->get_property = adap_spinner_paintable_get_property;
+  object_class->set_property = adap_spinner_paintable_set_property;
 
   /**
-   * AdwSpinnerPaintable:widget:
+   * AdapSpinnerPaintable:widget:
    *
    * The widget the spinner uses for frame clock.
    *
@@ -278,19 +278,19 @@ adw_spinner_paintable_class_init (AdwSpinnerPaintableClass *klass)
 }
 
 static void
-adw_spinner_paintable_init (AdwSpinnerPaintable *self)
+adap_spinner_paintable_init (AdapSpinnerPaintable *self)
 {
 }
 
 static void
-adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
+adap_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
                                          GtkSnapshot          *snapshot,
                                          double                width,
                                          double                height,
                                          const GdkRGBA        *colors,
                                          gsize                 n_colors)
 {
-  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (paintable);
+  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (paintable);
   float radius, line_width;
   GdkRGBA color;
   GskPathBuilder *builder;
@@ -302,7 +302,7 @@ adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
   GskPathMeasure *measure;
 
   radius = MIN (floorf (MIN (width, height) / 2), MAX_RADIUS);
-  line_width = adw_lerp (SMALL_WIDTH, LARGE_WIDTH,
+  line_width = adap_lerp (SMALL_WIDTH, LARGE_WIDTH,
                          inverse_lerp (MIN_RADIUS, MAX_RADIUS, radius));
 
   if (radius < line_width / 2)
@@ -333,7 +333,7 @@ adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
   /* Moving part */
 
   if (self->animation)
-    progress = adw_animation_get_value (self->animation);
+    progress = adap_animation_get_value (self->animation);
   else
     progress = EXTEND_DISTANCE - OVERLAP_DISTANCE / 2;
 
@@ -376,18 +376,18 @@ adw_spinner_paintable_snapshot_symbolic (GtkSymbolicPaintable *paintable,
 }
 
 static void
-adw_spinner_symbolic_paintable_iface_init (GtkSymbolicPaintableInterface *iface)
+adap_spinner_symbolic_paintable_iface_init (GtkSymbolicPaintableInterface *iface)
 {
-  iface->snapshot_symbolic = adw_spinner_paintable_snapshot_symbolic;
+  iface->snapshot_symbolic = adap_spinner_paintable_snapshot_symbolic;
 }
 
 static void
-adw_spinner_paintable_snapshot (GdkPaintable *paintable,
+adap_spinner_paintable_snapshot (GdkPaintable *paintable,
                                 GtkSnapshot  *snapshot,
                                 double        width,
                                 double        height)
 {
-  AdwSpinnerPaintable *self = ADW_SPINNER_PAINTABLE (paintable);
+  AdapSpinnerPaintable *self = ADAP_SPINNER_PAINTABLE (paintable);
   GdkRGBA color;
 
   gtk_widget_get_color (self->widget, &color);
@@ -397,47 +397,47 @@ adw_spinner_paintable_snapshot (GdkPaintable *paintable,
 }
 
 static GdkPaintableFlags
-adw_spinner_paintable_get_flags (GdkPaintable *paintable)
+adap_spinner_paintable_get_flags (GdkPaintable *paintable)
 {
   return GDK_PAINTABLE_STATIC_SIZE;
 }
 
 static double
-adw_spinner_paintable_get_intrinsic_aspect_ratio (GdkPaintable *paintable)
+adap_spinner_paintable_get_intrinsic_aspect_ratio (GdkPaintable *paintable)
 {
   return 1;
 }
 
 static void
-adw_spinner_paintable_iface_init (GdkPaintableInterface *iface)
+adap_spinner_paintable_iface_init (GdkPaintableInterface *iface)
 {
-  iface->snapshot = adw_spinner_paintable_snapshot;
-  iface->get_flags = adw_spinner_paintable_get_flags;
-  iface->get_intrinsic_aspect_ratio = adw_spinner_paintable_get_intrinsic_aspect_ratio;
+  iface->snapshot = adap_spinner_paintable_snapshot;
+  iface->get_flags = adap_spinner_paintable_get_flags;
+  iface->get_intrinsic_aspect_ratio = adap_spinner_paintable_get_intrinsic_aspect_ratio;
 }
 
 /**
- * adw_spinner_paintable_new: (constructor)
+ * adap_spinner_paintable_new: (constructor)
  * @widget: (nullable): the widget used for frame clock
  *
- * Creates a new `AdwSpinnerPaintable` for @widget.
+ * Creates a new `AdapSpinnerPaintable` for @widget.
  *
- * Returns: the newly created `AdwSpinnerPaintable`
+ * Returns: the newly created `AdapSpinnerPaintable`
  *
  * Since: 1.6
  */
-AdwSpinnerPaintable *
-adw_spinner_paintable_new (GtkWidget *widget)
+AdapSpinnerPaintable *
+adap_spinner_paintable_new (GtkWidget *widget)
 {
   g_return_val_if_fail (widget == NULL || GTK_IS_WIDGET (widget), NULL);
 
-  return g_object_new (ADW_TYPE_SPINNER_PAINTABLE,
+  return g_object_new (ADAP_TYPE_SPINNER_PAINTABLE,
                        "widget", widget,
                        NULL);
 }
 
 /**
- * adw_spinner_paintable_get_widget:
+ * adap_spinner_paintable_get_widget:
  * @self: a spinner paintable
  *
  * Gets the widget used for frame clock.
@@ -447,15 +447,15 @@ adw_spinner_paintable_new (GtkWidget *widget)
  * Since: 1.6
  */
 GtkWidget *
-adw_spinner_paintable_get_widget (AdwSpinnerPaintable *self)
+adap_spinner_paintable_get_widget (AdapSpinnerPaintable *self)
 {
-  g_return_val_if_fail (ADW_IS_SPINNER_PAINTABLE (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SPINNER_PAINTABLE (self), NULL);
 
   return self->widget;
 }
 
 /**
- * adw_spinner_paintable_set_widget:
+ * adap_spinner_paintable_set_widget:
  * @self: a spinner paintable
  * @widget: (nullable): the widget to use for frame clock
  *
@@ -464,10 +464,10 @@ adw_spinner_paintable_get_widget (AdwSpinnerPaintable *self)
  * Since: 1.6
  */
 void
-adw_spinner_paintable_set_widget (AdwSpinnerPaintable *self,
+adap_spinner_paintable_set_widget (AdapSpinnerPaintable *self,
                                   GtkWidget           *widget)
 {
-  g_return_if_fail (ADW_IS_SPINNER_PAINTABLE (self));
+  g_return_if_fail (ADAP_IS_SPINNER_PAINTABLE (self));
   g_return_if_fail (widget == NULL || GTK_IS_WIDGET (widget));
 
   if (widget == self->widget)
@@ -486,22 +486,22 @@ adw_spinner_paintable_set_widget (AdwSpinnerPaintable *self,
   self->widget = widget;
 
   if (self->widget) {
-    AdwAnimationTarget *target =
-      adw_callback_animation_target_new ((AdwAnimationTargetFunc) animation_cb,
+    AdapAnimationTarget *target =
+      adap_callback_animation_target_new ((AdapAnimationTargetFunc) animation_cb,
                                          self, NULL);
 
-    self->animation = adw_timed_animation_new (self->widget,
+    self->animation = adap_timed_animation_new (self->widget,
                                                0, N_CYCLES * G_PI * 2,
                                                SPIN_DURATION_MS * N_CYCLES,
                                                target);
 
-    adw_animation_set_follow_enable_animations_setting (self->animation, FALSE);
+    adap_animation_set_follow_enable_animations_setting (self->animation, FALSE);
 
-    adw_timed_animation_set_repeat_count (ADW_TIMED_ANIMATION (self->animation), 0);
-    adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->animation), ADW_LINEAR);
+    adap_timed_animation_set_repeat_count (ADAP_TIMED_ANIMATION (self->animation), 0);
+    adap_timed_animation_set_easing (ADAP_TIMED_ANIMATION (self->animation), ADAP_LINEAR);
 
     if (gtk_widget_get_mapped (self->widget))
-      adw_animation_play (self->animation);
+      adap_animation_play (self->animation);
 
     g_signal_connect_swapped (self->widget, "map", G_CALLBACK (widget_map_cb), self);
 

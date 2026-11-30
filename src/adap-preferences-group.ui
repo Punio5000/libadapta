@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwPreferencesGroup" parent="GtkWidget">
+  <template class="AdapPreferencesGroup" parent="GtkWidget">
     <accessibility>
       <relation name="labelled-by">title</relation>
       <relation name="described-by">description</relation>
@@ -59,7 +59,7 @@
               <object class="GtkListBox" id="listbox">
                 <property name="visible">False</property>
                 <property name="selection_mode">none</property>
-                <signal name="keynav-failed" handler="adw_widget_on_vertical_keynav_failed" swapped="yes"/>
+                <signal name="keynav-failed" handler="adap_widget_on_vertical_keynav_failed" swapped="yes"/>
                 <style>
                   <class name="boxed-list"/>
                 </style>

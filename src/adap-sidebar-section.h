@@ -8,24 +8,24 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <glib-object.h>
 
-#include "adw-sidebar.h"
-#include "adw-sidebar-item.h"
+#include "adap-sidebar.h"
+#include "adap-sidebar-item.h"
 
 G_BEGIN_DECLS
 
-typedef struct _AdwSidebar AdwSidebar;
-typedef struct _AdwSidebarItem AdwSidebarItem;
+typedef struct _AdapSidebar AdapSidebar;
+typedef struct _AdapSidebarItem AdapSidebarItem;
 
 /**
- * AdwSidebarSectionCreateItemFunc:
+ * AdapSidebarSectionCreateItemFunc:
  * @item: (type GObject): the item from the model for which to create an item for
  * @user_data: (closure): user data
  *
@@ -33,66 +33,66 @@ typedef struct _AdwSidebarItem AdwSidebarItem;
  * [method@SidebarSection.bind_model] for each
  * item that gets added to the model.
  *
- * Returns: (transfer full): an `AdwSidebarItem` that represents @item
+ * Returns: (transfer full): an `AdapSidebarItem` that represents @item
  *
  * Since: 1.9
  */
-typedef AdwSidebarItem * (*AdwSidebarSectionCreateItemFunc) (gpointer item,
+typedef AdapSidebarItem * (*AdapSidebarSectionCreateItemFunc) (gpointer item,
                                                              gpointer user_data);
 
-#define ADW_TYPE_SIDEBAR_SECTION (adw_sidebar_section_get_type ())
+#define ADAP_TYPE_SIDEBAR_SECTION (adap_sidebar_section_get_type ())
 
-ADW_AVAILABLE_IN_1_9
-G_DECLARE_FINAL_TYPE (AdwSidebarSection, adw_sidebar_section, ADW, SIDEBAR_SECTION, GObject)
+ADAP_AVAILABLE_IN_1_9
+G_DECLARE_FINAL_TYPE (AdapSidebarSection, adap_sidebar_section, ADAP, SIDEBAR_SECTION, GObject)
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarSection *adw_sidebar_section_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarSection *adap_sidebar_section_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_9
-const char *adw_sidebar_section_get_title (AdwSidebarSection *self);
-ADW_AVAILABLE_IN_1_9
-void        adw_sidebar_section_set_title (AdwSidebarSection *self,
+ADAP_AVAILABLE_IN_1_9
+const char *adap_sidebar_section_get_title (AdapSidebarSection *self);
+ADAP_AVAILABLE_IN_1_9
+void        adap_sidebar_section_set_title (AdapSidebarSection *self,
                                            const char        *title);
 
-ADW_AVAILABLE_IN_1_9
-GMenuModel *adw_sidebar_section_get_menu_model (AdwSidebarSection *self);
-ADW_AVAILABLE_IN_1_9
-void        adw_sidebar_section_set_menu_model (AdwSidebarSection *self,
+ADAP_AVAILABLE_IN_1_9
+GMenuModel *adap_sidebar_section_get_menu_model (AdapSidebarSection *self);
+ADAP_AVAILABLE_IN_1_9
+void        adap_sidebar_section_set_menu_model (AdapSidebarSection *self,
                                                 GMenuModel        *menu_model);
 
-ADW_AVAILABLE_IN_1_9
-GListModel *adw_sidebar_section_get_items (AdwSidebarSection *self) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_9
+GListModel *adap_sidebar_section_get_items (AdapSidebarSection *self) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebarItem *adw_sidebar_section_get_item (AdwSidebarSection *self,
+ADAP_AVAILABLE_IN_1_9
+AdapSidebarItem *adap_sidebar_section_get_item (AdapSidebarSection *self,
                                               guint              index);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_append  (AdwSidebarSection *self,
-                                  AdwSidebarItem    *item);
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_prepend (AdwSidebarSection *self,
-                                  AdwSidebarItem    *item);
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_insert  (AdwSidebarSection *self,
-                                  AdwSidebarItem    *item,
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_append  (AdapSidebarSection *self,
+                                  AdapSidebarItem    *item);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_prepend (AdapSidebarSection *self,
+                                  AdapSidebarItem    *item);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_insert  (AdapSidebarSection *self,
+                                  AdapSidebarItem    *item,
                                   int                position);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_remove (AdwSidebarSection *self,
-                                 AdwSidebarItem    *item);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_remove (AdapSidebarSection *self,
+                                 AdapSidebarItem    *item);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_remove_all (AdwSidebarSection *self);
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_remove_all (AdapSidebarSection *self);
 
-ADW_AVAILABLE_IN_1_9
-void adw_sidebar_section_bind_model (AdwSidebarSection               *self,
+ADAP_AVAILABLE_IN_1_9
+void adap_sidebar_section_bind_model (AdapSidebarSection               *self,
                                      GListModel                      *model,
-                                     AdwSidebarSectionCreateItemFunc  create_item_func,
+                                     AdapSidebarSectionCreateItemFunc  create_item_func,
                                      gpointer                         user_data,
                                      GDestroyNotify                   user_data_free_func);
 
-ADW_AVAILABLE_IN_1_9
-AdwSidebar *adw_sidebar_section_get_sidebar (AdwSidebarSection *self);
+ADAP_AVAILABLE_IN_1_9
+AdapSidebar *adap_sidebar_section_get_sidebar (AdapSidebarSection *self);
 
 G_END_DECLS

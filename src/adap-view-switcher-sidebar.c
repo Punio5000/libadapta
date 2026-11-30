@@ -8,14 +8,14 @@
 
 #include "config.h"
 
-#include "adw-view-switcher-sidebar.h"
+#include "adap-view-switcher-sidebar.h"
 
-#include "adw-bin.h"
-#include "adw-marshalers.h"
-#include "adw-widget-utils-private.h"
+#include "adap-bin.h"
+#include "adap-marshalers.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwViewSwitcherSidebar:
+ * AdapViewSwitcherSidebar:
  *
  * An adaptive sidebar that controls an [class@ViewStack].
  *
@@ -24,17 +24,17 @@
  *   <img src="view-switcher-sidebar.png" alt="view-switcher-sidebar">
  * </picture>
  *
- * `AdwViewSwitcherSidebar` is a view switcher implemented using a
+ * `AdapViewSwitcherSidebar` is a view switcher implemented using a
  * [class@Sidebar], in a similar fashion to [class@Gtk.StackSidebar].
  *
- * `AdwViewSwitcherSidebar` items have an icon, a label, as well as an unread
+ * `AdapViewSwitcherSidebar` items have an icon, a label, as well as an unread
  * dot or a badge.
  *
- * Unlike other switchers, `AdwViewSwitcherSidebar` supports grouping pages into
+ * Unlike other switchers, `AdapViewSwitcherSidebar` supports grouping pages into
  * sections, using the [property@ViewStackPage:starts-section] and
  * [property@ViewStackPage:section-title] properties.
  *
- * Like [class@Sidebar], `AdwViewSwitcherSidebar` is adaptive and can behave as
+ * Like [class@Sidebar], `AdapViewSwitcherSidebar` is adaptive and can behave as
  * a sidebar or a page, via the [property@ViewSwitcherSidebar:mode] property.
  *
  * <picture>
@@ -46,7 +46,7 @@
  * an item has been activated. This can be used to toggle the visible pane when
  * used in a split view.
  *
- * Like `AdwSidebar`, `AdwViewSwitcherSidebar` supports filtering items via the
+ * Like `AdapSidebar`, `AdapViewSwitcherSidebar` supports filtering items via the
  * [property@ViewSwitcherSidebar:filter] property.
  *
  * Use [property@ViewSwitcherSidebar:placeholder] to provide an empty state
@@ -55,7 +55,7 @@
  *
  * ## CSS nodes
  *
- * `AdwViewSwitcherSidebar` has a single CSS node with name
+ * `AdapViewSwitcherSidebar` has a single CSS node with name
  * `view-switcher-sidebar`.
  *
  * See also: [class@ViewSwitcher], [class@ViewSwitcherBar],
@@ -64,18 +64,18 @@
  * Since: 1.9
  */
 
-struct _AdwViewSwitcherSidebar
+struct _AdapViewSwitcherSidebar
 {
   GtkWidget parent_instance;
 
   GtkWidget *sidebar;
 
-  AdwViewStack *stack;
+  AdapViewStack *stack;
   GListModel *pages;
   GHashTable *items;
 };
 
-G_DEFINE_FINAL_TYPE (AdwViewSwitcherSidebar, adw_view_switcher_sidebar, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (AdapViewSwitcherSidebar, adap_view_switcher_sidebar, GTK_TYPE_WIDGET)
 
 enum {
   PROP_0,
@@ -96,7 +96,7 @@ enum {
 static guint signals[SIGNAL_LAST_SIGNAL];
 
 static void
-activated_cb (AdwViewSwitcherSidebar *self,
+activated_cb (AdapViewSwitcherSidebar *self,
               guint                   index)
 {
   gtk_selection_model_select_item (GTK_SELECTION_MODEL (self->pages), index, TRUE);
@@ -123,21 +123,21 @@ set_badge_text (GtkLabel *label,
 }
 
 static void
-update_badge (AdwViewStackPage *page,
+update_badge (AdapViewStackPage *page,
               GParamSpec       *pspec,
-              AdwSidebarItem   *item)
+              AdapSidebarItem   *item)
 {
-  GtkWidget *bin = adw_sidebar_item_get_suffix (item);
+  GtkWidget *bin = adap_sidebar_item_get_suffix (item);
   GtkWidget *label = NULL;
-  gboolean needs_attention = adw_view_stack_page_get_needs_attention (page);
-  guint badge_number = adw_view_stack_page_get_badge_number (page);
+  gboolean needs_attention = adap_view_stack_page_get_needs_attention (page);
+  guint badge_number = adap_view_stack_page_get_badge_number (page);
 
   if (bin)
     label = gtk_widget_get_first_child (bin);
 
   if (!needs_attention && badge_number == 0) {
     /* We don't need any indicators here */
-    adw_sidebar_item_set_suffix (item, NULL);
+    adap_sidebar_item_set_suffix (item, NULL);
     return;
   }
 
@@ -147,13 +147,13 @@ update_badge (AdwViewStackPage *page,
   }
 
   if (!bin) {
-    bin = adw_bin_new ();
+    bin = adap_bin_new ();
 
     gtk_widget_set_valign (bin, GTK_ALIGN_CENTER);
     gtk_widget_add_css_class (bin, "indicator");
     gtk_widget_add_css_class (bin, "dot");
 
-    adw_sidebar_item_set_suffix (item, bin);
+    adap_sidebar_item_set_suffix (item, bin);
   }
 
   if (badge_number > 0) {
@@ -162,14 +162,14 @@ update_badge (AdwViewStackPage *page,
 
       gtk_widget_add_css_class (label, "numeric");
 
-      adw_bin_set_child (ADW_BIN (bin), label);
+      adap_bin_set_child (ADAP_BIN (bin), label);
     }
 
     set_badge_text (GTK_LABEL (label), badge_number);
 
     gtk_widget_remove_css_class (bin, "dot");
   } else if (label) {
-    adw_bin_set_child (ADW_BIN (bin), NULL);
+    adap_bin_set_child (ADAP_BIN (bin), NULL);
     label = NULL;
 
     gtk_widget_add_css_class (bin, "dot");
@@ -182,12 +182,12 @@ update_badge (AdwViewStackPage *page,
 }
 
 static void
-add_item (AdwViewSwitcherSidebar *self,
-          AdwSidebarSection      *section,
-          AdwViewStackPage       *page,
+add_item (AdapViewSwitcherSidebar *self,
+          AdapSidebarSection      *section,
+          AdapViewStackPage       *page,
           guint                   index)
 {
-  AdwSidebarItem *item = adw_sidebar_item_new ("");
+  AdapSidebarItem *item = adap_sidebar_item_new ("");
 
   g_hash_table_insert (self->items, page, g_object_ref (item));
 
@@ -201,26 +201,26 @@ add_item (AdwViewSwitcherSidebar *self,
 
   update_badge (page, NULL, item);
 
-  adw_sidebar_section_append (section, item);
+  adap_sidebar_section_append (section, item);
 }
 
 static void
-populate_sidebar (AdwViewSwitcherSidebar *self)
+populate_sidebar (AdapViewSwitcherSidebar *self)
 {
   guint i, n = g_list_model_get_n_items (self->pages);
   GtkWidget *visible_child;
-  AdwViewStackPage *page;
+  AdapViewStackPage *page;
   guint index = GTK_INVALID_LIST_POSITION;
-  AdwSidebarSection *section = NULL;
+  AdapSidebarSection *section = NULL;
 
   for (i = 0; i < n; i++) {
     page = g_list_model_get_item (self->pages, i);
 
-    if (!section || adw_view_stack_page_get_starts_section (page)) {
+    if (!section || adap_view_stack_page_get_starts_section (page)) {
       if (section)
-        adw_sidebar_append (ADW_SIDEBAR (self->sidebar), section);
+        adap_sidebar_append (ADAP_SIDEBAR (self->sidebar), section);
 
-      section = adw_sidebar_section_new ();
+      section = adap_sidebar_section_new ();
       g_object_bind_property (page, "section-title", section, "title", G_BINDING_SYNC_CREATE);
     }
 
@@ -228,48 +228,48 @@ populate_sidebar (AdwViewSwitcherSidebar *self)
   }
 
   if (section)
-    adw_sidebar_append (ADW_SIDEBAR (self->sidebar), section);
+    adap_sidebar_append (ADAP_SIDEBAR (self->sidebar), section);
 
-  visible_child = adw_view_stack_get_visible_child (self->stack);
+  visible_child = adap_view_stack_get_visible_child (self->stack);
   if (visible_child) {
-    AdwSidebarItem *item;
+    AdapSidebarItem *item;
 
-    page = adw_view_stack_get_page (self->stack, visible_child);
+    page = adap_view_stack_get_page (self->stack, visible_child);
     item = g_hash_table_lookup (self->items, page);
-    index = adw_sidebar_item_get_index (item);
+    index = adap_sidebar_item_get_index (item);
   }
 
-  adw_sidebar_set_selected (ADW_SIDEBAR (self->sidebar), index);
+  adap_sidebar_set_selected (ADAP_SIDEBAR (self->sidebar), index);
 }
 
 static void
-repopulate_sidebar (AdwViewSwitcherSidebar *self)
+repopulate_sidebar (AdapViewSwitcherSidebar *self)
 {
-  adw_sidebar_remove_all (ADW_SIDEBAR (self->sidebar));
+  adap_sidebar_remove_all (ADAP_SIDEBAR (self->sidebar));
   populate_sidebar (self);
 }
 
 static void
-selection_changed_cb (AdwViewSwitcherSidebar *self,
+selection_changed_cb (AdapViewSwitcherSidebar *self,
                       guint                   position,
                       guint                   n_items,
                       GtkSelectionModel      *model)
 {
-  GtkWidget *visible_child = adw_view_stack_get_visible_child (self->stack);
+  GtkWidget *visible_child = adap_view_stack_get_visible_child (self->stack);
   guint index = GTK_INVALID_LIST_POSITION;
 
   if (visible_child) {
-    AdwViewStackPage *page = adw_view_stack_get_page (self->stack, visible_child);
-    AdwSidebarItem *item = g_hash_table_lookup (self->items, page);
-    index = adw_sidebar_item_get_index (item);
+    AdapViewStackPage *page = adap_view_stack_get_page (self->stack, visible_child);
+    AdapSidebarItem *item = g_hash_table_lookup (self->items, page);
+    index = adap_sidebar_item_get_index (item);
   }
 
-  adw_sidebar_set_selected (ADW_SIDEBAR (self->sidebar), index);
+  adap_sidebar_set_selected (ADAP_SIDEBAR (self->sidebar), index);
 }
 
 static void
-set_stack (AdwViewSwitcherSidebar *self,
-           AdwViewStack           *stack)
+set_stack (AdapViewSwitcherSidebar *self,
+           AdapViewStack           *stack)
 {
   guint i, n;
 
@@ -277,14 +277,14 @@ set_stack (AdwViewSwitcherSidebar *self,
     return;
 
   self->stack = g_object_ref (stack);
-  self->pages = g_object_ref (G_LIST_MODEL (adw_view_stack_get_pages (stack)));
+  self->pages = g_object_ref (G_LIST_MODEL (adap_view_stack_get_pages (stack)));
 
   populate_sidebar (self);
 
   n = g_list_model_get_n_items (self->pages);
 
   for (i = 0; i < n; i++) {
-    AdwViewStackPage *page = g_list_model_get_item (self->pages, i);
+    AdapViewStackPage *page = g_list_model_get_item (self->pages, i);
 
     g_signal_connect_swapped (page, "notify::visible", G_CALLBACK (repopulate_sidebar), self);
 
@@ -297,19 +297,19 @@ set_stack (AdwViewSwitcherSidebar *self,
 }
 
 static void
-unset_stack (AdwViewSwitcherSidebar *self)
+unset_stack (AdapViewSwitcherSidebar *self)
 {
   guint i, n;
 
   if (!self->stack)
     return;
 
-  adw_sidebar_remove_all (ADW_SIDEBAR (self->sidebar));
+  adap_sidebar_remove_all (ADAP_SIDEBAR (self->sidebar));
 
   n = g_list_model_get_n_items (self->pages);
 
   for (i = 0; i < n; i++) {
-    AdwViewStackPage *page = g_list_model_get_item (self->pages, i);
+    AdapViewStackPage *page = g_list_model_get_item (self->pages, i);
 
     g_signal_handlers_disconnect_by_func (page, repopulate_sidebar, self);
 
@@ -323,25 +323,25 @@ unset_stack (AdwViewSwitcherSidebar *self)
 }
 
 static void
-adw_view_switcher_sidebar_get_property (GObject    *object,
+adap_view_switcher_sidebar_get_property (GObject    *object,
                                         guint       prop_id,
                                         GValue     *value,
                                         GParamSpec *pspec)
 {
-  AdwViewSwitcherSidebar *self = ADW_VIEW_SWITCHER_SIDEBAR (object);
+  AdapViewSwitcherSidebar *self = ADAP_VIEW_SWITCHER_SIDEBAR (object);
 
   switch (prop_id) {
   case PROP_STACK:
-    g_value_set_object (value, adw_view_switcher_sidebar_get_stack (self));
+    g_value_set_object (value, adap_view_switcher_sidebar_get_stack (self));
     break;
   case PROP_MODE:
-    g_value_set_enum (value, adw_view_switcher_sidebar_get_mode (self));
+    g_value_set_enum (value, adap_view_switcher_sidebar_get_mode (self));
     break;
   case PROP_FILTER:
-    g_value_set_object (value, adw_view_switcher_sidebar_get_filter (self));
+    g_value_set_object (value, adap_view_switcher_sidebar_get_filter (self));
     break;
   case PROP_PLACEHOLDER:
-    g_value_set_object (value, adw_view_switcher_sidebar_get_placeholder (self));
+    g_value_set_object (value, adap_view_switcher_sidebar_get_placeholder (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -349,25 +349,25 @@ adw_view_switcher_sidebar_get_property (GObject    *object,
 }
 
 static void
-adw_view_switcher_sidebar_set_property (GObject      *object,
+adap_view_switcher_sidebar_set_property (GObject      *object,
                                         guint         prop_id,
                                         const GValue *value,
                                         GParamSpec   *pspec)
 {
-  AdwViewSwitcherSidebar *self = ADW_VIEW_SWITCHER_SIDEBAR (object);
+  AdapViewSwitcherSidebar *self = ADAP_VIEW_SWITCHER_SIDEBAR (object);
 
   switch (prop_id) {
   case PROP_STACK:
-    adw_view_switcher_sidebar_set_stack (self, g_value_get_object (value));
+    adap_view_switcher_sidebar_set_stack (self, g_value_get_object (value));
     break;
   case PROP_MODE:
-    adw_view_switcher_sidebar_set_mode (self, g_value_get_enum (value));
+    adap_view_switcher_sidebar_set_mode (self, g_value_get_enum (value));
     break;
   case PROP_FILTER:
-    adw_view_switcher_sidebar_set_filter (self, g_value_get_object (value));
+    adap_view_switcher_sidebar_set_filter (self, g_value_get_object (value));
     break;
   case PROP_PLACEHOLDER:
-    adw_view_switcher_sidebar_set_placeholder (self, g_value_get_object (value));
+    adap_view_switcher_sidebar_set_placeholder (self, g_value_get_object (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -375,34 +375,34 @@ adw_view_switcher_sidebar_set_property (GObject      *object,
 }
 
 static void
-adw_view_switcher_sidebar_dispose (GObject *object)
+adap_view_switcher_sidebar_dispose (GObject *object)
 {
-  AdwViewSwitcherSidebar *self = ADW_VIEW_SWITCHER_SIDEBAR (object);
+  AdapViewSwitcherSidebar *self = ADAP_VIEW_SWITCHER_SIDEBAR (object);
 
   unset_stack (self);
 
   g_clear_pointer (&self->items, g_hash_table_unref);
   g_clear_pointer (&self->sidebar, gtk_widget_unparent);
 
-  G_OBJECT_CLASS (adw_view_switcher_sidebar_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_view_switcher_sidebar_parent_class)->dispose (object);
 }
 
 static void
-adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
+adap_view_switcher_sidebar_class_init (AdapViewSwitcherSidebarClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_view_switcher_sidebar_get_property;
-  object_class->set_property = adw_view_switcher_sidebar_set_property;
-  object_class->dispose = adw_view_switcher_sidebar_dispose;
+  object_class->get_property = adap_view_switcher_sidebar_get_property;
+  object_class->set_property = adap_view_switcher_sidebar_set_property;
+  object_class->dispose = adap_view_switcher_sidebar_dispose;
 
-  widget_class->compute_expand = adw_widget_compute_expand;
-  widget_class->focus = adw_widget_focus_child;
-  widget_class->grab_focus = adw_widget_grab_focus_child;
+  widget_class->compute_expand = adap_widget_compute_expand;
+  widget_class->focus = adap_widget_focus_child;
+  widget_class->grab_focus = adap_widget_grab_focus_child;
 
   /**
-   * AdwViewSwitcherSidebar:stack:
+   * AdapViewSwitcherSidebar:stack:
    *
    * The stack the sidebar controls.
    *
@@ -410,11 +410,11 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
    */
   props[PROP_STACK] =
     g_param_spec_object ("stack", NULL, NULL,
-                         ADW_TYPE_VIEW_STACK,
+                         ADAP_TYPE_VIEW_STACK,
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwViewSwitcherSidebar:mode:
+   * AdapViewSwitcherSidebar:mode:
    *
    * Determines the sidebar's look and behavior.
    *
@@ -423,10 +423,10 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
    *   <img src="view-switcher-sidebar-modes.png" alt="view-switcher-sidebar-modes">
    * </picture>
    *
-   * If set to [enum@Adw.SidebarMode.sidebar], behaves like a sidebar: with a
+   * If set to [enum@Adap.SidebarMode.sidebar], behaves like a sidebar: with a
    * sidebar style and a persistent selection.
    *
-   * If set to [enum@Adw.SidebarMode.page], behaves like a page of boxed lists.
+   * If set to [enum@Adap.SidebarMode.page], behaves like a page of boxed lists.
    *
    * The page mode is intended to be used with [class@NavigationSplitView] when
    * collapsed, as the sidebar pane becomes a page there.
@@ -440,12 +440,12 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
    */
   props[PROP_MODE] =
     g_param_spec_enum ("mode", NULL, NULL,
-                       ADW_TYPE_SIDEBAR_MODE,
-                       ADW_SIDEBAR_MODE_SIDEBAR,
+                       ADAP_TYPE_SIDEBAR_MODE,
+                       ADAP_SIDEBAR_MODE_SIDEBAR,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwViewSwitcherSidebar:filter:
+   * AdapViewSwitcherSidebar:filter:
    *
    * The item filter.
    *
@@ -463,7 +463,7 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwViewSwitcherSidebar:placeholder:
+   * AdapViewSwitcherSidebar:placeholder:
    *
    * The placeholder widget.
    *
@@ -482,7 +482,7 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwViewSwitcherSidebar::activated:
+   * AdapViewSwitcherSidebar::activated:
    *
    * Emitted when an item has been activated.
    *
@@ -494,21 +494,21 @@ adw_view_switcher_sidebar_class_init (AdwViewSwitcherSidebarClass *klass)
                   G_SIGNAL_RUN_LAST,
                   0,
                   NULL, NULL,
-                  adw_marshal_VOID__VOID,
+                  adap_marshal_VOID__VOID,
                   G_TYPE_NONE,
                   0);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATED],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__VOIDv);
+                              adap_marshal_VOID__VOIDv);
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
   gtk_widget_class_set_css_name (widget_class, "view-switcher-sidebar");
 }
 
 static void
-adw_view_switcher_sidebar_init (AdwViewSwitcherSidebar *self)
+adap_view_switcher_sidebar_init (AdapViewSwitcherSidebar *self)
 {
-  self->sidebar = adw_sidebar_new ();
+  self->sidebar = adap_sidebar_new ();
 
   gtk_widget_set_parent (self->sidebar, GTK_WIDGET (self));
 
@@ -519,22 +519,22 @@ adw_view_switcher_sidebar_init (AdwViewSwitcherSidebar *self)
 }
 
 /**
- * adw_view_switcher_sidebar_new:
+ * adap_view_switcher_sidebar_new:
  *
- * Creates a new `AdwViewSwitcherSidebar`.
+ * Creates a new `AdapViewSwitcherSidebar`.
  *
- * Returns: the newly created `AdwViewSwitcherSidebar`
+ * Returns: the newly created `AdapViewSwitcherSidebar`
  *
  * Since: 1.9
  */
 GtkWidget *
-adw_view_switcher_sidebar_new (void)
+adap_view_switcher_sidebar_new (void)
 {
-  return g_object_new (ADW_TYPE_VIEW_SWITCHER_SIDEBAR, NULL);
+  return g_object_new (ADAP_TYPE_VIEW_SWITCHER_SIDEBAR, NULL);
 }
 
 /**
- * adw_view_switcher_sidebar_get_stack:
+ * adap_view_switcher_sidebar_get_stack:
  * @self: a view switcher sidebar
  *
  * Gets the stack @self controls.
@@ -543,16 +543,16 @@ adw_view_switcher_sidebar_new (void)
  *
  * Since: 1.9
  */
-AdwViewStack *
-adw_view_switcher_sidebar_get_stack (AdwViewSwitcherSidebar *self)
+AdapViewStack *
+adap_view_switcher_sidebar_get_stack (AdapViewSwitcherSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
 
   return self->stack;
 }
 
 /**
- * adw_view_switcher_sidebar_set_stack:
+ * adap_view_switcher_sidebar_set_stack:
  * @self: a view switcher sidebar
  * @stack: (nullable): a stack
  *
@@ -561,11 +561,11 @@ adw_view_switcher_sidebar_get_stack (AdwViewSwitcherSidebar *self)
  * Since: 1.9
  */
 void
-adw_view_switcher_sidebar_set_stack (AdwViewSwitcherSidebar *self,
-                                     AdwViewStack           *stack)
+adap_view_switcher_sidebar_set_stack (AdapViewSwitcherSidebar *self,
+                                     AdapViewStack           *stack)
 {
-  g_return_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self));
-  g_return_if_fail (stack == NULL || ADW_IS_VIEW_STACK (stack));
+  g_return_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self));
+  g_return_if_fail (stack == NULL || ADAP_IS_VIEW_STACK (stack));
 
   if (self->stack == stack)
     return;
@@ -577,7 +577,7 @@ adw_view_switcher_sidebar_set_stack (AdwViewSwitcherSidebar *self,
 }
 
 /**
- * adw_view_switcher_sidebar_get_mode:
+ * adap_view_switcher_sidebar_get_mode:
  * @self: a view switcher sidebar
  *
  * Gets @self's look and behavior.
@@ -588,16 +588,16 @@ adw_view_switcher_sidebar_set_stack (AdwViewSwitcherSidebar *self,
  *
  * Since: 1.9
  */
-AdwSidebarMode
-adw_view_switcher_sidebar_get_mode (AdwViewSwitcherSidebar *self)
+AdapSidebarMode
+adap_view_switcher_sidebar_get_mode (AdapViewSwitcherSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self), ADW_SIDEBAR_MODE_SIDEBAR);
+  g_return_val_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self), ADAP_SIDEBAR_MODE_SIDEBAR);
 
-  return adw_sidebar_get_mode (ADW_SIDEBAR (self->sidebar));
+  return adap_sidebar_get_mode (ADAP_SIDEBAR (self->sidebar));
 }
 
 /**
- * adw_view_switcher_sidebar_set_mode:
+ * adap_view_switcher_sidebar_set_mode:
  * @self: a view switcher sidebar
  * @mode: the new mode
  *
@@ -608,10 +608,10 @@ adw_view_switcher_sidebar_get_mode (AdwViewSwitcherSidebar *self)
  *   <img src="view-switcher-sidebar-modes.png" alt="view-switcher-sidebar-modes">
  * </picture>
  *
- * If set to [enum@Adw.SidebarMode.sidebar], behaves like a sidebar: with a
+ * If set to [enum@Adap.SidebarMode.sidebar], behaves like a sidebar: with a
  * sidebar style and a persistent selection.
  *
- * If set to [enum@Adw.SidebarMode.page], behaves like a page of boxed lists.
+ * If set to [enum@Adap.SidebarMode.page], behaves like a page of boxed lists.
  * In this mode, the selection is invisible and only tracked to determine the
  * initially selected item once switched back to sidebar mode.
  *
@@ -626,23 +626,23 @@ adw_view_switcher_sidebar_get_mode (AdwViewSwitcherSidebar *self)
  * Since: 1.9
  */
 void
-adw_view_switcher_sidebar_set_mode (AdwViewSwitcherSidebar *self,
-                                    AdwSidebarMode          mode)
+adap_view_switcher_sidebar_set_mode (AdapViewSwitcherSidebar *self,
+                                    AdapSidebarMode          mode)
 {
-  g_return_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self));
-  g_return_if_fail (mode >= ADW_SIDEBAR_MODE_SIDEBAR);
-  g_return_if_fail (mode <= ADW_SIDEBAR_MODE_PAGE);
+  g_return_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self));
+  g_return_if_fail (mode >= ADAP_SIDEBAR_MODE_SIDEBAR);
+  g_return_if_fail (mode <= ADAP_SIDEBAR_MODE_PAGE);
 
-  if (mode == adw_view_switcher_sidebar_get_mode (self))
+  if (mode == adap_view_switcher_sidebar_get_mode (self))
     return;
 
-  adw_sidebar_set_mode (ADW_SIDEBAR (self->sidebar), mode);
+  adap_sidebar_set_mode (ADAP_SIDEBAR (self->sidebar), mode);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODE]);
 }
 
 /**
- * adw_view_switcher_sidebar_get_filter:
+ * adap_view_switcher_sidebar_get_filter:
  * @self: a view switcher sidebar
  *
  * Gets the item filter for @self.
@@ -652,15 +652,15 @@ adw_view_switcher_sidebar_set_mode (AdwViewSwitcherSidebar *self,
  * Since: 1.9
  */
 GtkFilter *
-adw_view_switcher_sidebar_get_filter (AdwViewSwitcherSidebar *self)
+adap_view_switcher_sidebar_get_filter (AdapViewSwitcherSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
 
-  return adw_sidebar_get_filter (ADW_SIDEBAR (self->sidebar));
+  return adap_sidebar_get_filter (ADAP_SIDEBAR (self->sidebar));
 }
 
 /**
- * adw_view_switcher_sidebar_set_filter:
+ * adap_view_switcher_sidebar_set_filter:
  * @self: a view switcher sidebar
  * @filter: (transfer none) (nullable): the item filter
  *
@@ -675,22 +675,22 @@ adw_view_switcher_sidebar_get_filter (AdwViewSwitcherSidebar *self)
  * Since: 1.9
  */
 void
-adw_view_switcher_sidebar_set_filter (AdwViewSwitcherSidebar *self,
+adap_view_switcher_sidebar_set_filter (AdapViewSwitcherSidebar *self,
                                       GtkFilter              *filter)
 {
-  g_return_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self));
   g_return_if_fail (filter == NULL || GTK_IS_FILTER (filter));
 
-  if (filter == adw_view_switcher_sidebar_get_filter (self))
+  if (filter == adap_view_switcher_sidebar_get_filter (self))
     return;
 
-  adw_sidebar_set_filter (ADW_SIDEBAR (self->sidebar), filter);
+  adap_sidebar_set_filter (ADAP_SIDEBAR (self->sidebar), filter);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_FILTER]);
 }
 
 /**
- * adw_view_switcher_sidebar_get_placeholder:
+ * adap_view_switcher_sidebar_get_placeholder:
  * @self: a view switcher sidebar
  *
  * Gets the placeholder widget for @self.
@@ -700,15 +700,15 @@ adw_view_switcher_sidebar_set_filter (AdwViewSwitcherSidebar *self,
  * Since: 1.9
  */
 GtkWidget *
-adw_view_switcher_sidebar_get_placeholder (AdwViewSwitcherSidebar *self)
+adap_view_switcher_sidebar_get_placeholder (AdapViewSwitcherSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self), NULL);
 
-  return adw_sidebar_get_placeholder (ADW_SIDEBAR (self->sidebar));
+  return adap_sidebar_get_placeholder (ADAP_SIDEBAR (self->sidebar));
 }
 
 /**
- * adw_view_switcher_sidebar_set_placeholder:
+ * adap_view_switcher_sidebar_set_placeholder:
  * @self: a view switcher sidebar
  * @placeholder: (transfer none) (nullable): the placeholder widget
  *
@@ -722,16 +722,16 @@ adw_view_switcher_sidebar_get_placeholder (AdwViewSwitcherSidebar *self)
  * Since: 1.9
  */
 void
-adw_view_switcher_sidebar_set_placeholder (AdwViewSwitcherSidebar *self,
+adap_view_switcher_sidebar_set_placeholder (AdapViewSwitcherSidebar *self,
                                            GtkWidget              *placeholder)
 {
-  g_return_if_fail (ADW_IS_VIEW_SWITCHER_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_VIEW_SWITCHER_SIDEBAR (self));
   g_return_if_fail (placeholder == NULL || GTK_IS_WIDGET (placeholder));
 
-  if (placeholder == adw_view_switcher_sidebar_get_placeholder (self))
+  if (placeholder == adap_view_switcher_sidebar_get_placeholder (self))
     return;
 
-  adw_sidebar_set_placeholder (ADW_SIDEBAR (self->sidebar), placeholder);
+  adap_sidebar_set_placeholder (ADAP_SIDEBAR (self->sidebar), placeholder);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PLACEHOLDER]);
 }

@@ -9,17 +9,17 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-layout.h"
+#include "adap-layout.h"
 
-#include "adw-multi-layout-view.h"
+#include "adap-multi-layout-view.h"
 
 G_BEGIN_DECLS
 
-void adw_layout_set_view (AdwLayout          *self,
-                          AdwMultiLayoutView *view);
+void adap_layout_set_view (AdapLayout          *self,
+                          AdapMultiLayoutView *view);
 
 G_END_DECLS

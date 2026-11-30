@@ -9,20 +9,20 @@
 #include <glib/gi18n-lib.h>
 #include <appstream.h>
 
-#include "adw-about-dialog.h"
+#include "adap-about-dialog.h"
 
-#include "adw-action-row.h"
-#include "adw-header-bar.h"
-#include "adw-link-row-private.h"
-#include "adw-marshalers.h"
-#include "adw-alert-dialog.h"
-#include "adw-navigation-view.h"
-#include "adw-preferences-group.h"
-#include "adw-style-manager.h"
-#include "adw-toast-overlay.h"
+#include "adap-action-row.h"
+#include "adap-header-bar.h"
+#include "adap-link-row-private.h"
+#include "adap-marshalers.h"
+#include "adap-alert-dialog.h"
+#include "adap-navigation-view.h"
+#include "adap-preferences-group.h"
+#include "adap-style-manager.h"
+#include "adap-toast-overlay.h"
 
 /**
- * AdwAboutDialog:
+ * AdapAboutDialog:
  *
  * A dialog showing information about the application.
  *
@@ -36,7 +36,7 @@
  *
  * ## Main page
  *
- * `AdwAboutDialog` prominently displays the application's icon, name, developer
+ * `AdapAboutDialog` prominently displays the application's icon, name, developer
  * name and version. They can be set with the [property@AboutDialog:application-icon],
  * [property@AboutDialog:application-name],
  * [property@AboutDialog:developer-name] and [property@AboutDialog:version]
@@ -44,7 +44,7 @@
  *
  * ## What's New
  *
- * `AdwAboutDialog` provides a way for applications to display their release
+ * `AdapAboutDialog` provides a way for applications to display their release
  * notes, set with the [property@AboutDialog:release-notes] property.
  *
  * Release notes are formatted the same way as
@@ -84,7 +84,7 @@
  *
  * ## Troubleshooting
  *
- * `AdwAboutDialog` displays the following two links on the main page:
+ * `AdapAboutDialog` displays the following two links on the main page:
  *
  * * Support Questions, set with the [property@AboutDialog:support-url] property,
  * * Report an Issue, set with the [property@AboutDialog:issue-url] property.
@@ -96,7 +96,7 @@
  * It's intended to be attached to issue reports when reporting issues against
  * the application. As such, it cannot contain markup or links.
  *
- * `AdwAboutDialog` provides a quick way to save debug information to a file.
+ * `AdapAboutDialog` provides a quick way to save debug information to a file.
  * When saving, [property@AboutDialog:debug-info-filename] would be used as
  * the suggested filename.
  *
@@ -153,12 +153,12 @@
  *
  * ## Other applications
  *
- * `AdwAboutDialog` can show links to your other apps at the end of the main
+ * `AdapAboutDialog` can show links to your other apps at the end of the main
  * page. To add them, use [method@AboutDialog.add_other_app].
  *
  * ## Constructing
  *
- * To make constructing an `AdwAboutDialog` as convenient as possible, you can
+ * To make constructing an `AdapAboutDialog` as convenient as possible, you can
  * use the function [func@show_about_dialog] which constructs and shows a
  * dialog.
  *
@@ -176,7 +176,7 @@
  *     NULL
  *   };
  *
- *   adw_show_about_dialog (GTK_WIDGET (gtk_application_get_active_window (app)),
+ *   adap_show_about_dialog (GTK_WIDGET (gtk_application_get_active_window (app)),
  *                          "application-name", _("Example"),
  *                          "application-icon", "org.example.App",
  *                          "version", "1.2.3",
@@ -192,7 +192,7 @@
  *
  * ## CSS nodes
  *
- * `AdwAboutDialog` has a main CSS node with the name `dialog` and the
+ * `AdapAboutDialog` has a main CSS node with the name `dialog` and the
  * style class `.about`.
  *
  * Since: 1.5
@@ -257,8 +257,8 @@ typedef struct {
   GtkLicense license_type;
 } LegalSection;
 
-struct _AdwAboutDialog {
-  AdwDialog parent_instance;
+struct _AdapAboutDialog {
+  AdapDialog parent_instance;
 
   GtkWidget *navigation_view;
   GtkWidget *toast_overlay;
@@ -283,7 +283,7 @@ struct _AdwAboutDialog {
   GtkWidget *support_row;
   GtkWidget *issue_row;
   GtkWidget *troubleshooting_row;
-  AdwNavigationPage *debug_info_page;
+  AdapNavigationPage *debug_info_page;
 
   GtkWidget *credits_legal_group;
   GtkWidget *credits_box;
@@ -321,7 +321,7 @@ struct _AdwAboutDialog {
   char *appdata_resource_path;
 };
 
-G_DEFINE_FINAL_TYPE (AdwAboutDialog, adw_about_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_FINAL_TYPE (AdapAboutDialog, adap_about_dialog, ADAP_TYPE_DIALOG)
 
 enum {
   PROP_0,
@@ -376,18 +376,18 @@ free_legal_section (LegalSection *section)
 }
 
 static void
-update_headerbar_cb (AdwAboutDialog *self)
+update_headerbar_cb (AdapAboutDialog *self)
 {
   GtkAdjustment *adj;
 
   adj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (self->main_scrolled_window));
 
-  adw_header_bar_set_show_title (ADW_HEADER_BAR (self->main_headerbar),
+  adap_header_bar_set_show_title (ADAP_HEADER_BAR (self->main_headerbar),
                                  gtk_adjustment_get_value (adj) > 0);
 }
 
 static gboolean
-activate_link_cb (AdwAboutDialog *self,
+activate_link_cb (AdapAboutDialog *self,
                   const char     *uri)
 {
   gboolean ret = FALSE;
@@ -398,38 +398,38 @@ activate_link_cb (AdwAboutDialog *self,
 }
 
 static gboolean
-row_activate_link_cb (AdwAboutDialog *self,
-                      AdwLinkRow     *row)
+row_activate_link_cb (AdapAboutDialog *self,
+                      AdapLinkRow     *row)
 {
-  const char *uri = adw_link_row_get_uri (row);
+  const char *uri = adap_link_row_get_uri (row);
   gboolean ret = FALSE;
 
   g_signal_emit (self, signals[SIGNAL_ACTIVATE_LINK], 0, uri, &ret);
 
   if (ret)
-    adw_link_row_set_visited (row, TRUE);
+    adap_link_row_set_visited (row, TRUE);
 
   return ret;
 }
 
 static gboolean
-activate_link_default_cb (AdwAboutDialog *self,
+activate_link_default_cb (AdapAboutDialog *self,
                           const char     *uri)
 {
   return GDK_EVENT_PROPAGATE;
 }
 
 static void
-legal_showing_idle_cb (AdwAboutDialog *self)
+legal_showing_idle_cb (AdapAboutDialog *self)
 {
-  GtkWidget *focus = adw_dialog_get_focus (ADW_DIALOG (self));
+  GtkWidget *focus = adap_dialog_get_focus (ADAP_DIALOG (self));
 
   if (GTK_IS_LABEL (focus) && !gtk_label_get_current_uri (GTK_LABEL (focus)))
     gtk_label_select_region (GTK_LABEL (focus), 0, 0);
 }
 
 static void
-legal_showing_cb (AdwAboutDialog *self)
+legal_showing_cb (AdapAboutDialog *self)
 {
   self->legal_showing_idle_id =
     g_idle_add_once ((GSourceOnceFunc) legal_showing_idle_cb, self);
@@ -445,7 +445,7 @@ get_release_for_version (AsRelease  *rel,
 }
 
 static void
-update_credits_legal_group (AdwAboutDialog *self)
+update_credits_legal_group (AdapAboutDialog *self)
 {
   gtk_widget_set_visible (self->credits_legal_group,
                           gtk_widget_get_visible (self->credits_box) ||
@@ -501,7 +501,7 @@ parse_person (char      *person,
 }
 
 static void
-add_credits_section (AdwAboutDialog  *self,
+add_credits_section (AdapAboutDialog  *self,
                      GtkWidget       *box,
                      const char      *title,
                      char           **people)
@@ -512,8 +512,8 @@ add_credits_section (AdwAboutDialog  *self,
   if (!people || !*people)
     return;
 
-  group = adw_preferences_group_new ();
-  adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (group), title);
+  group = adap_preferences_group_new ();
+  adap_preferences_group_set_title (ADAP_PREFERENCES_GROUP (group), title);
 
   for (person = people; *person; person++) {
     GtkWidget *row;
@@ -527,23 +527,23 @@ add_credits_section (AdwAboutDialog  *self,
     parse_person (*person, &name, &link, &is_email);
 
     if (link)
-      row = adw_link_row_new ();
+      row = adap_link_row_new ();
     else
-      row = adw_action_row_new ();
+      row = adap_action_row_new ();
 
-    adw_preferences_row_set_use_markup (ADW_PREFERENCES_ROW (row), FALSE);
-    adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), name);
-    adw_preferences_group_add (ADW_PREFERENCES_GROUP (group), row);
+    adap_preferences_row_set_use_markup (ADAP_PREFERENCES_ROW (row), FALSE);
+    adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), name);
+    adap_preferences_group_add (ADAP_PREFERENCES_GROUP (group), row);
 
     if (link) {
       if (is_email) {
         char *mailto = g_strconcat ("mailto:", link, NULL);
 
-        adw_link_row_set_uri (ADW_LINK_ROW (row), mailto);
+        adap_link_row_set_uri (ADAP_LINK_ROW (row), mailto);
 
         g_free (mailto);
       } else {
-        adw_link_row_set_uri (ADW_LINK_ROW (row), link);
+        adap_link_row_set_uri (ADAP_LINK_ROW (row), link);
       }
 
       g_signal_connect_swapped (row, "activate-link",
@@ -558,7 +558,7 @@ add_credits_section (AdwAboutDialog  *self,
 }
 
 static void
-update_credits (AdwAboutDialog *self)
+update_credits (AdapAboutDialog *self)
 {
   GtkWidget *widget;
   char **translators;
@@ -613,7 +613,7 @@ get_license_text (GtkLicense  license_type,
 }
 
 static void
-append_legal_section (AdwAboutDialog *self,
+append_legal_section (AdapAboutDialog *self,
                       LegalSection   *section,
                       gboolean        force_title)
 {
@@ -674,7 +674,7 @@ append_legal_section (AdwAboutDialog *self,
 }
 
 static void
-update_legal (AdwAboutDialog *self)
+update_legal (AdapAboutDialog *self)
 {
   LegalSection default_section;
   GtkWidget *widget;
@@ -962,7 +962,7 @@ static const GMarkupParser markup_parser =
 };
 
 static void
-update_release_notes (AdwAboutDialog *self)
+update_release_notes (AdapAboutDialog *self)
 {
   GMarkupParseContext *context;
   ReleaseNotesParserData pdata;
@@ -1042,7 +1042,7 @@ update_release_notes (AdwAboutDialog *self)
 }
 
 static void
-update_details (AdwAboutDialog *self)
+update_details (AdapAboutDialog *self)
 {
   gboolean has_website = self->website && *self->website;
   gboolean has_comments = self->comments && *self->comments;
@@ -1061,7 +1061,7 @@ update_details (AdwAboutDialog *self)
 }
 
 static void
-update_support (AdwAboutDialog *self)
+update_support (AdapAboutDialog *self)
 {
   gboolean has_support_url = self->support_url && *self->support_url;
   gboolean has_issue_url = self->issue_url && *self->issue_url;
@@ -1075,7 +1075,7 @@ update_support (AdwAboutDialog *self)
 }
 
 static void
-populate_from_appdata (AdwAboutDialog *self)
+populate_from_appdata (AdapAboutDialog *self)
 {
   GFile *appdata_file;
   char *appdata_uri;
@@ -1142,7 +1142,7 @@ populate_from_appdata (AdwAboutDialog *self)
       const char *release_notes = as_release_get_description (release);
 
       if (release_notes)
-        adw_about_dialog_set_release_notes (self, release_notes);
+        adap_about_dialog_set_release_notes (self, release_notes);
     } else {
       g_critical ("No valid release found for version %s", self->release_notes_version);
     }
@@ -1153,7 +1153,7 @@ populate_from_appdata (AdwAboutDialog *self)
     const char *version = as_release_get_version (latest_release);
 
     if (version)
-      adw_about_dialog_set_version (self, version);
+      adap_about_dialog_set_version (self, version);
   }
 
   name = as_component_get_name (component);
@@ -1168,20 +1168,20 @@ populate_from_appdata (AdwAboutDialog *self)
   developer_name = as_component_get_developer_name (component);
 #endif
 
-  adw_about_dialog_set_application_icon (self, application_id);
+  adap_about_dialog_set_application_icon (self, application_id);
 
   if (name)
-    adw_about_dialog_set_application_name (self, name);
+    adap_about_dialog_set_application_name (self, name);
 
   if (developer_name)
-    adw_about_dialog_set_developer_name (self, developer_name);
+    adap_about_dialog_set_developer_name (self, developer_name);
 
   if (project_license) {
     int i;
 
     for (i = 0; i < G_N_ELEMENTS (gtk_license_info); i++) {
       if (g_strcmp0 (gtk_license_info[i].spdx_id, project_license) == 0) {
-        adw_about_dialog_set_license_type (self, (GtkLicense) i);
+        adap_about_dialog_set_license_type (self, (GtkLicense) i);
         break;
       }
     }
@@ -1189,23 +1189,23 @@ populate_from_appdata (AdwAboutDialog *self)
     /* Handle deprecated SPDX IDs */
     for (i = 0; i < G_N_ELEMENTS (license_aliases); i++) {
       if (g_strcmp0 (license_aliases[i].spdx_id, project_license) == 0) {
-        adw_about_dialog_set_license_type (self, license_aliases[i].license);
+        adap_about_dialog_set_license_type (self, license_aliases[i].license);
         break;
       }
     }
 
-    if (adw_about_dialog_get_license_type (self) == GTK_LICENSE_UNKNOWN)
-      adw_about_dialog_set_license_type (self, GTK_LICENSE_CUSTOM);
+    if (adap_about_dialog_get_license_type (self) == GTK_LICENSE_UNKNOWN)
+      adap_about_dialog_set_license_type (self, GTK_LICENSE_CUSTOM);
   }
 
   if (issue_url)
-    adw_about_dialog_set_issue_url (self, issue_url);
+    adap_about_dialog_set_issue_url (self, issue_url);
 
   if (support_url)
-    adw_about_dialog_set_support_url (self, support_url);
+    adap_about_dialog_set_support_url (self, support_url);
 
   if (website_url)
-    adw_about_dialog_set_website (self, website_url);
+    adap_about_dialog_set_website (self, website_url);
 
   g_object_unref (appdata_file);
   g_object_unref (metadata);
@@ -1214,76 +1214,76 @@ populate_from_appdata (AdwAboutDialog *self)
 }
 
 static void
-adw_about_dialog_get_property (GObject    *object,
+adap_about_dialog_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (object);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (object);
 
   switch (prop_id) {
   case PROP_APPDATA_RESOURCE_PATH:
-    g_value_set_string (value, adw_about_dialog_get_appdata_resource_path (self));
+    g_value_set_string (value, adap_about_dialog_get_appdata_resource_path (self));
     break;
   case PROP_APPLICATION_ICON:
-    g_value_set_string (value, adw_about_dialog_get_application_icon (self));
+    g_value_set_string (value, adap_about_dialog_get_application_icon (self));
     break;
   case PROP_APPLICATION_NAME:
-    g_value_set_string (value, adw_about_dialog_get_application_name (self));
+    g_value_set_string (value, adap_about_dialog_get_application_name (self));
     break;
   case PROP_DEVELOPER_NAME:
-    g_value_set_string (value, adw_about_dialog_get_developer_name (self));
+    g_value_set_string (value, adap_about_dialog_get_developer_name (self));
     break;
   case PROP_VERSION:
-    g_value_set_string (value, adw_about_dialog_get_version (self));
+    g_value_set_string (value, adap_about_dialog_get_version (self));
     break;
   case PROP_RELEASE_NOTES_VERSION:
-    g_value_set_string (value, adw_about_dialog_get_release_notes_version (self));
+    g_value_set_string (value, adap_about_dialog_get_release_notes_version (self));
     break;
   case PROP_RELEASE_NOTES:
-    g_value_set_string (value, adw_about_dialog_get_release_notes (self));
+    g_value_set_string (value, adap_about_dialog_get_release_notes (self));
     break;
   case PROP_COMMENTS:
-    g_value_set_string (value, adw_about_dialog_get_comments (self));
+    g_value_set_string (value, adap_about_dialog_get_comments (self));
     break;
   case PROP_WEBSITE:
-    g_value_set_string (value, adw_about_dialog_get_website (self));
+    g_value_set_string (value, adap_about_dialog_get_website (self));
     break;
   case PROP_SUPPORT_URL:
-    g_value_set_string (value, adw_about_dialog_get_support_url (self));
+    g_value_set_string (value, adap_about_dialog_get_support_url (self));
     break;
   case PROP_ISSUE_URL:
-    g_value_set_string (value, adw_about_dialog_get_issue_url (self));
+    g_value_set_string (value, adap_about_dialog_get_issue_url (self));
     break;
   case PROP_DEBUG_INFO:
-    g_value_set_string (value, adw_about_dialog_get_debug_info (self));
+    g_value_set_string (value, adap_about_dialog_get_debug_info (self));
     break;
   case PROP_DEBUG_INFO_FILENAME:
-    g_value_set_string (value, adw_about_dialog_get_debug_info_filename (self));
+    g_value_set_string (value, adap_about_dialog_get_debug_info_filename (self));
     break;
   case PROP_DEVELOPERS:
-    g_value_set_boxed (value, adw_about_dialog_get_developers (self));
+    g_value_set_boxed (value, adap_about_dialog_get_developers (self));
     break;
   case PROP_DESIGNERS:
-    g_value_set_boxed (value, adw_about_dialog_get_designers (self));
+    g_value_set_boxed (value, adap_about_dialog_get_designers (self));
     break;
   case PROP_ARTISTS:
-    g_value_set_boxed (value, adw_about_dialog_get_artists (self));
+    g_value_set_boxed (value, adap_about_dialog_get_artists (self));
     break;
   case PROP_DOCUMENTERS:
-    g_value_set_boxed (value, adw_about_dialog_get_documenters (self));
+    g_value_set_boxed (value, adap_about_dialog_get_documenters (self));
     break;
   case PROP_TRANSLATOR_CREDITS:
-    g_value_set_string (value, adw_about_dialog_get_translator_credits (self));
+    g_value_set_string (value, adap_about_dialog_get_translator_credits (self));
     break;
   case PROP_COPYRIGHT:
-    g_value_set_string (value, adw_about_dialog_get_copyright (self));
+    g_value_set_string (value, adap_about_dialog_get_copyright (self));
     break;
   case PROP_LICENSE_TYPE:
-    g_value_set_enum (value, adw_about_dialog_get_license_type (self));
+    g_value_set_enum (value, adap_about_dialog_get_license_type (self));
     break;
   case PROP_LICENSE:
-    g_value_set_string (value, adw_about_dialog_get_license (self));
+    g_value_set_string (value, adap_about_dialog_get_license (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1291,76 +1291,76 @@ adw_about_dialog_get_property (GObject    *object,
 }
 
 static void
-adw_about_dialog_set_property (GObject      *object,
+adap_about_dialog_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (object);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (object);
 
   switch (prop_id) {
   case PROP_APPDATA_RESOURCE_PATH:
     g_set_str (&self->appdata_resource_path, g_value_get_string (value));
     break;
   case PROP_APPLICATION_ICON:
-    adw_about_dialog_set_application_icon (self, g_value_get_string (value));
+    adap_about_dialog_set_application_icon (self, g_value_get_string (value));
     break;
   case PROP_APPLICATION_NAME:
-    adw_about_dialog_set_application_name (self, g_value_get_string (value));
+    adap_about_dialog_set_application_name (self, g_value_get_string (value));
     break;
   case PROP_DEVELOPER_NAME:
-    adw_about_dialog_set_developer_name (self, g_value_get_string (value));
+    adap_about_dialog_set_developer_name (self, g_value_get_string (value));
     break;
   case PROP_VERSION:
-    adw_about_dialog_set_version (self, g_value_get_string (value));
+    adap_about_dialog_set_version (self, g_value_get_string (value));
     break;
   case PROP_RELEASE_NOTES_VERSION:
-    adw_about_dialog_set_release_notes_version (self, g_value_get_string (value));
+    adap_about_dialog_set_release_notes_version (self, g_value_get_string (value));
     break;
   case PROP_RELEASE_NOTES:
-    adw_about_dialog_set_release_notes (self, g_value_get_string (value));
+    adap_about_dialog_set_release_notes (self, g_value_get_string (value));
     break;
   case PROP_COMMENTS:
-    adw_about_dialog_set_comments (self, g_value_get_string (value));
+    adap_about_dialog_set_comments (self, g_value_get_string (value));
     break;
   case PROP_WEBSITE:
-    adw_about_dialog_set_website (self, g_value_get_string (value));
+    adap_about_dialog_set_website (self, g_value_get_string (value));
     break;
   case PROP_SUPPORT_URL:
-    adw_about_dialog_set_support_url (self, g_value_get_string (value));
+    adap_about_dialog_set_support_url (self, g_value_get_string (value));
     break;
   case PROP_ISSUE_URL:
-    adw_about_dialog_set_issue_url (self, g_value_get_string (value));
+    adap_about_dialog_set_issue_url (self, g_value_get_string (value));
     break;
   case PROP_DEBUG_INFO:
-    adw_about_dialog_set_debug_info (self, g_value_get_string (value));
+    adap_about_dialog_set_debug_info (self, g_value_get_string (value));
     break;
   case PROP_DEBUG_INFO_FILENAME:
-    adw_about_dialog_set_debug_info_filename (self, g_value_get_string (value));
+    adap_about_dialog_set_debug_info_filename (self, g_value_get_string (value));
     break;
   case PROP_DEVELOPERS:
-    adw_about_dialog_set_developers (self, g_value_get_boxed (value));
+    adap_about_dialog_set_developers (self, g_value_get_boxed (value));
     break;
   case PROP_DESIGNERS:
-    adw_about_dialog_set_designers (self, g_value_get_boxed (value));
+    adap_about_dialog_set_designers (self, g_value_get_boxed (value));
     break;
   case PROP_DOCUMENTERS:
-    adw_about_dialog_set_documenters (self, g_value_get_boxed (value));
+    adap_about_dialog_set_documenters (self, g_value_get_boxed (value));
     break;
   case PROP_ARTISTS:
-    adw_about_dialog_set_artists (self, g_value_get_boxed (value));
+    adap_about_dialog_set_artists (self, g_value_get_boxed (value));
     break;
   case PROP_TRANSLATOR_CREDITS:
-    adw_about_dialog_set_translator_credits (self, g_value_get_string (value));
+    adap_about_dialog_set_translator_credits (self, g_value_get_string (value));
     break;
   case PROP_COPYRIGHT:
-    adw_about_dialog_set_copyright (self, g_value_get_string (value));
+    adap_about_dialog_set_copyright (self, g_value_get_string (value));
     break;
   case PROP_LICENSE_TYPE:
-    adw_about_dialog_set_license_type (self, g_value_get_enum (value));
+    adap_about_dialog_set_license_type (self, g_value_get_enum (value));
     break;
   case PROP_LICENSE:
-    adw_about_dialog_set_license (self, g_value_get_string (value));
+    adap_about_dialog_set_license (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -1368,30 +1368,30 @@ adw_about_dialog_set_property (GObject      *object,
 }
 
 static void
-adw_about_dialog_constructed (GObject *object)
+adap_about_dialog_constructed (GObject *object)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (object);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (object);
 
-  G_OBJECT_CLASS (adw_about_dialog_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_about_dialog_parent_class)->constructed (object);
 
   if (self->appdata_resource_path)
     populate_from_appdata (self);
 }
 
 static void
-adw_about_dialog_dispose (GObject *object)
+adap_about_dialog_dispose (GObject *object)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (object);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (object);
 
   g_clear_handle_id (&self->legal_showing_idle_id, g_source_remove);
 
-  G_OBJECT_CLASS (adw_about_dialog_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_about_dialog_parent_class)->dispose (object);
 }
 
 static void
-adw_about_dialog_finalize (GObject *object)
+adap_about_dialog_finalize (GObject *object)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (object);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (object);
 
   g_free (self->application_icon);
   g_free (self->application_name);
@@ -1419,11 +1419,11 @@ adw_about_dialog_finalize (GObject *object)
 
   g_free (self->appdata_resource_path);
 
-  G_OBJECT_CLASS (adw_about_dialog_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_about_dialog_parent_class)->finalize (object);
 }
 
 static void
-copy_property_cb (AdwAboutDialog *self,
+copy_property_cb (AdapAboutDialog *self,
                   const char     *action_name,
                   GVariant       *params)
 {
@@ -1437,8 +1437,8 @@ copy_property_cb (AdwAboutDialog *self,
 
     gdk_clipboard_set_text (clipboard, value);
 
-    adw_toast_overlay_add_toast (ADW_TOAST_OVERLAY (self->toast_overlay),
-                                 adw_toast_new (_("Copied to clipboard")));
+    adap_toast_overlay_add_toast (ADAP_TOAST_OVERLAY (self->toast_overlay),
+                                 adap_toast_new (_("Copied to clipboard")));
   }
 
   g_free (value);
@@ -1447,7 +1447,7 @@ copy_property_cb (AdwAboutDialog *self,
 static void
 save_debug_info_dialog_cb (GtkFileDialog  *dialog,
                            GAsyncResult   *result,
-                           AdwAboutDialog *self)
+                           AdapAboutDialog *self)
 {
   GFile *file = gtk_file_dialog_save_finish (dialog, result, NULL);
 
@@ -1465,14 +1465,14 @@ save_debug_info_dialog_cb (GtkFileDialog  *dialog,
                              &error);
 
     if (error) {
-      AdwDialog *alert = adw_alert_dialog_new (_("Unable to save debugging information"),
+      AdapDialog *alert = adap_alert_dialog_new (_("Unable to save debugging information"),
                                                NULL);
-      adw_alert_dialog_format_body (ADW_ALERT_DIALOG (alert),
+      adap_alert_dialog_format_body (ADAP_ALERT_DIALOG (alert),
                                     "%s", error->message);
-      adw_alert_dialog_add_response (ADW_ALERT_DIALOG (alert),
+      adap_alert_dialog_add_response (ADAP_ALERT_DIALOG (alert),
                                      "close", _("Close"));
 
-      adw_dialog_present (alert, GTK_WIDGET (self));
+      adap_dialog_present (alert, GTK_WIDGET (self));
 
       g_error_free (error);
     }
@@ -1482,7 +1482,7 @@ save_debug_info_dialog_cb (GtkFileDialog  *dialog,
 }
 
 static void
-save_debug_info_cb (AdwAboutDialog *self)
+save_debug_info_cb (AdapAboutDialog *self)
 {
   GtkFileDialog *dialog = gtk_file_dialog_new ();
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (self));
@@ -1502,9 +1502,9 @@ save_debug_info_shortcut_cb (GtkWidget *widget,
                              GVariant  *args,
                              gpointer   user_data)
 {
-  AdwAboutDialog *self = ADW_ABOUT_DIALOG (widget);
+  AdapAboutDialog *self = ADAP_ABOUT_DIALOG (widget);
 
-  if (adw_navigation_view_get_visible_page (ADW_NAVIGATION_VIEW (self->navigation_view)) != self->debug_info_page)
+  if (adap_navigation_view_get_visible_page (ADAP_NAVIGATION_VIEW (self->navigation_view)) != self->debug_info_page)
     return GDK_EVENT_PROPAGATE;
 
   save_debug_info_cb (self);
@@ -1513,19 +1513,19 @@ save_debug_info_shortcut_cb (GtkWidget *widget,
 }
 
 static void
-adw_about_dialog_class_init (AdwAboutDialogClass *klass)
+adap_about_dialog_class_init (AdapAboutDialogClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->constructed = adw_about_dialog_constructed;
-  object_class->dispose = adw_about_dialog_dispose;
-  object_class->finalize = adw_about_dialog_finalize;
-  object_class->get_property = adw_about_dialog_get_property;
-  object_class->set_property = adw_about_dialog_set_property;
+  object_class->constructed = adap_about_dialog_constructed;
+  object_class->dispose = adap_about_dialog_dispose;
+  object_class->finalize = adap_about_dialog_finalize;
+  object_class->get_property = adap_about_dialog_get_property;
+  object_class->set_property = adap_about_dialog_set_property;
 
   /**
-   * AdwAboutDialog:appdata-resource-path:
+   * AdapAboutDialog:appdata-resource-path:
    *
    * The path to the Appstream metadata resource.
    *
@@ -1544,7 +1544,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutDialog:application-icon:
+   * AdapAboutDialog:application-icon:
    *
    * The name of the application icon.
    *
@@ -1558,7 +1558,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:application-name:
+   * AdapAboutDialog:application-name:
    *
    * The name of the application.
    *
@@ -1572,7 +1572,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:developer-name:
+   * AdapAboutDialog:developer-name:
    *
    * The developer name.
    *
@@ -1593,7 +1593,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:version:
+   * AdapAboutDialog:version:
    *
    * The version of the application.
    *
@@ -1610,7 +1610,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:release-notes-version:
+   * AdapAboutDialog:release-notes-version:
    *
    * The version described by the application's release notes.
    *
@@ -1633,7 +1633,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_CONSTRUCT | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:release-notes:
+   * AdapAboutDialog:release-notes:
    *
    * The release notes of the application.
    *
@@ -1656,7 +1656,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
    *
    * Nested lists are not supported.
    *
-   * `AdwAboutDialog` displays the version above the release notes. If set, the
+   * `AdapAboutDialog` displays the version above the release notes. If set, the
    * [property@AboutDialog:release-notes-version] of the property will be used
    * as the version; otherwise, [property@AboutDialog:version] is used.
    *
@@ -1668,7 +1668,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:comments:
+   * AdapAboutDialog:comments:
    *
    * The comments about the application.
    *
@@ -1685,7 +1685,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:website:
+   * AdapAboutDialog:website:
    *
    * The URL of the application's website.
    *
@@ -1702,7 +1702,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:support-url:
+   * AdapAboutDialog:support-url:
    *
    * The URL of the application's support page.
    *
@@ -1716,7 +1716,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:issue-url:
+   * AdapAboutDialog:issue-url:
    *
    * The URL for the application's issue tracker.
    *
@@ -1730,7 +1730,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:debug-info:
+   * AdapAboutDialog:debug-info:
    *
    * The debug information.
    *
@@ -1738,7 +1738,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
    * to be attached to issue reports when reporting issues against the
    * application.
    *
-   * `AdwAboutDialog` provides a quick way to save debug information to a file.
+   * `AdapAboutDialog` provides a quick way to save debug information to a file.
    * When saving, [property@AboutDialog:debug-info-filename] would be used as
    * the suggested filename.
    *
@@ -1752,7 +1752,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:debug-info-filename:
+   * AdapAboutDialog:debug-info-filename:
    *
    * The debug information filename.
    *
@@ -1769,7 +1769,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:developers:
+   * AdapAboutDialog:developers:
    *
    * The list of developers of the application.
    *
@@ -1795,7 +1795,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutDialog:designers:
+   * AdapAboutDialog:designers:
    *
    * The list of designers of the application.
    *
@@ -1821,7 +1821,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutDialog:artists:
+   * AdapAboutDialog:artists:
    *
    * The list of artists of the application.
    *
@@ -1847,7 +1847,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwAboutDialog:documenters:
+   * AdapAboutDialog:documenters:
    *
    * The list of documenters of the application.
    *
@@ -1873,7 +1873,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:translator-credits:
+   * AdapAboutDialog:translator-credits:
    *
    * The translator credits string.
    *
@@ -1902,7 +1902,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                            G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:copyright:
+   * AdapAboutDialog:copyright:
    *
    * The copyright information.
    *
@@ -1923,7 +1923,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:license-type:
+   * AdapAboutDialog:license-type:
    *
    * The license type.
    *
@@ -1953,7 +1953,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAboutDialog:license:
+   * AdapAboutDialog:license:
    *
    * The license text.
    *
@@ -1981,7 +1981,7 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwAboutDialog::activate-link:
+   * AdapAboutDialog::activate-link:
    * @self: an about dialog
    * @uri: the URI to activate
    *
@@ -2001,51 +2001,51 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
                   0,
                   g_signal_accumulator_true_handled,
                   NULL,
-                  adw_marshal_BOOLEAN__STRING,
+                  adap_marshal_BOOLEAN__STRING,
                   G_TYPE_BOOLEAN,
                   1,
                   G_TYPE_STRING);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATE_LINK],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_BOOLEAN__STRINGv);
+                              adap_marshal_BOOLEAN__STRINGv);
 
   g_signal_override_class_handler ("activate-link",
                                    G_TYPE_FROM_CLASS (klass),
                                    G_CALLBACK (activate_link_default_cb));
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-about-dialog.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, navigation_view);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, toast_overlay);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, main_scrolled_window);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, main_headerbar);
+                                               "/org/gnome/Adapta/ui/adap-about-dialog.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, navigation_view);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, toast_overlay);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, main_scrolled_window);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, main_headerbar);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, app_icon_image);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, app_name_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, developer_name_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, version_button);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, app_icon_image);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, app_name_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, developer_name_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, version_button);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, details_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, whats_new_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, comments_label);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, website_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, links_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, details_website_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, details_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, release_notes_buffer);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, details_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, whats_new_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, comments_label);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, website_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, links_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, details_website_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, details_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, release_notes_buffer);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, support_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, support_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, issue_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, troubleshooting_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, debug_info_page);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, support_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, support_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, issue_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, troubleshooting_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, debug_info_page);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, credits_legal_group);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, credits_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, legal_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, acknowledgements_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, credits_legal_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, credits_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, legal_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, acknowledgements_box);
 
-  gtk_widget_class_bind_template_child (widget_class, AdwAboutDialog, other_apps_group);
+  gtk_widget_class_bind_template_child (widget_class, AdapAboutDialog, other_apps_group);
 
   gtk_widget_class_bind_template_callback (widget_class, activate_link_cb);
   gtk_widget_class_bind_template_callback (widget_class, row_activate_link_cb);
@@ -2059,14 +2059,14 @@ adw_about_dialog_class_init (AdwAboutDialogClass *klass)
   gtk_widget_class_add_binding (widget_class, GDK_KEY_S, GDK_CONTROL_MASK,
                                 save_debug_info_shortcut_cb, NULL);
 
-  g_type_ensure (ADW_TYPE_LINK_ROW);
+  g_type_ensure (ADAP_TYPE_LINK_ROW);
 }
 
 static void
-adw_about_dialog_init (AdwAboutDialog *self)
+adap_about_dialog_init (AdapAboutDialog *self)
 {
   GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (self));
-  AdwStyleManager *manager = adw_style_manager_get_for_display (display);
+  AdapStyleManager *manager = adap_style_manager_get_for_display (display);
   GtkTextTag *code_tag;
   GtkAdjustment *adj;
 
@@ -2114,26 +2114,26 @@ adw_about_dialog_init (AdwAboutDialog *self)
 }
 
 /**
- * adw_about_dialog_new:
+ * adap_about_dialog_new:
  *
- * Creates a new `AdwAboutDialog`.
+ * Creates a new `AdapAboutDialog`.
  *
- * Returns: the newly created `AdwAboutDialog`
+ * Returns: the newly created `AdapAboutDialog`
  *
  * Since: 1.5
  */
-AdwDialog *
-adw_about_dialog_new (void)
+AdapDialog *
+adap_about_dialog_new (void)
 {
-  return g_object_new (ADW_TYPE_ABOUT_DIALOG, NULL);
+  return g_object_new (ADAP_TYPE_ABOUT_DIALOG, NULL);
 }
 
 /**
- * adw_about_dialog_new_from_appdata:
+ * adap_about_dialog_new_from_appdata:
  * @resource_path: The resource to use
  * @release_notes_version: (nullable): The version to retrieve release notes for
  *
- * Creates a new `AdwAboutDialog` using AppStream metadata.
+ * Creates a new `AdapAboutDialog` using AppStream metadata.
  *
  * This automatically sets the following properties with the following AppStream
  * values:
@@ -2155,12 +2155,12 @@ adw_about_dialog_new (void)
  * [property@AboutDialog:release-notes] is set from the AppStream release
  * description for that version.
  *
- * Returns: the newly created `AdwAboutDialog`
+ * Returns: the newly created `AdapAboutDialog`
  *
  * Since: 1.5
  */
-AdwDialog *
-adw_about_dialog_new_from_appdata (const char *resource_path,
+AdapDialog *
+adap_about_dialog_new_from_appdata (const char *resource_path,
                                    const char *release_notes_version)
 {
   g_return_val_if_fail (resource_path != NULL, NULL);
@@ -2168,14 +2168,14 @@ adw_about_dialog_new_from_appdata (const char *resource_path,
   if (!release_notes_version)
     release_notes_version = "";
 
-  return g_object_new (ADW_TYPE_ABOUT_DIALOG,
+  return g_object_new (ADAP_TYPE_ABOUT_DIALOG,
                        "appdata-resource-path", resource_path,
                        "release-notes-version", release_notes_version,
                        NULL);
 }
 
 /**
- * adw_about_dialog_get_application_icon:
+ * adap_about_dialog_get_application_icon:
  * @self: an about dialog
  *
  * Gets the name of the application icon for @self.
@@ -2185,15 +2185,15 @@ adw_about_dialog_new_from_appdata (const char *resource_path,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_application_icon (AdwAboutDialog *self)
+adap_about_dialog_get_application_icon (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->application_icon;
 }
 
 /**
- * adw_about_dialog_set_application_icon:
+ * adap_about_dialog_set_application_icon:
  * @self: an about dialog
  * @application_icon: the application icon name
  *
@@ -2204,10 +2204,10 @@ adw_about_dialog_get_application_icon (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_application_icon (AdwAboutDialog *self,
+adap_about_dialog_set_application_icon (AdapAboutDialog *self,
                                        const char     *application_icon)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (application_icon != NULL);
 
   if (!g_set_str (&self->application_icon, application_icon))
@@ -2220,7 +2220,7 @@ adw_about_dialog_set_application_icon (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_appdata_resource_path:
+ * adap_about_dialog_get_appdata_resource_path:
  * @self: an about dialog
  *
  * Gets the AppStream metadata resource path for @self.
@@ -2230,15 +2230,15 @@ adw_about_dialog_set_application_icon (AdwAboutDialog *self,
  * Since: 1.9
  */
 const char *
-adw_about_dialog_get_appdata_resource_path (AdwAboutDialog *self)
+adap_about_dialog_get_appdata_resource_path (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->appdata_resource_path;
 }
 
 /**
- * adw_about_dialog_get_application_name:
+ * adap_about_dialog_get_application_name:
  * @self: an about dialog
  *
  * Gets the application name for @self.
@@ -2248,15 +2248,15 @@ adw_about_dialog_get_appdata_resource_path (AdwAboutDialog *self)
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_application_name (AdwAboutDialog *self)
+adap_about_dialog_get_application_name (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->application_name;
 }
 
 /**
- * adw_about_dialog_set_application_name:
+ * adap_about_dialog_set_application_name:
  * @self: an about dialog
  * @application_name: the application name
  *
@@ -2267,10 +2267,10 @@ adw_about_dialog_get_application_name (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_application_name (AdwAboutDialog *self,
+adap_about_dialog_set_application_name (AdapAboutDialog *self,
                                        const char     *application_name)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (application_name != NULL);
 
   if (!g_set_str (&self->application_name, application_name))
@@ -2283,7 +2283,7 @@ adw_about_dialog_set_application_name (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_developer_name:
+ * adap_about_dialog_get_developer_name:
  * @self: an about dialog
  *
  * Gets the developer name for @self.
@@ -2293,15 +2293,15 @@ adw_about_dialog_set_application_name (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_developer_name (AdwAboutDialog *self)
+adap_about_dialog_get_developer_name (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->developer_name;
 }
 
 /**
- * adw_about_dialog_set_developer_name:
+ * adap_about_dialog_set_developer_name:
  * @self: an about dialog
  * @developer_name: the developer name
  *
@@ -2317,10 +2317,10 @@ adw_about_dialog_get_developer_name (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_developer_name (AdwAboutDialog *self,
+adap_about_dialog_set_developer_name (AdapAboutDialog *self,
                                      const char     *developer_name)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (developer_name != NULL);
 
   if (!g_set_str (&self->developer_name, developer_name))
@@ -2331,11 +2331,11 @@ adw_about_dialog_set_developer_name (AdwAboutDialog *self,
 
   if (developer_name && *developer_name) {
     char *other_apps_title = g_strdup_printf (_("Other Apps by %s"), developer_name);
-    adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (self->other_apps_group),
+    adap_preferences_group_set_title (ADAP_PREFERENCES_GROUP (self->other_apps_group),
                                      other_apps_title);
     g_free (other_apps_title);
   } else {
-    adw_preferences_group_set_title (ADW_PREFERENCES_GROUP (self->other_apps_group),
+    adap_preferences_group_set_title (ADAP_PREFERENCES_GROUP (self->other_apps_group),
                                      _("Other Apps"));
   }
 
@@ -2343,7 +2343,7 @@ adw_about_dialog_set_developer_name (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_version:
+ * adap_about_dialog_get_version:
  * @self: an about dialog
  *
  * Gets the version for @self.
@@ -2353,15 +2353,15 @@ adw_about_dialog_set_developer_name (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_version (AdwAboutDialog *self)
+adap_about_dialog_get_version (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->version;
 }
 
 /**
- * adw_about_dialog_set_version:
+ * adap_about_dialog_set_version:
  * @self: an about dialog
  * @version: the version
  *
@@ -2375,10 +2375,10 @@ adw_about_dialog_get_version (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_version (AdwAboutDialog *self,
+adap_about_dialog_set_version (AdapAboutDialog *self,
                               const char     *version)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (version != NULL);
 
   if (!g_set_str (&self->version, version))
@@ -2390,7 +2390,7 @@ adw_about_dialog_set_version (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_release_notes_version:
+ * adap_about_dialog_get_release_notes_version:
  * @self: an about dialog
  *
  * Gets the version described by the application's release notes.
@@ -2400,15 +2400,15 @@ adw_about_dialog_set_version (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_release_notes_version (AdwAboutDialog *self)
+adap_about_dialog_get_release_notes_version (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->release_notes_version;
 }
 
 /**
- * adw_about_dialog_set_release_notes_version:
+ * adap_about_dialog_set_release_notes_version:
  * @self: an about dialog
  * @version: the release notes version
  *
@@ -2428,10 +2428,10 @@ adw_about_dialog_get_release_notes_version (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_release_notes_version (AdwAboutDialog *self,
+adap_about_dialog_set_release_notes_version (AdapAboutDialog *self,
                                             const char     *version)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (version != NULL);
 
   if (!g_set_str (&self->release_notes_version, version))
@@ -2444,7 +2444,7 @@ adw_about_dialog_set_release_notes_version (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_release_notes:
+ * adap_about_dialog_get_release_notes:
  * @self: an about dialog
  *
  * Gets the release notes for @self.
@@ -2454,15 +2454,15 @@ adw_about_dialog_set_release_notes_version (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_release_notes (AdwAboutDialog *self)
+adap_about_dialog_get_release_notes (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->release_notes;
 }
 
 /**
- * adw_about_dialog_set_release_notes:
+ * adap_about_dialog_set_release_notes:
  * @self: an about dialog
  * @release_notes: the release notes
  *
@@ -2487,17 +2487,17 @@ adw_about_dialog_get_release_notes (AdwAboutDialog *self)
  *
  * Nested lists are not supported.
  *
- * `AdwAboutDialog` displays the version above the release notes. If set, the
+ * `AdapAboutDialog` displays the version above the release notes. If set, the
  * [property@AboutDialog:release-notes-version] of the property will be used
  * as the version; otherwise, [property@AboutDialog:version] is used.
  *
  * Since: 1.5
  */
 void
-adw_about_dialog_set_release_notes (AdwAboutDialog *self,
+adap_about_dialog_set_release_notes (AdapAboutDialog *self,
                                     const char     *release_notes)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (release_notes != NULL);
 
   if (!g_set_str (&self->release_notes, release_notes))
@@ -2510,7 +2510,7 @@ adw_about_dialog_set_release_notes (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_comments:
+ * adap_about_dialog_get_comments:
  * @self: an about dialog
  *
  * Gets the comments about the application.
@@ -2520,15 +2520,15 @@ adw_about_dialog_set_release_notes (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_comments (AdwAboutDialog *self)
+adap_about_dialog_get_comments (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->comments;
 }
 
 /**
- * adw_about_dialog_set_comments:
+ * adap_about_dialog_set_comments:
  * @self: an about dialog
  * @comments: the comments
  *
@@ -2542,10 +2542,10 @@ adw_about_dialog_get_comments (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_comments (AdwAboutDialog *self,
+adap_about_dialog_set_comments (AdapAboutDialog *self,
                                const char     *comments)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (comments != NULL);
 
   if (!g_set_str (&self->comments, comments))
@@ -2557,7 +2557,7 @@ adw_about_dialog_set_comments (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_website:
+ * adap_about_dialog_get_website:
  * @self: an about dialog
  *
  * Gets the application website URL for @self.
@@ -2567,15 +2567,15 @@ adw_about_dialog_set_comments (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_website (AdwAboutDialog *self)
+adap_about_dialog_get_website (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->website;
 }
 
 /**
- * adw_about_dialog_set_website:
+ * adap_about_dialog_set_website:
  * @self: an about dialog
  * @website: the website URL
  *
@@ -2589,10 +2589,10 @@ adw_about_dialog_get_website (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_website (AdwAboutDialog *self,
+adap_about_dialog_set_website (AdapAboutDialog *self,
                               const char     *website)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (website != NULL);
 
   if (!g_set_str (&self->website, website))
@@ -2604,7 +2604,7 @@ adw_about_dialog_set_website (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_support_url:
+ * adap_about_dialog_get_support_url:
  * @self: an about dialog
  *
  * Gets the URL of the support page for @self.
@@ -2614,15 +2614,15 @@ adw_about_dialog_set_website (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_support_url (AdwAboutDialog *self)
+adap_about_dialog_get_support_url (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->support_url;
 }
 
 /**
- * adw_about_dialog_set_support_url:
+ * adap_about_dialog_set_support_url:
  * @self: an about dialog
  * @support_url: the support page URL
  *
@@ -2633,10 +2633,10 @@ adw_about_dialog_get_support_url (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_support_url (AdwAboutDialog *self,
+adap_about_dialog_set_support_url (AdapAboutDialog *self,
                                   const char     *support_url)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (support_url != NULL);
 
   if (!g_set_str (&self->support_url, support_url))
@@ -2648,7 +2648,7 @@ adw_about_dialog_set_support_url (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_issue_url:
+ * adap_about_dialog_get_issue_url:
  * @self: an about dialog
  *
  * Gets the issue tracker URL for @self.
@@ -2658,15 +2658,15 @@ adw_about_dialog_set_support_url (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_issue_url (AdwAboutDialog *self)
+adap_about_dialog_get_issue_url (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->issue_url;
 }
 
 /**
- * adw_about_dialog_set_issue_url:
+ * adap_about_dialog_set_issue_url:
  * @self: an about dialog
  * @issue_url: the issue tracker URL
  *
@@ -2677,10 +2677,10 @@ adw_about_dialog_get_issue_url (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_issue_url (AdwAboutDialog *self,
+adap_about_dialog_set_issue_url (AdapAboutDialog *self,
                                 const char     *issue_url)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (issue_url != NULL);
 
   if (!g_set_str (&self->issue_url, issue_url))
@@ -2692,7 +2692,7 @@ adw_about_dialog_set_issue_url (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_add_link:
+ * adap_about_dialog_add_link:
  * @self: an about dialog
  * @title: the link title
  * @url: the link URL
@@ -2708,25 +2708,25 @@ adw_about_dialog_set_issue_url (AdwAboutDialog *self,
  * Since: 1.5
  */
 void
-adw_about_dialog_add_link (AdwAboutDialog *self,
+adap_about_dialog_add_link (AdapAboutDialog *self,
                            const char     *title,
                            const char     *url)
 {
   GtkWidget *row;
 
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (title != NULL);
   g_return_if_fail (url != NULL);
 
-  row = adw_link_row_new ();
-  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), title);
-  adw_preferences_row_set_use_underline (ADW_PREFERENCES_ROW (row), TRUE);
-  adw_link_row_set_uri (ADW_LINK_ROW (row), url);
+  row = adap_link_row_new ();
+  adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), title);
+  adap_preferences_row_set_use_underline (ADAP_PREFERENCES_ROW (row), TRUE);
+  adap_link_row_set_uri (ADAP_LINK_ROW (row), url);
 
   g_signal_connect_swapped (row, "activate-link",
                             G_CALLBACK (row_activate_link_cb), self);
 
-  adw_preferences_group_add (ADW_PREFERENCES_GROUP (self->links_group), row);
+  adap_preferences_group_add (ADAP_PREFERENCES_GROUP (self->links_group), row);
 
   self->has_custom_links = TRUE;
 
@@ -2734,7 +2734,7 @@ adw_about_dialog_add_link (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_debug_info:
+ * adap_about_dialog_get_debug_info:
  * @self: an about dialog
  *
  * Gets the debug information for @self.
@@ -2744,15 +2744,15 @@ adw_about_dialog_add_link (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_debug_info (AdwAboutDialog *self)
+adap_about_dialog_get_debug_info (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->debug_info;
 }
 
 /**
- * adw_about_dialog_set_debug_info:
+ * adap_about_dialog_set_debug_info:
  * @self: an about dialog
  * @debug_info: the debug information
  *
@@ -2762,7 +2762,7 @@ adw_about_dialog_get_debug_info (AdwAboutDialog *self)
  * to be attached to issue reports when reporting issues against the
  * application.
  *
- * `AdwAboutDialog` provides a quick way to save debug information to a file.
+ * `AdapAboutDialog` provides a quick way to save debug information to a file.
  * When saving, [property@AboutDialog:debug-info-filename] would be used as
  * the suggested filename.
  *
@@ -2771,10 +2771,10 @@ adw_about_dialog_get_debug_info (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_debug_info (AdwAboutDialog *self,
+adap_about_dialog_set_debug_info (AdapAboutDialog *self,
                                  const char     *debug_info)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (debug_info != NULL);
 
   if (!g_set_str (&self->debug_info, debug_info))
@@ -2786,7 +2786,7 @@ adw_about_dialog_set_debug_info (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_debug_info_filename:
+ * adap_about_dialog_get_debug_info_filename:
  * @self: an about dialog
  *
  * Gets the debug information filename for @self.
@@ -2796,15 +2796,15 @@ adw_about_dialog_set_debug_info (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_debug_info_filename (AdwAboutDialog *self)
+adap_about_dialog_get_debug_info_filename (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->debug_info_filename;
 }
 
 /**
- * adw_about_dialog_set_debug_info_filename:
+ * adap_about_dialog_set_debug_info_filename:
  * @self: an about dialog
  * @filename: the debug info filename
  *
@@ -2818,10 +2818,10 @@ adw_about_dialog_get_debug_info_filename (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_debug_info_filename (AdwAboutDialog *self,
+adap_about_dialog_set_debug_info_filename (AdapAboutDialog *self,
                                           const char     *filename)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (filename != NULL);
 
   if (!g_set_str (&self->debug_info_filename, filename))
@@ -2831,7 +2831,7 @@ adw_about_dialog_set_debug_info_filename (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_developers:
+ * adap_about_dialog_get_developers:
  * @self: an about dialog
  *
  * Gets the list of developers of the application.
@@ -2841,15 +2841,15 @@ adw_about_dialog_set_debug_info_filename (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char * const *
-adw_about_dialog_get_developers (AdwAboutDialog *self)
+adap_about_dialog_get_developers (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return (const char * const *) self->developers;
 }
 
 /**
- * adw_about_dialog_set_developers:
+ * adap_about_dialog_set_developers:
  * @self: an about dialog
  * @developers: (nullable) (transfer none) (array zero-terminated=1): the list of developers
  *
@@ -2872,10 +2872,10 @@ adw_about_dialog_get_developers (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_developers (AdwAboutDialog  *self,
+adap_about_dialog_set_developers (AdapAboutDialog  *self,
                                  const char     **developers)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
 
   if ((const char **) self->developers == developers)
     return;
@@ -2889,7 +2889,7 @@ adw_about_dialog_set_developers (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_get_designers:
+ * adap_about_dialog_get_designers:
  * @self: an about dialog
  *
  * Gets the list of designers of the application.
@@ -2899,15 +2899,15 @@ adw_about_dialog_set_developers (AdwAboutDialog  *self,
  * Since: 1.5
  */
 const char * const *
-adw_about_dialog_get_designers (AdwAboutDialog *self)
+adap_about_dialog_get_designers (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return (const char * const *) self->designers;
 }
 
 /**
- * adw_about_dialog_set_designers:
+ * adap_about_dialog_set_designers:
  * @self: an about dialog
  * @designers: (nullable) (transfer none) (array zero-terminated=1): the list of designers
  *
@@ -2930,10 +2930,10 @@ adw_about_dialog_get_designers (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_designers (AdwAboutDialog  *self,
+adap_about_dialog_set_designers (AdapAboutDialog  *self,
                                 const char     **designers)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
 
   if ((const char **) self->designers == designers)
     return;
@@ -2947,7 +2947,7 @@ adw_about_dialog_set_designers (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_get_artists:
+ * adap_about_dialog_get_artists:
  * @self: an about dialog
  *
  * Gets the list of artists of the application.
@@ -2957,15 +2957,15 @@ adw_about_dialog_set_designers (AdwAboutDialog  *self,
  * Since: 1.5
  */
 const char * const *
-adw_about_dialog_get_artists (AdwAboutDialog *self)
+adap_about_dialog_get_artists (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return (const char * const *) self->artists;
 }
 
 /**
- * adw_about_dialog_set_artists:
+ * adap_about_dialog_set_artists:
  * @self: an about dialog
  * @artists: (nullable) (transfer none) (array zero-terminated=1): the list of artists
  *
@@ -2988,10 +2988,10 @@ adw_about_dialog_get_artists (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_artists (AdwAboutDialog  *self,
+adap_about_dialog_set_artists (AdapAboutDialog  *self,
                               const char     **artists)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
 
   if ((const char **) self->artists == artists)
     return;
@@ -3005,7 +3005,7 @@ adw_about_dialog_set_artists (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_get_documenters:
+ * adap_about_dialog_get_documenters:
  * @self: an about dialog
  *
  * Gets the list of documenters of the application.
@@ -3015,15 +3015,15 @@ adw_about_dialog_set_artists (AdwAboutDialog  *self,
  * Since: 1.5
  */
 const char * const *
-adw_about_dialog_get_documenters (AdwAboutDialog *self)
+adap_about_dialog_get_documenters (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return (const char * const *) self->documenters;
 }
 
 /**
- * adw_about_dialog_set_documenters:
+ * adap_about_dialog_set_documenters:
  * @self: an about dialog
  * @documenters: (nullable) (transfer none) (array zero-terminated=1): the list of documenters
  *
@@ -3046,10 +3046,10 @@ adw_about_dialog_get_documenters (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_documenters (AdwAboutDialog  *self,
+adap_about_dialog_set_documenters (AdapAboutDialog  *self,
                                   const char     **documenters)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
 
   if ((const char **) self->documenters == documenters)
     return;
@@ -3063,7 +3063,7 @@ adw_about_dialog_set_documenters (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_get_translator_credits:
+ * adap_about_dialog_get_translator_credits:
  * @self: an about dialog
  *
  * Gets the translator credits string.
@@ -3073,15 +3073,15 @@ adw_about_dialog_set_documenters (AdwAboutDialog  *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_translator_credits (AdwAboutDialog *self)
+adap_about_dialog_get_translator_credits (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->translator_credits;
 }
 
 /**
- * adw_about_dialog_set_translator_credits:
+ * adap_about_dialog_set_translator_credits:
  * @self: an about dialog
  * @translator_credits: the translator credits
  *
@@ -3108,10 +3108,10 @@ adw_about_dialog_get_translator_credits (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_translator_credits (AdwAboutDialog *self,
+adap_about_dialog_set_translator_credits (AdapAboutDialog *self,
                                          const char     *translator_credits)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (translator_credits != NULL);
 
   if (!g_set_str (&self->translator_credits, translator_credits))
@@ -3123,7 +3123,7 @@ adw_about_dialog_set_translator_credits (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_add_credit_section:
+ * adap_about_dialog_add_credit_section:
  * @self: an about dialog
  * @name: (nullable): the section name
  * @people: (array zero-terminated=1): the list of names
@@ -3147,13 +3147,13 @@ adw_about_dialog_set_translator_credits (AdwAboutDialog *self,
  * Since: 1.5
  */
 void
-adw_about_dialog_add_credit_section (AdwAboutDialog  *self,
+adap_about_dialog_add_credit_section (AdapAboutDialog  *self,
                                      const char      *name,
                                      const char     **people)
 {
   CreditsSection *section;
 
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (people != NULL);
 
   section = g_new0 (CreditsSection, 1);
@@ -3170,7 +3170,7 @@ adw_about_dialog_add_credit_section (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_add_acknowledgement_section:
+ * adap_about_dialog_add_acknowledgement_section:
  * @self: an about dialog
  * @name: (nullable): the section name
  * @people: (array zero-terminated=1): the list of names
@@ -3196,11 +3196,11 @@ adw_about_dialog_add_credit_section (AdwAboutDialog  *self,
  * Since: 1.5
  */
 void
-adw_about_dialog_add_acknowledgement_section (AdwAboutDialog  *self,
+adap_about_dialog_add_acknowledgement_section (AdapAboutDialog  *self,
                                               const char      *name,
                                               const char     **people)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (people != NULL);
 
   add_credits_section (self, self->acknowledgements_box, name, (char **) people);
@@ -3211,7 +3211,7 @@ adw_about_dialog_add_acknowledgement_section (AdwAboutDialog  *self,
 }
 
 /**
- * adw_about_dialog_get_copyright:
+ * adap_about_dialog_get_copyright:
  * @self: an about dialog
  *
  * Gets the copyright information for @self.
@@ -3221,15 +3221,15 @@ adw_about_dialog_add_acknowledgement_section (AdwAboutDialog  *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_copyright (AdwAboutDialog *self)
+adap_about_dialog_get_copyright (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->copyright;
 }
 
 /**
- * adw_about_dialog_set_copyright:
+ * adap_about_dialog_set_copyright:
  * @self: an about dialog
  * @copyright: the copyright information
  *
@@ -3247,10 +3247,10 @@ adw_about_dialog_get_copyright (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_copyright (AdwAboutDialog *self,
+adap_about_dialog_set_copyright (AdapAboutDialog *self,
                                 const char     *copyright)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (copyright != NULL);
 
   if (!g_set_str (&self->copyright, copyright))
@@ -3262,7 +3262,7 @@ adw_about_dialog_set_copyright (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_license_type:
+ * adap_about_dialog_get_license_type:
  * @self: an about dialog
  *
  * Gets the license type for @self.
@@ -3272,15 +3272,15 @@ adw_about_dialog_set_copyright (AdwAboutDialog *self,
  * Since: 1.5
  */
 GtkLicense
-adw_about_dialog_get_license_type (AdwAboutDialog *self)
+adap_about_dialog_get_license_type (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), GTK_LICENSE_UNKNOWN);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), GTK_LICENSE_UNKNOWN);
 
   return self->license_type;
 }
 
 /**
- * adw_about_dialog_set_license_type:
+ * adap_about_dialog_set_license_type:
  * @self: an about dialog
  * @license_type: the license type
  *
@@ -3305,10 +3305,10 @@ adw_about_dialog_get_license_type (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_license_type (AdwAboutDialog *self,
+adap_about_dialog_set_license_type (AdapAboutDialog *self,
                                    GtkLicense      license_type)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (license_type >= GTK_LICENSE_UNKNOWN &&
                     license_type < G_N_ELEMENTS (gtk_license_info));
 
@@ -3327,7 +3327,7 @@ adw_about_dialog_set_license_type (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_get_license:
+ * adap_about_dialog_get_license:
  * @self: an about dialog
  *
  * Gets the license for @self.
@@ -3337,15 +3337,15 @@ adw_about_dialog_set_license_type (AdwAboutDialog *self,
  * Since: 1.5
  */
 const char *
-adw_about_dialog_get_license (AdwAboutDialog *self)
+adap_about_dialog_get_license (AdapAboutDialog *self)
 {
-  g_return_val_if_fail (ADW_IS_ABOUT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ABOUT_DIALOG (self), NULL);
 
   return self->license;
 }
 
 /**
- * adw_about_dialog_set_license:
+ * adap_about_dialog_set_license:
  * @self: an about dialog
  * @license: the license
  *
@@ -3368,10 +3368,10 @@ adw_about_dialog_get_license (AdwAboutDialog *self)
  * Since: 1.5
  */
 void
-adw_about_dialog_set_license (AdwAboutDialog *self,
+adap_about_dialog_set_license (AdapAboutDialog *self,
                               const char     *license)
 {
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (license != NULL);
 
   if (g_strcmp0 (self->license, license) == 0)
@@ -3391,7 +3391,7 @@ adw_about_dialog_set_license (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_add_legal_section:
+ * adap_about_dialog_add_legal_section:
  * @self: an about dialog
  * @title: the name of the section
  * @copyright: (nullable): a copyright string
@@ -3414,25 +3414,25 @@ adw_about_dialog_set_license (AdwAboutDialog *self,
  * Examples:
  *
  * ```c
- * adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about),
+ * adap_about_dialog_add_legal_section (ADAP_ABOUT_DIALOG (about),
  *                                     _("Copyright and a known license"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_LGPL_2_1,
  *                                     NULL);
  *
- * adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about),
+ * adap_about_dialog_add_legal_section (ADAP_ABOUT_DIALOG (about),
  *                                     _("Copyright and custom license"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_CUSTOM,
  *                                     "Custom license text");
  *
- * adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about),
+ * adap_about_dialog_add_legal_section (ADAP_ABOUT_DIALOG (about),
  *                                     _("Copyright only"),
  *                                     "© 2022 Example",
  *                                     GTK_LICENSE_UNKNOWN,
  *                                     NULL);
  *
- * adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about),
+ * adap_about_dialog_add_legal_section (ADAP_ABOUT_DIALOG (about),
  *                                     _("Custom license only"),
  *                                     NULL,
  *                                     GTK_LICENSE_CUSTOM,
@@ -3442,7 +3442,7 @@ adw_about_dialog_set_license (AdwAboutDialog *self,
  * Since: 1.5
  */
 void
-adw_about_dialog_add_legal_section (AdwAboutDialog *self,
+adap_about_dialog_add_legal_section (AdapAboutDialog *self,
                                     const char     *title,
                                     const char     *copyright,
                                     GtkLicense      license_type,
@@ -3450,7 +3450,7 @@ adw_about_dialog_add_legal_section (AdwAboutDialog *self,
 {
   LegalSection *section;
 
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (title != NULL);
   g_return_if_fail (license_type >= GTK_LICENSE_UNKNOWN &&
                     license_type < G_N_ELEMENTS (gtk_license_info));
@@ -3471,7 +3471,7 @@ adw_about_dialog_add_legal_section (AdwAboutDialog *self,
 }
 
 /**
- * adw_about_dialog_add_other_app:
+ * adap_about_dialog_add_other_app:
  * @self: an about dialog
  * @appid: the application ID
  * @name: the application name
@@ -3489,7 +3489,7 @@ adw_about_dialog_add_legal_section (AdwAboutDialog *self,
  * Example:
  *
  * ```c
- * adw_about_dialog_add_other_app (ADW_ABOUT_DIALOG (about),
+ * adap_about_dialog_add_other_app (ADAP_ABOUT_DIALOG (about),
  *                                 "org.gnome.Boxes",
  *                                 _("Boxes"),
  *                                 _("Virtualization made simple"));
@@ -3498,7 +3498,7 @@ adw_about_dialog_add_legal_section (AdwAboutDialog *self,
  * Since: 1.7
  */
 void
-adw_about_dialog_add_other_app (AdwAboutDialog *self,
+adap_about_dialog_add_other_app (AdapAboutDialog *self,
                                 const char     *appid,
                                 const char     *name,
                                 const char     *summary)
@@ -3506,14 +3506,14 @@ adw_about_dialog_add_other_app (AdwAboutDialog *self,
   GtkWidget *row, *icon;
   char *url;
 
-  g_return_if_fail (ADW_IS_ABOUT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ABOUT_DIALOG (self));
   g_return_if_fail (appid != NULL);
   g_return_if_fail (name != NULL);
   g_return_if_fail (summary != NULL);
 
   url = g_strconcat ("appstream:", appid, NULL);
 
-  row = adw_link_row_new ();
+  row = adap_link_row_new ();
 
   icon = g_object_new (GTK_TYPE_IMAGE,
                        "accessible-role", GTK_ACCESSIBLE_ROLE_PRESENTATION,
@@ -3521,23 +3521,23 @@ adw_about_dialog_add_other_app (AdwAboutDialog *self,
                        NULL);
   gtk_image_set_pixel_size (GTK_IMAGE (icon), 32);
   gtk_widget_add_css_class (icon, "lowres-icon");
-  adw_action_row_add_prefix (ADW_ACTION_ROW (row), icon);
+  adap_action_row_add_prefix (ADAP_ACTION_ROW (row), icon);
 
-  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), name);
-  adw_action_row_set_subtitle (ADW_ACTION_ROW (row), summary);
-  adw_link_row_set_uri (ADW_LINK_ROW (row), url);
+  adap_preferences_row_set_title (ADAP_PREFERENCES_ROW (row), name);
+  adap_action_row_set_subtitle (ADAP_ACTION_ROW (row), summary);
+  adap_link_row_set_uri (ADAP_LINK_ROW (row), url);
 
   g_signal_connect_swapped (row, "activate-link",
                             G_CALLBACK (row_activate_link_cb), self);
 
-  adw_preferences_group_add (ADW_PREFERENCES_GROUP (self->other_apps_group), row);
+  adap_preferences_group_add (ADAP_PREFERENCES_GROUP (self->other_apps_group), row);
   gtk_widget_set_visible (self->other_apps_group, TRUE);
 
   g_free (url);
 }
 
 /**
- * adw_show_about_dialog: (skip)
+ * adap_show_about_dialog: (skip)
  * @parent: the parent widget
  * @first_property_name: the name of the first property
  * @...: value of first property, followed by more pairs of property name and
@@ -3548,26 +3548,26 @@ adw_about_dialog_add_other_app (AdwAboutDialog *self,
  * Since: 1.5
  */
 void
-adw_show_about_dialog (GtkWidget  *parent,
+adap_show_about_dialog (GtkWidget  *parent,
                        const char *first_property_name,
                        ...)
 {
-  AdwDialog *dialog;
+  AdapDialog *dialog;
   va_list var_args;
 
   g_return_if_fail (GTK_IS_WIDGET (parent));
 
-  dialog = adw_about_dialog_new ();
+  dialog = adap_about_dialog_new ();
 
   va_start (var_args, first_property_name);
   g_object_set_valist (G_OBJECT (dialog), first_property_name, var_args);
   va_end (var_args);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 
 /**
- * adw_show_about_dialog_from_appdata: (skip)
+ * adap_show_about_dialog_from_appdata: (skip)
  * @parent: the parent widget
  * @resource_path: The resource to use
  * @release_notes_version: (nullable): The version to retrieve release notes for
@@ -3583,24 +3583,24 @@ adw_show_about_dialog (GtkWidget  *parent,
  * Since: 1.5
  */
 void
-adw_show_about_dialog_from_appdata (GtkWidget  *parent,
+adap_show_about_dialog_from_appdata (GtkWidget  *parent,
                                     const char *resource_path,
                                     const char *release_notes_version,
                                     const char *first_property_name,
                                     ...)
 {
-  AdwDialog *dialog;
+  AdapDialog *dialog;
   va_list var_args;
 
   g_return_if_fail (GTK_IS_WIDGET (parent));
 
-  dialog = adw_about_dialog_new_from_appdata (resource_path,
+  dialog = adap_about_dialog_new_from_appdata (resource_path,
                                               release_notes_version);
 
   va_start (var_args, first_property_name);
   g_object_set_valist (G_OBJECT (dialog), first_property_name, var_args);
   va_end (var_args);
 
-  adw_dialog_present (dialog, parent);
+  adap_dialog_present (dialog, parent);
 }
 

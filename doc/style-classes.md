@@ -3,7 +3,7 @@ Slug: style-classes
 
 # Style Classes
 
-The Adwaita stylesheet provides a number of style classes. They can be applied
+The Adapta stylesheet provides a number of style classes. They can be applied
 to widgets to change their appearance.
 
 # Buttons
@@ -610,7 +610,7 @@ This style class is typically used to indicate unstable or nightly applications.
 The `.inline` style class can be used with [class@Gtk.SearchBar], [class@TabBar]
 or [class@Gtk.TextView].
 
-By default `GtkSearchBar` and `AdwTabBar` look like a part of an `AdwHeaderBar`
+By default `GtkSearchBar` and `AdapTabBar` look like a part of an `AdapHeaderBar`
 and are intended to be used directly attached to one or used as
 [class@ToolbarView] toolbars. With the `.inline` style class they have neutral
 backgrounds and can be used in different contexts instead.
@@ -653,7 +653,7 @@ The `.property` style class can be used with [class@ActionRow] and
 instead, which is useful for displaying read-only properties, as follows:
 
 ```xml
-<object class="AdwActionRow">
+<object class="AdapActionRow">
   <property name="title" translatable="yes">Property Name</property>
   <property name="subtitle">Value</property>
   <property name="subtitle-selectable">True</property>

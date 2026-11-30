@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: libhandy master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/libadwaita/issues\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/libadapta/issues\n"
 "POT-Creation-Date: 2025-12-25 12:43+0000\n"
 "PO-Revision-Date: 2026-01-26 03:00+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
@@ -19,100 +19,100 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
 
-#: src/adw-about-dialog.c:214 src/adw-about-window.c:209
+#: src/adap-about-dialog.c:214 src/adap-about-window.c:209
 msgid "GNU General Public License, version 2 or later"
 msgstr "Загальна громадська ліцензія GNU (GNU GPL), версія 2 або новіша"
 
-#: src/adw-about-dialog.c:215 src/adw-about-window.c:210
+#: src/adap-about-dialog.c:215 src/adap-about-window.c:210
 msgid "GNU General Public License, version 3 or later"
 msgstr "Загальна громадська ліцензія GNU (GNU GPL), версія 3 або новіша"
 
-#: src/adw-about-dialog.c:216 src/adw-about-window.c:211
+#: src/adap-about-dialog.c:216 src/adap-about-window.c:211
 msgid "GNU Lesser General Public License, version 2.1 or later"
 msgstr ""
 "Звужена загальна громадська ліцензія GNU (GNU LGPL), версія 2.1 або новіша"
 
-#: src/adw-about-dialog.c:217 src/adw-about-window.c:212
+#: src/adap-about-dialog.c:217 src/adap-about-window.c:212
 msgid "GNU Lesser General Public License, version 3 or later"
 msgstr ""
 "Звужена загальна громадська ліцензія GNU (GNU LGPL), версія 3 або новіша"
 
-#: src/adw-about-dialog.c:218 src/adw-about-window.c:213
+#: src/adap-about-dialog.c:218 src/adap-about-window.c:213
 msgid "BSD 2-Clause License"
 msgstr "Спрощена (2-Clause) ліцензія BSD"
 
-#: src/adw-about-dialog.c:219 src/adw-about-window.c:214
+#: src/adap-about-dialog.c:219 src/adap-about-window.c:214
 msgid "The MIT License (MIT)"
 msgstr "Ліцензія MIT (MIT)"
 
-#: src/adw-about-dialog.c:220 src/adw-about-window.c:215
+#: src/adap-about-dialog.c:220 src/adap-about-window.c:215
 msgid "Artistic License 2.0"
 msgstr "Артистична ліцензія 2.0"
 
-#: src/adw-about-dialog.c:221 src/adw-about-window.c:216
+#: src/adap-about-dialog.c:221 src/adap-about-window.c:216
 msgid "GNU General Public License, version 2 only"
 msgstr "Загальна громадська ліцензія GNU (GNU GPL), лише версії 2"
 
-#: src/adw-about-dialog.c:222 src/adw-about-window.c:217
+#: src/adap-about-dialog.c:222 src/adap-about-window.c:217
 msgid "GNU General Public License, version 3 only"
 msgstr "Загальна громадська ліцензія GNU (GNU GPL), лише версії 3"
 
-#: src/adw-about-dialog.c:223 src/adw-about-window.c:218
+#: src/adap-about-dialog.c:223 src/adap-about-window.c:218
 msgid "GNU Lesser General Public License, version 2.1 only"
 msgstr "Скорочена загальна громадська ліцензія GNU, лише версії 2.1"
 
-#: src/adw-about-dialog.c:224 src/adw-about-window.c:219
+#: src/adap-about-dialog.c:224 src/adap-about-window.c:219
 msgid "GNU Lesser General Public License, version 3 only"
 msgstr "Скорочена загальна громадська ліцензія GNU, лише версії 3"
 
-#: src/adw-about-dialog.c:225 src/adw-about-window.c:220
+#: src/adap-about-dialog.c:225 src/adap-about-window.c:220
 msgid "GNU Affero General Public License, version 3 or later"
 msgstr "Звужена загальна громадська ліцензія GNU Affero, версія 3 або новіша"
 
-#: src/adw-about-dialog.c:226 src/adw-about-window.c:221
+#: src/adap-about-dialog.c:226 src/adap-about-window.c:221
 msgid "GNU Affero General Public License, version 3 only"
 msgstr "Загальна громадська ліцензія Affero GNU (GNU GPL), лише версії 3"
 
-#: src/adw-about-dialog.c:227 src/adw-about-window.c:222
+#: src/adap-about-dialog.c:227 src/adap-about-window.c:222
 msgid "BSD 3-Clause License"
 msgstr "Спрощена (3-Clause) ліцензія BSD"
 
-#: src/adw-about-dialog.c:228 src/adw-about-window.c:223
+#: src/adap-about-dialog.c:228 src/adap-about-window.c:223
 msgid "Apache License, Version 2.0"
 msgstr "Ліцензія Apache, версія 2.0"
 
-#: src/adw-about-dialog.c:229 src/adw-about-window.c:224
+#: src/adap-about-dialog.c:229 src/adap-about-window.c:224
 msgid "Mozilla Public License 2.0"
 msgstr "Громадська ліцензія Mozilla 2.0"
 
-#: src/adw-about-dialog.c:230 src/adw-about-window.c:225
+#: src/adap-about-dialog.c:230 src/adap-about-window.c:225
 msgid "BSD Zero-Clause License"
 msgstr "Ліцензія Zero-Clause BSD"
 
-#: src/adw-about-dialog.c:574 src/adw-about-window.c:567
+#: src/adap-about-dialog.c:574 src/adap-about-window.c:567
 msgid "Code by"
 msgstr "Програмний код"
 
-#: src/adw-about-dialog.c:575 src/adw-about-window.c:568
+#: src/adap-about-dialog.c:575 src/adap-about-window.c:568
 msgid "Design by"
 msgstr "Дизайн"
 
-#: src/adw-about-dialog.c:576 src/adw-about-window.c:569
+#: src/adap-about-dialog.c:576 src/adap-about-window.c:569
 msgid "Artwork by"
 msgstr "Графіка"
 
-#: src/adw-about-dialog.c:577 src/adw-about-window.c:570
+#: src/adap-about-dialog.c:577 src/adap-about-window.c:570
 msgid "Documentation by"
 msgstr "Документація"
 
-#: src/adw-about-dialog.c:578 src/adw-about-window.c:571
+#: src/adap-about-dialog.c:578 src/adap-about-window.c:571
 msgid "Translated by"
 msgstr "Переклад"
 
 #. Translators: this is the license preamble; the string at the end
 #. * contains the name of the license as link text.
 #.
-#: src/adw-about-dialog.c:607 src/adw-about-window.c:600
+#: src/adap-about-dialog.c:607 src/adap-about-window.c:600
 #, c-format
 msgid ""
 "This application comes with absolutely no warranty. See the <a "
@@ -121,104 +121,104 @@ msgstr ""
 "Ця програма постачається БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ. Щоб дізнатися більше, "
 "відвідайте <a href=\"%s\">%s</a>."
 
-#: src/adw-about-dialog.c:685 src/adw-about-window.c:678
+#: src/adap-about-dialog.c:685 src/adap-about-window.c:678
 msgid "This Application"
 msgstr "Ця програма"
 
-#: src/adw-about-dialog.c:987 src/adw-about-window.c:980
+#: src/adap-about-dialog.c:987 src/adap-about-window.c:980
 #, c-format
 msgid "Version %s"
 msgstr "Версія %s"
 
-#: src/adw-about-dialog.c:1013 src/adw-about-window.c:1006
+#: src/adap-about-dialog.c:1013 src/adap-about-window.c:1006
 msgid "Unable to parse release notes:"
 msgstr "Не вдалося обробити нотатки щодо випуску:"
 
-#: src/adw-about-dialog.c:1019 src/adw-about-window.c:1012
+#: src/adap-about-dialog.c:1019 src/adap-about-window.c:1012
 #, c-format
 msgid "Line: %d, character: %d"
 msgstr "Рядок: %d, символ: %d"
 
-#: src/adw-about-dialog.c:1280 src/adw-about-window.c:1273
+#: src/adap-about-dialog.c:1280 src/adap-about-window.c:1273
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
-#: src/adw-about-dialog.c:1307 src/adw-about-window.c:1301
+#: src/adap-about-dialog.c:1307 src/adap-about-window.c:1301
 msgid "Unable to save debugging information"
 msgstr "Не вдалося зберегти діагностичні дані"
 
-#: src/adw-about-dialog.c:1312 src/adw-about-window.c:1306
-#: src/adw-sheet-controls.c:127
+#: src/adap-about-dialog.c:1312 src/adap-about-window.c:1306
+#: src/adap-sheet-controls.c:127
 msgid "Close"
 msgstr "Закрити"
 
-#: src/adw-about-dialog.c:1329 src/adw-about-window.c:1322
+#: src/adap-about-dialog.c:1329 src/adap-about-window.c:1322
 msgid "Save debugging information"
 msgstr "Зберегти діагностичні дані"
 
-#: src/adw-about-dialog.c:2270
+#: src/adap-about-dialog.c:2270
 #, c-format
 msgid "Other Apps by %s"
 msgstr "Інші програми %s"
 
-#: src/adw-about-dialog.c:2276
+#: src/adap-about-dialog.c:2276
 msgid "Other Apps"
 msgstr "Інші програми"
 
-#: src/adw-about-dialog.ui:5 src/adw-about-window.ui:5
+#: src/adap-about-dialog.ui:5 src/adap-about-window.ui:5
 msgid "About"
 msgstr "Про програму"
 
-#: src/adw-about-dialog.ui:88 src/adw-about-window.ui:91
+#: src/adap-about-dialog.ui:88 src/adap-about-window.ui:91
 msgid "What’s _New"
 msgstr "Що _нового?"
 
-#: src/adw-about-dialog.ui:104 src/adw-about-window.ui:107
+#: src/adap-about-dialog.ui:104 src/adap-about-window.ui:107
 msgid "_Details"
 msgstr "Подро_биці"
 
-#: src/adw-about-dialog.ui:120 src/adw-about-dialog.ui:324
-#: src/adw-about-window.ui:123 src/adw-about-window.ui:322
+#: src/adap-about-dialog.ui:120 src/adap-about-dialog.ui:324
+#: src/adap-about-window.ui:123 src/adap-about-window.ui:322
 msgid "_Website"
 msgstr "_Сайт"
 
-#: src/adw-about-dialog.ui:135 src/adw-about-window.ui:138
+#: src/adap-about-dialog.ui:135 src/adap-about-window.ui:138
 msgid "_Support Questions"
 msgstr "П_итання супроводу"
 
-#: src/adw-about-dialog.ui:144 src/adw-about-window.ui:147
+#: src/adap-about-dialog.ui:144 src/adap-about-window.ui:147
 msgid "_Report an Issue"
 msgstr "По_відомити про ваду"
 
-#: src/adw-about-dialog.ui:153 src/adw-about-window.ui:156
+#: src/adap-about-dialog.ui:153 src/adap-about-window.ui:156
 msgid "_Troubleshooting"
 msgstr "_Усунення проблем"
 
-#: src/adw-about-dialog.ui:173 src/adw-about-window.ui:176
+#: src/adap-about-dialog.ui:173 src/adap-about-window.ui:176
 msgid "_Credits"
 msgstr "_Подяки"
 
-#: src/adw-about-dialog.ui:189 src/adw-about-window.ui:192
+#: src/adap-about-dialog.ui:189 src/adap-about-window.ui:192
 msgid "_Legal"
 msgstr "_Юридичні відомості"
 
-#: src/adw-about-dialog.ui:205 src/adw-about-window.ui:208
+#: src/adap-about-dialog.ui:205 src/adap-about-window.ui:208
 msgid "_Acknowledgements"
 msgstr "_Відомості"
 
-#: src/adw-about-dialog.ui:240 src/adw-about-window.ui:238
+#: src/adap-about-dialog.ui:240 src/adap-about-window.ui:238
 msgid "What’s New"
 msgstr "Що нового?"
 
-#: src/adw-about-dialog.ui:286 src/adw-about-window.ui:284
+#: src/adap-about-dialog.ui:286 src/adap-about-window.ui:284
 msgid "Details"
 msgstr "Подробиці"
 
-#: src/adw-about-dialog.ui:344 src/adw-about-window.ui:342
+#: src/adap-about-dialog.ui:344 src/adap-about-window.ui:342
 msgid "Troubleshooting"
 msgstr "Усунення проблем"
 
-#: src/adw-about-dialog.ui:367 src/adw-about-window.ui:365
+#: src/adap-about-dialog.ui:367 src/adap-about-window.ui:365
 msgid ""
 "To assist in troubleshooting, you can view your debugging information. "
 "Providing this information to the application developers can help diagnose "
@@ -228,260 +228,260 @@ msgstr ""
 "Надання цих даних розробникам програм у вашому звіті щодо вади може "
 "допомогти у визначенні джерела проблеми, з якою ви зіткнулися."
 
-#: src/adw-about-dialog.ui:378 src/adw-about-window.ui:376
+#: src/adap-about-dialog.ui:378 src/adap-about-window.ui:376
 msgid "_Debugging Information"
 msgstr "_Діагностичні дані"
 
-#: src/adw-about-dialog.ui:405 src/adw-about-window.ui:403
+#: src/adap-about-dialog.ui:405 src/adap-about-window.ui:403
 msgid "Debugging Information"
 msgstr "Діагностичні дані"
 
-#: src/adw-about-dialog.ui:453 src/adw-about-window.ui:451
+#: src/adap-about-dialog.ui:453 src/adap-about-window.ui:451
 msgid "_Copy Text"
 msgstr "_Копіювати текст"
 
-#: src/adw-about-dialog.ui:461 src/adw-about-window.ui:459
+#: src/adap-about-dialog.ui:461 src/adap-about-window.ui:459
 msgid "_Save As…"
 msgstr "З_берегти як…"
 
-#: src/adw-about-dialog.ui:474 src/adw-about-window.ui:472
+#: src/adap-about-dialog.ui:474 src/adap-about-window.ui:472
 msgid "Credits"
 msgstr "Подяки"
 
-#: src/adw-about-dialog.ui:505 src/adw-about-window.ui:503
+#: src/adap-about-dialog.ui:505 src/adap-about-window.ui:503
 msgid "Legal"
 msgstr "Юридичні відомості"
 
-#: src/adw-about-dialog.ui:537 src/adw-about-window.ui:535
+#: src/adap-about-dialog.ui:537 src/adap-about-window.ui:535
 msgid "Acknowledgements"
 msgstr "Відомості"
 
-#: src/adw-adaptive-preview.c:387
+#: src/adap-adaptive-preview.c:387
 msgid "Screenshot Copied to Clipboard"
 msgstr "Знімок вікна скопійовано до буфера"
 
-#: src/adw-adaptive-preview.ui:19 src/adw-inspector-page.c:67
-#: src/adw-inspector-page.ui:88
+#: src/adap-adaptive-preview.ui:19 src/adap-inspector-page.c:67
+#: src/adap-inspector-page.ui:88
 msgid "Adaptive Preview"
 msgstr "Адаптивний перегляд"
 
-#: src/adw-adaptive-preview.ui:28
+#: src/adap-adaptive-preview.ui:28
 msgid "Display"
 msgstr "Показ"
 
-#: src/adw-adaptive-preview.ui:31
+#: src/adap-adaptive-preview.ui:31
 msgid "Device"
 msgstr "Пристрій"
 
-#: src/adw-adaptive-preview.ui:37
+#: src/adap-adaptive-preview.ui:37
 msgid "Width"
 msgstr "Ширина"
 
-#: src/adw-adaptive-preview.ui:51
+#: src/adap-adaptive-preview.ui:51
 msgid "Height"
 msgstr "Висота"
 
-#: src/adw-adaptive-preview.ui:65
+#: src/adap-adaptive-preview.ui:65
 msgid "Rotate"
 msgstr "Обертати"
 
-#: src/adw-adaptive-preview.ui:68 src/adw-adaptive-preview.ui:70
+#: src/adap-adaptive-preview.ui:68 src/adap-adaptive-preview.ui:70
 msgid "Rotate Left"
 msgstr "Обернути ліворуч"
 
-#: src/adw-adaptive-preview.ui:80 src/adw-adaptive-preview.ui:82
+#: src/adap-adaptive-preview.ui:80 src/adap-adaptive-preview.ui:82
 msgid "Rotate Right"
 msgstr "Обернути праворуч"
 
-#: src/adw-adaptive-preview.ui:96
+#: src/adap-adaptive-preview.ui:96
 msgid "Shell"
 msgstr "Оболонка"
 
-#: src/adw-adaptive-preview.ui:99
+#: src/adap-adaptive-preview.ui:99
 msgid "Preset"
 msgstr "Шаблон"
 
-#: src/adw-adaptive-preview.ui:105
+#: src/adap-adaptive-preview.ui:105
 msgid "Top Bar"
 msgstr "Верхня панель"
 
-#: src/adw-adaptive-preview.ui:119
+#: src/adap-adaptive-preview.ui:119
 msgid "Bottom Bar"
 msgstr "Нижня панель"
 
-#: src/adw-adaptive-preview.ui:133
+#: src/adap-adaptive-preview.ui:133
 msgid "Window Controls"
 msgstr "Керування вікном"
 
-#: src/adw-adaptive-preview.ui:141
+#: src/adap-adaptive-preview.ui:141
 msgid "View"
 msgstr "Перегляд"
 
-#: src/adw-adaptive-preview.ui:144
+#: src/adap-adaptive-preview.ui:144
 msgid "Scale to Fit"
 msgstr "Умістити на сторінці"
 
 #. Translators: screen bezel, e.g. on a phone
-#: src/adw-adaptive-preview.ui:151
+#: src/adap-adaptive-preview.ui:151
 msgid "Highlight Bezel"
 msgstr "Фаска підсвічування"
 
-#: src/adw-adaptive-preview.ui:177
+#: src/adap-adaptive-preview.ui:177
 msgid "Toggle Sidebar"
 msgstr "Увімкнути або вимкнути бічну панель"
 
-#: src/adw-adaptive-preview.ui:187
+#: src/adap-adaptive-preview.ui:187
 msgid "Exit"
 msgstr "Вийти"
 
-#: src/adw-adaptive-preview.ui:197
+#: src/adap-adaptive-preview.ui:197
 msgid "Take Screenshot"
 msgstr "Зробити знімок"
 
-#: src/adw-adaptive-preview-presets-private.h:24
+#: src/adap-adaptive-preview-presets-private.h:24
 msgctxt "Shell preset"
 msgid "Desktop Shell"
 msgstr "Оболонка для робочих станцій"
 
-#: src/adw-adaptive-preview-presets-private.h:25
+#: src/adap-adaptive-preview-presets-private.h:25
 msgctxt "Shell preset"
 msgid "Mobile Shell"
 msgstr "Оболонка для мобільних пристроїв"
 
-#: src/adw-adaptive-preview-presets-private.h:26
+#: src/adap-adaptive-preview-presets-private.h:26
 msgctxt "Shell preset"
 msgid "Phosh"
 msgstr "Phosh"
 
-#: src/adw-adaptive-preview-presets-private.h:27
+#: src/adap-adaptive-preview-presets-private.h:27
 msgctxt "Shell preset"
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/adw-adaptive-preview-presets-private.h:28
+#: src/adap-adaptive-preview-presets-private.h:28
 msgctxt "Shell preset"
 msgid "Custom"
 msgstr "Нетиповий"
 
-#: src/adw-adaptive-preview-presets-private.h:90
+#: src/adap-adaptive-preview-presets-private.h:90
 msgctxt "Device preset"
 msgid "Generic Phone"
 msgstr "Типовий телефон"
 
-#: src/adw-adaptive-preview-presets-private.h:99
+#: src/adap-adaptive-preview-presets-private.h:99
 msgctxt "Device preset"
 msgid "Generic Tablet"
 msgstr "Типовий планшет"
 
-#: src/adw-adaptive-preview-presets-private.h:108
+#: src/adap-adaptive-preview-presets-private.h:108
 msgctxt "Device preset"
 msgid "OnePlus 6"
 msgstr "OnePlus 6"
 
-#: src/adw-adaptive-preview-presets-private.h:117
+#: src/adap-adaptive-preview-presets-private.h:117
 msgctxt "Device preset"
 msgid "OnePlus 6T"
 msgstr "OnePlus 6T"
 
-#: src/adw-adaptive-preview-presets-private.h:126
+#: src/adap-adaptive-preview-presets-private.h:126
 msgctxt "Device preset"
 msgid "Custom"
 msgstr "Нетиповий"
 
-#: src/adw-avatar.c:159
+#: src/adap-avatar.c:159
 #, c-format
 msgid "Avatar of %s"
 msgstr "Аватар %s"
 
-#: src/adw-back-button.c:313 src/adw-back-button.c:411
-#: src/adw-back-button.c:521
+#: src/adap-back-button.c:313 src/adap-back-button.c:411
+#: src/adap-back-button.c:521
 msgid "Back"
 msgstr "Назад"
 
-#. Translators: This is a placeholder text of the search entry from AdwComboRow. It should be phrased as a verb.
-#: src/adw-combo-row.ui:50 src/adw-preferences-dialog.ui:86
-#: src/adw-preferences-window.ui:97
+#. Translators: This is a placeholder text of the search entry from AdapComboRow. It should be phrased as a verb.
+#: src/adap-combo-row.ui:50 src/adap-preferences-dialog.ui:86
+#: src/adap-preferences-window.ui:97
 msgid "Search"
 msgstr "Пошук"
 
-#: src/adw-entry-row.ui:96
+#: src/adap-entry-row.ui:96
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/adw-indicator-bin.c:77
+#: src/adap-indicator-bin.c:77
 msgctxt "view switcher button badge"
 msgid "Attention requested."
 msgstr "Потрібна увага."
 
-#: src/adw-indicator-bin.c:80
+#: src/adap-indicator-bin.c:80
 msgctxt "view switcher button badge"
 msgid "Has a badge: more than 999."
 msgstr "Має ярлик: понад 999."
 
-#: src/adw-indicator-bin.c:82
+#: src/adap-indicator-bin.c:82
 #, c-format
 msgctxt "view switcher button badge"
 msgid "Has a badge: %u."
 msgstr "Має ярлик: %u."
 
-#: src/adw-inspector-page.c:131
+#: src/adap-inspector-page.c:131
 msgid "No Preference"
 msgstr "Без переваг"
 
-#: src/adw-inspector-page.c:133
+#: src/adap-inspector-page.c:133
 msgid "Prefer Dark"
 msgstr "Перевага темної"
 
-#: src/adw-inspector-page.c:135
+#: src/adap-inspector-page.c:135
 msgid "Prefer Light"
 msgstr "Перевага світлої"
 
-#: src/adw-inspector-page.c:148
+#: src/adap-inspector-page.c:148
 msgid "Blue"
 msgstr "Синій"
 
-#: src/adw-inspector-page.c:150
+#: src/adap-inspector-page.c:150
 msgid "Teal"
 msgstr "Синьо-зелений"
 
-#: src/adw-inspector-page.c:152
+#: src/adap-inspector-page.c:152
 msgid "Green"
 msgstr "Зелений"
 
-#: src/adw-inspector-page.c:154
+#: src/adap-inspector-page.c:154
 msgid "Yellow"
 msgstr "Жовтий"
 
-#: src/adw-inspector-page.c:156
+#: src/adap-inspector-page.c:156
 msgid "Orange"
 msgstr "Помаранчевий"
 
-#: src/adw-inspector-page.c:158
+#: src/adap-inspector-page.c:158
 msgid "Red"
 msgstr "Червоний"
 
-#: src/adw-inspector-page.c:160
+#: src/adap-inspector-page.c:160
 msgid "Pink"
 msgstr "Рожевий"
 
-#: src/adw-inspector-page.c:162
+#: src/adap-inspector-page.c:162
 msgid "Purple"
 msgstr "Пурпуровий"
 
-#: src/adw-inspector-page.c:164
+#: src/adap-inspector-page.c:164
 msgid "Slate"
 msgstr "Сизий"
 
 #. Translators: The name of the library, not the stylesheet
-#: src/adw-inspector-page.c:303
-msgid "Adwaita"
-msgstr "Adwaita"
+#: src/adap-inspector-page.c:303
+msgid "Adapta"
+msgstr "Adapta"
 
-#: src/adw-inspector-page.ui:10
+#: src/adap-inspector-page.ui:10
 msgid "System Appearance"
 msgstr "Вигляд системи"
 
-#: src/adw-inspector-page.ui:11
+#: src/adap-inspector-page.ui:11
 msgid ""
 "Override settings for this application. They will be reset upon closing the "
 "inspector."
@@ -489,35 +489,35 @@ msgstr ""
 "Перевизначити параметри для цієї програми. Перевизначення буде скинуто після "
 "закриття вікна інспектування."
 
-#: src/adw-inspector-page.ui:14
+#: src/adap-inspector-page.ui:14
 msgid "System Supports Color Schemes"
 msgstr "У системі передбачено підтримку схем кольорів"
 
-#: src/adw-inspector-page.ui:20
+#: src/adap-inspector-page.ui:20
 msgid "Preferred Color Scheme"
 msgstr "Бажана схема кольорів"
 
-#: src/adw-inspector-page.ui:39
+#: src/adap-inspector-page.ui:39
 msgid "Accent Color"
 msgstr "Колір акценту"
 
-#: src/adw-inspector-page.ui:42
+#: src/adap-inspector-page.ui:42
 msgid "System Supports Accent Colors"
 msgstr "У системі передбачено підтримку кольорів акцентування"
 
-#: src/adw-inspector-page.ui:48
+#: src/adap-inspector-page.ui:48
 msgid "Preferred Accent Color"
 msgstr "Бажаний колір акцентування"
 
-#: src/adw-inspector-page.ui:77
+#: src/adap-inspector-page.ui:77
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/adw-inspector-page.ui:80
+#: src/adap-inspector-page.ui:80
 msgid "High Contrast"
 msgstr "Висока контрастність"
 
-#: src/adw-inspector-page.ui:89
+#: src/adap-inspector-page.ui:89
 msgid ""
 "Test the app at specific screen sizes to simulate a mobile environment. Open "
 "the preview directly on any supported window using Shift+Ctrl+M"
@@ -526,57 +526,57 @@ msgstr ""
 "імітування мобільного середовища. Відкрийте попередній перегляд "
 "безпосередньо на будь-якому підтримуваному вікні за допомогою Shift+Ctrl+M"
 
-#: src/adw-link-row.c:327
+#: src/adap-link-row.c:327
 msgid "_Open Link"
 msgstr "_Відкрити посилання"
 
-#: src/adw-link-row.c:328
+#: src/adap-link-row.c:328
 msgid "Copy _Link Address"
 msgstr "Копіювати _адресу посилання"
 
-#: src/adw-password-entry-row.c:70
+#: src/adap-password-entry-row.c:70
 msgid "Hide Password"
 msgstr "Приховати пароль"
 
-#: src/adw-password-entry-row.c:74
+#: src/adap-password-entry-row.c:74
 msgid "Show Password"
 msgstr "Показати пароль"
 
-#: src/adw-password-entry-row.c:168
+#: src/adap-password-entry-row.c:168
 msgid "Caps Lock is on"
 msgstr "Caps Lock увімкнено"
 
-#: src/adw-password-entry-row.c:176
+#: src/adap-password-entry-row.c:176
 msgid "_Show Password"
 msgstr "_Показати пароль"
 
-#: src/adw-preferences-dialog.c:217 src/adw-preferences-window.c:218
+#: src/adap-preferences-dialog.c:217 src/adap-preferences-window.c:218
 msgid "Untitled page"
 msgstr "Сторінка без назви"
 
-#: src/adw-preferences-dialog.ui:5 src/adw-preferences-window.ui:8
+#: src/adap-preferences-dialog.ui:5 src/adap-preferences-window.ui:8
 msgid "Preferences"
 msgstr "Налаштування"
 
-#: src/adw-preferences-dialog.ui:70 src/adw-preferences-window.ui:81
+#: src/adap-preferences-dialog.ui:70 src/adap-preferences-window.ui:81
 msgid "Search preferences"
 msgstr "Параметри пошуку"
 
-#: src/adw-preferences-dialog.ui:154 src/adw-preferences-window.ui:164
-#: src/adw-shortcuts-dialog.ui:79
+#: src/adap-preferences-dialog.ui:154 src/adap-preferences-window.ui:164
+#: src/adap-shortcuts-dialog.ui:79
 msgid "No Results Found"
 msgstr "Нічого не знайдено"
 
-#: src/adw-preferences-dialog.ui:155 src/adw-shortcuts-dialog.ui:80
-#: src/adw-tab-overview.ui:111
+#: src/adap-preferences-dialog.ui:155 src/adap-shortcuts-dialog.ui:80
+#: src/adap-tab-overview.ui:111
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
-#: src/adw-preferences-window.ui:165
+#: src/adap-preferences-window.ui:165
 msgid "Try a different search."
 msgstr "Спробуйте інші критерії пошуку."
 
-#: src/adw-sheet-controls.c:129
+#: src/adap-sheet-controls.c:129
 msgid "Close the window"
 msgstr "Закрити вікно"
 
@@ -585,7 +585,7 @@ msgstr "Закрити вікно"
 #. * this string very short, ideally just a single character, since it will
 #. * be rendered as part of the key.
 #.
-#: src/adw-shortcut-label.c:133
+#: src/adap-shortcut-label.c:133
 msgctxt "keyboard side marker"
 msgid "L"
 msgstr "Л"
@@ -595,33 +595,33 @@ msgstr "Л"
 #. * this string very short, ideally just a single character, since it will
 #. * be rendered as part of the key.
 #.
-#: src/adw-shortcut-label.c:146
+#: src/adap-shortcut-label.c:146
 msgctxt "keyboard side marker"
 msgid "R"
 msgstr "П"
 
-#: src/adw-shortcuts-dialog.ui:5
+#: src/adap-shortcuts-dialog.ui:5
 msgid "Keyboard Shortcuts"
 msgstr "Клавіатурні скорочення"
 
-#: src/adw-shortcuts-dialog.ui:20 src/adw-shortcuts-dialog.ui:22
+#: src/adap-shortcuts-dialog.ui:20 src/adap-shortcuts-dialog.ui:22
 msgid "Search shortcuts"
 msgstr "Скорочення пошуку"
 
-#: src/adw-shortcut-row.c:257
+#: src/adap-shortcut-row.c:257
 msgid "No Shortcut"
 msgstr "Немає скорочення"
 
-#: src/adw-split-button.c:530 src/adw-split-button.c:1044
+#: src/adap-split-button.c:530 src/adap-split-button.c:1044
 msgid "More Options"
 msgstr "Додаткові параметри"
 
-#: src/adw-tab-button.ui:7
+#: src/adap-tab-button.ui:7
 msgid "View Open Tabs"
 msgstr "Переглянути відкриті вкладки"
 
 #. Translators: Tab overview title, %u is the number of open tabs
-#: src/adw-tab-overview.c:964
+#: src/adap-tab-overview.c:964
 #, c-format
 msgid "%u Tab"
 msgid_plural "%u Tabs"
@@ -630,50 +630,50 @@ msgstr[1] "%u вкладки"
 msgstr[2] "%u вкладок"
 msgstr[3] "%u вкладка"
 
-#: src/adw-tab-overview.ui:20
+#: src/adap-tab-overview.ui:20
 msgid "Search Tabs"
 msgstr "Шукати вкладки"
 
-#: src/adw-tab-overview.ui:50
+#: src/adap-tab-overview.ui:50
 msgid "Search tabs"
 msgstr "Шукати вкладки"
 
-#: src/adw-tab-overview.ui:97
+#: src/adap-tab-overview.ui:97
 msgid "No Open Tabs"
 msgstr "Немає відкритих вкладок"
 
-#: src/adw-tab-overview.ui:110
+#: src/adap-tab-overview.ui:110
 msgid "No Tabs Found"
 msgstr "Вкладок не знайдено"
 
-#: src/adw-tab-overview.ui:131
+#: src/adap-tab-overview.ui:131
 msgid "New _Tab"
 msgstr "Нова _вкладка"
 
-#: src/adw-tab-thumbnail.ui:39 src/adw-tab.ui:75
+#: src/adap-tab-thumbnail.ui:39 src/adap-tab.ui:75
 msgid "Close Tab"
 msgstr "Закрити вкладку"
 
-#: src/adw-toast-overlay.c:285
+#: src/adap-toast-overlay.c:285
 #, c-format
 msgid "A toast appeared: %s, has a button: %s"
 msgstr "З'явилася панелька: %s, місить кнопку: %s"
 
-#: src/adw-toast-overlay.c:288
+#: src/adap-toast-overlay.c:288
 #, c-format
 msgid "A toast appeared: %s"
 msgstr "З'явилася панелька: %s"
 
-#: src/adw-toast-overlay.c:290
+#: src/adap-toast-overlay.c:290
 #, c-format
 msgid "A toast appeared, has a button: %s"
 msgstr "З'явилася панелька, місить кнопку: %s"
 
-#: src/adw-toast-overlay.c:293
+#: src/adap-toast-overlay.c:293
 msgid "A toast appeared"
 msgstr "З'явилася панелька"
 
-#: src/adw-toast-widget.ui:66
+#: src/adap-toast-widget.ui:66
 msgid "Dismiss"
 msgstr "Відкинути"
 
@@ -1249,13 +1249,13 @@ msgstr "Відкинути"
 
 #~| msgctxt "HdyValueObjectClass"
 #~| msgid "Value"
-#~ msgctxt "AdwValueObjectClass"
+#~ msgctxt "AdapValueObjectClass"
 #~ msgid "Value"
 #~ msgstr "Значення"
 
 #~| msgctxt "HdyValueObjectClass"
 #~| msgid "The contained value"
-#~ msgctxt "AdwValueObjectClass"
+#~ msgctxt "AdapValueObjectClass"
 #~ msgid "The contained value"
 #~ msgstr "Вміщене значення"
 

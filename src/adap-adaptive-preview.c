@@ -9,20 +9,20 @@
 #include "config.h"
 #include <glib/gi18n-lib.h>
 
-#include "adw-adaptive-preview-private.h"
-#include "adw-adaptive-preview-presets-private.h"
+#include "adap-adaptive-preview-private.h"
+#include "adap-adaptive-preview-presets-private.h"
 
-#include "adw-animation.h"
-#include "adw-animation-util.h"
-#include "adw-bin.h"
-#include "adw-combo-row.h"
-#include "adw-gizmo-private.h"
-#include "adw-marshalers.h"
-#include "adw-spring-animation.h"
-#include "adw-toast.h"
-#include "adw-toast-overlay.h"
-#include "adw-widget-utils-private.h"
-#include "adw-window-title.h"
+#include "adap-animation.h"
+#include "adap-animation-util.h"
+#include "adap-bin.h"
+#include "adap-combo-row.h"
+#include "adap-gizmo-private.h"
+#include "adap-marshalers.h"
+#include "adap-spring-animation.h"
+#include "adap-toast.h"
+#include "adap-toast-overlay.h"
+#include "adap-widget-utils-private.h"
+#include "adap-window-title.h"
 #include <math.h>
 
 #define MIN_SCALE 0.25
@@ -37,11 +37,11 @@ typedef enum {
   ROTATION_270DEG,
 } ScreenRotation;
 
-struct _AdwAdaptivePreview
+struct _AdapAdaptivePreview
 {
   GtkWidget parent_instance;
 
-  AdwToastOverlay *toast_overlay;
+  AdapToastOverlay *toast_overlay;
   GtkWidget *scale_bin;
   GtkWidget *device_container;
   GtkWidget *device_view;
@@ -50,19 +50,19 @@ struct _AdwAdaptivePreview
   GtkWidget *top_bar;
   GtkWidget *bottom_bar;
 
-  AdwComboRow *device_preset_row;
+  AdapComboRow *device_preset_row;
   GtkWidget *width_row;
   GtkAdjustment *width_adj;
   GtkWidget *height_row;
   GtkAdjustment *height_adj;
 
-  AdwComboRow *shell_preset_row;
+  AdapComboRow *shell_preset_row;
   GtkWidget *top_bar_row;
   GtkAdjustment *top_bar_adj;
   GtkWidget *bottom_bar_row;
   GtkAdjustment *bottom_bar_adj;
 
-  AdwWindowTitle *content_title;
+  AdapWindowTitle *content_title;
 
   int screen_width;
   int screen_height;
@@ -81,14 +81,14 @@ struct _AdwAdaptivePreview
   gboolean window_controls;
 
   int last_device_preset;
-  AdwAnimation *rotate_animation;
+  AdapAnimation *rotate_animation;
 
   GdkPaintable *device_paintable;
 };
 
 static GtkCssProvider *css_provider = NULL;
 
-G_DEFINE_FINAL_TYPE (AdwAdaptivePreview, adw_adaptive_preview, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (AdapAdaptivePreview, adap_adaptive_preview, GTK_TYPE_WIDGET)
 
 enum {
   PROP_0,
@@ -165,7 +165,7 @@ generate_device_css (void)
 }
 
 static GskTransform *
-transform_for_angle (AdwAdaptivePreview *self,
+transform_for_angle (AdapAdaptivePreview *self,
                      GskTransform       *transform,
                      gboolean            inverted)
 {
@@ -220,7 +220,7 @@ get_rotation_angle (ScreenRotation rotation)
 }
 
 static void
-screen_size_changed_cb (AdwAdaptivePreview *self)
+screen_size_changed_cb (AdapAdaptivePreview *self)
 {
   if (self->changing_screen_size)
     return;
@@ -238,9 +238,9 @@ screen_size_changed_cb (AdwAdaptivePreview *self)
 }
 
 static void
-device_preset_cb (AdwAdaptivePreview *self)
+device_preset_cb (AdapAdaptivePreview *self)
 {
-  int selected = adw_combo_row_get_selected (self->device_preset_row);
+  int selected = adap_combo_row_get_selected (self->device_preset_row);
   const DevicePreset *preset;
 
   g_assert (selected < G_N_ELEMENTS (device_presets));
@@ -250,7 +250,7 @@ device_preset_cb (AdwAdaptivePreview *self)
   gtk_widget_set_sensitive (self->width_row, preset->width < 0);
   gtk_widget_set_sensitive (self->height_row, preset->height < 0);
 
-  adw_window_title_set_title (self->content_title, _(preset->name));
+  adap_window_title_set_title (self->content_title, _(preset->name));
 
   if (self->last_device_preset >= 0) {
     const DevicePreset *last_preset;
@@ -279,7 +279,7 @@ device_preset_cb (AdwAdaptivePreview *self)
 }
 
 static void
-shell_changed_cb (AdwAdaptivePreview *self)
+shell_changed_cb (AdapAdaptivePreview *self)
 {
   if (self->changing_shell)
     return;
@@ -303,9 +303,9 @@ shell_changed_cb (AdwAdaptivePreview *self)
 }
 
 static void
-shell_preset_cb (AdwAdaptivePreview *self)
+shell_preset_cb (AdapAdaptivePreview *self)
 {
-  int selected = adw_combo_row_get_selected (self->shell_preset_row);
+  int selected = adap_combo_row_get_selected (self->shell_preset_row);
   const ShellPreset *preset;
 
   g_assert (selected < G_N_ELEMENTS (shell_presets));
@@ -329,10 +329,10 @@ shell_preset_cb (AdwAdaptivePreview *self)
 }
 
 static void
-rotate_to (AdwAdaptivePreview *self,
+rotate_to (AdapAdaptivePreview *self,
            ScreenRotation      rotation)
 {
-  double angle = adw_animation_get_value (self->rotate_animation);
+  double angle = adap_animation_get_value (self->rotate_animation);
   double new_angle = get_rotation_angle (rotation);
   self->rotation = rotation;
 
@@ -348,14 +348,14 @@ rotate_to (AdwAdaptivePreview *self,
         new_angle += 360;
   }
 
-  adw_animation_pause (self->rotate_animation);
-  adw_spring_animation_set_value_from (ADW_SPRING_ANIMATION (self->rotate_animation), angle);
-  adw_spring_animation_set_value_to (ADW_SPRING_ANIMATION (self->rotate_animation), new_angle);
-  adw_animation_play (self->rotate_animation);
+  adap_animation_pause (self->rotate_animation);
+  adap_spring_animation_set_value_from (ADAP_SPRING_ANIMATION (self->rotate_animation), angle);
+  adap_spring_animation_set_value_to (ADAP_SPRING_ANIMATION (self->rotate_animation), new_angle);
+  adap_animation_play (self->rotate_animation);
 }
 
 static void
-rotate_left_cb (AdwAdaptivePreview *self)
+rotate_left_cb (AdapAdaptivePreview *self)
 {
   if (self->rotation == ROTATION_0DEG)
     rotate_to (self, ROTATION_270DEG);
@@ -364,7 +364,7 @@ rotate_left_cb (AdwAdaptivePreview *self)
 }
 
 static void
-rotate_right_cb (AdwAdaptivePreview *self)
+rotate_right_cb (AdapAdaptivePreview *self)
 {
   if (self->rotation == ROTATION_270DEG)
     rotate_to (self, ROTATION_0DEG);
@@ -373,26 +373,26 @@ rotate_right_cb (AdwAdaptivePreview *self)
 }
 
 static void
-exit_clicked_cb (AdwAdaptivePreview *self)
+exit_clicked_cb (AdapAdaptivePreview *self)
 {
   g_signal_emit (self, signals[SIGNAL_EXIT], 0);
 }
 
 static void
-copy_texture (AdwAdaptivePreview *self,
+copy_texture (AdapAdaptivePreview *self,
               GdkTexture         *texture)
 {
   GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (self));
   GdkClipboard *clipboard = gdk_display_get_clipboard (display);
-  AdwToast *toast = adw_toast_new (_("Screenshot Copied to Clipboard"));
+  AdapToast *toast = adap_toast_new (_("Screenshot Copied to Clipboard"));
 
   gdk_clipboard_set_texture (clipboard, texture);
 
-  adw_toast_overlay_add_toast (self->toast_overlay, toast);
+  adap_toast_overlay_add_toast (self->toast_overlay, toast);
 }
 
 static void
-screenshot_clicked_cb (AdwAdaptivePreview *self)
+screenshot_clicked_cb (AdapAdaptivePreview *self)
 {
   int width = gtk_widget_get_width (self->device_container);
   int height = gtk_widget_get_height (self->device_container);
@@ -422,7 +422,7 @@ screenshot_clicked_cb (AdwAdaptivePreview *self)
 }
 
 static void
-setup_presets (AdwAdaptivePreview *self)
+setup_presets (AdapAdaptivePreview *self)
 {
   GtkStringList *shells = gtk_string_list_new (NULL);
   GtkStringList *devices = gtk_string_list_new (NULL);
@@ -438,21 +438,21 @@ setup_presets (AdwAdaptivePreview *self)
     gtk_string_list_append (devices, _(preset->name));
   }
 
-  adw_combo_row_set_model (self->shell_preset_row, G_LIST_MODEL (shells));
-  adw_combo_row_set_selected (self->shell_preset_row, DEFAULT_SHELL_PRESET);
+  adap_combo_row_set_model (self->shell_preset_row, G_LIST_MODEL (shells));
+  adap_combo_row_set_selected (self->shell_preset_row, DEFAULT_SHELL_PRESET);
 
-  adw_combo_row_set_model (self->device_preset_row, G_LIST_MODEL (devices));
-  adw_combo_row_set_selected (self->device_preset_row, DEFAULT_DEVICE_PRESET);
+  adap_combo_row_set_model (self->device_preset_row, G_LIST_MODEL (devices));
+  adap_combo_row_set_selected (self->device_preset_row, DEFAULT_DEVICE_PRESET);
 
   self->last_device_preset = DEFAULT_DEVICE_PRESET;
 }
 
 static void
-snapshot_screen_view (AdwGizmo    *gizmo,
+snapshot_screen_view (AdapGizmo    *gizmo,
                       GtkSnapshot *snapshot)
 {
-  AdwAdaptivePreview *self =
-    ADW_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (GTK_WIDGET (gizmo), ADW_TYPE_ADAPTIVE_PREVIEW));
+  AdapAdaptivePreview *self =
+    ADAP_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (GTK_WIDGET (gizmo), ADAP_TYPE_ADAPTIVE_PREVIEW));
   GskPathBuilder *builder;
   GskPath *notch_path, *path;
   graphene_rect_t bounds;
@@ -508,8 +508,8 @@ measure_screen_view (GtkWidget      *widget,
                      int            *minimum_baseline,
                      int            *natural_baseline)
 {
-  AdwAdaptivePreview *self =
-    ADW_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADW_TYPE_ADAPTIVE_PREVIEW));
+  AdapAdaptivePreview *self =
+    ADAP_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADAP_TYPE_ADAPTIVE_PREVIEW));
   int min, nat, top_min, bottom_min;
 
   if (gtk_widget_should_layout (self->top_bar)) {
@@ -554,8 +554,8 @@ allocate_screen_view (GtkWidget *widget,
                       int        height,
                       int        baseline)
 {
-  AdwAdaptivePreview *self =
-    ADW_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADW_TYPE_ADAPTIVE_PREVIEW));
+  AdapAdaptivePreview *self =
+    ADAP_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADAP_TYPE_ADAPTIVE_PREVIEW));
   int top_bar_height = 0, bottom_bar_height = 0;
   gboolean rotated = self->rotation == ROTATION_90DEG ||
                      self->rotation == ROTATION_270DEG;
@@ -627,8 +627,8 @@ measure_scale_bin (GtkWidget      *widget,
                    int            *minimum_baseline,
                    int            *natural_baseline)
 {
-  AdwAdaptivePreview *self =
-    ADW_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADW_TYPE_ADAPTIVE_PREVIEW));
+  AdapAdaptivePreview *self =
+    ADAP_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADAP_TYPE_ADAPTIVE_PREVIEW));
   GtkWidget *child = gtk_widget_get_first_child (widget);
   int nat;
 
@@ -653,8 +653,8 @@ allocate_scale_bin (GtkWidget *widget,
                     int        height,
                     int        baseline)
 {
-  AdwAdaptivePreview *self =
-    ADW_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADW_TYPE_ADAPTIVE_PREVIEW));
+  AdapAdaptivePreview *self =
+    ADAP_ADAPTIVE_PREVIEW (gtk_widget_get_ancestor (widget, ADAP_TYPE_ADAPTIVE_PREVIEW));
   GtkWidget *child = gtk_widget_get_first_child (widget);
   int child_width, child_height;
   GskTransform *transform = NULL;
@@ -667,7 +667,7 @@ allocate_scale_bin (GtkWidget *widget,
   gtk_widget_measure (child, GTK_ORIENTATION_VERTICAL, -1, NULL, &child_height, NULL, NULL);
 
   if (self->scale_to_fit) {
-    double a = adw_animation_get_value (self->rotate_animation);
+    double a = adap_animation_get_value (self->rotate_animation);
     double t = 2 * ABS ((a / 180 - floor (a / 180 + 0.5))); /* Triangle wave */
 
     double scale1 = MIN ((float) width / (float) child_width,
@@ -678,7 +678,7 @@ allocate_scale_bin (GtkWidget *widget,
     scale1 = CLAMP (scale1, MIN_SCALE, MAX_SCALE);
     scale2 = CLAMP (scale2, MIN_SCALE, MAX_SCALE);
 
-    scale = adw_lerp (scale1, scale2, t);
+    scale = adap_lerp (scale1, scale2, t);
   } else {
     scale = 1.0;
   }
@@ -687,7 +687,7 @@ allocate_scale_bin (GtkWidget *widget,
                                        &GRAPHENE_POINT_INIT (roundf (width / 2.0f),
                                                              roundf (height / 2.0f)));
   transform = gsk_transform_scale (transform, scale, scale);
-  transform = gsk_transform_rotate (transform, adw_animation_get_value (self->rotate_animation));
+  transform = gsk_transform_rotate (transform, adap_animation_get_value (self->rotate_animation));
   transform = gsk_transform_translate (transform,
                                        &GRAPHENE_POINT_INIT (-roundf (child_width / 2.0f),
                                                              -roundf (child_height / 2.0f)));
@@ -696,38 +696,38 @@ allocate_scale_bin (GtkWidget *widget,
 }
 
 static void
-adw_adaptive_preview_dispose (GObject *object)
+adap_adaptive_preview_dispose (GObject *object)
 {
-  AdwAdaptivePreview *self = ADW_ADAPTIVE_PREVIEW (object);
+  AdapAdaptivePreview *self = ADAP_ADAPTIVE_PREVIEW (object);
 
-  gtk_widget_dispose_template (GTK_WIDGET (self), ADW_TYPE_ADAPTIVE_PREVIEW);
+  gtk_widget_dispose_template (GTK_WIDGET (self), ADAP_TYPE_ADAPTIVE_PREVIEW);
 
   g_clear_object (&self->rotate_animation);
   g_clear_object (&self->device_paintable);
 
-  G_OBJECT_CLASS (adw_adaptive_preview_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_adaptive_preview_parent_class)->dispose (object);
 }
 
 static void
-adw_adaptive_preview_get_property (GObject    *object,
+adap_adaptive_preview_get_property (GObject    *object,
                                    guint       prop_id,
                                    GValue     *value,
                                    GParamSpec *pspec)
 {
-  AdwAdaptivePreview *self = ADW_ADAPTIVE_PREVIEW (object);
+  AdapAdaptivePreview *self = ADAP_ADAPTIVE_PREVIEW (object);
 
   switch (prop_id) {
   case PROP_CHILD:
-    g_value_set_object (value, adw_adaptive_preview_get_child (self));
+    g_value_set_object (value, adap_adaptive_preview_get_child (self));
     break;
   case PROP_WINDOW_CONTROLS:
-    g_value_set_boolean (value, adw_adaptive_preview_get_window_controls (self));
+    g_value_set_boolean (value, adap_adaptive_preview_get_window_controls (self));
     break;
   case PROP_SCALE_TO_FIT:
-    g_value_set_boolean (value, adw_adaptive_preview_get_scale_to_fit (self));
+    g_value_set_boolean (value, adap_adaptive_preview_get_scale_to_fit (self));
     break;
   case PROP_HIGHLIGHT_BEZEL:
-    g_value_set_boolean (value, adw_adaptive_preview_get_highlight_bezel (self));
+    g_value_set_boolean (value, adap_adaptive_preview_get_highlight_bezel (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -735,25 +735,25 @@ adw_adaptive_preview_get_property (GObject    *object,
 }
 
 static void
-adw_adaptive_preview_set_property (GObject      *object,
+adap_adaptive_preview_set_property (GObject      *object,
                                    guint         prop_id,
                                    const GValue *value,
                                    GParamSpec   *pspec)
 {
-  AdwAdaptivePreview *self = ADW_ADAPTIVE_PREVIEW (object);
+  AdapAdaptivePreview *self = ADAP_ADAPTIVE_PREVIEW (object);
 
   switch (prop_id) {
   case PROP_CHILD:
-    adw_adaptive_preview_set_child (self, g_value_get_object (value));
+    adap_adaptive_preview_set_child (self, g_value_get_object (value));
     break;
   case PROP_WINDOW_CONTROLS:
-    adw_adaptive_preview_set_window_controls (self, g_value_get_boolean (value));
+    adap_adaptive_preview_set_window_controls (self, g_value_get_boolean (value));
     break;
   case PROP_SCALE_TO_FIT:
-    adw_adaptive_preview_set_scale_to_fit (self, g_value_get_boolean (value));
+    adap_adaptive_preview_set_scale_to_fit (self, g_value_get_boolean (value));
     break;
   case PROP_HIGHLIGHT_BEZEL:
-    adw_adaptive_preview_set_highlight_bezel (self, g_value_get_boolean (value));
+    adap_adaptive_preview_set_highlight_bezel (self, g_value_get_boolean (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -761,16 +761,16 @@ adw_adaptive_preview_set_property (GObject      *object,
 }
 
 static void
-adw_adaptive_preview_class_init (AdwAdaptivePreviewClass *klass)
+adap_adaptive_preview_class_init (AdapAdaptivePreviewClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_adaptive_preview_dispose;
-  object_class->get_property = adw_adaptive_preview_get_property;
-  object_class->set_property = adw_adaptive_preview_set_property;
+  object_class->dispose = adap_adaptive_preview_dispose;
+  object_class->get_property = adap_adaptive_preview_get_property;
+  object_class->set_property = adap_adaptive_preview_set_property;
 
-  widget_class->compute_expand = adw_widget_compute_expand;
+  widget_class->compute_expand = adap_widget_compute_expand;
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_GROUP);
@@ -804,34 +804,34 @@ adw_adaptive_preview_class_init (AdwAdaptivePreviewClass *klass)
                   G_SIGNAL_RUN_LAST,
                   0,
                   NULL, NULL,
-                  adw_marshal_VOID__VOID,
+                  adap_marshal_VOID__VOID,
                   G_TYPE_NONE,
                   0);
   g_signal_set_va_marshaller (signals[SIGNAL_EXIT],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__VOIDv);
+                              adap_marshal_VOID__VOIDv);
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-adaptive-preview.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, toast_overlay);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, scale_bin);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, device_container);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, device_view);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, screen_view);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, child_bin);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, top_bar);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, bottom_bar);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, device_preset_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, width_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, width_adj);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, height_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, height_adj);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, shell_preset_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, top_bar_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, top_bar_adj);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, bottom_bar_row);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, bottom_bar_adj);
-  gtk_widget_class_bind_template_child (widget_class, AdwAdaptivePreview, content_title);
+                                               "/org/gnome/Adapta/ui/adap-adaptive-preview.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, toast_overlay);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, scale_bin);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, device_container);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, device_view);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, screen_view);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, child_bin);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, top_bar);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, bottom_bar);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, device_preset_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, width_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, width_adj);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, height_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, height_adj);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, shell_preset_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, top_bar_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, top_bar_adj);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, bottom_bar_row);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, bottom_bar_adj);
+  gtk_widget_class_bind_template_child (widget_class, AdapAdaptivePreview, content_title);
 
   gtk_widget_class_bind_template_callback (widget_class, screen_size_changed_cb);
   gtk_widget_class_bind_template_callback (widget_class, device_preset_cb);
@@ -845,15 +845,15 @@ adw_adaptive_preview_class_init (AdwAdaptivePreviewClass *klass)
 
 static void
 rotate_animation_cb (double              value,
-                     AdwAdaptivePreview *self)
+                     AdapAdaptivePreview *self)
 {
   gtk_widget_queue_resize (self->screen_view);
 }
 
 static void
-adw_adaptive_preview_init (AdwAdaptivePreview *self)
+adap_adaptive_preview_init (AdapAdaptivePreview *self)
 {
-  AdwAnimationTarget *target;
+  AdapAnimationTarget *target;
 
   self->rotation = ROTATION_0DEG;
   self->scale_to_fit = TRUE;
@@ -871,7 +871,7 @@ adw_adaptive_preview_init (AdwAdaptivePreview *self)
                                                         measure_scale_bin,
                                                         allocate_scale_bin));
 
-  adw_gizmo_set_snapshot_func (ADW_GIZMO (self->screen_view), snapshot_screen_view);
+  adap_gizmo_set_snapshot_func (ADAP_GIZMO (self->screen_view), snapshot_screen_view);
 
   setup_presets (self);
 
@@ -886,64 +886,64 @@ adw_adaptive_preview_init (AdwAdaptivePreview *self)
     generate_device_css ();
   }
 
-  target = adw_callback_animation_target_new ((AdwAnimationTargetFunc) rotate_animation_cb,
+  target = adap_callback_animation_target_new ((AdapAnimationTargetFunc) rotate_animation_cb,
                                               self,
                                               NULL);
 
   self->rotate_animation =
-    adw_spring_animation_new (GTK_WIDGET (self),
+    adap_spring_animation_new (GTK_WIDGET (self),
                               0, 1,
-                              adw_spring_params_new (1, 1, 800),
+                              adap_spring_params_new (1, 1, 800),
                               target);
 
   self->device_paintable = gtk_widget_paintable_new (self->device_container);
 }
 
 GtkWidget *
-adw_adaptive_preview_new (void)
+adap_adaptive_preview_new (void)
 {
-  return g_object_new (ADW_TYPE_ADAPTIVE_PREVIEW, NULL);
+  return g_object_new (ADAP_TYPE_ADAPTIVE_PREVIEW, NULL);
 }
 
 GtkWidget *
-adw_adaptive_preview_get_child (AdwAdaptivePreview *self)
+adap_adaptive_preview_get_child (AdapAdaptivePreview *self)
 {
-  g_return_val_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self), NULL);
 
-  return adw_bin_get_child (ADW_BIN (self->child_bin));
+  return adap_bin_get_child (ADAP_BIN (self->child_bin));
 }
 
 void
-adw_adaptive_preview_set_child (AdwAdaptivePreview *self,
+adap_adaptive_preview_set_child (AdapAdaptivePreview *self,
                                 GtkWidget          *child)
 {
-  g_return_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self));
+  g_return_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self));
   g_return_if_fail (child == NULL || GTK_IS_WIDGET (child));
 
-  if (child == adw_adaptive_preview_get_child (self))
+  if (child == adap_adaptive_preview_get_child (self))
     return;
 
   if (child)
     g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
-  adw_bin_set_child (ADW_BIN (self->child_bin), child);
+  adap_bin_set_child (ADAP_BIN (self->child_bin), child);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CHILD]);
 }
 
 gboolean
-adw_adaptive_preview_get_window_controls (AdwAdaptivePreview *self)
+adap_adaptive_preview_get_window_controls (AdapAdaptivePreview *self)
 {
-  g_return_val_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self), FALSE);
 
   return self->window_controls;
 }
 
 void
-adw_adaptive_preview_set_window_controls (AdwAdaptivePreview *self,
+adap_adaptive_preview_set_window_controls (AdapAdaptivePreview *self,
                                           gboolean            window_controls)
 {
-  g_return_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self));
+  g_return_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self));
 
   window_controls = !!window_controls;
 
@@ -956,18 +956,18 @@ adw_adaptive_preview_set_window_controls (AdwAdaptivePreview *self,
 }
 
 gboolean
-adw_adaptive_preview_get_scale_to_fit (AdwAdaptivePreview *self)
+adap_adaptive_preview_get_scale_to_fit (AdapAdaptivePreview *self)
 {
-  g_return_val_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self), FALSE);
 
   return self->scale_to_fit;
 }
 
 void
-adw_adaptive_preview_set_scale_to_fit (AdwAdaptivePreview *self,
+adap_adaptive_preview_set_scale_to_fit (AdapAdaptivePreview *self,
                                        gboolean            scale_to_fit)
 {
-  g_return_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self));
+  g_return_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self));
 
   scale_to_fit = !!scale_to_fit;
 
@@ -982,18 +982,18 @@ adw_adaptive_preview_set_scale_to_fit (AdwAdaptivePreview *self,
 }
 
 gboolean
-adw_adaptive_preview_get_highlight_bezel (AdwAdaptivePreview *self)
+adap_adaptive_preview_get_highlight_bezel (AdapAdaptivePreview *self)
 {
-  g_return_val_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self), FALSE);
 
   return self->highlight_bezel;
 }
 
 void
-adw_adaptive_preview_set_highlight_bezel (AdwAdaptivePreview *self,
+adap_adaptive_preview_set_highlight_bezel (AdapAdaptivePreview *self,
                                           gboolean            highlight_bezel)
 {
-  g_return_if_fail (ADW_IS_ADAPTIVE_PREVIEW (self));
+  g_return_if_fail (ADAP_IS_ADAPTIVE_PREVIEW (self));
 
   highlight_bezel = !!highlight_bezel;
 
@@ -1011,7 +1011,7 @@ adw_adaptive_preview_set_highlight_bezel (AdwAdaptivePreview *self,
 }
 
 GtkWidget *
-adw_adaptive_preview_get_screen (AdwAdaptivePreview *self)
+adap_adaptive_preview_get_screen (AdapAdaptivePreview *self)
 {
   return self->screen_view;
 }

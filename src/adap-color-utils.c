@@ -28,7 +28,7 @@
  */
 
 #include "config.h"
-#include "adw-color-utils-private.h"
+#include "adap-color-utils-private.h"
 
 #include <math.h>
 
@@ -141,7 +141,7 @@ linear_srgb_to_rgb (float  linear_red, float  linear_green, float  linear_blue,
 }
 
 void
-adw_oklab_to_rgb (float  L,   float  a,     float  b,
+adap_oklab_to_rgb (float  L,   float  a,     float  b,
                   float *red, float *green, float *blue)
 {
   float linear_red, linear_green, linear_blue;
@@ -150,7 +150,7 @@ adw_oklab_to_rgb (float  L,   float  a,     float  b,
 }
 
 void
-adw_rgb_to_oklab (float  red, float  green, float  blue,
+adap_rgb_to_oklab (float  red, float  green, float  blue,
                   float *L,   float *a,     float *b)
 {
   float linear_red, linear_green, linear_blue;
@@ -159,19 +159,19 @@ adw_rgb_to_oklab (float  red, float  green, float  blue,
 }
 
 void
-adw_oklch_to_rgb (float  L,   float  c,     float  h,
+adap_oklch_to_rgb (float  L,   float  c,     float  h,
                   float *red, float *green, float *blue)
 {
   float l, a, b;
   oklch_to_oklab (L, c, h, &l, &a, &b);
-  adw_oklab_to_rgb (l, a, b, red, green, blue);
+  adap_oklab_to_rgb (l, a, b, red, green, blue);
 }
 
 void
-adw_rgb_to_oklch (float  red, float  green, float  blue,
+adap_rgb_to_oklch (float  red, float  green, float  blue,
                   float *L,   float *c,     float *h)
 {
   float l, a, b;
-  adw_rgb_to_oklab (red, green, blue, &l, &a, &b);
+  adap_rgb_to_oklab (red, green, blue, &l, &a, &b);
   oklab_to_oklch (l, a, b, L, c, h);
 }

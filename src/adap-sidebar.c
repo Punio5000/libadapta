@@ -8,23 +8,23 @@
 
 #include "config.h"
 
-#include "adw-sidebar.h"
+#include "adap-sidebar.h"
 
-#include "adw-action-row.h"
-#include "adw-marshalers.h"
-#include "adw-preferences-group.h"
-#include "adw-preferences-page-private.h"
-#include "adw-preferences-row.h"
-#include "adw-sidebar-item.h"
-#include "adw-sidebar-section-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-action-row.h"
+#include "adap-marshalers.h"
+#include "adap-preferences-group.h"
+#include "adap-preferences-page-private.h"
+#include "adap-preferences-row.h"
+#include "adap-sidebar-item.h"
+#include "adap-sidebar-section-private.h"
+#include "adap-widget-utils-private.h"
 
 #define TIMEOUT_ACTIVATE 500
 
 /**
- * AdwSidebarMode:
- * @ADW_SIDEBAR_MODE_SIDEBAR: The sidebar should be displayed as a sidebar
- * @ADW_SIDEBAR_MODE_PAGE: The sidebar should be displayed as boxed lists page
+ * AdapSidebarMode:
+ * @ADAP_SIDEBAR_MODE_SIDEBAR: The sidebar should be displayed as a sidebar
+ * @ADAP_SIDEBAR_MODE_PAGE: The sidebar should be displayed as boxed lists page
  *
  * Determines how an [class@Sidebar] should look and behave.
  *
@@ -34,7 +34,7 @@
  */
 
 /**
- * AdwSidebar:
+ * AdapSidebar:
  *
  * Adaptive sidebar widget.
  *
@@ -43,7 +43,7 @@
  *   <img src="sidebar.png" alt="sidebar">
  * </picture>
  *
- * `AdwSidebar` contains [class@SidebarSection] objects, which in turn contain
+ * `AdapSidebar` contains [class@SidebarSection] objects, which in turn contain
  * [class@SidebarItem] objects.
  *
  * To add sections, use [method@Sidebar.append], [method@Sidebar.prepend] or
@@ -60,7 +60,7 @@
  *
  * ## Selection and activation
  *
- * `AdwSidebar` has zero or one selected items. The index of the item can be
+ * `AdapSidebar` has zero or one selected items. The index of the item can be
  * accessed and changed via [property@Sidebar:selected]. Set it to
  * [const@Gtk.INVALID_LIST_POSITION] to remove selection.
  *
@@ -81,39 +81,39 @@
  *   <img src="sidebar-modes.png" alt="sidebar-modes">
  * </picture>
  *
- * `AdwSidebar` is adaptive and can act as either a regular sidebar, or a page
+ * `AdapSidebar` is adaptive and can act as either a regular sidebar, or a page
  * of boxed lists.
  *
  * Use the [property@Sidebar:mode] to determine its look and behavior.
  *
- * A typical use case involves using `AdwSidebar` inside the sidebar pane of a
+ * A typical use case involves using `AdapSidebar` inside the sidebar pane of a
  * [class@NavigationSplitView], and switching mode to page whenever it's
  * collapsed, as follows:
  *
  * ```xml
- * <object class="AdwWindow">
+ * <object class="AdapWindow">
  *   <property name="default-width">800</property>
  *   <property name="default-height">600</property>
  *   <child>
- *     <object class="AdwBreakpoint">
+ *     <object class="AdapBreakpoint">
  *       <condition>max-width: 400sp</condition>
  *       <setter object="split_view" property="collapsed">True</setter>
  *       <setter object="sidebar" property="mode">page</setter>
  *     </object>
  *   </child>
  *   <property name="content">
- *     <object class="AdwNavigationSplitView" id="split_view">
+ *     <object class="AdapNavigationSplitView" id="split_view">
  *       <property name="sidebar">
- *         <object class="AdwNavigationPage">
+ *         <object class="AdapNavigationPage">
  *           <property name="title" translatable="yes">Sidebar</property>
  *           <property name="child">
- *             <object class="AdwToolbarView">
+ *             <object class="AdapToolbarView">
  *               <child type="top">
- *                 <object class="AdwHeaderBar"/>
+ *                 <object class="AdapHeaderBar"/>
  *               </child>
  *               <property name="content">
- *                 <object class="AdwSidebar" id="sidebar">
- *                   <!-- Calls adw_navigation_split_view_set_show_content (split_view, TRUE); -->
+ *                 <object class="AdapSidebar" id="sidebar">
+ *                   <!-- Calls adap_navigation_split_view_set_show_content (split_view, TRUE); -->
  *                   <signal name="activated" handler="sidebar_activated_cb"/>
  *                   <!-- ... -->
  *                 </object>
@@ -123,7 +123,7 @@
  *         </object>
  *       </property>
  *       <property name="content">
- *         <object class="AdwNavigationPage">
+ *         <object class="AdapNavigationPage">
  *           <property name="title" translatable="yes">Content</property>
  *           <property name="child">
  *             <!-- ... -->
@@ -140,7 +140,7 @@
  *
  * ## Search
  *
- * `AdwSidebar` supports filtering items via the [property@Sidebar:filter]
+ * `AdapSidebar` supports filtering items via the [property@Sidebar:filter]
  * property.
  *
  * Use [property@Sidebar:placeholder] to provide an empty state widget. It will
@@ -158,7 +158,7 @@
  *
  * ## Drag-and-Drop
  *
- * `AdwSidebar` items can have a drop target for arbitrary content.
+ * `AdapSidebar` items can have a drop target for arbitrary content.
  *
  * Use [method@Sidebar.setup_drop_target] to set it up, specifying the
  * supported content types and drag actions, then connect to
@@ -181,24 +181,24 @@
  * items activates them after a timeout. To disable this behavior for specific
  * items, set [property@SidebarItem:drag-motion-activate] to `FALSE` on them.
  *
- * ## `AdwSidebar` as `GtkBuildable`
+ * ## `AdapSidebar` as `GtkBuildable`
  *
- * `AdwSidebar` allows adding sections as children.
+ * `AdapSidebar` allows adding sections as children.
  *
- * Example of an `AdwSidebar` UI definition:
+ * Example of an `AdapSidebar` UI definition:
  *
  * ```xml
- * <object class="AdwSidebar">
+ * <object class="AdapSidebar">
  *   <child>
- *     <object class="AdwSidebarSection">
+ *     <object class="AdapSidebarSection">
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Recent</property>
  *           <property name="icon-name">document-open-recent-symbolic</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Starred</property>
  *           <property name="icon-name">starred-symbolic</property>
  *         </object>
@@ -206,22 +206,22 @@
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwSidebarSection">
+ *     <object class="AdapSidebarSection">
  *       <property name="title" translatable="yes">Places</property>
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Music</property>
  *           <property name="icon-name">folder-music-symbolic</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Pictures</property>
  *           <property name="icon-name">folder-pictures-symbolic</property>
  *         </object>
  *       </child>
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Videos</property>
  *           <property name="icon-name">folder-videos-symbolic</property>
  *         </object>
@@ -229,9 +229,9 @@
  *     </object>
  *   </child>
  *   <child>
- *     <object class="AdwSidebarSection">
+ *     <object class="AdapSidebarSection">
  *       <child>
- *         <object class="AdwSidebarItem">
+ *         <object class="AdapSidebarItem">
  *           <property name="title" translatable="yes">Trash</property>
  *           <property name="icon-name">user-trash-symbolic</property>
  *         </object>
@@ -243,7 +243,7 @@
  *
  * ## CSS nodes
  *
- * `AdwSidebar` has a main CSS node with the name `sidebar`.
+ * `AdapSidebar` has a main CSS node with the name `sidebar`.
  *
  * Internally, it's using a [class@Gtk.ListBox] with the
  * [`.navigation-sidebar`](style-classes.html#sidebars) style class in sidebar
@@ -251,16 +251,16 @@
  *
  * ## Accessibility
  *
- * `AdwSidebar` uses the [enum@Gtk.AccessibleRole.generic] role.
+ * `AdapSidebar` uses the [enum@Gtk.AccessibleRole.generic] role.
  *
  * Since: 1.9
  */
 
-struct _AdwSidebar
+struct _AdapSidebar
 {
   GtkWidget parent_instance;
 
-  AdwSidebarMode mode;
+  AdapSidebarMode mode;
 
   GPtrArray *sections;
   GListModel *sections_model;
@@ -290,14 +290,14 @@ struct _AdwSidebar
 
   GMenuModel *menu_model;
   GtkWidget *context_menu;
-  AdwSidebarItem *context_menu_item;
+  AdapSidebarItem *context_menu_item;
   guint reset_menu_idle_id;
 };
 
-static void adw_sidebar_buildable_init (GtkBuildableIface *iface);
+static void adap_sidebar_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSidebar, adw_sidebar, GTK_TYPE_WIDGET,
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_sidebar_buildable_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSidebar, adap_sidebar, GTK_TYPE_WIDGET,
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_sidebar_buildable_init))
 
 enum {
   PROP_0,
@@ -326,15 +326,15 @@ enum {
 
 static guint signals[SIGNAL_LAST_SIGNAL];
 
-#define ADW_TYPE_SIDEBAR_SECTIONS (adw_sidebar_sections_get_type ())
+#define ADAP_TYPE_SIDEBAR_SECTIONS (adap_sidebar_sections_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwSidebarSections, adw_sidebar_sections, ADW, SIDEBAR_SECTIONS, GObject)
+G_DECLARE_FINAL_TYPE (AdapSidebarSections, adap_sidebar_sections, ADAP, SIDEBAR_SECTIONS, GObject)
 
-struct _AdwSidebarSections
+struct _AdapSidebarSections
 {
   GObject parent_instance;
 
-  AdwSidebar *sidebar;
+  AdapSidebar *sidebar;
 };
 
 enum {
@@ -346,32 +346,32 @@ enum {
 
 static GParamSpec *sections_props[N_SECTIONS_PROPS];
 
-static void adw_sidebar_sections_list_model_init (GListModelInterface *iface);
+static void adap_sidebar_sections_list_model_init (GListModelInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSidebarSections, adw_sidebar_sections, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adw_sidebar_sections_list_model_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSidebarSections, adap_sidebar_sections, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adap_sidebar_sections_list_model_init))
 
 static void
-adw_sidebar_sections_dispose (GObject *object)
+adap_sidebar_sections_dispose (GObject *object)
 {
-  AdwSidebarSections *self = ADW_SIDEBAR_SECTIONS (object);
+  AdapSidebarSections *self = ADAP_SIDEBAR_SECTIONS (object);
 
   g_clear_weak_pointer (&self->sidebar);
 
-  G_OBJECT_CLASS (adw_sidebar_sections_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_sections_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_sections_get_property (GObject    *object,
+adap_sidebar_sections_get_property (GObject    *object,
                                    guint       prop_id,
                                    GValue     *value,
                                    GParamSpec *pspec)
 {
-  AdwSidebarSections *self = ADW_SIDEBAR_SECTIONS (object);
+  AdapSidebarSections *self = ADAP_SIDEBAR_SECTIONS (object);
 
   switch (prop_id) {
   case SECTIONS_PROP_ITEM_TYPE:
-    g_value_set_gtype (value, ADW_TYPE_SIDEBAR_SECTION);
+    g_value_set_gtype (value, ADAP_TYPE_SIDEBAR_SECTION);
     break;
   case SECTIONS_PROP_N_ITEMS:
     g_value_set_uint (value, g_list_model_get_n_items (G_LIST_MODEL (self)));
@@ -382,15 +382,15 @@ adw_sidebar_sections_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_sections_class_init (AdwSidebarSectionsClass *klass)
+adap_sidebar_sections_class_init (AdapSidebarSectionsClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_sections_dispose;
-  object_class->get_property = adw_sidebar_sections_get_property;
+  object_class->dispose = adap_sidebar_sections_dispose;
+  object_class->get_property = adap_sidebar_sections_get_property;
 
   /**
-   * AdwSidebarSections:item-type:
+   * AdapSidebarSections:item-type:
    *
    * The type of the items. See [method@Gio.ListModel.get_item_type].
    *
@@ -398,11 +398,11 @@ adw_sidebar_sections_class_init (AdwSidebarSectionsClass *klass)
    */
   sections_props[SECTIONS_PROP_ITEM_TYPE] =
     g_param_spec_gtype ("item-type", NULL, NULL,
-                        ADW_TYPE_SIDEBAR_ITEM,
+                        ADAP_TYPE_SIDEBAR_ITEM,
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebarSections:n-items:
+   * AdapSidebarSections:n-items:
    *
    * The number of items. See [method@Gio.ListModel.get_n_items].
    *
@@ -417,38 +417,38 @@ adw_sidebar_sections_class_init (AdwSidebarSectionsClass *klass)
 }
 
 static void
-adw_sidebar_sections_init (AdwSidebarSections *self)
+adap_sidebar_sections_init (AdapSidebarSections *self)
 {
 }
 
 static GType
-adw_sidebar_sections_get_item_type (GListModel *model)
+adap_sidebar_sections_get_item_type (GListModel *model)
 {
-  return ADW_TYPE_SIDEBAR_SECTION;
+  return ADAP_TYPE_SIDEBAR_SECTION;
 }
 
 static guint
-adw_sidebar_sections_get_n_items (GListModel *model)
+adap_sidebar_sections_get_n_items (GListModel *model)
 {
-  AdwSidebarSections *self = ADW_SIDEBAR_SECTIONS (model);
+  AdapSidebarSections *self = ADAP_SIDEBAR_SECTIONS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return 0;
 
   return self->sidebar->sections->len;
 }
 
 static gpointer
-adw_sidebar_sections_get_item (GListModel *model,
+adap_sidebar_sections_get_item (GListModel *model,
                                guint       position)
 {
-  AdwSidebarSections *self = ADW_SIDEBAR_SECTIONS (model);
-  AdwSidebarSection *section;
+  AdapSidebarSections *self = ADAP_SIDEBAR_SECTIONS (model);
+  AdapSidebarSection *section;
 
   if (position >= g_list_model_get_n_items (model))
     return NULL;
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return NULL;
 
   section = g_ptr_array_index (self->sidebar->sections, position);
@@ -457,33 +457,33 @@ adw_sidebar_sections_get_item (GListModel *model,
 }
 
 static void
-adw_sidebar_sections_list_model_init (GListModelInterface *iface)
+adap_sidebar_sections_list_model_init (GListModelInterface *iface)
 {
-  iface->get_item_type = adw_sidebar_sections_get_item_type;
-  iface->get_n_items = adw_sidebar_sections_get_n_items;
-  iface->get_item = adw_sidebar_sections_get_item;
+  iface->get_item_type = adap_sidebar_sections_get_item_type;
+  iface->get_n_items = adap_sidebar_sections_get_n_items;
+  iface->get_item = adap_sidebar_sections_get_item;
 }
 
-static AdwSidebarSections *
-adw_sidebar_sections_new (AdwSidebar *sidebar)
+static AdapSidebarSections *
+adap_sidebar_sections_new (AdapSidebar *sidebar)
 {
-  AdwSidebarSections *sections;
+  AdapSidebarSections *sections;
 
-  sections = g_object_new (ADW_TYPE_SIDEBAR_SECTIONS, NULL);
+  sections = g_object_new (ADAP_TYPE_SIDEBAR_SECTIONS, NULL);
   g_set_weak_pointer (&sections->sidebar, sidebar);
 
   return sections;
 }
 
-#define ADW_TYPE_SIDEBAR_ITEMS (adw_sidebar_items_get_type ())
+#define ADAP_TYPE_SIDEBAR_ITEMS (adap_sidebar_items_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwSidebarItems, adw_sidebar_items, ADW, SIDEBAR_ITEMS, GObject)
+G_DECLARE_FINAL_TYPE (AdapSidebarItems, adap_sidebar_items, ADAP, SIDEBAR_ITEMS, GObject)
 
-struct _AdwSidebarItems
+struct _AdapSidebarItems
 {
   GObject parent_instance;
 
-  AdwSidebar *sidebar;
+  AdapSidebar *sidebar;
   GtkMapListModel *map_model;
   GtkFlattenListModel *flatten_model;
 };
@@ -497,27 +497,27 @@ enum {
 
 static GParamSpec *items_props[N_ITEMS_PROPS];
 
-static void adw_sidebar_items_list_model_init (GListModelInterface *iface);
-static void adw_sidebar_items_section_model_init (GtkSectionModelInterface *iface);
-static void adw_sidebar_items_selection_model_init (GtkSelectionModelInterface *iface);
+static void adap_sidebar_items_list_model_init (GListModelInterface *iface);
+static void adap_sidebar_items_section_model_init (GtkSectionModelInterface *iface);
+static void adap_sidebar_items_selection_model_init (GtkSelectionModelInterface *iface);
 
-G_DEFINE_FINAL_TYPE_WITH_CODE (AdwSidebarItems, adw_sidebar_items, G_TYPE_OBJECT,
-                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adw_sidebar_items_list_model_init)
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SECTION_MODEL, adw_sidebar_items_section_model_init)
-                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SELECTION_MODEL, adw_sidebar_items_selection_model_init))
+G_DEFINE_FINAL_TYPE_WITH_CODE (AdapSidebarItems, adap_sidebar_items, G_TYPE_OBJECT,
+                               G_IMPLEMENT_INTERFACE (G_TYPE_LIST_MODEL, adap_sidebar_items_list_model_init)
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SECTION_MODEL, adap_sidebar_items_section_model_init)
+                               G_IMPLEMENT_INTERFACE (GTK_TYPE_SELECTION_MODEL, adap_sidebar_items_selection_model_init))
 
 static void
 sidebar_weak_notify (gpointer  data,
                      GObject  *object)
 {
-  AdwSidebarItems *self = data;
+  AdapSidebarItems *self = data;
 
   self->sidebar = NULL;
   g_clear_object (&self->flatten_model);
 }
 
 static void
-items_items_changed_cb (AdwSidebarItems *self,
+items_items_changed_cb (AdapSidebarItems *self,
                         guint            position,
                         guint            removed,
                         guint            added)
@@ -529,9 +529,9 @@ items_items_changed_cb (AdwSidebarItems *self,
 }
 
 static void
-adw_sidebar_items_dispose (GObject *object)
+adap_sidebar_items_dispose (GObject *object)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (object);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (object);
 
   if (self->sidebar) {
     g_object_weak_unref (G_OBJECT (self->sidebar), sidebar_weak_notify, self);
@@ -540,20 +540,20 @@ adw_sidebar_items_dispose (GObject *object)
 
   g_clear_object (&self->flatten_model);
 
-  G_OBJECT_CLASS (adw_sidebar_items_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_items_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_items_get_property (GObject    *object,
+adap_sidebar_items_get_property (GObject    *object,
                                 guint       prop_id,
                                 GValue     *value,
                                 GParamSpec *pspec)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (object);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (object);
 
   switch (prop_id) {
   case ITEMS_PROP_ITEM_TYPE:
-    g_value_set_gtype (value, ADW_TYPE_SIDEBAR_ITEM);
+    g_value_set_gtype (value, ADAP_TYPE_SIDEBAR_ITEM);
     break;
   case ITEMS_PROP_N_ITEMS:
     g_value_set_uint (value, g_list_model_get_n_items (G_LIST_MODEL (self)));
@@ -564,15 +564,15 @@ adw_sidebar_items_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_items_class_init (AdwSidebarItemsClass *klass)
+adap_sidebar_items_class_init (AdapSidebarItemsClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_items_dispose;
-  object_class->get_property = adw_sidebar_items_get_property;
+  object_class->dispose = adap_sidebar_items_dispose;
+  object_class->get_property = adap_sidebar_items_get_property;
 
   /**
-   * AdwSidebarItems:item-type:
+   * AdapSidebarItems:item-type:
    *
    * The type of the items. See [method@Gio.ListModel.get_item_type].
    *
@@ -580,11 +580,11 @@ adw_sidebar_items_class_init (AdwSidebarItemsClass *klass)
    */
   items_props[ITEMS_PROP_ITEM_TYPE] =
     g_param_spec_gtype ("item-type", NULL, NULL,
-                        ADW_TYPE_SIDEBAR_ITEM,
+                        ADAP_TYPE_SIDEBAR_ITEM,
                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebarItems:n-items:
+   * AdapSidebarItems:n-items:
    *
    * The number of items. See [method@Gio.ListModel.get_n_items].
    *
@@ -599,56 +599,56 @@ adw_sidebar_items_class_init (AdwSidebarItemsClass *klass)
 }
 
 static void
-adw_sidebar_items_init (AdwSidebarItems *self)
+adap_sidebar_items_init (AdapSidebarItems *self)
 {
 }
 
 static GType
-adw_sidebar_items_get_item_type (GListModel *model)
+adap_sidebar_items_get_item_type (GListModel *model)
 {
-  return ADW_TYPE_SIDEBAR_ITEM;
+  return ADAP_TYPE_SIDEBAR_ITEM;
 }
 
 static guint
-adw_sidebar_items_get_n_items (GListModel *model)
+adap_sidebar_items_get_n_items (GListModel *model)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (model);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return 0;
 
   return g_list_model_get_n_items (G_LIST_MODEL (self->flatten_model));
 }
 
 static gpointer
-adw_sidebar_items_get_item (GListModel *model,
+adap_sidebar_items_get_item (GListModel *model,
                             guint       position)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (model);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return NULL;
 
   return g_list_model_get_item (G_LIST_MODEL (self->flatten_model), position);
 }
 
 static void
-adw_sidebar_items_list_model_init (GListModelInterface *iface)
+adap_sidebar_items_list_model_init (GListModelInterface *iface)
 {
-  iface->get_item_type = adw_sidebar_items_get_item_type;
-  iface->get_n_items = adw_sidebar_items_get_n_items;
-  iface->get_item = adw_sidebar_items_get_item;
+  iface->get_item_type = adap_sidebar_items_get_item_type;
+  iface->get_n_items = adap_sidebar_items_get_n_items;
+  iface->get_item = adap_sidebar_items_get_item;
 }
 
 static void
-adw_sidebar_items_get_section (GtkSectionModel *model,
+adap_sidebar_items_get_section (GtkSectionModel *model,
                                guint            position,
                                guint           *out_start,
                                guint           *out_end)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (model);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar))) {
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar))) {
     if (out_start)
       *out_start = 0;
     if (out_end)
@@ -662,68 +662,68 @@ adw_sidebar_items_get_section (GtkSectionModel *model,
 }
 
 static void
-adw_sidebar_items_section_model_init (GtkSectionModelInterface *iface)
+adap_sidebar_items_section_model_init (GtkSectionModelInterface *iface)
 {
-  iface->get_section = adw_sidebar_items_get_section;
+  iface->get_section = adap_sidebar_items_get_section;
 }
 
 static gboolean
-adw_sidebar_items_is_selected (GtkSelectionModel *model,
+adap_sidebar_items_is_selected (GtkSelectionModel *model,
                                guint              position)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (model);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return FALSE;
 
   return position == self->sidebar->selected;
 }
 
 static gboolean
-adw_sidebar_items_select_item (GtkSelectionModel *model,
+adap_sidebar_items_select_item (GtkSelectionModel *model,
                                guint              position,
                                gboolean           exclusive)
 {
-  AdwSidebarItems *self = ADW_SIDEBAR_ITEMS (model);
+  AdapSidebarItems *self = ADAP_SIDEBAR_ITEMS (model);
 
-  if (G_UNLIKELY (!ADW_IS_SIDEBAR (self->sidebar)))
+  if (G_UNLIKELY (!ADAP_IS_SIDEBAR (self->sidebar)))
     return FALSE;
 
-  adw_sidebar_set_selected (self->sidebar, position);
+  adap_sidebar_set_selected (self->sidebar, position);
 
   return TRUE;
 }
 
 static void
-adw_sidebar_items_selection_model_init (GtkSelectionModelInterface *iface)
+adap_sidebar_items_selection_model_init (GtkSelectionModelInterface *iface)
 {
-  iface->is_selected = adw_sidebar_items_is_selected;
-  iface->select_item = adw_sidebar_items_select_item;
+  iface->is_selected = adap_sidebar_items_is_selected;
+  iface->select_item = adap_sidebar_items_select_item;
 }
 
 static GObject *
-get_section_items (AdwSidebarSection *section,
-                   AdwSidebar        *sidebar)
+get_section_items (AdapSidebarSection *section,
+                   AdapSidebar        *sidebar)
 {
-  GListModel *items = adw_sidebar_section_get_items (section);
+  GListModel *items = adap_sidebar_section_get_items (section);
 
   g_object_unref (section);
 
   return G_OBJECT (items);
 }
 
-static AdwSidebarItems *
-adw_sidebar_items_new (AdwSidebar *sidebar)
+static AdapSidebarItems *
+adap_sidebar_items_new (AdapSidebar *sidebar)
 {
-  AdwSidebarItems *items;
+  AdapSidebarItems *items;
   GListModel *sections;
 
-  items = g_object_new (ADW_TYPE_SIDEBAR_ITEMS, NULL);
+  items = g_object_new (ADAP_TYPE_SIDEBAR_ITEMS, NULL);
 
   items->sidebar = sidebar;
   g_object_weak_ref (G_OBJECT (items->sidebar), sidebar_weak_notify, items);
 
-  sections = adw_sidebar_get_sections (sidebar);
+  sections = adap_sidebar_get_sections (sidebar);
 
   items->map_model =
     gtk_map_list_model_new (sections,
@@ -739,24 +739,24 @@ adw_sidebar_items_new (AdwSidebar *sidebar)
 }
 
 static GtkWidget *
-find_page_row (AdwSidebar     *self,
-               AdwSidebarItem *item)
+find_page_row (AdapSidebar     *self,
+               AdapSidebarItem *item)
 {
-  AdwSidebarSection *section = adw_sidebar_item_get_section (item);
-  AdwPreferencesGroup *group = NULL;
-  GtkFilter *filter = adw_sidebar_get_filter (self);
+  AdapSidebarSection *section = adap_sidebar_item_get_section (item);
+  AdapPreferencesGroup *group = NULL;
+  GtkFilter *filter = adap_sidebar_get_filter (self);
   GtkFilterMatch strictness = GTK_FILTER_MATCH_ALL;
   GtkWidget *row;
   guint i = 0;
 
   while (TRUE) {
-    AdwSidebarSection *s;
+    AdapSidebarSection *s;
 
-    group = adw_preferences_page_get_group (ADW_PREFERENCES_PAGE (self->page), i++);
+    group = adap_preferences_page_get_group (ADAP_PREFERENCES_PAGE (self->page), i++);
     if (!group)
       break;
 
-    s = g_object_get_data (G_OBJECT (group), "-adw-sidebar-section");
+    s = g_object_get_data (G_OBJECT (group), "-adap-sidebar-section");
 
     if (s == section)
       break;
@@ -777,9 +777,9 @@ find_page_row (AdwSidebar     *self,
     break;
   case GTK_FILTER_MATCH_ALL:
     {
-      guint index = adw_sidebar_item_get_section_index (item);
+      guint index = adap_sidebar_item_get_section_index (item);
 
-      return adw_preferences_group_get_row (group, index);
+      return adap_preferences_group_get_row (group, index);
     }
   default:
     g_assert_not_reached ();
@@ -788,13 +788,13 @@ find_page_row (AdwSidebar     *self,
   i = 0;
 
   while (TRUE) {
-    row = adw_preferences_group_get_row (group, i++);
-    AdwSidebarItem *item2;
+    row = adap_preferences_group_get_row (group, i++);
+    AdapSidebarItem *item2;
 
     if (!row)
       break;
 
-    item2 = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+    item2 = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
     if (item2 == item)
       break;
@@ -804,10 +804,10 @@ find_page_row (AdwSidebar     *self,
 }
 
 static GtkWidget *
-find_list_row (AdwSidebar     *self,
-               AdwSidebarItem *item)
+find_list_row (AdapSidebar     *self,
+               AdapSidebarItem *item)
 {
-  GtkFilter *filter = adw_sidebar_get_filter (self);
+  GtkFilter *filter = adap_sidebar_get_filter (self);
   GtkFilterMatch strictness = GTK_FILTER_MATCH_ALL;
   guint i = 0;
 
@@ -823,7 +823,7 @@ find_list_row (AdwSidebar     *self,
     break;
   case GTK_FILTER_MATCH_ALL:
     {
-      guint index = adw_sidebar_item_get_index (item);
+      guint index = adap_sidebar_item_get_index (item);
       GtkListBoxRow *row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (self->listbox), index);
 
       return GTK_WIDGET (row);
@@ -834,12 +834,12 @@ find_list_row (AdwSidebar     *self,
 
   while (TRUE) {
     GtkListBoxRow *row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (self->listbox), i++);
-    AdwSidebarItem *item2;
+    AdapSidebarItem *item2;
 
     if (!row)
       break;
 
-    item2 = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+    item2 = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
     if (item2 == item)
       return GTK_WIDGET (row);
@@ -849,8 +849,8 @@ find_list_row (AdwSidebar     *self,
 }
 
 static GtkWidget *
-find_row (AdwSidebar     *self,
-          AdwSidebarItem *item)
+find_row (AdapSidebar     *self,
+          AdapSidebarItem *item)
 {
   if (self->listbox)
     return find_list_row (self, item);
@@ -867,15 +867,15 @@ activate_timeout_cb (GtkWidget *row)
   g_object_steal_data (G_OBJECT (row), "activate-timer");
 
   if (row) {
-    AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
-    AdwSidebarSection *section = adw_sidebar_item_get_section (item);
-    AdwSidebar *self = adw_sidebar_section_get_sidebar (section);
-    guint index = adw_sidebar_item_get_index (item);
+    AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
+    AdapSidebarSection *section = adap_sidebar_item_get_section (item);
+    AdapSidebar *self = adap_sidebar_section_get_sidebar (section);
+    guint index = adap_sidebar_item_get_index (item);
 
-    if (!adw_sidebar_item_get_drag_motion_activate (item))
+    if (!adap_sidebar_item_get_drag_motion_activate (item))
       return;
 
-    adw_sidebar_set_selected (self, index);
+    adap_sidebar_set_selected (self, index);
     g_signal_emit (self, signals[SIGNAL_ACTIVATED], 0, index);
   }
 }
@@ -888,18 +888,18 @@ clear_timer (gpointer data)
 }
 
 static void
-drop_activate_enter_cb (AdwSidebar              *self,
+drop_activate_enter_cb (AdapSidebar              *self,
                         double                   x,
                         double                   y,
                         GtkDropControllerMotion *controller)
 {
   GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (controller));
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
-  if (!adw_sidebar_item_get_drag_motion_activate (item))
+  if (!adap_sidebar_item_get_drag_motion_activate (item))
     return;
 
-  if (adw_sidebar_item_get_index (item) != self->selected) {
+  if (adap_sidebar_item_get_index (item) != self->selected) {
     guint activate_timer =
       g_timeout_add_once (TIMEOUT_ACTIVATE, (GSourceOnceFunc) activate_timeout_cb, row);
 
@@ -909,7 +909,7 @@ drop_activate_enter_cb (AdwSidebar              *self,
 }
 
 static void
-drop_activate_leave_cb (AdwSidebar              *self,
+drop_activate_leave_cb (AdapSidebar              *self,
                         GtkDropControllerMotion *controller)
 {
   GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (controller));
@@ -936,7 +936,7 @@ make_action_unique (GdkDragAction actions)
 }
 
 static gboolean
-drop_cb (AdwSidebar    *self,
+drop_cb (AdapSidebar    *self,
          const GValue  *value,
          double         x,
          double         y,
@@ -947,8 +947,8 @@ drop_cb (AdwSidebar    *self,
   GdkDragAction preferred_action = gdk_drop_get_actions (drop);
   gboolean ret = GDK_EVENT_PROPAGATE;
 
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
-  guint index = adw_sidebar_item_get_index (item);
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
+  guint index = adap_sidebar_item_get_index (item);
 
   g_signal_emit (self, signals[SIGNAL_DROP], 0,
                  index, value, preferred_action, &ret);
@@ -957,14 +957,14 @@ drop_cb (AdwSidebar    *self,
 }
 
 static GdkDragAction
-drop_enter_cb (AdwSidebar    *self,
+drop_enter_cb (AdapSidebar    *self,
                double         x,
                double         y,
                GtkDropTarget *target)
 {
   GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (target));
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
-  guint index = adw_sidebar_item_get_index (item);
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
+  guint index = adap_sidebar_item_get_index (item);
 
   g_signal_emit (self, signals[SIGNAL_DROP_ENTER], 0,
                  index, &self->preferred_action);
@@ -975,21 +975,21 @@ drop_enter_cb (AdwSidebar    *self,
 }
 
 static GdkDragAction
-drop_motion_cb (AdwSidebar *self)
+drop_motion_cb (AdapSidebar *self)
 {
   return self->preferred_action;
 }
 
 static void
-drop_notify_value_cb (AdwSidebar    *self,
+drop_notify_value_cb (AdapSidebar    *self,
                       GParamSpec    *pspec,
                       GtkDropTarget *target)
 {
   GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (target));
   const GValue *value = gtk_drop_target_get_value (target);
 
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
-  guint index = adw_sidebar_item_get_index (item);
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
+  guint index = adap_sidebar_item_get_index (item);
 
   if (value) {
     g_signal_emit (self, signals[SIGNAL_DROP_VALUE_LOADED], 0,
@@ -1000,7 +1000,7 @@ drop_notify_value_cb (AdwSidebar    *self,
 }
 
 static void
-setup_drop_target (AdwSidebar *self,
+setup_drop_target (AdapSidebar *self,
                    GtkWidget  *row)
 {
   GtkEventController *controller;
@@ -1026,38 +1026,38 @@ setup_drop_target (AdwSidebar *self,
 
   gtk_widget_add_controller (row, GTK_EVENT_CONTROLLER (target));
 
-  g_object_set_data (G_OBJECT (row), "-adw-sidebar-drop-target", target);
+  g_object_set_data (G_OBJECT (row), "-adap-sidebar-drop-target", target);
 }
 
 static void
-setup_drop_target_cb (AdwSidebar     *self,
-                      AdwSidebarItem *item,
+setup_drop_target_cb (AdapSidebar     *self,
+                      AdapSidebarItem *item,
                       GtkWidget      *row)
 {
-  GtkDropTarget *target = g_object_get_data (G_OBJECT (row), "-adw-sidebar-drop-target");
+  GtkDropTarget *target = g_object_get_data (G_OBJECT (row), "-adap-sidebar-drop-target");
 
   gtk_drop_target_set_actions (target, self->drop_actions);
   gtk_drop_target_set_gtypes (target, self->drop_types, self->n_drop_types);
 }
 
 static void
-set_drop_preload_cb (AdwSidebar     *self,
-                     AdwSidebarItem *item,
+set_drop_preload_cb (AdapSidebar     *self,
+                     AdapSidebarItem *item,
                      GtkWidget      *row)
 {
-  GtkDropTarget *target = g_object_get_data (G_OBJECT (row), "-adw-sidebar-drop-target");
+  GtkDropTarget *target = g_object_get_data (G_OBJECT (row), "-adap-sidebar-drop-target");
 
   gtk_drop_target_set_preload (target, self->drop_preload);
 }
 
 static GMenuModel *
-get_menu_model (AdwSidebar     *self,
-                AdwSidebarItem *item)
+get_menu_model (AdapSidebar     *self,
+                AdapSidebarItem *item)
 {
-  AdwSidebarSection *section = adw_sidebar_item_get_section (item);
+  AdapSidebarSection *section = adap_sidebar_item_get_section (item);
   GMenuModel *model;
 
-  model = adw_sidebar_section_get_menu_model (section);
+  model = adap_sidebar_section_get_menu_model (section);
   if (model)
     return model;
 
@@ -1065,8 +1065,8 @@ get_menu_model (AdwSidebar     *self,
 }
 
 static void
-update_has_popup (AdwSidebar     *self,
-                  AdwSidebarItem *item,
+update_has_popup (AdapSidebar     *self,
+                  AdapSidebarItem *item,
                   GtkWidget      *row)
 {
   GMenuModel *model = get_menu_model (self, item);
@@ -1082,14 +1082,14 @@ update_has_popup (AdwSidebar     *self,
 }
 
 static GdkDragAction
-drop_enter_default_cb (AdwSidebar *self,
+drop_enter_default_cb (AdapSidebar *self,
                        guint       index)
 {
   return GDK_ACTION_ALL;
 }
 
 static void
-reset_setup_menu_cb (AdwSidebar *self)
+reset_setup_menu_cb (AdapSidebar *self)
 {
   g_signal_emit (self, signals[SIGNAL_SETUP_MENU], 0, NULL);
 
@@ -1099,7 +1099,7 @@ reset_setup_menu_cb (AdwSidebar *self)
 }
 
 static void
-context_menu_notify_visible_cb (AdwSidebar *self)
+context_menu_notify_visible_cb (AdapSidebar *self)
 {
   GtkWidget *row;
 
@@ -1116,8 +1116,8 @@ context_menu_notify_visible_cb (AdwSidebar *self)
 }
 
 static void
-open_context_menu (AdwSidebar     *self,
-                   AdwSidebarItem *item,
+open_context_menu (AdapSidebar     *self,
+                   AdapSidebarItem *item,
                    GtkWidget      *row,
                    double          x,
                    double          y)
@@ -1173,7 +1173,7 @@ open_context_menu (AdwSidebar     *self,
 }
 
 static void
-pressed_cb (AdwSidebar *self,
+pressed_cb (AdapSidebar *self,
             int         n_press,
             double      x,
             double      y,
@@ -1184,7 +1184,7 @@ pressed_cb (AdwSidebar *self,
 
    if (gdk_event_triggers_context_menu (event)) {
     GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
-    AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+    AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
     open_context_menu (self, item, row, x, y);
     gtk_gesture_set_state (gesture, GTK_EVENT_SEQUENCE_CLAIMED);
@@ -1197,21 +1197,21 @@ pressed_cb (AdwSidebar *self,
 }
 
 static void
-long_pressed_cb (AdwSidebar *self,
+long_pressed_cb (AdapSidebar *self,
                  double      x,
                  double      y,
                  GtkGesture *gesture)
 {
   GtkWidget *row = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
   gtk_gesture_set_state (gesture, GTK_EVENT_SEQUENCE_CLAIMED);
   open_context_menu (self, item, row, x, y);
 }
 
 static void
-setup_context_menu (AdwSidebar     *self,
-                    AdwSidebarItem *item,
+setup_context_menu (AdapSidebar     *self,
+                    AdapSidebarItem *item,
                     GtkWidget      *row)
 {
   GtkEventController *controller;
@@ -1237,8 +1237,8 @@ popup_menu_cb (GtkWidget  *widget,
                const char *action_name,
                GVariant   *parameter)
 {
-  AdwSidebar *self = ADW_SIDEBAR (widget);
-  AdwSidebarItem *item;
+  AdapSidebar *self = ADAP_SIDEBAR (widget);
+  AdapSidebarItem *item;
   GtkWidget *row = NULL;
 
   if (self->selected == GTK_INVALID_LIST_POSITION)
@@ -1254,7 +1254,7 @@ popup_menu_cb (GtkWidget  *widget,
     if (row && !gtk_widget_is_ancestor (row, GTK_WIDGET (self)))
       row = NULL;
   } else {
-    AdwSidebarItem *selected = adw_sidebar_get_selected_item (self);
+    AdapSidebarItem *selected = adap_sidebar_get_selected_item (self);
 
     if (selected)
       row = find_row (self, selected);
@@ -1263,7 +1263,7 @@ popup_menu_cb (GtkWidget  *widget,
   if (!row)
     return;
 
-  item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+  item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
   if (!item)
     return;
 
@@ -1271,12 +1271,12 @@ popup_menu_cb (GtkWidget  *widget,
 }
 
 static void
-notify_icon_cb (AdwSidebarItem *item,
+notify_icon_cb (AdapSidebarItem *item,
                 GParamSpec     *pspec,
                 GtkWidget      *image)
 {
-  const char *icon_name = adw_sidebar_item_get_icon_name (item);
-  GdkPaintable *paintable = adw_sidebar_item_get_icon_paintable (item);
+  const char *icon_name = adap_sidebar_item_get_icon_name (item);
+  GdkPaintable *paintable = adap_sidebar_item_get_icon_paintable (item);
 
   if (paintable)
     gtk_image_set_from_paintable (GTK_IMAGE (image), paintable);
@@ -1300,46 +1300,46 @@ string_is_not_empty (GBinding     *binding,
 }
 
 static void
-notify_suffix_cb (AdwSidebarItem *item,
+notify_suffix_cb (AdapSidebarItem *item,
                   GParamSpec     *pspec,
                   GtkListBoxRow  *row)
 {
-  GtkWidget *old_suffix = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item-suffix");
-  GtkBox *box = g_object_get_data (G_OBJECT (row), "-adw-sidebar-box");
+  GtkWidget *old_suffix = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item-suffix");
+  GtkBox *box = g_object_get_data (G_OBJECT (row), "-adap-sidebar-box");
   GtkWidget *suffix;
 
   if (old_suffix)
     gtk_box_remove (box, old_suffix);
 
-  suffix = adw_sidebar_item_get_suffix (item);
+  suffix = adap_sidebar_item_get_suffix (item);
 
   if (suffix)
     gtk_box_append (box, suffix);
 
-  g_object_set_data (G_OBJECT (row), "-adw-sidebar-item-suffix", suffix);
+  g_object_set_data (G_OBJECT (row), "-adap-sidebar-item-suffix", suffix);
 }
 
 static void
-section_menu_model_notify_cb (AdwSidebarSection *section,
+section_menu_model_notify_cb (AdapSidebarSection *section,
                      GParamSpec        *pspec,
                      GtkWidget         *row)
 {
-  AdwSidebar *self = ADW_SIDEBAR (gtk_widget_get_ancestor (row, ADW_TYPE_SIDEBAR));
-  AdwSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+  AdapSidebar *self = ADAP_SIDEBAR (gtk_widget_get_ancestor (row, ADAP_TYPE_SIDEBAR));
+  AdapSidebarItem *item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
   update_has_popup (self, item, row);
 }
 
 static GtkWidget *
-create_row (AdwSidebarItem *item,
-            AdwSidebar     *self)
+create_row (AdapSidebarItem *item,
+            AdapSidebar     *self)
 {
   GtkWidget *row, *box, *icon, *title_box, *title, *subtitle;
-  AdwSidebarSection *section;
+  AdapSidebarSection *section;
 
   row = gtk_list_box_row_new ();
 
-  g_object_set_data_full (G_OBJECT (row), "-adw-sidebar-item",
+  g_object_set_data_full (G_OBJECT (row), "-adap-sidebar-item",
                           g_object_ref (item), g_object_unref);
 
   g_object_bind_property (item, "visible", row, "visible", G_BINDING_SYNC_CREATE);
@@ -1384,7 +1384,7 @@ create_row (AdwSidebarItem *item,
                                string_is_not_empty, NULL, NULL, NULL);
   gtk_box_append (GTK_BOX (title_box), subtitle);
 
-  g_object_set_data (G_OBJECT (row), "-adw-sidebar-box", box);
+  g_object_set_data (G_OBJECT (row), "-adap-sidebar-box", box);
 
   g_signal_connect_object (item, "notify::suffix",
                            G_CALLBACK (notify_suffix_cb), row, 0);
@@ -1393,7 +1393,7 @@ create_row (AdwSidebarItem *item,
   setup_drop_target (self, row);
   setup_context_menu (self, item, row);
 
-  section = adw_sidebar_item_get_section (item);
+  section = adap_sidebar_item_get_section (item);
   g_signal_connect_object (section, "notify::menu-model",
                            G_CALLBACK (section_menu_model_notify_cb), row, 0);
 
@@ -1417,7 +1417,7 @@ get_header_stack_page (GBinding     *binding,
 }
 
 static GtkWidget *
-create_header (AdwSidebarSection *section,
+create_header (AdapSidebarSection *section,
                gboolean           first_section)
 {
   GtkWidget *stack, *title, *separator;
@@ -1455,25 +1455,25 @@ create_header (AdwSidebarSection *section,
 static void
 set_header_cb (GtkListBoxRow *row,
                GtkListBoxRow *before,
-               AdwSidebar    *self)
+               AdapSidebar    *self)
 {
-  AdwSidebarSection *section, *prev_section;
-  AdwSidebarItem *item;
+  AdapSidebarSection *section, *prev_section;
+  AdapSidebarItem *item;
 
-  item = ADW_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adw-sidebar-item"));
+  item = ADAP_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adap-sidebar-item"));
 
-  g_assert (ADW_IS_SIDEBAR_ITEM (item));
+  g_assert (ADAP_IS_SIDEBAR_ITEM (item));
 
-  section = adw_sidebar_item_get_section (item);
+  section = adap_sidebar_item_get_section (item);
 
   if (!section)
     return;
 
   if (before) {
-    AdwSidebarItem *prev_item =
-      ADW_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (before), "-adw-sidebar-item"));
+    AdapSidebarItem *prev_item =
+      ADAP_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (before), "-adap-sidebar-item"));
 
-    prev_section = adw_sidebar_item_get_section (prev_item);
+    prev_section = adap_sidebar_item_get_section (prev_item);
   } else {
     prev_section = NULL;
   }
@@ -1487,7 +1487,7 @@ set_header_cb (GtkListBoxRow *row,
 }
 
 static void
-update_list_selection (AdwSidebar *self)
+update_list_selection (AdapSidebar *self)
 {
   GtkWidget *row = NULL;
 
@@ -1495,7 +1495,7 @@ update_list_selection (AdwSidebar *self)
     return;
 
   if (self->selected != GTK_INVALID_LIST_POSITION) {
-    AdwSidebarItem *selected_item = adw_sidebar_get_selected_item (self);
+    AdapSidebarItem *selected_item = adap_sidebar_get_selected_item (self);
     row = find_list_row (self, selected_item);
   }
 
@@ -1506,89 +1506,89 @@ update_list_selection (AdwSidebar *self)
 }
 
 static void
-row_selected_cb (AdwSidebar    *self,
+row_selected_cb (AdapSidebar    *self,
                  GtkListBoxRow *row)
 {
-  AdwSidebarItem *item;
+  AdapSidebarItem *item;
   guint index;
 
   if (!row || self->block_row_selected)
     return;
 
-  item = ADW_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adw-sidebar-item"));
-  index = adw_sidebar_item_get_index (item);
+  item = ADAP_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adap-sidebar-item"));
+  index = adap_sidebar_item_get_index (item);
 
-  adw_sidebar_set_selected (self, index);
+  adap_sidebar_set_selected (self, index);
 }
 
 static void
-row_activated_cb (AdwSidebar    *self,
+row_activated_cb (AdapSidebar    *self,
                   GtkListBoxRow *row)
 {
-  AdwSidebarItem *item;
+  AdapSidebarItem *item;
   guint index;
 
-  item = ADW_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adw-sidebar-item"));
-  index = adw_sidebar_item_get_index (item);
+  item = ADAP_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adap-sidebar-item"));
+  index = adap_sidebar_item_get_index (item);
 
   g_signal_emit (self, signals[SIGNAL_ACTIVATED], 0, index);
 }
 
 static void
-boxed_notify_suffix_cb (AdwSidebarItem *item,
+boxed_notify_suffix_cb (AdapSidebarItem *item,
                         GParamSpec     *pspec,
-                        AdwActionRow   *row)
+                        AdapActionRow   *row)
 {
-  GtkWidget *old_suffix = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item-suffix");
-  GtkWidget *arrow = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item-arrow");
+  GtkWidget *old_suffix = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item-suffix");
+  GtkWidget *arrow = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item-arrow");
   GtkWidget *suffix;
 
   if (old_suffix)
-    adw_action_row_remove (row, old_suffix);
+    adap_action_row_remove (row, old_suffix);
 
-  suffix = adw_sidebar_item_get_suffix (item);
+  suffix = adap_sidebar_item_get_suffix (item);
 
   if (suffix)
-    adw_action_row_add_suffix (row, suffix);
+    adap_action_row_add_suffix (row, suffix);
 
-  g_object_set_data (G_OBJECT (row), "-adw-sidebar-item-suffix", suffix);
+  g_object_set_data (G_OBJECT (row), "-adap-sidebar-item-suffix", suffix);
 
   /* FIXME: Action row has no way to prepend a suffix
    * so we have to re-insert the arrow */
   if (arrow) {
     g_object_ref (arrow);
-    adw_action_row_remove (row, arrow);
-    adw_action_row_add_suffix (row, arrow);
+    adap_action_row_remove (row, arrow);
+    adap_action_row_add_suffix (row, arrow);
     g_object_unref (arrow);
   }
 }
 
 static void
-boxed_row_activated_cb (AdwSidebar   *self,
-                        AdwActionRow *row)
+boxed_row_activated_cb (AdapSidebar   *self,
+                        AdapActionRow *row)
 {
-  AdwSidebarItem *item;
+  AdapSidebarItem *item;
   guint index;
 
-  item = ADW_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adw-sidebar-item"));
-  index = adw_sidebar_item_get_index (item);
+  item = ADAP_SIDEBAR_ITEM (g_object_get_data (G_OBJECT (row), "-adap-sidebar-item"));
+  index = adap_sidebar_item_get_index (item);
 
-  adw_sidebar_set_selected (self, index);
+  adap_sidebar_set_selected (self, index);
   g_signal_emit (self, signals[SIGNAL_ACTIVATED], 0, index);
 }
 
 static GtkWidget *
-create_boxed_row (AdwSidebarItem *item,
-                  AdwSidebar     *self)
+create_boxed_row (AdapSidebarItem *item,
+                  AdapSidebar     *self)
 {
   GtkWidget *row, *icon, *arrow;
-  AdwSidebarSection *section;
+  AdapSidebarSection *section;
 
-  row = adw_action_row_new ();
+  row = adap_action_row_new ();
 
-  adw_preferences_row_set_use_markup (ADW_PREFERENCES_ROW (row), FALSE);
+  adap_preferences_row_set_use_markup (ADAP_PREFERENCES_ROW (row), FALSE);
 
-  g_object_set_data_full (G_OBJECT (row), "-adw-sidebar-item",
+  g_object_set_data_full (G_OBJECT (row), "-adap-sidebar-item",
                           g_object_ref (item), g_object_unref);
 
   gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), TRUE);
@@ -1609,27 +1609,27 @@ create_boxed_row (AdwSidebarItem *item,
   g_signal_connect_object (item, "notify::icon-paintable",
                            G_CALLBACK (notify_icon_cb), icon, 0);
   notify_icon_cb (item, NULL, icon);
-  adw_action_row_add_prefix (ADW_ACTION_ROW (row), icon);
+  adap_action_row_add_prefix (ADAP_ACTION_ROW (row), icon);
 
   g_signal_connect_object (item, "notify::suffix",
                            G_CALLBACK (boxed_notify_suffix_cb), row, 0);
-  boxed_notify_suffix_cb (item, NULL, ADW_ACTION_ROW (row));
+  boxed_notify_suffix_cb (item, NULL, ADAP_ACTION_ROW (row));
 
   arrow = g_object_new (GTK_TYPE_IMAGE,
                         "accessible-role", GTK_ACCESSIBLE_ROLE_PRESENTATION,
                         "icon-name", "go-next-symbolic",
                         NULL);
   gtk_widget_add_css_class (arrow, "arrow");
-  adw_action_row_add_suffix (ADW_ACTION_ROW (row), arrow);
+  adap_action_row_add_suffix (ADAP_ACTION_ROW (row), arrow);
 
-  g_object_set_data (G_OBJECT (row), "-adw-sidebar-arrow", arrow);
+  g_object_set_data (G_OBJECT (row), "-adap-sidebar-arrow", arrow);
 
   setup_drop_target (self, row);
   setup_context_menu (self, item, row);
 
   g_signal_connect_swapped (row, "activated", G_CALLBACK (boxed_row_activated_cb), self);
 
-  section = adw_sidebar_item_get_section (item);
+  section = adap_sidebar_item_get_section (item);
   g_signal_connect_object (section, "notify::menu-model",
                            G_CALLBACK (section_menu_model_notify_cb), row, 0);
 
@@ -1666,11 +1666,11 @@ has_items (GBinding     *binding,
 }
 
 static GtkWidget *
-create_section (AdwSidebar        *self,
-                AdwSidebarSection *section)
+create_section (AdapSidebar        *self,
+                AdapSidebarSection *section)
 {
-  GtkWidget *group = adw_preferences_group_new ();
-  GListModel *items = adw_sidebar_section_get_items (section);
+  GtkWidget *group = adap_preferences_group_new ();
+  GListModel *items = adap_sidebar_section_get_items (section);
   GtkFilterListModel *filtered = gtk_filter_list_model_new (items, NULL);
 
   g_object_bind_property (self, "filter", filtered, "filter", G_BINDING_SYNC_CREATE);
@@ -1679,9 +1679,9 @@ create_section (AdwSidebar        *self,
   g_object_bind_property_full (filtered, "n-items", group, "visible", G_BINDING_SYNC_CREATE,
                                has_items, NULL, NULL, NULL);
 
-  g_object_set_data (G_OBJECT (group), "-adw-sidebar-section", section);
+  g_object_set_data (G_OBJECT (group), "-adap-sidebar-section", section);
 
-  adw_preferences_group_bind_model (ADW_PREFERENCES_GROUP (group),
+  adap_preferences_group_bind_model (ADAP_PREFERENCES_GROUP (group),
                                     G_LIST_MODEL (filtered),
                                     (GtkListBoxCreateWidgetFunc) create_boxed_row,
                                     self, NULL);
@@ -1692,27 +1692,27 @@ create_section (AdwSidebar        *self,
 }
 
 static void
-sections_changed_cb (AdwPreferencesPage *page,
+sections_changed_cb (AdapPreferencesPage *page,
                      guint               index,
                      guint               removed,
                      guint               added,
                      GListModel         *sections)
 {
-  AdwSidebar *self = g_object_get_data (G_OBJECT (page), "-adw-sidebar");
+  AdapSidebar *self = g_object_get_data (G_OBJECT (page), "-adap-sidebar");
   guint i;
 
   for (i = 0; i < removed; i++) {
-    AdwPreferencesGroup *group = adw_preferences_page_get_group (page, index);
+    AdapPreferencesGroup *group = adap_preferences_page_get_group (page, index);
 
-    adw_preferences_page_remove (page, group);
+    adap_preferences_page_remove (page, group);
   }
 
   for (i = 0; i < added; i++) {
-    AdwSidebarSection *section = g_list_model_get_item (sections, index + i);
+    AdapSidebarSection *section = g_list_model_get_item (sections, index + i);
     GtkWidget *group = create_section (self, section);
 
-    adw_preferences_page_insert (page,
-                                 ADW_PREFERENCES_GROUP (group),
+    adap_preferences_page_insert (page,
+                                 ADAP_PREFERENCES_GROUP (group),
                                  index + i);
 
     g_object_unref (section);
@@ -1720,7 +1720,7 @@ sections_changed_cb (AdwPreferencesPage *page,
 }
 
 static void
-update_placeholder (AdwSidebar *self)
+update_placeholder (AdapSidebar *self)
 {
   guint n_items = g_list_model_get_n_items (G_LIST_MODEL (self->filtered_items));
 
@@ -1763,12 +1763,12 @@ scroll_to (GtkWidget *viewport,
   return TRUE;
 }
 
-typedef void (* ForeachRowFunc) (AdwSidebar     *self,
-                                 AdwSidebarItem *item,
+typedef void (* ForeachRowFunc) (AdapSidebar     *self,
+                                 AdapSidebarItem *item,
                                  GtkWidget      *row);
 
 static void
-foreach_row (AdwSidebar     *self,
+foreach_row (AdapSidebar     *self,
              ForeachRowFunc  callback)
 {
   guint i = 0;
@@ -1776,12 +1776,12 @@ foreach_row (AdwSidebar     *self,
   if (self->listbox) {
     while (TRUE) {
       GtkListBoxRow *row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (self->listbox), i++);
-      AdwSidebarItem *item;
+      AdapSidebarItem *item;
 
       if (!row)
         break;
 
-      item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+      item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
       callback (self, item, GTK_WIDGET (row));
     }
@@ -1791,21 +1791,21 @@ foreach_row (AdwSidebar     *self,
 
   if (self->page) {
     while (TRUE) {
-      AdwPreferencesGroup *group;
+      AdapPreferencesGroup *group;
       guint j = 0;
 
-      group = adw_preferences_page_get_group (ADW_PREFERENCES_PAGE (self->page), i++);
+      group = adap_preferences_page_get_group (ADAP_PREFERENCES_PAGE (self->page), i++);
       if (!group)
         break;
 
       while (TRUE) {
-        GtkWidget *row = adw_preferences_group_get_row (group, j++);
-        AdwSidebarItem *item;
+        GtkWidget *row = adap_preferences_group_get_row (group, j++);
+        AdapSidebarItem *item;
 
         if (!row)
           break;
 
-        item = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item");
+        item = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item");
 
         callback (self, item, row);
       }
@@ -1814,15 +1814,15 @@ foreach_row (AdwSidebar     *self,
 }
 
 static gboolean
-list_mapped_idle_cb (AdwSidebar *self)
+list_mapped_idle_cb (AdapSidebar *self)
 {
-  AdwSidebarItem *selected;
+  AdapSidebarItem *selected;
   GtkWidget *row, *viewport;
 
   g_assert (self->swindow);
   g_assert (self->listbox);
 
-  selected = adw_sidebar_get_selected_item (self);
+  selected = adap_sidebar_get_selected_item (self);
   if (!selected) {
     self->restore_scroll_idle_id = 0;
     return G_SOURCE_REMOVE;
@@ -1845,7 +1845,7 @@ list_mapped_idle_cb (AdwSidebar *self)
 }
 
 static void
-list_mapped_cb (AdwSidebar *self)
+list_mapped_cb (AdapSidebar *self)
 {
   g_assert (self->swindow);
 
@@ -1861,14 +1861,14 @@ list_mapped_cb (AdwSidebar *self)
 }
 
 static gboolean
-page_mapped_idle_cb (AdwSidebar *self)
+page_mapped_idle_cb (AdapSidebar *self)
 {
-  AdwSidebarItem *selected;
+  AdapSidebarItem *selected;
   GtkWidget *row, *viewport;
 
   g_assert (self->page);
 
-  selected = adw_sidebar_get_selected_item (self);
+  selected = adap_sidebar_get_selected_item (self);
   if (!selected) {
     self->restore_scroll_idle_id = 0;
     return G_SOURCE_REMOVE;
@@ -1880,7 +1880,7 @@ page_mapped_idle_cb (AdwSidebar *self)
     return G_SOURCE_REMOVE;
   }
 
-  viewport = adw_preferences_page_get_viewport (ADW_PREFERENCES_PAGE (self->page));
+  viewport = adap_preferences_page_get_viewport (ADAP_PREFERENCES_PAGE (self->page));
 
   if (scroll_to (viewport, GTK_WIDGET (row))) {
     self->restore_scroll_idle_id = 0;
@@ -1891,7 +1891,7 @@ page_mapped_idle_cb (AdwSidebar *self)
 }
 
 static void
-page_mapped_cb (AdwSidebar *self)
+page_mapped_cb (AdapSidebar *self)
 {
   g_assert (self->page);
 
@@ -1907,7 +1907,7 @@ page_mapped_cb (AdwSidebar *self)
 }
 
 static void
-recreate_ui (AdwSidebar *self)
+recreate_ui (AdapSidebar *self)
 {
   g_clear_pointer (&self->context_menu, gtk_widget_unparent);
   g_clear_object (&self->context_menu_item);
@@ -1916,19 +1916,19 @@ recreate_ui (AdwSidebar *self)
   g_clear_handle_id (&self->restore_scroll_idle_id, g_source_remove);
 
   if (self->page) {
-    AdwPreferencesGroup *group;
+    AdapPreferencesGroup *group;
     guint index = 0;
 
-    while ((group = adw_preferences_page_get_group (ADW_PREFERENCES_PAGE (self->page), index++)) != NULL) {
+    while ((group = adap_preferences_page_get_group (ADAP_PREFERENCES_PAGE (self->page), index++)) != NULL) {
       GtkWidget *row;
       guint row_index = 0;
 
-      while ((row = adw_preferences_group_get_row (group, row_index++)) != NULL) {
-        GtkWidget *suffix = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item-suffix");
+      while ((row = adap_preferences_group_get_row (group, row_index++)) != NULL) {
+        GtkWidget *suffix = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item-suffix");
 
         if (suffix) {
-          adw_action_row_remove (ADW_ACTION_ROW (row), suffix);
-          g_object_set_data (G_OBJECT (row), "-adw-sidebar-item-suffix", NULL);
+          adap_action_row_remove (ADAP_ACTION_ROW (row), suffix);
+          g_object_set_data (G_OBJECT (row), "-adap-sidebar-item-suffix", NULL);
         }
       }
     }
@@ -1941,13 +1941,13 @@ recreate_ui (AdwSidebar *self)
     int index = 0;
 
     while ((row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (self->listbox), index++)) != NULL) {
-      GtkWidget *suffix = g_object_get_data (G_OBJECT (row), "-adw-sidebar-item-suffix");
+      GtkWidget *suffix = g_object_get_data (G_OBJECT (row), "-adap-sidebar-item-suffix");
 
       if (suffix) {
-        GtkBox *box = g_object_get_data (G_OBJECT (row), "-adw-sidebar-box");
+        GtkBox *box = g_object_get_data (G_OBJECT (row), "-adap-sidebar-box");
 
         gtk_box_remove (box, suffix);
-        g_object_set_data (G_OBJECT (row), "-adw-sidebar-item-suffix", NULL);
+        g_object_set_data (G_OBJECT (row), "-adap-sidebar-item-suffix", NULL);
       }
     }
 
@@ -1955,7 +1955,7 @@ recreate_ui (AdwSidebar *self)
     self->listbox = NULL;
   }
 
-  if (self->mode == ADW_SIDEBAR_MODE_SIDEBAR) {
+  if (self->mode == ADAP_SIDEBAR_MODE_SIDEBAR) {
     self->swindow = gtk_scrolled_window_new ();
     gtk_scrolled_window_set_propagate_natural_height (GTK_SCROLLED_WINDOW (self->swindow), TRUE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (self->swindow),
@@ -1991,13 +1991,13 @@ recreate_ui (AdwSidebar *self)
     g_signal_connect_swapped (self->listbox, "map",
                               G_CALLBACK (list_mapped_cb), self);
     g_signal_connect_swapped (self->listbox, "keynav-failed",
-                              G_CALLBACK (adw_widget_on_vertical_keynav_failed), self);
+                              G_CALLBACK (adap_widget_on_vertical_keynav_failed), self);
   } else {
-    self->page = adw_preferences_page_new ();
+    self->page = adap_preferences_page_new ();
 
-    g_object_set_data (G_OBJECT (self->page), "-adw-sidebar", self);
+    g_object_set_data (G_OBJECT (self->page), "-adap-sidebar", self);
 
-    sections_changed_cb (ADW_PREFERENCES_PAGE (self->page),
+    sections_changed_cb (ADAP_PREFERENCES_PAGE (self->page),
                          0, 0, g_list_model_get_n_items (self->sections_model),
                          self->sections_model);
 
@@ -2015,7 +2015,7 @@ recreate_ui (AdwSidebar *self)
 }
 
 static void
-items_changed_cb (AdwSidebar *self,
+items_changed_cb (AdapSidebar *self,
                   guint       index,
                   guint       removed,
                   guint       added)
@@ -2031,40 +2031,40 @@ items_changed_cb (AdwSidebar *self,
 
   /* Update first index for each section */
   for (i = 0; i < self->sections->len; i++) {
-    AdwSidebarSection *section = g_ptr_array_index (self->sections, i);
+    AdapSidebarSection *section = g_ptr_array_index (self->sections, i);
 
-    adw_sidebar_section_set_first_index (section, current);
+    adap_sidebar_section_set_first_index (section, current);
 
-    current += adw_sidebar_section_get_n_items (section);
+    current += adap_sidebar_section_get_n_items (section);
   }
 
   /* Select the first item when adding them */
   if (old_n_items == 0 && self->n_items > 0) {
-    adw_sidebar_set_selected (self, 0);
+    adap_sidebar_set_selected (self, 0);
     return;
   }
 
   if (index <= selected && index + removed > selected) {
-    adw_sidebar_set_selected (self, GTK_INVALID_LIST_POSITION);
+    adap_sidebar_set_selected (self, GTK_INVALID_LIST_POSITION);
     return;
   }
 
   if (index <= selected) {
-    adw_sidebar_set_selected (self, selected + added - removed);
+    adap_sidebar_set_selected (self, selected + added - removed);
     return;
   }
 }
 
 static gboolean
-adw_sidebar_grab_focus (GtkWidget *widget)
+adap_sidebar_grab_focus (GtkWidget *widget)
 {
-  AdwSidebar *self = ADW_SIDEBAR (widget);
+  AdapSidebar *self = ADAP_SIDEBAR (widget);
 
   if (self->placeholder && gtk_widget_get_child_visible (self->placeholder))
     return gtk_widget_grab_focus (self->placeholder);
 
   if (self->listbox) {
-    AdwSidebarItem *selected = adw_sidebar_get_selected_item (self);
+    AdapSidebarItem *selected = adap_sidebar_get_selected_item (self);
     GtkWidget *row = NULL;
 
     if (selected)
@@ -2084,18 +2084,18 @@ adw_sidebar_grab_focus (GtkWidget *widget)
   }
 
   if (self->page) {
-    AdwPreferencesGroup *group;
+    AdapPreferencesGroup *group;
     GtkWidget *row;
     int i = 0;
 
     do {
-      group = adw_preferences_page_get_group (ADW_PREFERENCES_PAGE (self->page), i++);
+      group = adap_preferences_page_get_group (ADAP_PREFERENCES_PAGE (self->page), i++);
     } while (group && !gtk_widget_get_visible (GTK_WIDGET (group)));
 
     if (!group)
       return FALSE;
 
-    row = adw_preferences_group_get_row (group, 0);
+    row = adap_preferences_group_get_row (group, 0);
     if (!row)
       return FALSE;
 
@@ -2106,9 +2106,9 @@ adw_sidebar_grab_focus (GtkWidget *widget)
 }
 
 static void
-adw_sidebar_dispose (GObject *object)
+adap_sidebar_dispose (GObject *object)
 {
-  AdwSidebar *self = ADW_SIDEBAR (object);
+  AdapSidebar *self = ADAP_SIDEBAR (object);
 
   self->in_dispose = TRUE;
 
@@ -2143,54 +2143,54 @@ adw_sidebar_dispose (GObject *object)
   self->items_model = NULL;
   self->listbox = NULL;
 
-  G_OBJECT_CLASS (adw_sidebar_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_sidebar_parent_class)->dispose (object);
 }
 
 static void
-adw_sidebar_finalize (GObject *object)
+adap_sidebar_finalize (GObject *object)
 {
-  AdwSidebar *self = ADW_SIDEBAR (object);
+  AdapSidebar *self = ADAP_SIDEBAR (object);
 
   g_clear_pointer (&self->drop_types, g_free);
 
-  G_OBJECT_CLASS (adw_sidebar_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_sidebar_parent_class)->finalize (object);
 }
 
 static void
-adw_sidebar_get_property (GObject    *object,
+adap_sidebar_get_property (GObject    *object,
                           guint       prop_id,
                           GValue     *value,
                           GParamSpec *pspec)
 {
-  AdwSidebar *self = ADW_SIDEBAR (object);
+  AdapSidebar *self = ADAP_SIDEBAR (object);
 
   switch (prop_id) {
   case PROP_MODE:
-    g_value_set_enum (value, adw_sidebar_get_mode (self));
+    g_value_set_enum (value, adap_sidebar_get_mode (self));
     break;
   case PROP_SELECTED:
-    g_value_set_uint (value, adw_sidebar_get_selected (self));
+    g_value_set_uint (value, adap_sidebar_get_selected (self));
     break;
   case PROP_SELECTED_ITEM:
-    g_value_set_object (value, adw_sidebar_get_selected_item (self));
+    g_value_set_object (value, adap_sidebar_get_selected_item (self));
     break;
   case PROP_FILTER:
-    g_value_set_object (value, adw_sidebar_get_filter (self));
+    g_value_set_object (value, adap_sidebar_get_filter (self));
     break;
   case PROP_PLACEHOLDER:
-    g_value_set_object (value, adw_sidebar_get_placeholder (self));
+    g_value_set_object (value, adap_sidebar_get_placeholder (self));
     break;
   case PROP_ITEMS:
-    g_value_take_object (value, adw_sidebar_get_items (self));
+    g_value_take_object (value, adap_sidebar_get_items (self));
     break;
   case PROP_SECTIONS:
-    g_value_take_object (value, adw_sidebar_get_sections (self));
+    g_value_take_object (value, adap_sidebar_get_sections (self));
     break;
   case PROP_DROP_PRELOAD:
-    g_value_set_boolean (value, adw_sidebar_get_drop_preload (self));
+    g_value_set_boolean (value, adap_sidebar_get_drop_preload (self));
     break;
   case PROP_MENU_MODEL:
-    g_value_set_object (value, adw_sidebar_get_menu_model (self));
+    g_value_set_object (value, adap_sidebar_get_menu_model (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -2199,31 +2199,31 @@ adw_sidebar_get_property (GObject    *object,
 }
 
 static void
-adw_sidebar_set_property (GObject      *object,
+adap_sidebar_set_property (GObject      *object,
                           guint         prop_id,
                           const GValue *value,
                           GParamSpec   *pspec)
 {
-  AdwSidebar *self = ADW_SIDEBAR (object);
+  AdapSidebar *self = ADAP_SIDEBAR (object);
 
   switch (prop_id) {
   case PROP_MODE:
-    adw_sidebar_set_mode (self, g_value_get_enum (value));
+    adap_sidebar_set_mode (self, g_value_get_enum (value));
     break;
   case PROP_SELECTED:
-    adw_sidebar_set_selected (self, g_value_get_uint (value));
+    adap_sidebar_set_selected (self, g_value_get_uint (value));
     break;
   case PROP_FILTER:
-    adw_sidebar_set_filter (self, g_value_get_object (value));
+    adap_sidebar_set_filter (self, g_value_get_object (value));
     break;
   case PROP_PLACEHOLDER:
-    adw_sidebar_set_placeholder (self, g_value_get_object (value));
+    adap_sidebar_set_placeholder (self, g_value_get_object (value));
     break;
   case PROP_DROP_PRELOAD:
-    adw_sidebar_set_drop_preload (self, g_value_get_boolean (value));
+    adap_sidebar_set_drop_preload (self, g_value_get_boolean (value));
     break;
   case PROP_MENU_MODEL:
-    adw_sidebar_set_menu_model (self, g_value_get_object (value));
+    adap_sidebar_set_menu_model (self, g_value_get_object (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -2232,22 +2232,22 @@ adw_sidebar_set_property (GObject      *object,
 }
 
 static void
-adw_sidebar_class_init (AdwSidebarClass *klass)
+adap_sidebar_class_init (AdapSidebarClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose = adw_sidebar_dispose;
-  object_class->finalize = adw_sidebar_finalize;
-  object_class->get_property = adw_sidebar_get_property;
-  object_class->set_property = adw_sidebar_set_property;
+  object_class->dispose = adap_sidebar_dispose;
+  object_class->finalize = adap_sidebar_finalize;
+  object_class->get_property = adap_sidebar_get_property;
+  object_class->set_property = adap_sidebar_set_property;
 
-  widget_class->compute_expand = adw_widget_compute_expand;
-  widget_class->focus = adw_widget_focus_child;
-  widget_class->grab_focus = adw_sidebar_grab_focus;
+  widget_class->compute_expand = adap_widget_compute_expand;
+  widget_class->focus = adap_widget_focus_child;
+  widget_class->grab_focus = adap_sidebar_grab_focus;
 
   /**
-   * AdwSidebar:mode:
+   * AdapSidebar:mode:
    *
    * Determines the sidebar's look and behavior.
    *
@@ -2256,10 +2256,10 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
    *   <img src="sidebar-modes.png" alt="sidebar-modes">
    * </picture>
    *
-   * If set to [enum@Adw.SidebarMode.sidebar], behaves like a sidebar: with a
+   * If set to [enum@Adap.SidebarMode.sidebar], behaves like a sidebar: with a
    * sidebar style and a persistent selection.
    *
-   * If set to [enum@Adw.SidebarMode.page], behaves like a page of boxed lists.
+   * If set to [enum@Adap.SidebarMode.page], behaves like a page of boxed lists.
    * In this mode, the selection is invisible and only tracked to determine the
    * initially selected item once switched back to sidebar mode.
    *
@@ -2273,20 +2273,20 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
    */
   props[PROP_MODE] =
     g_param_spec_enum ("mode", NULL, NULL,
-                       ADW_TYPE_SIDEBAR_MODE,
-                       ADW_SIDEBAR_MODE_SIDEBAR,
+                       ADAP_TYPE_SIDEBAR_MODE,
+                       ADAP_SIDEBAR_MODE_SIDEBAR,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebar:selected:
+   * AdapSidebar:selected:
    *
    * The index of the currently selected item.
    *
    * If set to [const@Gtk.INVALID_LIST_POSITION], no item is selected.
    *
-   * If [property@Sidebar:mode] is set to [enum@Adw.SidebarMode.page], the
+   * If [property@Sidebar:mode] is set to [enum@Adap.SidebarMode.page], the
    * selection is invisible, but still tracked, indicating which item will be
-   * selected once the mode is changed to [enum@Adw.SidebarMode.sidebar].
+   * selected once the mode is changed to [enum@Adap.SidebarMode.sidebar].
    *
    * See also: [property@Sidebar:selected-item].
    *
@@ -2298,7 +2298,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebar:selected-item:
+   * AdapSidebar:selected-item:
    *
    * The currently selected item.
    *
@@ -2312,11 +2312,11 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
    */
   props[PROP_SELECTED_ITEM] =
     g_param_spec_object ("selected-item", NULL, NULL,
-                         ADW_TYPE_SIDEBAR_ITEM,
+                         ADAP_TYPE_SIDEBAR_ITEM,
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebar:filter:
+   * AdapSidebar:filter:
    *
    * The item filter.
    *
@@ -2332,7 +2332,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebar:placeholder:
+   * AdapSidebar:placeholder:
    *
    * The placeholder widget.
    *
@@ -2347,7 +2347,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebar:items:
+   * AdapSidebar:items:
    *
    * A list model with the sidebar's items.
    *
@@ -2369,7 +2369,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebar:sections:
+   * AdapSidebar:sections:
    *
    * A list model with the sidebar's sections.
    *
@@ -2385,7 +2385,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwSidebar:drop-preload:
+   * AdapSidebar:drop-preload:
    *
    * Whether the drop data should be preloaded on hover.
    *
@@ -2399,7 +2399,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwSidebar:menu-model:
+   * AdapSidebar:menu-model:
    *
    * Context menu model for the items.
    *
@@ -2419,7 +2419,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwSidebar::activated:
+   * AdapSidebar::activated:
    * @self: a sidebar
    * @index: the item index
    *
@@ -2433,16 +2433,16 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                   G_SIGNAL_RUN_LAST,
                   0,
                   NULL, NULL,
-                  adw_marshal_VOID__UINT,
+                  adap_marshal_VOID__UINT,
                   G_TYPE_NONE,
                   1,
                   G_TYPE_UINT);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATED],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__UINTv);
+                              adap_marshal_VOID__UINTv);
 
   /**
-   * AdwSidebar::drop:
+   * AdapSidebar::drop:
    * @self: a sidebar
    * @index: index of the item the content was dropped onto
    * @value: the `GValue` being dropped
@@ -2473,7 +2473,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                   GDK_TYPE_DRAG_ACTION);
 
   /**
-   * AdwSidebar::drop-enter:
+   * AdapSidebar::drop-enter:
    * @self: a sidebar
    * @index: index of the hovered item
    *
@@ -2500,7 +2500,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                   G_TYPE_UINT);
 
   /**
-   * AdwSidebar::drop-value-loaded:
+   * AdapSidebar::drop-value-loaded:
    * @self: a sidebar
    * @index: index of the hovered item
    * @value: the `GValue` being dropped
@@ -2532,7 +2532,7 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                   G_TYPE_VALUE);
 
   /**
-   * AdwSidebar::setup-menu:
+   * AdapSidebar::setup-menu:
    * @self: a sidebar
    * @item: (nullable): an item in @self
    *
@@ -2549,13 +2549,13 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
                   G_SIGNAL_RUN_LAST,
                   0,
                   NULL, NULL,
-                  adw_marshal_VOID__OBJECT,
+                  adap_marshal_VOID__OBJECT,
                   G_TYPE_NONE,
                   1,
-                  ADW_TYPE_SIDEBAR_ITEM);
+                  ADAP_TYPE_SIDEBAR_ITEM);
   g_signal_set_va_marshaller (signals[SIGNAL_SETUP_MENU],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__OBJECTv);
+                              adap_marshal_VOID__OBJECTv);
 
   g_signal_override_class_handler ("drop-enter", G_TYPE_FROM_CLASS (klass),
                                    G_CALLBACK (drop_enter_default_cb));
@@ -2570,13 +2570,13 @@ adw_sidebar_class_init (AdwSidebarClass *klass)
 }
 
 static void
-adw_sidebar_init (AdwSidebar *self)
+adap_sidebar_init (AdapSidebar *self)
 {
-  self->mode = ADW_SIDEBAR_MODE_SIDEBAR;
+  self->mode = ADAP_SIDEBAR_MODE_SIDEBAR;
   self->sections = g_ptr_array_new_with_free_func (g_object_unref);
   self->selected = GTK_INVALID_LIST_POSITION;
-  self->sections_model = G_LIST_MODEL (adw_sidebar_sections_new (self));
-  self->items_model = G_LIST_MODEL (adw_sidebar_items_new (self));
+  self->sections_model = G_LIST_MODEL (adap_sidebar_sections_new (self));
+  self->items_model = G_LIST_MODEL (adap_sidebar_items_new (self));
 
   self->filtered_items = gtk_filter_list_model_new (self->items_model, NULL);
 
@@ -2592,43 +2592,43 @@ adw_sidebar_init (AdwSidebar *self)
 }
 
 static void
-adw_sidebar_add_child (GtkBuildable *buildable,
+adap_sidebar_add_child (GtkBuildable *buildable,
                        GtkBuilder   *builder,
                        GObject      *child,
                        const char   *type)
 {
-  if (ADW_IS_SIDEBAR_SECTION (child)) {
-    adw_sidebar_append (ADW_SIDEBAR (buildable),
-                        ADW_SIDEBAR_SECTION (g_object_ref (child)));
+  if (ADAP_IS_SIDEBAR_SECTION (child)) {
+    adap_sidebar_append (ADAP_SIDEBAR (buildable),
+                        ADAP_SIDEBAR_SECTION (g_object_ref (child)));
   } else {
-    g_warning ("Cannot add an object of type %s to AdwSidebar",
+    g_warning ("Cannot add an object of type %s to AdapSidebar",
                g_type_name (G_OBJECT_TYPE (child)));
   }
 }
 
 static void
-adw_sidebar_buildable_init (GtkBuildableIface *iface)
+adap_sidebar_buildable_init (GtkBuildableIface *iface)
 {
-  iface->add_child = adw_sidebar_add_child;
+  iface->add_child = adap_sidebar_add_child;
 }
 
 /**
- * adw_sidebar_new:
+ * adap_sidebar_new:
  *
- * Creates a new `AdwSidebar`.
+ * Creates a new `AdapSidebar`.
  *
- * Returns: the newly created `AdwSidebar`
+ * Returns: the newly created `AdapSidebar`
  *
  * Since: 1.9
  */
 GtkWidget *
-adw_sidebar_new (void)
+adap_sidebar_new (void)
 {
-  return g_object_new (ADW_TYPE_SIDEBAR, NULL);
+  return g_object_new (ADAP_TYPE_SIDEBAR, NULL);
 }
 
 /**
- * adw_sidebar_get_mode:
+ * adap_sidebar_get_mode:
  * @self: a sidebar
  *
  * Gets @self's look and behavior.
@@ -2637,16 +2637,16 @@ adw_sidebar_new (void)
  *
  * Since: 1.9
  */
-AdwSidebarMode
-adw_sidebar_get_mode (AdwSidebar *self)
+AdapSidebarMode
+adap_sidebar_get_mode (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), ADW_SIDEBAR_MODE_SIDEBAR);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), ADAP_SIDEBAR_MODE_SIDEBAR);
 
   return self->mode;
 }
 
 /**
- * adw_sidebar_set_mode:
+ * adap_sidebar_set_mode:
  * @self: a sidebar
  * @mode: the new mode
  *
@@ -2657,10 +2657,10 @@ adw_sidebar_get_mode (AdwSidebar *self)
  *   <img src="sidebar-modes.png" alt="sidebar-modes">
  * </picture>
  *
- * If set to [enum@Adw.SidebarMode.sidebar], behaves like a sidebar: with a
+ * If set to [enum@Adap.SidebarMode.sidebar], behaves like a sidebar: with a
  * sidebar style and a persistent selection.
  *
- * If set to [enum@Adw.SidebarMode.page], behaves like a page of boxed lists.
+ * If set to [enum@Adap.SidebarMode.page], behaves like a page of boxed lists.
  * In this mode, the selection is invisible and only tracked to determine the
  * initially selected item once switched back to sidebar mode.
  *
@@ -2673,12 +2673,12 @@ adw_sidebar_get_mode (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_set_mode (AdwSidebar     *self,
-                      AdwSidebarMode  mode)
+adap_sidebar_set_mode (AdapSidebar     *self,
+                      AdapSidebarMode  mode)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
-  g_return_if_fail (mode >= ADW_SIDEBAR_MODE_SIDEBAR);
-  g_return_if_fail (mode <= ADW_SIDEBAR_MODE_PAGE);
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
+  g_return_if_fail (mode >= ADAP_SIDEBAR_MODE_SIDEBAR);
+  g_return_if_fail (mode <= ADAP_SIDEBAR_MODE_PAGE);
 
   if (mode == self->mode)
     return;
@@ -2687,7 +2687,7 @@ adw_sidebar_set_mode (AdwSidebar     *self,
 
   recreate_ui (self);
 
-  if (mode == ADW_SIDEBAR_MODE_PAGE)
+  if (mode == ADAP_SIDEBAR_MODE_PAGE)
     gtk_widget_add_css_class (GTK_WIDGET (self), "page");
   else
     gtk_widget_remove_css_class (GTK_WIDGET (self), "page");
@@ -2696,7 +2696,7 @@ adw_sidebar_set_mode (AdwSidebar     *self,
 }
 
 /**
- * adw_sidebar_get_selected:
+ * adap_sidebar_get_selected:
  * @self: a sidebar
  *
  * Gets the index of the currently selected item.
@@ -2708,15 +2708,15 @@ adw_sidebar_set_mode (AdwSidebar     *self,
  * Since: 1.9
  */
 guint
-adw_sidebar_get_selected (AdwSidebar *self)
+adap_sidebar_get_selected (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), 0);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), 0);
 
   return self->selected;
 }
 
 /**
- * adw_sidebar_set_selected:
+ * adap_sidebar_set_selected:
  * @self: a sidebar
  * @selected: index of the newly selected item
  *
@@ -2724,21 +2724,21 @@ adw_sidebar_get_selected (AdwSidebar *self)
  *
  * If set to [const@Gtk.INVALID_LIST_POSITION], no item is selected.
  *
- * If [property@Sidebar:mode] is set to [enum@Adw.SidebarMode.page], the
+ * If [property@Sidebar:mode] is set to [enum@Adap.SidebarMode.page], the
  * selection is invisible, but still tracked, indicating which item will be
- * selected once the mode is changed to [enum@Adw.SidebarMode.sidebar].
+ * selected once the mode is changed to [enum@Adap.SidebarMode.sidebar].
  *
  * See also: [property@Sidebar:selected-item].
  *
  * Since: 1.9
  */
 void
-adw_sidebar_set_selected (AdwSidebar *self,
+adap_sidebar_set_selected (AdapSidebar *self,
                           guint       selected)
 {
   guint old_selected;
 
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
 
   if (selected >= self->n_items)
     selected = GTK_INVALID_LIST_POSITION;
@@ -2785,7 +2785,7 @@ adw_sidebar_set_selected (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_get_selected_item:
+ * adap_sidebar_get_selected_item:
  * @self: a sidebar
  *
  * Gets the currently selected item.
@@ -2799,16 +2799,16 @@ adw_sidebar_set_selected (AdwSidebar *self,
  *
  * Since: 1.9
  */
-AdwSidebarItem *
-adw_sidebar_get_selected_item (AdwSidebar *self)
+AdapSidebarItem *
+adap_sidebar_get_selected_item (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
-  return adw_sidebar_get_item (self, self->selected);
+  return adap_sidebar_get_item (self, self->selected);
 }
 
 /**
- * adw_sidebar_get_filter:
+ * adap_sidebar_get_filter:
  * @self: a sidebar
  *
  * Gets the item filter for @self.
@@ -2818,15 +2818,15 @@ adw_sidebar_get_selected_item (AdwSidebar *self)
  * Since: 1.9
  */
 GtkFilter *
-adw_sidebar_get_filter (AdwSidebar *self)
+adap_sidebar_get_filter (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   return gtk_filter_list_model_get_filter (self->filtered_items);
 }
 
 /**
- * adw_sidebar_set_filter:
+ * adap_sidebar_set_filter:
  * @self: a sidebar
  * @filter: (transfer none) (nullable): the item filter
  *
@@ -2839,13 +2839,13 @@ adw_sidebar_get_filter (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_set_filter (AdwSidebar *self,
+adap_sidebar_set_filter (AdapSidebar *self,
                         GtkFilter  *filter)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
   g_return_if_fail (filter == NULL || GTK_IS_FILTER (filter));
 
-  if (filter == adw_sidebar_get_filter (self))
+  if (filter == adap_sidebar_get_filter (self))
     return;
 
   gtk_filter_list_model_set_filter (self->filtered_items, filter);
@@ -2854,7 +2854,7 @@ adw_sidebar_set_filter (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_get_placeholder:
+ * adap_sidebar_get_placeholder:
  * @self: a sidebar
  *
  * Gets the placeholder widget for @self.
@@ -2864,15 +2864,15 @@ adw_sidebar_set_filter (AdwSidebar *self,
  * Since: 1.9
  */
 GtkWidget *
-adw_sidebar_get_placeholder (AdwSidebar *self)
+adap_sidebar_get_placeholder (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   return self->placeholder;
 }
 
 /**
- * adw_sidebar_set_placeholder:
+ * adap_sidebar_set_placeholder:
  * @self: a sidebar
  * @placeholder: (transfer none) (nullable): the placeholder widget
  *
@@ -2884,10 +2884,10 @@ adw_sidebar_get_placeholder (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_set_placeholder (AdwSidebar *self,
+adap_sidebar_set_placeholder (AdapSidebar *self,
                              GtkWidget  *placeholder)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
   g_return_if_fail (placeholder == NULL || GTK_IS_WIDGET (placeholder));
 
   if (placeholder == self->placeholder)
@@ -2909,7 +2909,7 @@ adw_sidebar_set_placeholder (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_get_items:
+ * adap_sidebar_get_items:
  * @self: a sidebar
  *
  * Gets a list model with @self's items.
@@ -2929,15 +2929,15 @@ adw_sidebar_set_placeholder (AdwSidebar *self,
  * Since: 1.9
  */
 GtkSelectionModel *
-adw_sidebar_get_items (AdwSidebar *self)
+adap_sidebar_get_items (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   return GTK_SELECTION_MODEL (g_object_ref (self->items_model));
 }
 
 /**
- * adw_sidebar_get_sections:
+ * adap_sidebar_get_sections:
  * @self: a sidebar
  *
  * Gets a list model with @self's sections.
@@ -2951,15 +2951,15 @@ adw_sidebar_get_items (AdwSidebar *self)
  * Since: 1.9
  */
 GListModel *
-adw_sidebar_get_sections (AdwSidebar *self)
+adap_sidebar_get_sections (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   return g_object_ref (self->sections_model);
 }
 
 /**
- * adw_sidebar_get_item:
+ * adap_sidebar_get_item:
  * @self: a sidebar
  * @index: index of the item
  *
@@ -2974,13 +2974,13 @@ adw_sidebar_get_sections (AdwSidebar *self)
  *
  * Since: 1.9
  */
-AdwSidebarItem *
-adw_sidebar_get_item (AdwSidebar *self,
+AdapSidebarItem *
+adap_sidebar_get_item (AdapSidebar *self,
                       guint       index)
 {
-  AdwSidebarItem *ret;
+  AdapSidebarItem *ret;
 
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   ret = g_list_model_get_item (self->items_model, index);
 
@@ -2991,7 +2991,7 @@ adw_sidebar_get_item (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_get_section:
+ * adap_sidebar_get_section:
  * @self: a sidebar
  * @index: index of the section
  *
@@ -3003,11 +3003,11 @@ adw_sidebar_get_item (AdwSidebar *self,
  *
  * Since: 1.9
  */
-AdwSidebarSection *
-adw_sidebar_get_section (AdwSidebar *self,
+AdapSidebarSection *
+adap_sidebar_get_section (AdapSidebar *self,
                          guint       index)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   if (index >= self->sections->len)
     return NULL;
@@ -3016,7 +3016,7 @@ adw_sidebar_get_section (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_append:
+ * adap_sidebar_append:
  * @self: a sidebar
  * @section: (transfer full): a section to append
  *
@@ -3025,14 +3025,14 @@ adw_sidebar_get_section (AdwSidebar *self,
  * Since: 1.9
  */
 void
-adw_sidebar_append (AdwSidebar        *self,
-                    AdwSidebarSection *section)
+adap_sidebar_append (AdapSidebar        *self,
+                    AdapSidebarSection *section)
 {
-  adw_sidebar_insert (self, section, -1);
+  adap_sidebar_insert (self, section, -1);
 }
 
 /**
- * adw_sidebar_prepend:
+ * adap_sidebar_prepend:
  * @self: a sidebar
  * @section: (transfer full): a section to prepend
  *
@@ -3041,14 +3041,14 @@ adw_sidebar_append (AdwSidebar        *self,
  * Since: 1.9
  */
 void
-adw_sidebar_prepend (AdwSidebar        *self,
-                     AdwSidebarSection *section)
+adap_sidebar_prepend (AdapSidebar        *self,
+                     AdapSidebarSection *section)
 {
-  adw_sidebar_insert (self, section, 0);
+  adap_sidebar_insert (self, section, 0);
 }
 
 /**
- * adw_sidebar_insert:
+ * adap_sidebar_insert:
  * @self: a sidebar
  * @section: (transfer full): a section to insert
  * @position: position to insert @section at
@@ -3061,14 +3061,14 @@ adw_sidebar_prepend (AdwSidebar        *self,
  * Since: 1.9
  */
 void
-adw_sidebar_insert (AdwSidebar        *self,
-                    AdwSidebarSection *section,
+adap_sidebar_insert (AdapSidebar        *self,
+                    AdapSidebarSection *section,
                     int                position)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (section));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (section));
 
-  adw_sidebar_section_set_sidebar (section, self);
+  adap_sidebar_section_set_sidebar (section, self);
 
   if (position < 0 || position >= self->sections->len) {
     g_ptr_array_add (self->sections, section);
@@ -3082,7 +3082,7 @@ adw_sidebar_insert (AdwSidebar        *self,
 }
 
 /**
- * adw_sidebar_remove:
+ * adap_sidebar_remove:
  * @self: a sidebar
  * @section: a section to remove
  *
@@ -3091,13 +3091,13 @@ adw_sidebar_insert (AdwSidebar        *self,
  * Since: 1.9
  */
 void
-adw_sidebar_remove (AdwSidebar        *self,
-                    AdwSidebarSection *section)
+adap_sidebar_remove (AdapSidebar        *self,
+                    AdapSidebarSection *section)
 {
   guint index;
 
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
-  g_return_if_fail (ADW_IS_SIDEBAR_SECTION (section));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR_SECTION (section));
 
   if (!g_ptr_array_find (self->sections, section, &index)) {
     g_critical ("Attempting to remove %s %p, but it's not in %s %p",
@@ -3114,14 +3114,14 @@ adw_sidebar_remove (AdwSidebar        *self,
   g_list_model_items_changed (self->sections_model, index, 1, 0);
   g_object_notify_by_pspec (G_OBJECT (self->sections_model), sections_props[SECTIONS_PROP_N_ITEMS]);
 
-  adw_sidebar_section_set_sidebar (section, NULL);
-  adw_sidebar_section_set_first_index (section, 0);
+  adap_sidebar_section_set_sidebar (section, NULL);
+  adap_sidebar_section_set_first_index (section, 0);
 
   g_object_unref (section);
 }
 
 /**
- * adw_sidebar_remove_all:
+ * adap_sidebar_remove_all:
  * @self: a sidebar
  *
  * Removes all sections from @self.
@@ -3129,12 +3129,12 @@ adw_sidebar_remove (AdwSidebar        *self,
  * Since: 1.9
  */
 void
-adw_sidebar_remove_all (AdwSidebar *self)
+adap_sidebar_remove_all (AdapSidebar *self)
 {
   GPtrArray *old_sections;
   guint i, len;
 
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
 
   len = self->sections->len;
 
@@ -3145,17 +3145,17 @@ adw_sidebar_remove_all (AdwSidebar *self)
   g_object_notify_by_pspec (G_OBJECT (self->sections_model), sections_props[SECTIONS_PROP_N_ITEMS]);
 
   for (i = 0; i < len; i++) {
-    AdwSidebarSection *section = g_ptr_array_index (old_sections, i);
+    AdapSidebarSection *section = g_ptr_array_index (old_sections, i);
 
-    adw_sidebar_section_set_sidebar (section, NULL);
-    adw_sidebar_section_set_first_index (section, 0);
+    adap_sidebar_section_set_sidebar (section, NULL);
+    adap_sidebar_section_set_first_index (section, 0);
   }
 
   g_ptr_array_unref (old_sections);
 }
 
 /**
- * adw_sidebar_setup_drop_target:
+ * adap_sidebar_setup_drop_target:
  * @self: a sidebar
  * @actions: the supported actions
  * @types: (nullable) (transfer none) (array length=n_types):
@@ -3171,12 +3171,12 @@ adw_sidebar_remove_all (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_setup_drop_target (AdwSidebar    *self,
+adap_sidebar_setup_drop_target (AdapSidebar    *self,
                                GdkDragAction  actions,
                                GType         *types,
                                gsize          n_types)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
   g_return_if_fail (n_types == 0 || types != NULL);
 
   g_clear_pointer (&self->drop_types, g_free);
@@ -3191,7 +3191,7 @@ adw_sidebar_setup_drop_target (AdwSidebar    *self,
 }
 
 /**
- * adw_sidebar_get_drop_preload:
+ * adap_sidebar_get_drop_preload:
  * @self: a sidebar
  *
  * Gets whether drop data should be preloaded on hover.
@@ -3201,15 +3201,15 @@ adw_sidebar_setup_drop_target (AdwSidebar    *self,
  * Since: 1.9
  */
 gboolean
-adw_sidebar_get_drop_preload (AdwSidebar *self)
+adap_sidebar_get_drop_preload (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), FALSE);
 
   return self->drop_preload;
 }
 
 /**
- * adw_sidebar_set_drop_preload:
+ * adap_sidebar_set_drop_preload:
  * @self: a sidebar
  * @preload: whether to preload drop data
  *
@@ -3220,10 +3220,10 @@ adw_sidebar_get_drop_preload (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_set_drop_preload (AdwSidebar *self,
+adap_sidebar_set_drop_preload (AdapSidebar *self,
                               gboolean    preload)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
 
   if (preload == self->drop_preload)
     return;
@@ -3236,7 +3236,7 @@ adw_sidebar_set_drop_preload (AdwSidebar *self,
 }
 
 /**
- * adw_sidebar_get_menu_model:
+ * adap_sidebar_get_menu_model:
  * @self: a sidebar
  *
  * Gets the context menu model for @self's items.
@@ -3246,15 +3246,15 @@ adw_sidebar_set_drop_preload (AdwSidebar *self,
  * Since: 1.9
  */
 GMenuModel *
-adw_sidebar_get_menu_model (AdwSidebar *self)
+adap_sidebar_get_menu_model (AdapSidebar *self)
 {
-  g_return_val_if_fail (ADW_IS_SIDEBAR (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SIDEBAR (self), NULL);
 
   return self->menu_model;
 }
 
 /**
- * adw_sidebar_set_menu_model:
+ * adap_sidebar_set_menu_model:
  * @self: a sidebar
  * @menu_model: (nullable): a menu model
  *
@@ -3269,10 +3269,10 @@ adw_sidebar_get_menu_model (AdwSidebar *self)
  * Since: 1.9
  */
 void
-adw_sidebar_set_menu_model (AdwSidebar *self,
+adap_sidebar_set_menu_model (AdapSidebar *self,
                             GMenuModel *menu_model)
 {
-  g_return_if_fail (ADW_IS_SIDEBAR (self));
+  g_return_if_fail (ADAP_IS_SIDEBAR (self));
   g_return_if_fail (menu_model == NULL || G_IS_MENU_MODEL (menu_model));
 
   if (self->menu_model == menu_model)

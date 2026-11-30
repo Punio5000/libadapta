@@ -1,4 +1,4 @@
-#include "adw-demo-page-wrap-box.h"
+#include "adap-demo-page-wrap-box.h"
 
 #include <glib/gi18n.h>
 
@@ -12,11 +12,11 @@
     "Imbutus Quietus Esse Numquam Potest Praeterea Bona Praeterita Grata " \
     "Recordatione Renovata Delectant Est Autem Situm In"
 
-struct _AdwDemoPageWrapBox
+struct _AdapDemoPageWrapBox
 {
-  AdwBin parent_instance;
+  AdapBin parent_instance;
 
-  AdwWrapBox *wrap_box;
+  AdapWrapBox *wrap_box;
   GtkWidget *add_btn;
 
   char **text;
@@ -24,19 +24,19 @@ struct _AdwDemoPageWrapBox
   int current_word;
 };
 
-G_DEFINE_TYPE (AdwDemoPageWrapBox, adw_demo_page_wrap_box, ADW_TYPE_BIN)
+G_DEFINE_TYPE (AdapDemoPageWrapBox, adap_demo_page_wrap_box, ADAP_TYPE_BIN)
 
 static void
 remove_tag_cb (GtkWidget *tag)
 {
-  AdwDemoPageWrapBox *self =
-    ADW_DEMO_PAGE_WRAP_BOX (gtk_widget_get_ancestor (tag, ADW_TYPE_DEMO_PAGE_WRAP_BOX));
+  AdapDemoPageWrapBox *self =
+    ADAP_DEMO_PAGE_WRAP_BOX (gtk_widget_get_ancestor (tag, ADAP_TYPE_DEMO_PAGE_WRAP_BOX));
 
-  adw_wrap_box_remove (self->wrap_box, tag);
+  adap_wrap_box_remove (self->wrap_box, tag);
 }
 
 static void
-add_tag (AdwDemoPageWrapBox *self)
+add_tag (AdapDemoPageWrapBox *self)
 {
   GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   GtkWidget *label = gtk_label_new (self->text[self->current_word]);
@@ -60,38 +60,38 @@ add_tag (AdwDemoPageWrapBox *self)
 
   last_tag = gtk_widget_get_prev_sibling (self->add_btn);
 
-  adw_wrap_box_insert_child_after (self->wrap_box, box, last_tag);
+  adap_wrap_box_insert_child_after (self->wrap_box, box, last_tag);
 
   self->current_word = (self->current_word + 1) % self->text_length;
 }
 
 static void
-adw_demo_page_wrap_box_finalize (GObject *object)
+adap_demo_page_wrap_box_finalize (GObject *object)
 {
-  AdwDemoPageWrapBox *self = ADW_DEMO_PAGE_WRAP_BOX (object);
+  AdapDemoPageWrapBox *self = ADAP_DEMO_PAGE_WRAP_BOX (object);
 
   g_strfreev (self->text);
 
-  G_OBJECT_CLASS (adw_demo_page_wrap_box_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_demo_page_wrap_box_parent_class)->finalize (object);
 }
 
 static void
-adw_demo_page_wrap_box_class_init (AdwDemoPageWrapBoxClass *klass)
+adap_demo_page_wrap_box_class_init (AdapDemoPageWrapBoxClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->finalize = adw_demo_page_wrap_box_finalize;
+  object_class->finalize = adap_demo_page_wrap_box_finalize;
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/wrap-box/adw-demo-page-wrap-box.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwDemoPageWrapBox, wrap_box);
-  gtk_widget_class_bind_template_child (widget_class, AdwDemoPageWrapBox, add_btn);
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/wrap-box/adap-demo-page-wrap-box.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapDemoPageWrapBox, wrap_box);
+  gtk_widget_class_bind_template_child (widget_class, AdapDemoPageWrapBox, add_btn);
 
   gtk_widget_class_install_action (widget_class, "demo.add-tag", NULL, (GtkWidgetActionActivateFunc) add_tag);
 }
 
 static void
-adw_demo_page_wrap_box_init (AdwDemoPageWrapBox *self)
+adap_demo_page_wrap_box_init (AdapDemoPageWrapBox *self)
 {
   int i;
 

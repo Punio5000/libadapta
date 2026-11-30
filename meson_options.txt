@@ -12,11 +12,11 @@ option('package_subdir',
 # Documentation
 option('documentation',
        type: 'boolean', value: false,
-       description: 'Whether to generate the API reference for libadwaita')
+       description: 'Whether to generate the API reference for libadapta')
 
 option('gtk_doc',
        type: 'boolean', value: false,
-       description: 'Whether to generate the API reference for libadwaita',
+       description: 'Whether to generate the API reference for libadapta',
        deprecated: 'documentation')
 
 # Tests

@@ -8,34 +8,34 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
-#include "adw-preferences-row.h"
+#include "adap-preferences-row.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_BUTTON_ROW (adw_button_row_get_type())
+#define ADAP_TYPE_BUTTON_ROW (adap_button_row_get_type())
 
-ADW_AVAILABLE_IN_1_6
-G_DECLARE_FINAL_TYPE (AdwButtonRow, adw_button_row, ADW, BUTTON_ROW, AdwPreferencesRow)
+ADAP_AVAILABLE_IN_1_6
+G_DECLARE_FINAL_TYPE (AdapButtonRow, adap_button_row, ADAP, BUTTON_ROW, AdapPreferencesRow)
 
-ADW_AVAILABLE_IN_1_6
-GtkWidget *adw_button_row_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_6
+GtkWidget *adap_button_row_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_6
-const char *adw_button_row_get_start_icon_name (AdwButtonRow *self);
-ADW_AVAILABLE_IN_1_6
-void        adw_button_row_set_start_icon_name (AdwButtonRow *self,
+ADAP_AVAILABLE_IN_1_6
+const char *adap_button_row_get_start_icon_name (AdapButtonRow *self);
+ADAP_AVAILABLE_IN_1_6
+void        adap_button_row_set_start_icon_name (AdapButtonRow *self,
                                                 const char   *icon_name);
 
-ADW_AVAILABLE_IN_1_6
-const char *adw_button_row_get_end_icon_name (AdwButtonRow *self);
-ADW_AVAILABLE_IN_1_6
-void        adw_button_row_set_end_icon_name (AdwButtonRow *self,
+ADAP_AVAILABLE_IN_1_6
+const char *adap_button_row_get_end_icon_name (AdapButtonRow *self);
+ADAP_AVAILABLE_IN_1_6
+void        adap_button_row_set_end_icon_name (AdapButtonRow *self,
                                               const char   *icon_name);
 
 G_END_DECLS

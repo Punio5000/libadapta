@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwAdaptivePreview" parent="GtkWidget">
+  <template class="AdapAdaptivePreview" parent="GtkWidget">
     <child>
-      <object class="AdwToastOverlay" id="toast_overlay">
+      <object class="AdapToastOverlay" id="toast_overlay">
         <property name="child">
-          <object class="AdwOverlaySplitView" id="split_view">
+          <object class="AdapOverlaySplitView" id="split_view">
             <property name="min-sidebar-width">265</property>
             <style>
               <class name="isolated"/>
             </style>
             <property name="sidebar">
-              <object class="AdwToolbarView">
+              <object class="AdapToolbarView">
                 <child type="top">
-                  <object class="AdwHeaderBar">
+                  <object class="AdapHeaderBar">
                     <property name="title-widget">
-                      <object class="AdwWindowTitle">
+                      <object class="AdapWindowTitle">
                         <property name="title" translatable="yes">Adaptive Preview</property>
                       </object>
                     </property>
                   </object>
                 </child>
                 <property name="content">
-                  <object class="AdwPreferencesPage">
+                  <object class="AdapPreferencesPage">
                     <child>
-                      <object class="AdwPreferencesGroup">
+                      <object class="AdapPreferencesGroup">
                         <property name="title" translatable="yes">Display</property>
                         <child>
-                          <object class="AdwComboRow" id="device_preset_row">
+                          <object class="AdapComboRow" id="device_preset_row">
                             <property name="title" translatable="yes">Device</property>
                             <signal name="notify::selected" handler="device_preset_cb" swapped="yes"/>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSpinRow" id="width_row">
+                          <object class="AdapSpinRow" id="width_row">
                             <property name="title" translatable="yes">Width</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment" id="width_adj">
@@ -47,7 +47,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSpinRow" id="height_row">
+                          <object class="AdapSpinRow" id="height_row">
                             <property name="title" translatable="yes">Height</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment" id="height_adj">
@@ -61,12 +61,12 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdapActionRow">
                             <property name="title" translatable="yes">Rotate</property>
                             <child type="suffix">
                               <object class="GtkButton">
                                 <property name="label" translatable="yes">Rotate Left</property>
-                                <property name="icon-name">adw-rotate-acw-symbolic</property>
+                                <property name="icon-name">adap-rotate-acw-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Rotate Left</property>
                                 <property name="valign">center</property>
                                 <signal name="clicked" handler="rotate_left_cb" swapped="yes"/>
@@ -78,7 +78,7 @@
                             <child type="suffix">
                               <object class="GtkButton">
                                 <property name="label" translatable="yes">Rotate Right</property>
-                                <property name="icon-name">adw-rotate-cw-symbolic</property>
+                                <property name="icon-name">adap-rotate-cw-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Rotate Right</property>
                                 <property name="valign">center</property>
                                 <signal name="clicked" handler="rotate_right_cb" swapped="yes"/>
@@ -92,16 +92,16 @@
                       </object>
                     </child>
                     <child>
-                      <object class="AdwPreferencesGroup">
+                      <object class="AdapPreferencesGroup">
                         <property name="title" translatable="yes">Shell</property>
                         <child>
-                          <object class="AdwComboRow" id="shell_preset_row">
+                          <object class="AdapComboRow" id="shell_preset_row">
                             <property name="title" translatable="yes">Preset</property>
                             <signal name="notify::selected" handler="shell_preset_cb" swapped="yes"/>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSpinRow" id="top_bar_row">
+                          <object class="AdapSpinRow" id="top_bar_row">
                             <property name="title" translatable="yes">Top Bar</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment" id="top_bar_adj">
@@ -115,7 +115,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSpinRow" id="bottom_bar_row">
+                          <object class="AdapSpinRow" id="bottom_bar_row">
                             <property name="title" translatable="yes">Bottom Bar</property>
                             <property name="adjustment">
                               <object class="GtkAdjustment" id="bottom_bar_adj">
@@ -129,27 +129,27 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow">
+                          <object class="AdapSwitchRow">
                             <property name="title" translatable="yes">Window Controls</property>
-                            <property name="active" bind-source="AdwAdaptivePreview" bind-property="window-controls" bind-flags="sync-create|bidirectional"/>
+                            <property name="active" bind-source="AdapAdaptivePreview" bind-property="window-controls" bind-flags="sync-create|bidirectional"/>
                           </object>
                         </child>
                       </object>
                     </child>
                     <child>
-                      <object class="AdwPreferencesGroup">
+                      <object class="AdapPreferencesGroup">
                         <property name="title" translatable="yes">View</property>
                         <child>
-                          <object class="AdwSwitchRow">
+                          <object class="AdapSwitchRow">
                             <property name="title" translatable="yes">Scale to Fit</property>
-                            <property name="active" bind-source="AdwAdaptivePreview" bind-property="scale-to-fit" bind-flags="sync-create|bidirectional"/>
+                            <property name="active" bind-source="AdapAdaptivePreview" bind-property="scale-to-fit" bind-flags="sync-create|bidirectional"/>
                           </object>
                         </child>
                         <child>
-                          <object class="AdwSwitchRow">
+                          <object class="AdapSwitchRow">
                             <!-- Translators: screen bezel, e.g. on a phone -->
                             <property name="title" translatable="yes">Highlight Bezel</property>
-                            <property name="active" bind-source="AdwAdaptivePreview" bind-property="highlight-bezel" bind-flags="sync-create|bidirectional"/>
+                            <property name="active" bind-source="AdapAdaptivePreview" bind-property="highlight-bezel" bind-flags="sync-create|bidirectional"/>
                           </object>
                         </child>
                       </object>
@@ -159,21 +159,21 @@
               </object>
             </property>
             <property name="content">
-              <!-- Intentionally not using AdwToolbarView so we don't add
+              <!-- Intentionally not using AdapToolbarView so we don't add
                    undershoots to the window content by accident -->
               <object class="GtkBox">
                 <property name="orientation">vertical</property>
                 <child>
-                  <object class="AdwHeaderBar">
+                  <object class="AdapHeaderBar">
                     <style>
                       <class name="adaptive-mode-flat"/>
                     </style>
                     <property name="title-widget">
-                      <object class="AdwWindowTitle" id="content_title"/>
+                      <object class="AdapWindowTitle" id="content_title"/>
                     </property>
                     <child type="start">
                       <object class="GtkToggleButton">
-                        <property name="icon-name">adw-sidebar-symbolic</property>
+                        <property name="icon-name">adap-sidebar-symbolic</property>
                         <property name="tooltip-text" translatable="yes">Toggle Sidebar</property>
                         <property name="active" bind-source="split_view" bind-property="show-sidebar" bind-flags="sync-create|bidirectional"/>
                       </object>
@@ -182,8 +182,8 @@
                       <object class="GtkButton">
                         <signal name="clicked" handler="exit_clicked_cb" swapped="yes"/>
                         <property name="child">
-                          <object class="AdwButtonContent">
-                            <property name="icon-name">adw-application-exit</property>
+                          <object class="AdapButtonContent">
+                            <property name="icon-name">adap-application-exit</property>
                             <property name="label" translatable="yes">Exit</property>
                             <property name="can-shrink">True</property>
                           </object>
@@ -193,7 +193,7 @@
                     <child type="end">
                       <object class="GtkButton">
                         <signal name="clicked" handler="screenshot_clicked_cb" swapped="yes"/>
-                        <property name="icon-name">adw-screenshot-symbolic</property>
+                        <property name="icon-name">adap-screenshot-symbolic</property>
                         <property name="tooltip-text" translatable="yes">Take Screenshot</property>
                       </object>
                     </child>
@@ -206,15 +206,15 @@
                       <class name="undershoot-top"/>
                     </style>
                     <property name="child">
-                      <object class="AdwGizmo" id="scale_bin">
+                      <object class="AdapGizmo" id="scale_bin">
                         <property name="margin-top">24</property>
                         <property name="margin-bottom">36</property>
                         <property name="margin-start">36</property>
                         <property name="margin-end">36</property>
                         <child>
-                          <object class="AdwBin" id="device_container">
+                          <object class="AdapBin" id="device_container">
                             <property name="child">
-                              <object class="AdwBin" id="device_view">
+                              <object class="AdapBin" id="device_view">
                                 <property name="halign">center</property>
                                 <property name="valign">center</property>
                                 <property name="hexpand">True</property>
@@ -223,13 +223,13 @@
                                   <class name="device-view"/>
                                 </style>
                                 <property name="child">
-                                  <object class="AdwGizmo" id="screen_view">
+                                  <object class="AdapGizmo" id="screen_view">
                                     <property name="overflow">hidden</property>
                                     <style>
                                       <class name="screen-view"/>
                                     </style>
                                     <child>
-                                      <object class="AdwBin" id="child_bin">
+                                      <object class="AdapBin" id="child_bin">
                                         <property name="overflow">hidden</property>
                                         <style>
                                           <class name="background"/>
@@ -237,14 +237,14 @@
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="AdwBin" id="top_bar">
+                                      <object class="AdapBin" id="top_bar">
                                         <style>
                                           <class name="shell-top-bar"/>
                                         </style>
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="AdwBin" id="bottom_bar">
+                                      <object class="AdapBin" id="bottom_bar">
                                         <style>
                                           <class name="shell-bottom-bar"/>
                                         </style>

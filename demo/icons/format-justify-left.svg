@@ -7,7 +7,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>text-justify-left block layout adw widget-wrap-box</rdf:li>
+            <rdf:li>text-justify-left block layout adap widget-wrap-box</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

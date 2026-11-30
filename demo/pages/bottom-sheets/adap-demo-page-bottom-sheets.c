@@ -1,22 +1,22 @@
-#include "adw-demo-page-bottom-sheets.h"
+#include "adap-demo-page-bottom-sheets.h"
 
-struct _AdwDemoPageBottomSheets
+struct _AdapDemoPageBottomSheets
 {
-  AdwBin parent_instance;
+  AdapBin parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwDemoPageBottomSheets, adw_demo_page_bottom_sheets, ADW_TYPE_BIN)
+G_DEFINE_FINAL_TYPE (AdapDemoPageBottomSheets, adap_demo_page_bottom_sheets, ADAP_TYPE_BIN)
 
 static void
-adw_demo_page_bottom_sheets_class_init (AdwDemoPageBottomSheetsClass *klass)
+adap_demo_page_bottom_sheets_class_init (AdapDemoPageBottomSheetsClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/bottom-sheets/adw-demo-page-bottom-sheets.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/bottom-sheets/adap-demo-page-bottom-sheets.ui");
 }
 
 static void
-adw_demo_page_bottom_sheets_init (AdwDemoPageBottomSheets *self)
+adap_demo_page_bottom_sheets_init (AdapDemoPageBottomSheets *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 }

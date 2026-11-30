@@ -9,7 +9,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>adw window tabs widget-tab-view</rdf:li>
+            <rdf:li>adap window tabs widget-tab-view</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>
