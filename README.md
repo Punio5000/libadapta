@@ -7,6 +7,8 @@ libadapta onto a newer version of libadwaita.
 
 This was done by applying and recreating commits from libadapta onto Linux Mint's patched libadwaita 1.9.
 
+I forked the [original libadapta-examples](https://github.com/xapp-project/libadapta-examples) and added a new example application for this libadapta rebase in [my libadapta-examples](https://github.com/Punio5000/libadapta-examples)
+
 Below is the original README. Some things below may not be possible with this rebase
 
 Introduction
