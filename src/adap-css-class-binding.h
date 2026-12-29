@@ -6,23 +6,23 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_CSS_CLASS_BINDING (adw_css_class_binding_get_type())
+#define ADAP_TYPE_CSS_CLASS_BINDING (adap_css_class_binding_get_type())
 
-ADW_AVAILABLE_IN_1_10
-G_DECLARE_FINAL_TYPE (AdwCssClassBinding, adw_css_class_binding, ADW, CSS_CLASS_BINDING, GObject)
+ADAP_AVAILABLE_IN_1_10
+G_DECLARE_FINAL_TYPE (AdapCssClassBinding, adap_css_class_binding, ADAP, CSS_CLASS_BINDING, GObject)
 
 /**
- * AdwCssClassBindingMapToClassFunc:
+ * AdapCssClassBindingMapToClassFunc:
  * @self: The binding class
  * @property_value: the source property value
  * @user_data: (nullable): The user data provided when creating the binding
@@ -33,12 +33,12 @@ G_DECLARE_FINAL_TYPE (AdwCssClassBinding, adw_css_class_binding, ADW, CSS_CLASS_
  *
  * Since: 1.10
  */
-typedef gboolean (* AdwCssClassBindingMapToClassFunc) (AdwCssClassBinding *self,
+typedef gboolean (* AdapCssClassBindingMapToClassFunc) (AdapCssClassBinding *self,
                                                        const GValue       *property_value,
                                                        gpointer            user_data);
 
 /**
- * AdwCssClassBindingMapToPropertyFunc:
+ * AdapCssClassBindingMapToPropertyFunc:
  * @self: The binding class
  * @class_applied: whether the target CSS class is applied
  * @property_value: The value to use for the source property
@@ -48,49 +48,49 @@ typedef gboolean (* AdwCssClassBindingMapToClassFunc) (AdwCssClassBinding *self,
  *
  * Since: 1.10
  */
-typedef void (* AdwCssClassBindingMapToPropertyFunc) (AdwCssClassBinding *self,
+typedef void (* AdapCssClassBindingMapToPropertyFunc) (AdapCssClassBinding *self,
                                                       gboolean            class_applied,
                                                       GValue             *property_value,
                                                       gpointer            user_data);
 
-ADW_AVAILABLE_IN_1_10
-GBindingFlags adw_css_class_binding_get_flags (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+GBindingFlags adap_css_class_binding_get_flags (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-GObject *adw_css_class_binding_get_source (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+GObject *adap_css_class_binding_get_source (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-GtkWidget *adw_css_class_binding_get_target (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+GtkWidget *adap_css_class_binding_get_target (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-const char  *adw_css_class_binding_get_source_property (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+const char  *adap_css_class_binding_get_source_property (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-const char  *adw_css_class_binding_get_target_css_class (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+const char  *adap_css_class_binding_get_target_css_class (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-void adw_css_class_binding_unbind (AdwCssClassBinding *self);
+ADAP_AVAILABLE_IN_1_10
+void adap_css_class_binding_unbind (AdapCssClassBinding *self);
 
-ADW_AVAILABLE_IN_1_10
-AdwCssClassBinding  *adw_bind_property_to_css_class (gpointer       source,
+ADAP_AVAILABLE_IN_1_10
+AdapCssClassBinding  *adap_bind_property_to_css_class (gpointer       source,
                                                      const char    *source_property,
                                                      GtkWidget     *target,
                                                      const char    *target_css_class,
                                                      GBindingFlags  flags);
 
-ADW_AVAILABLE_IN_1_10
-AdwCssClassBinding  *adw_bind_property_to_css_class_full (gpointer                             source,
+ADAP_AVAILABLE_IN_1_10
+AdapCssClassBinding  *adap_bind_property_to_css_class_full (gpointer                             source,
                                                           const char                          *source_property,
                                                           GtkWidget                           *target,
                                                           const char                          *target_css_class,
                                                           GBindingFlags                        flags,
-                                                          AdwCssClassBindingMapToClassFunc     map_to_class,
-                                                          AdwCssClassBindingMapToPropertyFunc  map_to_property,
+                                                          AdapCssClassBindingMapToClassFunc     map_to_class,
+                                                          AdapCssClassBindingMapToPropertyFunc  map_to_property,
                                                           gpointer                             user_data,
                                                           GDestroyNotify                       notify);
 
-ADW_AVAILABLE_IN_1_10
-AdwCssClassBinding * adw_bind_property_to_css_class_with_closures (gpointer       source,
+ADAP_AVAILABLE_IN_1_10
+AdapCssClassBinding * adap_bind_property_to_css_class_with_closures (gpointer       source,
                                                                    const char    *source_property,
                                                                    GtkWidget     *target,
                                                                    const char    *target_css_class,

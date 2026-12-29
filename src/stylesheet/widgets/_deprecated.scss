@@ -405,7 +405,7 @@ window.shortcuts:not(.ssd-frame) {
   }
 }
 
-// The following styles are deprecated in libadwaita and should be removed in 2.x
+// The following styles are deprecated in libadapta and should be removed in 2.x
 
 /* Transition shadows */
 
@@ -451,7 +451,7 @@ list.content {
   font-size: 24pt;
 }
 
-// Deprecated: use AdwToolbarView
+// Deprecated: use AdapToolbarView
 
 headerbar.flat {
   @extend %headerbar-flat;
@@ -461,7 +461,7 @@ headerbar.flat {
  * App Notifications *
  *********************/
 
-// Deprecated: Use AdwToast
+// Deprecated: Use AdapToast
 
 .app-notification {
   @extend %osd;

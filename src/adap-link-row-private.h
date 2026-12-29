@@ -6,28 +6,28 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly"
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly"
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
-#include "adw-action-row.h"
+#include "adap-action-row.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_LINK_ROW (adw_link_row_get_type ())
+#define ADAP_TYPE_LINK_ROW (adap_link_row_get_type ())
 
-G_DECLARE_FINAL_TYPE (AdwLinkRow, adw_link_row, ADW, LINK_ROW, AdwActionRow)
+G_DECLARE_FINAL_TYPE (AdapLinkRow, adap_link_row, ADAP, LINK_ROW, AdapActionRow)
 
-GtkWidget *adw_link_row_new (void) G_GNUC_WARN_UNUSED_RESULT;
+GtkWidget *adap_link_row_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-const char *adw_link_row_get_uri (AdwLinkRow *self);
-void        adw_link_row_set_uri (AdwLinkRow *self,
+const char *adap_link_row_get_uri (AdapLinkRow *self);
+void        adap_link_row_set_uri (AdapLinkRow *self,
                                   const char *uri);
 
-gboolean adw_link_row_get_visited (AdwLinkRow *self);
-void     adw_link_row_set_visited (AdwLinkRow *self,
+gboolean adap_link_row_get_visited (AdapLinkRow *self);
+void     adap_link_row_set_visited (AdapLinkRow *self,
                                    gboolean    visited);
 
 G_END_DECLS

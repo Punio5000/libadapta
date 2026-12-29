@@ -1,28 +1,28 @@
-#include "adw-navigation-split-view-demo-dialog.h"
+#include "adap-navigation-split-view-demo-dialog.h"
 
-struct _AdwNavigationSplitViewDemoDialog
+struct _AdapNavigationSplitViewDemoDialog
 {
-  AdwDialog parent_instance;
+  AdapDialog parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwNavigationSplitViewDemoDialog, adw_navigation_split_view_demo_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_FINAL_TYPE (AdapNavigationSplitViewDemoDialog, adap_navigation_split_view_demo_dialog, ADAP_TYPE_DIALOG)
 
 static void
-adw_navigation_split_view_demo_dialog_class_init (AdwNavigationSplitViewDemoDialogClass *klass)
+adap_navigation_split_view_demo_dialog_class_init (AdapNavigationSplitViewDemoDialogClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/split-views/adw-navigation-split-view-demo-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/split-views/adap-navigation-split-view-demo-dialog.ui");
 }
 
 static void
-adw_navigation_split_view_demo_dialog_init (AdwNavigationSplitViewDemoDialog *self)
+adap_navigation_split_view_demo_dialog_init (AdapNavigationSplitViewDemoDialog *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-AdwDialog *
-adw_navigation_split_view_demo_dialog_new (void)
+AdapDialog *
+adap_navigation_split_view_demo_dialog_new (void)
 {
-  return g_object_new (ADW_TYPE_NAVIGATION_SPLIT_VIEW_DEMO_DIALOG, NULL);
+  return g_object_new (ADAP_TYPE_NAVIGATION_SPLIT_VIEW_DEMO_DIALOG, NULL);
 }

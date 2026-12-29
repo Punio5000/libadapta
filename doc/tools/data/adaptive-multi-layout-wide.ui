@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwWindow" id="widget">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapWindow" id="widget">
     <property name="default-width">800</property>
     <property name="default-height">500</property>
     <child>
-      <object class="AdwBreakpoint">
+      <object class="AdapBreakpoint">
         <condition>max-width: 400sp</condition>
         <setter object="multi_layout_view" property="layout-name">bottom-sheet</setter>
       </object>
     </child>
     <property name="content">
-      <object class="AdwMultiLayoutView" id="multi_layout_view">
+      <object class="AdapMultiLayoutView" id="multi_layout_view">
         <child>
-          <object class="AdwLayout">
+          <object class="AdapLayout">
             <property name="name">sidebar</property>
             <property name="content">
-              <object class="AdwOverlaySplitView">
+              <object class="AdapOverlaySplitView">
                 <property name="sidebar-position">end</property>
                 <property name="sidebar">
-                  <object class="AdwLayoutSlot">
+                  <object class="AdapLayoutSlot">
                     <property name="id">secondary</property>
                   </object>
                 </property>
                 <property name="content">
-                  <object class="AdwLayoutSlot">
+                  <object class="AdapLayoutSlot">
                     <property name="id">primary</property>
                   </object>
                 </property>
@@ -34,18 +34,18 @@
           </object>
         </child>
         <child>
-          <object class="AdwLayout">
+          <object class="AdapLayout">
             <property name="name">bottom-sheet</property>
             <property name="content">
-              <object class="AdwBottomSheet">
+              <object class="AdapBottomSheet">
                 <property name="open">True</property>
                 <property name="content">
-                  <object class="AdwLayoutSlot">
+                  <object class="AdapLayoutSlot">
                     <property name="id">primary</property>
                   </object>
                 </property>
                 <property name="sheet">
-                  <object class="AdwLayoutSlot">
+                  <object class="AdapLayoutSlot">
                     <property name="id">secondary</property>
                   </object>
                 </property>
@@ -54,29 +54,29 @@
           </object>
         </child>
         <child type="primary">
-          <object class="AdwToolbarView">
+          <object class="AdapToolbarView">
             <child type="top">
-              <object class="AdwHeaderBar">
+              <object class="AdapHeaderBar">
                 <property name="show-title">False</property>
               </object>
             </child>
             <property name="content">
-              <object class="AdwStatusPage">
+              <object class="AdapStatusPage">
                 <property name="title">Primary</property>
               </object>
             </property>
           </object>
         </child>
         <child type="secondary">
-          <object class="AdwToolbarView">
+          <object class="AdapToolbarView">
             <property name="height-request">200</property>
             <child type="top">
-              <object class="AdwHeaderBar">
+              <object class="AdapHeaderBar">
                 <property name="show-title">False</property>
               </object>
             </child>
             <property name="content">
-              <object class="AdwStatusPage">
+              <object class="AdapStatusPage">
                 <property name="title">Secondary</property>
               </object>
             </property>

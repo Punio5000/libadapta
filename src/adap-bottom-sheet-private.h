@@ -8,23 +8,23 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-bottom-sheet.h"
+#include "adap-bottom-sheet.h"
 
 G_BEGIN_DECLS
 
-void adw_bottom_sheet_set_handle_focus (AdwBottomSheet *self,
+void adap_bottom_sheet_set_handle_focus (AdapBottomSheet *self,
                                         gboolean        handle_focus);
 
-void adw_bottom_sheet_set_min_natural_width (AdwBottomSheet *self,
+void adap_bottom_sheet_set_min_natural_width (AdapBottomSheet *self,
                                              int             min_natural_width);
 
-GtkWidget *adw_bottom_sheet_get_sheet_bin (AdwBottomSheet *self);
+GtkWidget *adap_bottom_sheet_get_sheet_bin (AdapBottomSheet *self);
 
-void adw_bottom_sheet_set_callbacks (AdwBottomSheet *self,
+void adap_bottom_sheet_set_callbacks (AdapBottomSheet *self,
                                      GFunc           closing_callback,
                                      GFunc           closed_callback,
                                      gpointer        user_data);

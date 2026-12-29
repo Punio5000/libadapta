@@ -6,39 +6,39 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
 typedef enum {
-  ADW_ACCENT_COLOR_BLUE,
-  ADW_ACCENT_COLOR_TEAL,
-  ADW_ACCENT_COLOR_GREEN,
-  ADW_ACCENT_COLOR_YELLOW,
-  ADW_ACCENT_COLOR_ORANGE,
-  ADW_ACCENT_COLOR_RED,
-  ADW_ACCENT_COLOR_PINK,
-  ADW_ACCENT_COLOR_PURPLE,
-  ADW_ACCENT_COLOR_SLATE,
-} AdwAccentColor;
+  ADAP_ACCENT_COLOR_BLUE,
+  ADAP_ACCENT_COLOR_TEAL,
+  ADAP_ACCENT_COLOR_GREEN,
+  ADAP_ACCENT_COLOR_YELLOW,
+  ADAP_ACCENT_COLOR_ORANGE,
+  ADAP_ACCENT_COLOR_RED,
+  ADAP_ACCENT_COLOR_PINK,
+  ADAP_ACCENT_COLOR_PURPLE,
+  ADAP_ACCENT_COLOR_SLATE,
+} AdapAccentColor;
 
-ADW_AVAILABLE_IN_1_6
-void adw_accent_color_to_rgba (AdwAccentColor  self,
+ADAP_AVAILABLE_IN_1_6
+void adap_accent_color_to_rgba (AdapAccentColor  self,
                                GdkRGBA        *rgba);
 
-ADW_AVAILABLE_IN_1_6
-void adw_accent_color_to_standalone_rgba (AdwAccentColor  self,
+ADAP_AVAILABLE_IN_1_6
+void adap_accent_color_to_standalone_rgba (AdapAccentColor  self,
                                           gboolean        dark,
                                           GdkRGBA        *rgba);
 
-ADW_AVAILABLE_IN_1_6
-void adw_rgba_to_standalone (const GdkRGBA *rgba,
+ADAP_AVAILABLE_IN_1_6
+void adap_rgba_to_standalone (const GdkRGBA *rgba,
                              gboolean       dark,
                              GdkRGBA       *standalone_rgba);
 

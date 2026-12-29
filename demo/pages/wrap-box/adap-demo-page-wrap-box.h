@@ -1,11 +1,11 @@
 #pragma once
 
-#include <adwaita.h>
+#include <adapta.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_DEMO_PAGE_WRAP_BOX (adw_demo_page_wrap_box_get_type())
+#define ADAP_TYPE_DEMO_PAGE_WRAP_BOX (adap_demo_page_wrap_box_get_type())
 
-G_DECLARE_FINAL_TYPE (AdwDemoPageWrapBox, adw_demo_page_wrap_box, ADW, DEMO_PAGE_WRAP_BOX, AdwBin)
+G_DECLARE_FINAL_TYPE (AdapDemoPageWrapBox, adap_demo_page_wrap_box, ADAP, DEMO_PAGE_WRAP_BOX, AdapBin)
 
 G_END_DECLS

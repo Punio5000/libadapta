@@ -3,7 +3,7 @@ Slug: adaptive-layouts
 
 # Adaptive Layouts
 
-Libadwaita provides a number of widgets that change their layout based on the
+Libadapta provides a number of widgets that change their layout based on the
 available space. This can be used to make applications adapt their UI between
 desktop and mobile devices.
 
@@ -25,7 +25,7 @@ This is commonly used for patterns such as [boxed lists](boxed-lists.html):
 </picture>
 
 ```xml
-<object class="AdwClamp">
+<object class="AdapClamp">
   <property name="child">
     <object class="GtkBox">
       <property name="orientation">vertical</property>
@@ -67,7 +67,7 @@ arranged into a grid and behave like words in a wrapping label.
 </picture>
 
 ```xml
-<object class="AdwWrapBox">
+<object class="AdapWrapBox">
   <property name="line-spacing">6</property>
   <property name="child-spacing">6</property>
   <!-- children -->
@@ -91,7 +91,7 @@ window.
   <img src="dialog-bottom.png" alt="dialog-bottom">
 </picture>
 
-To use `AdwDialog`, your window must be [class@Window] or
+To use `AdapDialog`, your window must be [class@Window] or
 [class@ApplicationWindow].
 
 # Breakpoints
@@ -127,20 +127,20 @@ switch between them depending on available width.
 </picture>
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 550sp</condition>
       <setter object="switcher_bar" property="reveal">True</setter>
       <setter object="header_bar" property="title-widget"/>
     </object>
   </child>
   <property name="content">
-    <object class="AdwToolbarView">
+    <object class="AdapToolbarView">
       <child type="top">
-        <object class="AdwHeaderBar" id="header_bar">
+        <object class="AdapHeaderBar" id="header_bar">
           <property name="title-widget">
-            <object class="AdwViewSwitcher">
+            <object class="AdapViewSwitcher">
               <property name="stack">stack</property>
               <property name="policy">wide</property>
             </object>
@@ -148,10 +148,10 @@ switch between them depending on available width.
         </object>
       </child>
       <property name="content">
-        <object class="AdwViewStack" id="stack"/>
+        <object class="AdapViewStack" id="stack"/>
       </property>
       <child type="bottom">
-        <object class="AdwViewSwitcherBar" id="switcher_bar">
+        <object class="AdapViewSwitcherBar" id="switcher_bar">
           <property name="stack">stack</property>
         </object>
       </child>
@@ -165,7 +165,7 @@ pages in your application, as well as their titles.
 
 # Split Views
 
-Libadwaita provides two containers for creating multi-pane layouts that can
+Libadapta provides two containers for creating multi-pane layouts that can
 collapse on small widths: [class@NavigationSplitView] and
 [class@OverlaySplitView].
 
@@ -184,7 +184,7 @@ Split views are commonly used with [class@Sidebar] or
 
 ## Navigation Sidebars
 
-`AdwNavigationSplitView` turns into an [class@NavigationView] when collapsed,
+`AdapNavigationSplitView` turns into an [class@NavigationView] when collapsed,
 containing the sidebar as the root page and content as its subpage. Only
 [class@NavigationPage] can be used for both the sidebar and content.
 
@@ -205,24 +205,24 @@ This should be done at the same time as collapsing the split view.
 </picture>
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 400sp</condition>
       <setter object="split_view" property="collapsed">True</setter>
       <setter object="sidebar" property="mode">page</setter>
     </object>
   </child>
   <property name="content">
-    <object class="AdwNavigationSplitView" id="split_view">
+    <object class="AdapNavigationSplitView" id="split_view">
       <property name="sidebar">
-        <object class="AdwNavigationPage">
+        <object class="AdapNavigationPage">
           <property name="title" translatable="yes">Sidebar</property>
           <property name="tag">sidebar</property>
           <property name="child">
-            <object class="AdwToolbarView">
+            <object class="AdapToolbarView">
               <child type="top">
-                <object class="AdwHeaderBar">
+                <object class="AdapHeaderBar">
                   <child type="end">
                     <object class="GtkMenuButton">
                       <property name="icon-name">open-menu-symbolic</property>
@@ -233,7 +233,7 @@ This should be done at the same time as collapsing the split view.
                 </object>
               </child>
               <property name="content">
-                <object class="AdwSidebar" id="sidebar">
+                <object class="AdapSidebar" id="sidebar">
                   <signal name="activated" handler="sidebar_activated_cb" swapped="yes"/>
                   <!-- sidebar contents -->
                 </object>
@@ -243,13 +243,13 @@ This should be done at the same time as collapsing the split view.
         </object>
       </property>
       <property name="content">
-        <object class="AdwNavigationPage">
+        <object class="AdapNavigationPage">
           <property name="title" translatable="yes">Content</property>
           <property name="tag">content</property>
           <property name="child">
-            <object class="AdwToolbarView">
+            <object class="AdapToolbarView">
               <child type="top">
-                <object class="AdwHeaderBar"/>
+                <object class="AdapHeaderBar"/>
               </child>
               <property name="content">
                 <!-- content -->
@@ -269,16 +269,16 @@ Switch to the content pane when the sidebar is activated:
 static void
 sidebar_activated_cb (MyObject *self)
 {
-  adw_navigation_split_view_set_show_content (self->split_view, TRUE);
+  adap_navigation_split_view_set_show_content (self->split_view, TRUE);
 }
 ```
 
-`AdwHeaderBar` will automatically provide a back button, manage window controls
-and display the title from its `AdwNavigationPage`.
+`AdapHeaderBar` will automatically provide a back button, manage window controls
+and display the title from its `AdapNavigationPage`.
 
 ## Overlay Sidebars
 
-`AdwOverlaySplitView` shows the sidebar as an overlay above the content when
+`AdapOverlaySplitView` shows the sidebar as an overlay above the content when
 collapsed.
 
 [class@Sidebar] and [class@ViewSwitcherSidebar] should be kept in sidebar mode
@@ -302,9 +302,9 @@ visibility from your breakpoint.
 </picture>
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 400sp</condition>
       <setter object="split_view" property="collapsed">True</setter>
       <setter object="show_sidebar_button" property="visible">True</setter>
@@ -313,13 +313,13 @@ visibility from your breakpoint.
     </object>
   </child>
   <property name="content">
-    <object class="AdwOverlaySplitView" id="split_view">
+    <object class="AdapOverlaySplitView" id="split_view">
       <property name="sidebar">
-        <object class="AdwToolbarView">
+        <object class="AdapToolbarView">
           <child type="top">
-            <object class="AdwHeaderBar">
+            <object class="AdapHeaderBar">
               <property name="title-widget">
-                <object class="AdwWindowTitle">
+                <object class="AdapWindowTitle">
                   <property name="title">Sidebar</property>
                   <child type="end">
                     <object class="GtkMenuButton" id="sidebar_menu_button">
@@ -333,7 +333,7 @@ visibility from your breakpoint.
             </object>
           </child>
           <property name="content">
-            <object class="AdwSidebar" id="sidebar">
+            <object class="AdapSidebar" id="sidebar">
               <signal name="activated" handler="sidebar_activated_cb" swapped="yes"/>
               <!-- sidebar contents -->
             </object>
@@ -341,18 +341,18 @@ visibility from your breakpoint.
         </object>
       </property>
       <property name="content">
-        <object class="AdwToolbarView" id="content">
+        <object class="AdapToolbarView" id="content">
           <child type="top">
-            <object class="AdwHeaderBar">
+            <object class="AdapHeaderBar">
               <property name="title-widget">
-                <object class="AdwWindowTitle">
+                <object class="AdapWindowTitle">
                   <property name="title">Content</property>
                 </object>
               </property>
               <child type="start">
                 <object class="GtkToggleButton" id="show_sidebar_button">
                   <property name="visible">False</property>
-                  <property name="icon-name">adw-sidebar-symbolic</property>
+                  <property name="icon-name">adap-sidebar-symbolic</property>
                   <property name="active"
                             bind-source="split_view"
                             bind-property="show-sidebar"
@@ -386,8 +386,8 @@ activated:
 static void
 sidebar_activated_cb (MyObject *self)
 {
-  if (adw_overlay_split_view_get_collapsed (self->split_view)
-    adw_overlay_split_view_set_show_sidebar (self->split_view, FALSE);
+  if (adap_overlay_split_view_get_collapsed (self->split_view)
+    adap_overlay_split_view_set_show_sidebar (self->split_view, FALSE);
 }
 ```
 
@@ -395,7 +395,7 @@ sidebar_activated_cb (MyObject *self)
 
 Utility panes are constructed similarly to overlay sidebars, but they share a
 single header bar and a single [class@ToolbarView], while the split view goes
-into the content child of the `AdwToolbarView`.
+into the content child of the `AdapToolbarView`.
 
 <picture>
   <source srcset="adaptive-utility-pane-wide-dark.png" media="(prefers-color-scheme: dark)">
@@ -411,18 +411,18 @@ into the content child of the `AdwToolbarView`.
 </picture>
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 400sp</condition>
       <setter object="split_view" property="collapsed">True</setter>
     </object>
   </child>
   <property name="content">
-    <object class="AdwToolbarView">
+    <object class="AdapToolbarView">
       <property name="top-bar-style">raised</property>
       <child type="top">
-        <object class="AdwHeaderBar">
+        <object class="AdapHeaderBar">
           <child type="start">
             <object class="GtkToggleButton" id="show_sidebar_button">
               <property name="icon-name">sidebar-show-symbolic</property>
@@ -432,7 +432,7 @@ into the content child of the `AdwToolbarView`.
         </object>
       </child>
       <property name="content">
-        <object class="AdwOverlaySplitView" id="split_view">
+        <object class="AdapOverlaySplitView" id="split_view">
           <property name="show-sidebar"
                     bind-source="show_sidebar_button"
                     bind-property="active"
@@ -456,20 +456,20 @@ Both split views can be used for creating triple pane layouts, via nesting two
 of the views within one another. The inner view can be placed as the sidebar or
 content widget in the outer view, depending on how you want to handle collapsing.
 
-An example of a triple-pane layout with the an `AdwNavigationSplitView` nested
-within another `AdwNavigationSplitView`'s sidebar:
+An example of a triple-pane layout with the an `AdapNavigationSplitView` nested
+within another `AdapNavigationSplitView`'s sidebar:
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 860sp</condition>
       <setter object="outer_view" property="collapsed">True</setter>
       <setter object="inner_view" property="sidebar-width-fraction">0.33</setter>
     </object>
   </child>
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 500sp</condition>
       <setter object="outer_view" property="collapsed">True</setter>
       <setter object="inner_view" property="sidebar-width-fraction">0.33</setter>
@@ -477,14 +477,14 @@ within another `AdwNavigationSplitView`'s sidebar:
     </object>
   </child>
   <property name="content">
-    <object class="AdwNavigationSplitView" id="outer_view">
+    <object class="AdapNavigationSplitView" id="outer_view">
       <property name="min-sidebar-width">470</property>
       <property name="max-sidebar-width">780</property>
       <property name="sidebar-width-fraction">0.47</property>
       <property name="sidebar">
-        <object class="AdwNavigationPage">
+        <object class="AdapNavigationPage">
           <property name="child">
-            <object class="AdwNavigationSplitView" id="inner_view">
+            <object class="AdapNavigationSplitView" id="inner_view">
               <property name="max-sidebar-width">260</property>
               <property name="sidebar-width-fraction">0.38</property>
               <property name="sidebar">
@@ -530,33 +530,33 @@ When only the outer split view is collapsed, either the content is visible or
 the sidebar and middle pane are visible. When both split views are collapsed,
 only one pane is visible at a time.
 
-An example of a triple-pane layout with the an `AdwNavigationSplitView` nested
-within an `AdwOverlaySplitView`'s content:
+An example of a triple-pane layout with the an `AdapNavigationSplitView` nested
+within an `AdapOverlaySplitView`'s content:
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 860sp</condition>
       <setter object="outer_view" property="collapsed">True</setter>
     </object>
   </child>
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 500sp</condition>
       <setter object="outer_view" property="collapsed">True</setter>
       <setter object="inner_view" property="collapsed">True</setter>
     </object>
   </child>
   <property name="content">
-    <object class="AdwOverlaySplitView" id="outer_view">
+    <object class="AdapOverlaySplitView" id="outer_view">
       <property name="max-sidebar-width">260</property>
       <property name="sidebar-width-fraction">0.179</property>
       <property name="sidebar">
         <!-- sidebar -->
       </property>
       <property name="content">
-        <object class="AdwNavigationSplitView" id="inner_view">
+        <object class="AdapNavigationSplitView" id="inner_view">
           <property name="min-sidebar-width">290</property>
           <property name="max-sidebar-width">520</property>
           <property name="sidebar-width-fraction">0.355</property>
@@ -584,9 +584,9 @@ switcher on its own, leaving that to [class@TabBar], [class@TabButton] and
 provide an adaptive tabbed interface.
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 500px</condition>
       <setter object="overview_btn" property="visible">True</setter>
       <setter object="new_tab_btn" property="visible">False</setter>
@@ -594,16 +594,16 @@ provide an adaptive tabbed interface.
     </object>
   </child>
   <property name="content">
-    <object class="AdwTabOverview">
+    <object class="AdapTabOverview">
       <property name="view">view</property>
       <property name="enable-new-tab">True</property>
       <property name="child">
-        <object class="AdwToolbarView">
+        <object class="AdapToolbarView">
           <property name="top-bar-style">raised</property>
           <child type="top">
-            <object class="AdwHeaderBar">
+            <object class="AdapHeaderBar">
               <child type="end">
-                <object class="AdwTabButton" id="overview_btn">
+                <object class="AdapTabButton" id="overview_btn">
                   <property name="visible">False</property>
                   <property name="view">view</property>
                   <property name="action-name">overview.open</property>
@@ -617,12 +617,12 @@ provide an adaptive tabbed interface.
             </object>
           </child>
           <child type="top">
-            <object class="AdwTabBar" id="tab_bar">
+            <object class="AdapTabBar" id="tab_bar">
               <property name="view">view</property>
             </object>
           </child>
           <property name="content">
-            <object class="AdwTabView" id="view"/>
+            <object class="AdapTabView" id="view"/>
           </property>
         </object>
       </property>
@@ -655,28 +655,28 @@ For example, it can be used  to have a sidebar that transforms into a bottom
 sheet on narrow sizes, as follows:
 
 ```xml
-<object class="AdwWindow">
+<object class="AdapWindow">
   <child>
-    <object class="AdwBreakpoint">
+    <object class="AdapBreakpoint">
       <condition>max-width: 400sp</condition>
       <setter object="multi_layout_view" property="layout-name">bottom-sheet</setter>
     </object>
   </child>
   <property name="content">
-    <object class="AdwMultiLayoutView" id="multi_layout_view">
+    <object class="AdapMultiLayoutView" id="multi_layout_view">
       <child>
-        <object class="AdwLayout">
+        <object class="AdapLayout">
           <property name="name">sidebar</property>
           <property name="content">
-            <object class="AdwOverlaySplitView">
+            <object class="AdapOverlaySplitView">
               <property name="sidebar-position">end</property>
               <property name="sidebar">
-                <object class="AdwLayoutSlot">
+                <object class="AdapLayoutSlot">
                   <property name="id">secondary</property>
                 </object>
               </property>
               <property name="content">
-                <object class="AdwLayoutSlot">
+                <object class="AdapLayoutSlot">
                   <property name="id">primary</property>
                 </object>
               </property>
@@ -685,18 +685,18 @@ sheet on narrow sizes, as follows:
         </object>
       </child>
       <child>
-        <object class="AdwLayout">
+        <object class="AdapLayout">
           <property name="name">bottom-sheet</property>
           <property name="content">
-            <object class="AdwBottomSheet">
+            <object class="AdapBottomSheet">
               <property name="open">True</property>
               <property name="content">
-                <object class="AdwLayoutSlot">
+                <object class="AdapLayoutSlot">
                   <property name="id">primary</property>
                 </object>
               </property>
               <property name="sheet">
-                <object class="AdwLayoutSlot">
+                <object class="AdapLayoutSlot">
                   <property name="id">secondary</property>
                 </object>
               </property>

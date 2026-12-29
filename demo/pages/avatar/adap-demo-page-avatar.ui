@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <template class="AdwDemoPageAvatar" parent="AdwBin">
+  <requires lib="libadapta" version="1.0"/>
+  <template class="AdapDemoPageAvatar" parent="AdapBin">
     <property name="child">
-      <object class="AdwToolbarView">
+      <object class="AdapToolbarView">
         <child type="top">
-          <object class="AdwHeaderBar">
+          <object class="AdapHeaderBar">
             <property name="show-title">False</property>
           </object>
         </child>
@@ -24,7 +24,7 @@
                   <object class="GtkBox">
                     <property name="orientation">vertical</property>
                     <child>
-                      <object class="AdwAvatar" id="avatar">
+                      <object class="AdapAvatar" id="avatar">
                         <property name="valign">center</property>
                         <property name="size" bind-source="size" bind-property="value" bind-flags="sync-create"></property>
                         <property name="show-initials" bind-source="show_initials" bind-property="active" bind-flags="sync-create"/>
@@ -59,7 +59,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="AdwClamp">
+                  <object class="AdapClamp">
                     <property name="maximum-size">400</property>
                     <property name="tightening-threshold">300</property>
                     <property name="child">
@@ -68,22 +68,22 @@
                         <property name="orientation">vertical</property>
                         <property name="spacing">12</property>
                         <child>
-                          <object class="AdwPreferencesGroup">
+                          <object class="AdapPreferencesGroup">
                             <child>
-                              <object class="AdwEntryRow" id="text">
+                              <object class="AdapEntryRow" id="text">
                                 <property name="title" translatable="yes">Text</property>
                                 <property name="input-purpose">name</property>
                                 <property name="input-hints">no-spellcheck | uppercase-words</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwSwitchRow" id="show_initials">
+                              <object class="AdapSwitchRow" id="show_initials">
                                 <property name="title" translatable="yes">Show Initials</property>
                                 <property name="active">True</property>
                               </object>
                             </child>
                             <child>
-                              <object class="AdwActionRow">
+                              <object class="AdapActionRow">
                                 <property name="title" translatable="yes">File</property>
                                 <child>
                                   <object class="GtkButton">
@@ -119,7 +119,7 @@
                               </object>
                             </child>
                             <child>
-                              <object class="AdwSpinRow" id="size">
+                              <object class="AdapSpinRow" id="size">
                                 <property name="title" translatable="yes">Size</property>
                                 <property name="numeric">True</property>
                                 <property name="adjustment">
@@ -134,7 +134,7 @@
                               </object>
                             </child>
                             <child>
-                              <object class="AdwActionRow">
+                              <object class="AdapActionRow">
                                 <property name="title" translatable="yes">Export to File</property>
                                 <child>
                                   <object class="GtkButton">

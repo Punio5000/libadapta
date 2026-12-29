@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwWindow" id="widget">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapWindow" id="widget">
     <property name="default-height">150</property>
     <property name="default-width">360</property>
     <property name="height-request">-1</property>
     <property name="title">Toolbar View</property>
     <property name="content">
-      <object class="AdwToolbarView">
+      <object class="AdapToolbarView">
         <property name="top-bar-style">raised</property>
         <property name="bottom-bar-style">raised</property>
         <child type="top">
-          <object class="AdwHeaderBar">
+          <object class="AdapHeaderBar">
             <child type="start">
               <object class="GtkToggleButton">
                 <property name="icon-name">edit-find-symbolic</property>

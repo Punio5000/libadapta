@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwMessageDialog" parent="GtkWindow">
+  <template class="AdapMessageDialog" parent="GtkWindow">
     <style>
       <class name="messagedialog"/>
     </style>
@@ -22,7 +22,7 @@
                   <class name="message-area"/>
                 </style>
                 <child>
-                  <object class="AdwGizmo" id="heading_bin">
+                  <object class="AdapGizmo" id="heading_bin">
                     <property name="visible">False</property>
                     <style>
                       <class name="heading-bin"/>
@@ -63,7 +63,7 @@
                   </object>
                 </child>
                 <child>
-                  <object class="AdwBin" id="child_bin">
+                  <object class="AdapBin" id="child_bin">
                     <property name="visible">False</property>
                     <style>
                       <class name="child"/>
@@ -73,7 +73,7 @@
               </object>
             </child>
             <child>
-              <object class="AdwGizmo" id="response_area">
+              <object class="AdapGizmo" id="response_area">
                 <style>
                   <class name="response-area"/>
                 </style>

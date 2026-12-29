@@ -8,7 +8,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>pencil edit document write document-edit libadwaita</rdf:li>
+            <rdf:li>pencil edit document write document-edit libadapta</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

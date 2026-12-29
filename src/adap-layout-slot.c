@@ -9,13 +9,13 @@
 
 #include "config.h"
 
-#include "adw-layout-slot.h"
+#include "adap-layout-slot.h"
 
-#include "adw-multi-layout-view-private.h"
-#include "adw-widget-utils-private.h"
+#include "adap-multi-layout-view-private.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwLayoutSlot:
+ * AdapLayoutSlot:
  *
  * A child slot within [class@Layout].
  *
@@ -27,14 +27,14 @@
  * Since: 1.6
  */
 
-struct _AdwLayoutSlot
+struct _AdapLayoutSlot
 {
   GtkWidget parent_instance;
 
   char *id;
 };
 
-G_DEFINE_FINAL_TYPE (AdwLayoutSlot, adw_layout_slot, GTK_TYPE_WIDGET)
+G_DEFINE_FINAL_TYPE (AdapLayoutSlot, adap_layout_slot, GTK_TYPE_WIDGET)
 
 enum {
   PROP_0,
@@ -45,51 +45,51 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-adw_layout_slot_root (GtkWidget *widget)
+adap_layout_slot_root (GtkWidget *widget)
 {
-  AdwLayoutSlot *self = ADW_LAYOUT_SLOT (widget);
+  AdapLayoutSlot *self = ADAP_LAYOUT_SLOT (widget);
   GtkWidget *view;
 
-  GTK_WIDGET_CLASS (adw_layout_slot_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_layout_slot_parent_class)->root (widget);
 
-  view = gtk_widget_get_ancestor (widget, ADW_TYPE_MULTI_LAYOUT_VIEW);
+  view = gtk_widget_get_ancestor (widget, ADAP_TYPE_MULTI_LAYOUT_VIEW);
 
   if (view)
-    adw_multi_layout_view_register_slot (ADW_MULTI_LAYOUT_VIEW (view), self->id, widget);
+    adap_multi_layout_view_register_slot (ADAP_MULTI_LAYOUT_VIEW (view), self->id, widget);
 }
 
 static void
-adw_layout_slot_constructed (GObject *object)
+adap_layout_slot_constructed (GObject *object)
 {
-  AdwLayoutSlot *self = ADW_LAYOUT_SLOT (object);
+  AdapLayoutSlot *self = ADAP_LAYOUT_SLOT (object);
 
-  G_OBJECT_CLASS (adw_layout_slot_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_layout_slot_parent_class)->constructed (object);
 
   if (!self->id)
-    g_error ("AdwLayoutSlot %p created without an ID", self);
+    g_error ("AdapLayoutSlot %p created without an ID", self);
 }
 
 static void
-adw_layout_slot_finalize (GObject *object)
+adap_layout_slot_finalize (GObject *object)
 {
-  AdwLayoutSlot *self = ADW_LAYOUT_SLOT (object);
+  AdapLayoutSlot *self = ADAP_LAYOUT_SLOT (object);
 
   g_free (self->id);
 
-  G_OBJECT_CLASS (adw_layout_slot_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_layout_slot_parent_class)->finalize (object);
 }
 
 static void
-adw_layout_slot_get_property (GObject    *object,
+adap_layout_slot_get_property (GObject    *object,
                               guint       prop_id,
                               GValue     *value,
                               GParamSpec *pspec)
 {
-  AdwLayoutSlot *self = ADW_LAYOUT_SLOT (object);
+  AdapLayoutSlot *self = ADAP_LAYOUT_SLOT (object);
 
   switch (prop_id) {
   case PROP_ID:
-    g_value_set_string (value, adw_layout_slot_get_slot_id (self));
+    g_value_set_string (value, adap_layout_slot_get_slot_id (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -97,12 +97,12 @@ adw_layout_slot_get_property (GObject    *object,
 }
 
 static void
-adw_layout_slot_set_property (GObject      *object,
+adap_layout_slot_set_property (GObject      *object,
                               guint         prop_id,
                               const GValue *value,
                               GParamSpec   *pspec)
 {
-  AdwLayoutSlot *self = ADW_LAYOUT_SLOT (object);
+  AdapLayoutSlot *self = ADAP_LAYOUT_SLOT (object);
 
   switch (prop_id) {
   case PROP_ID:
@@ -114,24 +114,24 @@ adw_layout_slot_set_property (GObject      *object,
 }
 
 static void
-adw_layout_slot_class_init (AdwLayoutSlotClass *klass)
+adap_layout_slot_class_init (AdapLayoutSlotClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->constructed = adw_layout_slot_constructed;
-  object_class->finalize = adw_layout_slot_finalize;
-  object_class->get_property = adw_layout_slot_get_property;
-  object_class->set_property = adw_layout_slot_set_property;
+  object_class->constructed = adap_layout_slot_constructed;
+  object_class->finalize = adap_layout_slot_finalize;
+  object_class->get_property = adap_layout_slot_get_property;
+  object_class->set_property = adap_layout_slot_set_property;
 
-  widget_class->root = adw_layout_slot_root;
-  widget_class->compute_expand = adw_widget_compute_expand;
+  widget_class->root = adap_layout_slot_root;
+  widget_class->compute_expand = adap_widget_compute_expand;
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_GROUP);
 
   /**
-   * AdwLayoutSlot:id: (getter get_slot_id)
+   * AdapLayoutSlot:id: (getter get_slot_id)
    *
    * The slot ID.
    *
@@ -148,30 +148,30 @@ adw_layout_slot_class_init (AdwLayoutSlotClass *klass)
 }
 
 static void
-adw_layout_slot_init (AdwLayoutSlot *self)
+adap_layout_slot_init (AdapLayoutSlot *self)
 {
 }
 
 /**
- * adw_layout_slot_new:
+ * adap_layout_slot_new:
  * @id: the slot ID
  *
- * Creates a new `AdwLayoutSlot` with its ID set to @id.
+ * Creates a new `AdapLayoutSlot` with its ID set to @id.
  *
- * Returns: a new `AdwLayoutSlot`
+ * Returns: a new `AdapLayoutSlot`
  *
  * Since: 1.6
  */
 GtkWidget *
-adw_layout_slot_new (const char *id)
+adap_layout_slot_new (const char *id)
 {
   g_return_val_if_fail (id != NULL, NULL);
 
-  return g_object_new (ADW_TYPE_LAYOUT_SLOT, "id", id, NULL);
+  return g_object_new (ADAP_TYPE_LAYOUT_SLOT, "id", id, NULL);
 }
 
 /**
- * adw_layout_slot_get_slot_id: (get-property id)
+ * adap_layout_slot_get_slot_id: (get-property id)
  * @self: a layout slot
  *
  * Gets the slot id of @self.
@@ -181,9 +181,9 @@ adw_layout_slot_new (const char *id)
  * Since: 1.6
  */
 const char *
-adw_layout_slot_get_slot_id (AdwLayoutSlot *self)
+adap_layout_slot_get_slot_id (AdapLayoutSlot *self)
 {
-  g_return_val_if_fail (ADW_IS_LAYOUT_SLOT (self), NULL);
+  g_return_val_if_fail (ADAP_IS_LAYOUT_SLOT (self), NULL);
 
   return self->id;
 }

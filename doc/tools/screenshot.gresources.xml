@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/gnome/Adwaita/Screenshot">
+  <gresource prefix="/org/gnome/Adapta/Screenshot">
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/camera-photo-symbolic.svg">icons/camera-photo.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/camera-video-symbolic.svg">icons/camera-video.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/edit-redo-symbolic-rtl.svg">icons/edit-redo-rtl.svg</file>

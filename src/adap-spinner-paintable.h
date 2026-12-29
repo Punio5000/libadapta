@@ -6,28 +6,28 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_SPINNER_PAINTABLE (adw_spinner_paintable_get_type ())
+#define ADAP_TYPE_SPINNER_PAINTABLE (adap_spinner_paintable_get_type ())
 
-ADW_AVAILABLE_IN_1_6
-G_DECLARE_FINAL_TYPE (AdwSpinnerPaintable, adw_spinner_paintable, ADW, SPINNER_PAINTABLE, GObject)
+ADAP_AVAILABLE_IN_1_6
+G_DECLARE_FINAL_TYPE (AdapSpinnerPaintable, adap_spinner_paintable, ADAP, SPINNER_PAINTABLE, GObject)
 
-ADW_AVAILABLE_IN_1_6
-AdwSpinnerPaintable *adw_spinner_paintable_new (GtkWidget *widget) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_AVAILABLE_IN_1_6
+AdapSpinnerPaintable *adap_spinner_paintable_new (GtkWidget *widget) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_AVAILABLE_IN_1_6
-GtkWidget *adw_spinner_paintable_get_widget (AdwSpinnerPaintable *self);
-ADW_AVAILABLE_IN_1_6
-void       adw_spinner_paintable_set_widget (AdwSpinnerPaintable *self,
+ADAP_AVAILABLE_IN_1_6
+GtkWidget *adap_spinner_paintable_get_widget (AdapSpinnerPaintable *self);
+ADAP_AVAILABLE_IN_1_6
+void       adap_spinner_paintable_set_widget (AdapSpinnerPaintable *self,
                                              GtkWidget           *widget);
 
 G_END_DECLS

@@ -8,10 +8,10 @@
 
 #include "config.h"
 
-#include "adw-shortcuts-item.h"
+#include "adap-shortcuts-item.h"
 
 /**
- * AdwShortcutsItem:
+ * AdapShortcutsItem:
  *
  * An object representing an individual shortcut in [class@ShortcutsSection].
  *
@@ -33,7 +33,7 @@
  * Since: 1.8
  */
 
-struct _AdwShortcutsItem
+struct _AdapShortcutsItem
 {
   GObject parent_instance;
 
@@ -44,7 +44,7 @@ struct _AdwShortcutsItem
   GtkTextDirection direction;
 };
 
-G_DEFINE_FINAL_TYPE (AdwShortcutsItem, adw_shortcuts_item, G_TYPE_OBJECT)
+G_DEFINE_FINAL_TYPE (AdapShortcutsItem, adap_shortcuts_item, G_TYPE_OBJECT)
 
 enum {
   PROP_0,
@@ -59,41 +59,41 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-adw_shortcuts_item_finalize (GObject *object)
+adap_shortcuts_item_finalize (GObject *object)
 {
-  AdwShortcutsItem *self = ADW_SHORTCUTS_ITEM (object);
+  AdapShortcutsItem *self = ADAP_SHORTCUTS_ITEM (object);
 
   g_free (self->title);
   g_free (self->subtitle);
   g_free (self->accelerator);
   g_free (self->action_name);
 
-  G_OBJECT_CLASS (adw_shortcuts_item_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_shortcuts_item_parent_class)->finalize (object);
 }
 
 static void
-adw_shortcuts_item_get_property (GObject    *object,
+adap_shortcuts_item_get_property (GObject    *object,
                                  guint       prop_id,
                                  GValue     *value,
                                  GParamSpec *pspec)
 {
-  AdwShortcutsItem *self = ADW_SHORTCUTS_ITEM (object);
+  AdapShortcutsItem *self = ADAP_SHORTCUTS_ITEM (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    g_value_set_string (value, adw_shortcuts_item_get_title (self));
+    g_value_set_string (value, adap_shortcuts_item_get_title (self));
     break;
   case PROP_SUBTITLE:
-    g_value_set_string (value, adw_shortcuts_item_get_subtitle (self));
+    g_value_set_string (value, adap_shortcuts_item_get_subtitle (self));
     break;
   case PROP_ACCELERATOR:
-    g_value_set_string (value, adw_shortcuts_item_get_accelerator (self));
+    g_value_set_string (value, adap_shortcuts_item_get_accelerator (self));
     break;
   case PROP_ACTION_NAME:
-    g_value_set_string (value, adw_shortcuts_item_get_action_name (self));
+    g_value_set_string (value, adap_shortcuts_item_get_action_name (self));
     break;
   case PROP_DIRECTION:
-    g_value_set_enum (value, adw_shortcuts_item_get_direction (self));
+    g_value_set_enum (value, adap_shortcuts_item_get_direction (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -101,28 +101,28 @@ adw_shortcuts_item_get_property (GObject    *object,
 }
 
 static void
-adw_shortcuts_item_set_property (GObject      *object,
+adap_shortcuts_item_set_property (GObject      *object,
                                  guint         prop_id,
                                  const GValue *value,
                                  GParamSpec   *pspec)
 {
-  AdwShortcutsItem *self = ADW_SHORTCUTS_ITEM (object);
+  AdapShortcutsItem *self = ADAP_SHORTCUTS_ITEM (object);
 
   switch (prop_id) {
   case PROP_TITLE:
-    adw_shortcuts_item_set_title (self, g_value_get_string (value));
+    adap_shortcuts_item_set_title (self, g_value_get_string (value));
     break;
   case PROP_SUBTITLE:
-    adw_shortcuts_item_set_subtitle (self, g_value_get_string (value));
+    adap_shortcuts_item_set_subtitle (self, g_value_get_string (value));
     break;
   case PROP_ACCELERATOR:
-    adw_shortcuts_item_set_accelerator (self, g_value_get_string (value));
+    adap_shortcuts_item_set_accelerator (self, g_value_get_string (value));
     break;
   case PROP_ACTION_NAME:
-    adw_shortcuts_item_set_action_name (self, g_value_get_string (value));
+    adap_shortcuts_item_set_action_name (self, g_value_get_string (value));
     break;
   case PROP_DIRECTION:
-    adw_shortcuts_item_set_direction (self, g_value_get_enum (value));
+    adap_shortcuts_item_set_direction (self, g_value_get_enum (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -130,16 +130,16 @@ adw_shortcuts_item_set_property (GObject      *object,
 }
 
 static void
-adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
+adap_shortcuts_item_class_init (AdapShortcutsItemClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->finalize = adw_shortcuts_item_finalize;
-  object_class->get_property = adw_shortcuts_item_get_property;
-  object_class->set_property = adw_shortcuts_item_set_property;
+  object_class->finalize = adap_shortcuts_item_finalize;
+  object_class->get_property = adap_shortcuts_item_get_property;
+  object_class->set_property = adap_shortcuts_item_set_property;
 
   /**
-   * AdwShortcutsItem:title:
+   * AdapShortcutsItem:title:
    *
    * The title of the shortcut.
    *
@@ -151,7 +151,7 @@ adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwShortcutsItem:subtitle:
+   * AdapShortcutsItem:subtitle:
    *
    * The subtitle of the shortcut.
    *
@@ -163,7 +163,7 @@ adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwShortcutsItem:accelerator:
+   * AdapShortcutsItem:accelerator:
    *
    * The shortcut accelerator.
    *
@@ -177,7 +177,7 @@ adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwShortcutsItem:action-name:
+   * AdapShortcutsItem:action-name:
    *
    * Fully qualified action name to get the accelerator from.
    *
@@ -189,7 +189,7 @@ adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwShortcutsItem:direction:
+   * AdapShortcutsItem:direction:
    *
    * The shortcut direction.
    *
@@ -208,7 +208,7 @@ adw_shortcuts_item_class_init (AdwShortcutsItemClass *klass)
 }
 
 static void
-adw_shortcuts_item_init (AdwShortcutsItem *self)
+adap_shortcuts_item_init (AdapShortcutsItem *self)
 {
   self->title = g_strdup ("");
   self->subtitle = g_strdup ("");
@@ -218,55 +218,55 @@ adw_shortcuts_item_init (AdwShortcutsItem *self)
 }
 
 /**
- * adw_shortcuts_item_new:
+ * adap_shortcuts_item_new:
  * @title: the shortcut title
  * @accelerator: the shortcut accelerator
  *
- * Creates a new `AdwShortcutsItem` with @title and @accelerator.
+ * Creates a new `AdapShortcutsItem` with @title and @accelerator.
  *
- * Returns: the newly created `AdwShortcutsItem`
+ * Returns: the newly created `AdapShortcutsItem`
  *
  * Since: 1.8
  */
-AdwShortcutsItem *
-adw_shortcuts_item_new (const char *title,
+AdapShortcutsItem *
+adap_shortcuts_item_new (const char *title,
                         const char *accelerator)
 {
   g_return_val_if_fail (title != NULL, NULL);
   g_return_val_if_fail (accelerator != NULL, NULL);
 
-  return g_object_new (ADW_TYPE_SHORTCUTS_ITEM,
+  return g_object_new (ADAP_TYPE_SHORTCUTS_ITEM,
                        "title", title,
                        "accelerator", accelerator,
                        NULL);
 }
 
 /**
- * adw_shortcuts_item_new_from_action:
+ * adap_shortcuts_item_new_from_action:
  * @title: the shortcut title
  * @action_name: the shortcut action name
  *
- * Creates a new `AdwShortcutsItem` with @title and @action_name.
+ * Creates a new `AdapShortcutsItem` with @title and @action_name.
  *
- * Returns: the newly created `AdwShortcutsItem`
+ * Returns: the newly created `AdapShortcutsItem`
  *
  * Since: 1.8
  */
-AdwShortcutsItem *
-adw_shortcuts_item_new_from_action (const char *title,
+AdapShortcutsItem *
+adap_shortcuts_item_new_from_action (const char *title,
                                     const char *action_name)
 {
   g_return_val_if_fail (title != NULL, NULL);
   g_return_val_if_fail (action_name != NULL, NULL);
 
-  return g_object_new (ADW_TYPE_SHORTCUTS_ITEM,
+  return g_object_new (ADAP_TYPE_SHORTCUTS_ITEM,
                        "title", title,
                        "action-name", action_name,
                        NULL);
 }
 
 /**
- * adw_shortcuts_item_get_title:
+ * adap_shortcuts_item_get_title:
  * @self: a shortcuts item
  *
  * Gets the title of @self.
@@ -276,15 +276,15 @@ adw_shortcuts_item_new_from_action (const char *title,
  * Since: 1.8
  */
 const char *
-adw_shortcuts_item_get_title (AdwShortcutsItem *self)
+adap_shortcuts_item_get_title (AdapShortcutsItem *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (self), NULL);
 
   return self->title;
 }
 
 /**
- * adw_shortcuts_item_set_title:
+ * adap_shortcuts_item_set_title:
  * @self: a shortcuts item
  * @title: the title to use
  *
@@ -293,10 +293,10 @@ adw_shortcuts_item_get_title (AdwShortcutsItem *self)
  * Since: 1.8
  */
 void
-adw_shortcuts_item_set_title (AdwShortcutsItem *self,
+adap_shortcuts_item_set_title (AdapShortcutsItem *self,
                               const char       *title)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_ITEM (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_ITEM (self));
   g_return_if_fail (title != NULL);
 
   if (!g_set_str (&self->title, title))
@@ -306,7 +306,7 @@ adw_shortcuts_item_set_title (AdwShortcutsItem *self,
 }
 
 /**
- * adw_shortcuts_item_get_subtitle:
+ * adap_shortcuts_item_get_subtitle:
  * @self: a shortcuts item
  *
  * Gets the subtitle of @self.
@@ -316,15 +316,15 @@ adw_shortcuts_item_set_title (AdwShortcutsItem *self,
  * Since: 1.8
  */
 const char *
-adw_shortcuts_item_get_subtitle (AdwShortcutsItem *self)
+adap_shortcuts_item_get_subtitle (AdapShortcutsItem *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (self), NULL);
 
   return self->subtitle;
 }
 
 /**
- * adw_shortcuts_item_set_subtitle:
+ * adap_shortcuts_item_set_subtitle:
  * @self: a shortcuts item
  * @subtitle: the subtitle to use
  *
@@ -333,10 +333,10 @@ adw_shortcuts_item_get_subtitle (AdwShortcutsItem *self)
  * Since: 1.8
  */
 void
-adw_shortcuts_item_set_subtitle (AdwShortcutsItem *self,
+adap_shortcuts_item_set_subtitle (AdapShortcutsItem *self,
                                  const char       *subtitle)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_ITEM (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_ITEM (self));
   g_return_if_fail (subtitle != NULL);
 
   if (!g_set_str (&self->subtitle, subtitle))
@@ -346,7 +346,7 @@ adw_shortcuts_item_set_subtitle (AdwShortcutsItem *self,
 }
 
 /**
- * adw_shortcuts_item_get_accelerator:
+ * adap_shortcuts_item_get_accelerator:
  * @self: a shortcuts item
  *
  * Gets the accelerator of @self.
@@ -356,15 +356,15 @@ adw_shortcuts_item_set_subtitle (AdwShortcutsItem *self,
  * Since: 1.8
  */
 const char *
-adw_shortcuts_item_get_accelerator (AdwShortcutsItem *self)
+adap_shortcuts_item_get_accelerator (AdapShortcutsItem *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (self), NULL);
 
   return self->accelerator;
 }
 
 /**
- * adw_shortcuts_item_set_accelerator:
+ * adap_shortcuts_item_set_accelerator:
  * @self: a shortcuts item
  * @accelerator: the accelerator to use
  *
@@ -375,10 +375,10 @@ adw_shortcuts_item_get_accelerator (AdwShortcutsItem *self)
  * Since: 1.8
  */
 void
-adw_shortcuts_item_set_accelerator (AdwShortcutsItem *self,
+adap_shortcuts_item_set_accelerator (AdapShortcutsItem *self,
                                     const char       *accelerator)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_ITEM (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_ITEM (self));
   g_return_if_fail (accelerator != NULL);
 
   if (!g_set_str (&self->accelerator, accelerator))
@@ -388,7 +388,7 @@ adw_shortcuts_item_set_accelerator (AdwShortcutsItem *self,
 }
 
 /**
- * adw_shortcuts_item_get_action_name:
+ * adap_shortcuts_item_get_action_name:
  * @self: a shortcuts item
  *
  * Gets the action name to get the accelerator from.
@@ -398,15 +398,15 @@ adw_shortcuts_item_set_accelerator (AdwShortcutsItem *self,
  * Since: 1.8
  */
 const char *
-adw_shortcuts_item_get_action_name (AdwShortcutsItem *self)
+adap_shortcuts_item_get_action_name (AdapShortcutsItem *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (self), NULL);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (self), NULL);
 
   return self->action_name;
 }
 
 /**
- * adw_shortcuts_item_set_action_name:
+ * adap_shortcuts_item_set_action_name:
  * @self: a shortcuts item
  * @action_name: the action name to use
  *
@@ -415,10 +415,10 @@ adw_shortcuts_item_get_action_name (AdwShortcutsItem *self)
  * Since: 1.8
  */
 void
-adw_shortcuts_item_set_action_name (AdwShortcutsItem *self,
+adap_shortcuts_item_set_action_name (AdapShortcutsItem *self,
                                     const char       *action_name)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_ITEM (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_ITEM (self));
   g_return_if_fail (action_name != NULL);
 
   if (!g_set_str (&self->action_name, action_name))
@@ -428,7 +428,7 @@ adw_shortcuts_item_set_action_name (AdwShortcutsItem *self,
 }
 
 /**
- * adw_shortcuts_item_get_direction:
+ * adap_shortcuts_item_get_direction:
  * @self: a shortcuts item
  *
  * Gets the direction of @self.
@@ -438,15 +438,15 @@ adw_shortcuts_item_set_action_name (AdwShortcutsItem *self,
  * Since: 1.8
  */
 GtkTextDirection
-adw_shortcuts_item_get_direction (AdwShortcutsItem *self)
+adap_shortcuts_item_get_direction (AdapShortcutsItem *self)
 {
-  g_return_val_if_fail (ADW_IS_SHORTCUTS_ITEM (self), GTK_TEXT_DIR_NONE);
+  g_return_val_if_fail (ADAP_IS_SHORTCUTS_ITEM (self), GTK_TEXT_DIR_NONE);
 
   return self->direction;
 }
 
 /**
- * adw_shortcuts_item_set_direction:
+ * adap_shortcuts_item_set_direction:
  * @self: a shortcuts item
  * @direction: the shortcut direction
  *
@@ -458,10 +458,10 @@ adw_shortcuts_item_get_direction (AdwShortcutsItem *self)
  * Since: 1.8
  */
 void
-adw_shortcuts_item_set_direction (AdwShortcutsItem *self,
+adap_shortcuts_item_set_direction (AdapShortcutsItem *self,
                                   GtkTextDirection  direction)
 {
-  g_return_if_fail (ADW_IS_SHORTCUTS_ITEM (self));
+  g_return_if_fail (ADAP_IS_SHORTCUTS_ITEM (self));
   g_return_if_fail (direction >= GTK_TEXT_DIR_NONE);
   g_return_if_fail (direction <= GTK_TEXT_DIR_RTL);
 

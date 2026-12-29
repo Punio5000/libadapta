@@ -22,7 +22,7 @@
         </dc:creator>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>sidebar-show dock ui view-sidebar-end-symbolic-rtl view-sidebar-end-rtl adw view-sidebar-start widget-split-views libadwaita</rdf:li>
+            <rdf:li>sidebar-show dock ui view-sidebar-end-symbolic-rtl view-sidebar-end-rtl adap view-sidebar-start widget-split-views libadapta</rdf:li>
           </rdf:Bag>
         </dc:subject>
       </cc:Work>

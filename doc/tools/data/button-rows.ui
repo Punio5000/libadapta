@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwPreferencesGroup" id="widget">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapPreferencesGroup" id="widget">
     <property name="margin-top">6</property>
     <property name="margin-bottom">6</property>
     <property name="margin-start">6</property>
@@ -10,13 +10,13 @@
     <property name="width-request">400</property>
     <property name="separate-rows">True</property>
     <child>
-      <object class="AdwButtonRow">
+      <object class="AdapButtonRow">
         <property name="title">Add Input Source</property>
         <property name="start-icon-name">list-add-symbolic</property>
       </object>
     </child>
     <child>
-      <object class="AdwButtonRow">
+      <object class="AdapButtonRow">
         <property name="title">Add Calendar</property>
         <property name="end-icon-name">go-next-symbolic</property>
       </object>

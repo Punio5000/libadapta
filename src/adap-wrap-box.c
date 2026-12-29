@@ -9,13 +9,13 @@
 
 #include "config.h"
 
-#include "adw-wrap-box.h"
+#include "adap-wrap-box.h"
 
-#include "adw-enums.h"
-#include "adw-widget-utils-private.h"
+#include "adap-enums.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwWrapBox:
+ * AdapWrapBox:
  *
  * A box-like widget that can wrap into multiple lines.
  *
@@ -24,23 +24,23 @@
  *   <img src="wrap-box.png" alt="wrap-box">
  * </picture>
  *
- * `AdwWrapBox` is similar to [class@Gtk.Box], but can wrap lines when the
+ * `AdapWrapBox` is similar to [class@Gtk.Box], but can wrap lines when the
  * widgets cannot fit otherwise. Unlike [class@Gtk.FlowBox], the children aren't
  * arranged into a grid and behave more like words in a wrapping label.
  *
- * Like `GtkBox`, `AdwWrapBox` is orientable and has spacing:
+ * Like `GtkBox`, `AdapWrapBox` is orientable and has spacing:
  *
  * - [property@WrapBox:child-spacing] between children in the same line;
  * - [property@WrapBox:line-spacing] between lines.
  *
  * ::: note
- *     Unlike `GtkBox`, `AdwWrapBox` cannot follow the CSS `border-spacing`
+ *     Unlike `GtkBox`, `AdapWrapBox` cannot follow the CSS `border-spacing`
  *     property.
  *
  * Use the [property@WrapBox:natural-line-length] property to determine the
  * layout's natural size, e.g. when using it in a [class@Gtk.Popover].
  *
- * Normally, a horizontal `AdwWrapBox` wraps left to right and top to bottom
+ * Normally, a horizontal `AdapWrapBox` wraps left to right and top to bottom
  * for left-to-right languages. Both of these directions can be reversed, using
  * the [property@WrapBox:pack-direction] and [property@WrapBox:wrap-reverse]
  * properties. Additionally, the alignment of each line can be controlled with
@@ -51,9 +51,9 @@
  * value. Set [property@WrapBox:justify-last-line] to justify the last line as
  * well.
  *
- * By default, `AdwWrapBox` wraps as soon as the previous line cannot fit any
+ * By default, `AdapWrapBox` wraps as soon as the previous line cannot fit any
  * more children without shrinking them past their natural size. Set
- * [property@WrapBox:wrap-policy] to [enum@Adw.WrapPolicy.minimum] to only wrap
+ * [property@WrapBox:wrap-policy] to [enum@Adap.WrapPolicy.minimum] to only wrap
  * once all the children in the previous line have been shrunk to their minimum
  * size.
  *
@@ -69,16 +69,16 @@
  *
  * ## CSS nodes
  *
- * `AdwWrapBox` uses a single CSS node with name `wrap-box`.
+ * `AdapWrapBox` uses a single CSS node with name `wrap-box`.
  *
  * ## Accessibility
  *
- * `AdwWrapBox` uses the [enum@Gtk.AccessibleRole.group] role.
+ * `AdapWrapBox` uses the [enum@Gtk.AccessibleRole.group] role.
  *
  * Since: 1.7
  */
 
-struct _AdwWrapBox
+struct _AdapWrapBox
 {
   GtkWidget parent_instance;
 };
@@ -107,16 +107,16 @@ enum {
 
 static GParamSpec *props[LAST_PROP];
 
-static void adw_wrap_box_buildable_init (GtkBuildableIface *iface);
+static void adap_wrap_box_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_TYPE_WITH_CODE (AdwWrapBox, adw_wrap_box, GTK_TYPE_WIDGET,
+G_DEFINE_TYPE_WITH_CODE (AdapWrapBox, adap_wrap_box, GTK_TYPE_WIDGET,
                          G_IMPLEMENT_INTERFACE (GTK_TYPE_ORIENTABLE, NULL)
-                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_wrap_box_buildable_init))
+                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_wrap_box_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
 static GtkOrientation
-get_orientation (AdwWrapBox *self)
+get_orientation (AdapWrapBox *self)
 {
   GtkLayoutManager *layout = gtk_widget_get_layout_manager (GTK_WIDGET (self));
 
@@ -124,7 +124,7 @@ get_orientation (AdwWrapBox *self)
 }
 
 static void
-set_orientation (AdwWrapBox     *self,
+set_orientation (AdapWrapBox     *self,
                  GtkOrientation  orientation)
 {
   GtkLayoutManager *layout = gtk_widget_get_layout_manager (GTK_WIDGET (self));
@@ -138,52 +138,52 @@ set_orientation (AdwWrapBox     *self,
 }
 
 static void
-adw_wrap_box_get_property (GObject    *object,
+adap_wrap_box_get_property (GObject    *object,
                            guint       prop_id,
                            GValue     *value,
                            GParamSpec *pspec)
 {
-  AdwWrapBox *self = ADW_WRAP_BOX (object);
+  AdapWrapBox *self = ADAP_WRAP_BOX (object);
 
   switch (prop_id) {
   case PROP_CHILD_SPACING:
-    g_value_set_int (value, adw_wrap_box_get_child_spacing (self));
+    g_value_set_int (value, adap_wrap_box_get_child_spacing (self));
     break;
   case PROP_CHILD_SPACING_UNIT:
-    g_value_set_enum (value, adw_wrap_box_get_child_spacing_unit (self));
+    g_value_set_enum (value, adap_wrap_box_get_child_spacing_unit (self));
     break;
   case PROP_PACK_DIRECTION:
-    g_value_set_enum (value, adw_wrap_box_get_pack_direction (self));
+    g_value_set_enum (value, adap_wrap_box_get_pack_direction (self));
     break;
   case PROP_ALIGN:
-    g_value_set_float (value, adw_wrap_box_get_align (self));
+    g_value_set_float (value, adap_wrap_box_get_align (self));
     break;
   case PROP_JUSTIFY:
-    g_value_set_enum (value, adw_wrap_box_get_justify (self));
+    g_value_set_enum (value, adap_wrap_box_get_justify (self));
     break;
   case PROP_JUSTIFY_LAST_LINE:
-    g_value_set_boolean (value, adw_wrap_box_get_justify_last_line (self));
+    g_value_set_boolean (value, adap_wrap_box_get_justify_last_line (self));
     break;
   case PROP_LINE_SPACING:
-    g_value_set_int (value, adw_wrap_box_get_line_spacing (self));
+    g_value_set_int (value, adap_wrap_box_get_line_spacing (self));
     break;
   case PROP_LINE_SPACING_UNIT:
-    g_value_set_enum (value, adw_wrap_box_get_line_spacing_unit (self));
+    g_value_set_enum (value, adap_wrap_box_get_line_spacing_unit (self));
     break;
   case PROP_LINE_HOMOGENEOUS:
-    g_value_set_boolean (value, adw_wrap_box_get_line_homogeneous (self));
+    g_value_set_boolean (value, adap_wrap_box_get_line_homogeneous (self));
     break;
   case PROP_NATURAL_LINE_LENGTH:
-    g_value_set_int (value, adw_wrap_box_get_natural_line_length (self));
+    g_value_set_int (value, adap_wrap_box_get_natural_line_length (self));
     break;
   case PROP_NATURAL_LINE_LENGTH_UNIT:
-    g_value_set_enum (value, adw_wrap_box_get_natural_line_length_unit (self));
+    g_value_set_enum (value, adap_wrap_box_get_natural_line_length_unit (self));
     break;
   case PROP_WRAP_REVERSE:
-    g_value_set_boolean (value, adw_wrap_box_get_wrap_reverse (self));
+    g_value_set_boolean (value, adap_wrap_box_get_wrap_reverse (self));
     break;
   case PROP_WRAP_POLICY:
-    g_value_set_enum (value, adw_wrap_box_get_wrap_policy (self));
+    g_value_set_enum (value, adap_wrap_box_get_wrap_policy (self));
     break;
   case PROP_ORIENTATION:
     g_value_set_enum (value, get_orientation (self));
@@ -194,52 +194,52 @@ adw_wrap_box_get_property (GObject    *object,
 }
 
 static void
-adw_wrap_box_set_property (GObject      *object,
+adap_wrap_box_set_property (GObject      *object,
                            guint         prop_id,
                            const GValue *value,
                            GParamSpec   *pspec)
 {
-  AdwWrapBox *self = ADW_WRAP_BOX (object);
+  AdapWrapBox *self = ADAP_WRAP_BOX (object);
 
   switch (prop_id) {
   case PROP_CHILD_SPACING:
-    adw_wrap_box_set_child_spacing (self, g_value_get_int (value));
+    adap_wrap_box_set_child_spacing (self, g_value_get_int (value));
     break;
   case PROP_CHILD_SPACING_UNIT:
-    adw_wrap_box_set_child_spacing_unit (self, g_value_get_enum (value));
+    adap_wrap_box_set_child_spacing_unit (self, g_value_get_enum (value));
     break;
   case PROP_PACK_DIRECTION:
-    adw_wrap_box_set_pack_direction (self, g_value_get_enum (value));
+    adap_wrap_box_set_pack_direction (self, g_value_get_enum (value));
     break;
   case PROP_ALIGN:
-    adw_wrap_box_set_align (self, g_value_get_float (value));
+    adap_wrap_box_set_align (self, g_value_get_float (value));
     break;
   case PROP_JUSTIFY:
-    adw_wrap_box_set_justify (self, g_value_get_enum (value));
+    adap_wrap_box_set_justify (self, g_value_get_enum (value));
     break;
   case PROP_JUSTIFY_LAST_LINE:
-    adw_wrap_box_set_justify_last_line (self, g_value_get_boolean (value));
+    adap_wrap_box_set_justify_last_line (self, g_value_get_boolean (value));
     break;
   case PROP_LINE_SPACING:
-    adw_wrap_box_set_line_spacing (self, g_value_get_int (value));
+    adap_wrap_box_set_line_spacing (self, g_value_get_int (value));
     break;
   case PROP_LINE_SPACING_UNIT:
-    adw_wrap_box_set_line_spacing_unit (self, g_value_get_enum (value));
+    adap_wrap_box_set_line_spacing_unit (self, g_value_get_enum (value));
     break;
   case PROP_LINE_HOMOGENEOUS:
-    adw_wrap_box_set_line_homogeneous (self, g_value_get_boolean (value));
+    adap_wrap_box_set_line_homogeneous (self, g_value_get_boolean (value));
     break;
   case PROP_NATURAL_LINE_LENGTH:
-    adw_wrap_box_set_natural_line_length (self, g_value_get_int (value));
+    adap_wrap_box_set_natural_line_length (self, g_value_get_int (value));
     break;
   case PROP_NATURAL_LINE_LENGTH_UNIT:
-    adw_wrap_box_set_natural_line_length_unit (self, g_value_get_enum (value));
+    adap_wrap_box_set_natural_line_length_unit (self, g_value_get_enum (value));
     break;
   case PROP_WRAP_REVERSE:
-    adw_wrap_box_set_wrap_reverse (self, g_value_get_boolean (value));
+    adap_wrap_box_set_wrap_reverse (self, g_value_get_boolean (value));
     break;
   case PROP_WRAP_POLICY:
-    adw_wrap_box_set_wrap_policy (self, g_value_get_enum (value));
+    adap_wrap_box_set_wrap_policy (self, g_value_get_enum (value));
     break;
   case PROP_ORIENTATION:
     set_orientation (self, g_value_get_enum (value));
@@ -250,30 +250,30 @@ adw_wrap_box_set_property (GObject      *object,
 }
 
 static void
-adw_wrap_box_dispose (GObject *object)
+adap_wrap_box_dispose (GObject *object)
 {
   GtkWidget *child;
 
   while ((child = gtk_widget_get_first_child (GTK_WIDGET (object))))
     gtk_widget_unparent (child);
 
-  G_OBJECT_CLASS (adw_wrap_box_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_wrap_box_parent_class)->dispose (object);
 }
 
 static void
-adw_wrap_box_class_init (AdwWrapBoxClass *klass)
+adap_wrap_box_class_init (AdapWrapBoxClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_wrap_box_get_property;
-  object_class->set_property = adw_wrap_box_set_property;
-  object_class->dispose = adw_wrap_box_dispose;
+  object_class->get_property = adap_wrap_box_get_property;
+  object_class->set_property = adap_wrap_box_set_property;
+  object_class->dispose = adap_wrap_box_dispose;
 
-  widget_class->compute_expand = adw_widget_compute_expand;
+  widget_class->compute_expand = adap_widget_compute_expand;
 
   /**
-   * AdwWrapBox:child-spacing:
+   * AdapWrapBox:child-spacing:
    *
    * The spacing between widgets on the same line.
    *
@@ -287,7 +287,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:child-spacing-unit:
+   * AdapWrapBox:child-spacing-unit:
    *
    * The length unit for child spacing.
    *
@@ -299,12 +299,12 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_CHILD_SPACING_UNIT] =
     g_param_spec_enum ("child-spacing-unit", NULL, NULL,
-                       ADW_TYPE_LENGTH_UNIT,
-                       ADW_LENGTH_UNIT_PX,
+                       ADAP_TYPE_LENGTH_UNIT,
+                       ADAP_LENGTH_UNIT_PX,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:pack-direction:
+   * AdapWrapBox:pack-direction:
    *
    * The direction children are packed in each line.
    *
@@ -312,12 +312,12 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_PACK_DIRECTION] =
     g_param_spec_enum ("pack-direction", NULL, NULL,
-                       ADW_TYPE_PACK_DIRECTION,
-                       ADW_PACK_START_TO_END,
+                       ADAP_TYPE_PACK_DIRECTION,
+                       ADAP_PACK_START_TO_END,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:align:
+   * AdapWrapBox:align:
    *
    * The alignment of the children within each line.
    *
@@ -326,7 +326,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    * the line.
    *
    * Alignment is only used when [property@WrapBox:justify] is set to
-   * [enum@Adw.JustifyMode.none], or on the last line when the
+   * [enum@Adap.JustifyMode.none], or on the last line when the
    * [property@WrapBox:justify-last-line] is `FALSE`.
    *
    * Since: 1.7
@@ -337,21 +337,21 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:justify:
+   * AdapWrapBox:justify:
    *
    * Determines whether and how each complete line should be stretched to fill
    * the entire widget.
    *
-   * If set to [enum@Adw.JustifyMode.fill], each widget in the line will be
+   * If set to [enum@Adap.JustifyMode.fill], each widget in the line will be
    * stretched, keeping consistent spacing, so that the line fills the entire
    * widget.
    *
-   * If set to [enum@Adw.JustifyMode.spread], the spacing between widgets will
+   * If set to [enum@Adap.JustifyMode.spread], the spacing between widgets will
    * be increased, keeping widget sizes intact. The first and last widget will
    * be aligned with the beginning and end of the line. If the line only
    * contains a single widget, it will be stretched regardless.
    *
-   * If set to [enum@Adw.JustifyMode.none], the line will not be stretched and
+   * If set to [enum@Adap.JustifyMode.none], the line will not be stretched and
    * the children will be placed together within the line, according to
    * [property@WrapBox:align].
    *
@@ -362,12 +362,12 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_JUSTIFY] =
     g_param_spec_enum ("justify", NULL, NULL,
-                       ADW_TYPE_JUSTIFY_MODE,
-                       ADW_JUSTIFY_NONE,
+                       ADAP_TYPE_JUSTIFY_MODE,
+                       ADAP_JUSTIFY_NONE,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:justify-last-line:
+   * AdapWrapBox:justify-last-line:
    *
    * Whether the last line should be stretched to fill the entire widget.
    *
@@ -381,7 +381,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:line-spacing:
+   * AdapWrapBox:line-spacing:
    *
    * The spacing between lines.
    *
@@ -395,7 +395,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:line-spacing-unit:
+   * AdapWrapBox:line-spacing-unit:
    *
    * The length unit for line spacing.
    *
@@ -407,12 +407,12 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_LINE_SPACING_UNIT] =
     g_param_spec_enum ("line-spacing-unit", NULL, NULL,
-                       ADW_TYPE_LENGTH_UNIT,
-                       ADW_LENGTH_UNIT_PX,
+                       ADAP_TYPE_LENGTH_UNIT,
+                       ADAP_LENGTH_UNIT_PX,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:line-homogeneous:
+   * AdapWrapBox:line-homogeneous:
    *
    * Whether all lines should take the same amount of space.
    *
@@ -424,7 +424,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:natural-line-length:
+   * AdapWrapBox:natural-line-length:
    *
    * Determines the natural size for each line.
    *
@@ -441,7 +441,7 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:natural-line-length-unit:
+   * AdapWrapBox:natural-line-length-unit:
    *
    * The length unit for natural line length.
    *
@@ -453,12 +453,12 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_NATURAL_LINE_LENGTH_UNIT] =
     g_param_spec_enum ("natural-line-length-unit", NULL, NULL,
-                       ADW_TYPE_LENGTH_UNIT,
-                       ADW_LENGTH_UNIT_PX,
+                       ADAP_TYPE_LENGTH_UNIT,
+                       ADAP_LENGTH_UNIT_PX,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:wrap-reverse:
+   * AdapWrapBox:wrap-reverse:
    *
    * Whether wrap direction should be reversed.
    *
@@ -474,15 +474,15 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwWrapBox:wrap-policy:
+   * AdapWrapBox:wrap-policy:
    *
    * The policy for line wrapping.
    *
-   + If set to [enum@Adw.WrapPolicy.natural], the box will wrap to the next line
+   + If set to [enum@Adap.WrapPolicy.natural], the box will wrap to the next line
    * as soon as the previous line cannot fit any more children without shrinking
    * them past their natural size.
    *
-   * If set to [enum@Adw.WrapPolicy.minimum], the box will try to fit as many
+   * If set to [enum@Adap.WrapPolicy.minimum], the box will try to fit as many
    * children into each line as possible, shrinking them down to their minimum
    * size before wrapping to the next line.
    *
@@ -490,61 +490,61 @@ adw_wrap_box_class_init (AdwWrapBoxClass *klass)
    */
   props[PROP_WRAP_POLICY] =
     g_param_spec_enum ("wrap-policy", NULL, NULL,
-                       ADW_TYPE_WRAP_POLICY,
-                       ADW_WRAP_NATURAL,
+                       ADAP_TYPE_WRAP_POLICY,
+                       ADAP_WRAP_NATURAL,
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   g_object_class_override_property (object_class, PROP_ORIENTATION, "orientation");
 
-  gtk_widget_class_set_layout_manager_type (widget_class, ADW_TYPE_WRAP_LAYOUT);
+  gtk_widget_class_set_layout_manager_type (widget_class, ADAP_TYPE_WRAP_LAYOUT);
   gtk_widget_class_set_css_name (widget_class, "wrap-box");
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_GROUP);
 }
 
 static void
-adw_wrap_box_init (AdwWrapBox *self)
+adap_wrap_box_init (AdapWrapBox *self)
 {
 }
 
 static void
-adw_wrap_box_buildable_add_child (GtkBuildable *buildable,
+adap_wrap_box_buildable_add_child (GtkBuildable *buildable,
                                   GtkBuilder   *builder,
                                   GObject      *child,
                                   const char   *type)
 {
   if (GTK_IS_WIDGET (child))
-    adw_wrap_box_append (ADW_WRAP_BOX (buildable), GTK_WIDGET (child));
+    adap_wrap_box_append (ADAP_WRAP_BOX (buildable), GTK_WIDGET (child));
   else
     parent_buildable_iface->add_child (buildable, builder, child, type);
 }
 
 static void
-adw_wrap_box_buildable_init (GtkBuildableIface *iface)
+adap_wrap_box_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_wrap_box_buildable_add_child;
+  iface->add_child = adap_wrap_box_buildable_add_child;
 }
 
 /**
- * adw_wrap_box_new:
+ * adap_wrap_box_new:
  *
- * Creates a new `AdwWrapBox`.
+ * Creates a new `AdapWrapBox`.
  *
- * Returns: the newly created `AdwWrapBox`
+ * Returns: the newly created `AdapWrapBox`
  *
  * Since: 1.7
  */
 GtkWidget *
-adw_wrap_box_new (void)
+adap_wrap_box_new (void)
 {
-  return g_object_new (ADW_TYPE_WRAP_BOX, NULL);
+  return g_object_new (ADAP_TYPE_WRAP_BOX, NULL);
 }
 
 /**
- * adw_wrap_box_get_child_spacing:
+ * adap_wrap_box_get_child_spacing:
  * @self: a wrap box
  *
  * Gets spacing between widgets on the same line.
@@ -554,19 +554,19 @@ adw_wrap_box_new (void)
  * Since: 1.7
  */
 int
-adw_wrap_box_get_child_spacing (AdwWrapBox *self)
+adap_wrap_box_get_child_spacing (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), 0);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), 0);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_child_spacing (layout);
+  return adap_wrap_layout_get_child_spacing (layout);
 }
 
 /**
- * adw_wrap_box_set_child_spacing:
+ * adap_wrap_box_set_child_spacing:
  * @self: a wrap box
  * @child_spacing: the child spacing
  *
@@ -577,28 +577,28 @@ adw_wrap_box_get_child_spacing (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_child_spacing (AdwWrapBox *self,
+adap_wrap_box_set_child_spacing (AdapWrapBox *self,
                                 int         child_spacing)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
   if (child_spacing < 0)
     child_spacing = 0;
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (child_spacing == adw_wrap_layout_get_child_spacing (layout))
+  if (child_spacing == adap_wrap_layout_get_child_spacing (layout))
     return;
 
-  adw_wrap_layout_set_child_spacing (layout, child_spacing);
+  adap_wrap_layout_set_child_spacing (layout, child_spacing);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CHILD_SPACING]);
 }
 
 /**
- * adw_wrap_box_get_child_spacing_unit:
+ * adap_wrap_box_get_child_spacing_unit:
  * @self: a wrap box
  *
  * Gets the length unit for child spacing.
@@ -607,20 +607,20 @@ adw_wrap_box_set_child_spacing (AdwWrapBox *self,
  *
  * Since: 1.7
  */
-AdwLengthUnit
-adw_wrap_box_get_child_spacing_unit (AdwWrapBox *self)
+AdapLengthUnit
+adap_wrap_box_get_child_spacing_unit (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_LENGTH_UNIT_PX);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_LENGTH_UNIT_PX);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_child_spacing_unit (layout);
+  return adap_wrap_layout_get_child_spacing_unit (layout);
 }
 
 /**
- * adw_wrap_box_set_child_spacing_unit:
+ * adap_wrap_box_set_child_spacing_unit:
  * @self: a wrap box
  * @unit: the length unit
  *
@@ -633,27 +633,27 @@ adw_wrap_box_get_child_spacing_unit (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_child_spacing_unit (AdwWrapBox    *self,
-                                     AdwLengthUnit  unit)
+adap_wrap_box_set_child_spacing_unit (AdapWrapBox    *self,
+                                     AdapLengthUnit  unit)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (unit >= ADW_LENGTH_UNIT_PX);
-  g_return_if_fail (unit <= ADW_LENGTH_UNIT_SP);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (unit >= ADAP_LENGTH_UNIT_PX);
+  g_return_if_fail (unit <= ADAP_LENGTH_UNIT_SP);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (unit == adw_wrap_layout_get_child_spacing_unit (layout))
+  if (unit == adap_wrap_layout_get_child_spacing_unit (layout))
     return;
 
-  adw_wrap_layout_set_child_spacing_unit (layout, unit);
+  adap_wrap_layout_set_child_spacing_unit (layout, unit);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CHILD_SPACING_UNIT]);
 }
 
 /**
- * adw_wrap_box_get_pack_direction:
+ * adap_wrap_box_get_pack_direction:
  * @self: a wrap box
  *
  * Gets the direction children are packed in each line.
@@ -662,20 +662,20 @@ adw_wrap_box_set_child_spacing_unit (AdwWrapBox    *self,
  *
  * Since: 1.7
  */
-AdwPackDirection
-adw_wrap_box_get_pack_direction (AdwWrapBox *self)
+AdapPackDirection
+adap_wrap_box_get_pack_direction (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_PACK_START_TO_END);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_PACK_START_TO_END);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_pack_direction (layout);
+  return adap_wrap_layout_get_pack_direction (layout);
 }
 
 /**
- * adw_wrap_box_set_pack_direction:
+ * adap_wrap_box_set_pack_direction:
  * @self: a wrap box
  * @pack_direction: the new line direction
  *
@@ -684,27 +684,27 @@ adw_wrap_box_get_pack_direction (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_pack_direction (AdwWrapBox       *self,
-                                 AdwPackDirection  pack_direction)
+adap_wrap_box_set_pack_direction (AdapWrapBox       *self,
+                                 AdapPackDirection  pack_direction)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (pack_direction >= ADW_PACK_START_TO_END);
-  g_return_if_fail (pack_direction <= ADW_PACK_END_TO_START);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (pack_direction >= ADAP_PACK_START_TO_END);
+  g_return_if_fail (pack_direction <= ADAP_PACK_END_TO_START);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (pack_direction == adw_wrap_layout_get_pack_direction (layout))
+  if (pack_direction == adap_wrap_layout_get_pack_direction (layout))
     return;
 
-  adw_wrap_layout_set_pack_direction (layout, pack_direction);
+  adap_wrap_layout_set_pack_direction (layout, pack_direction);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PACK_DIRECTION]);
 }
 
 /**
- * adw_wrap_box_get_align:
+ * adap_wrap_box_get_align:
  * @self: a wrap box
  *
  * Gets the alignment of the children within each line.
@@ -714,19 +714,19 @@ adw_wrap_box_set_pack_direction (AdwWrapBox       *self,
  * Since: 1.7
  */
 float
-adw_wrap_box_get_align (AdwWrapBox *self)
+adap_wrap_box_get_align (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), 0.0f);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), 0.0f);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_align (layout);
+  return adap_wrap_layout_get_align (layout);
 }
 
 /**
- * adw_wrap_box_set_align:
+ * adap_wrap_box_set_align:
  * @self: a wrap box
  * @align: the child alignment
  *
@@ -737,31 +737,31 @@ adw_wrap_box_get_align (AdwWrapBox *self)
  * line.
  *
  * Alignment is only used when [property@WrapBox:justify] is set to
- * [enum@Adw.JustifyMode.none], or on the last line when the
+ * [enum@Adap.JustifyMode.none], or on the last line when the
  * [property@WrapBox:justify-last-line] is `FALSE`.
  *
  * Since: 1.7
  */
 void
-adw_wrap_box_set_align (AdwWrapBox *self,
+adap_wrap_box_set_align (AdapWrapBox *self,
                         float       align)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (G_APPROX_VALUE (align, adw_wrap_layout_get_align (layout), FLT_EPSILON))
+  if (G_APPROX_VALUE (align, adap_wrap_layout_get_align (layout), FLT_EPSILON))
     return;
 
-  adw_wrap_layout_set_align (layout, align);
+  adap_wrap_layout_set_align (layout, align);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ALIGN]);
 }
 
 /**
- * adw_wrap_box_get_justify:
+ * adap_wrap_box_get_justify:
  * @self: a wrap box
  *
  * Gets whether and how each complete line is stretched to fill the entire widget.
@@ -770,36 +770,36 @@ adw_wrap_box_set_align (AdwWrapBox *self,
  *
  * Since: 1.7
  */
-AdwJustifyMode
-adw_wrap_box_get_justify (AdwWrapBox *self)
+AdapJustifyMode
+adap_wrap_box_get_justify (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_JUSTIFY_NONE);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_JUSTIFY_NONE);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_justify (layout);
+  return adap_wrap_layout_get_justify (layout);
 }
 
 /**
- * adw_wrap_box_set_justify:
+ * adap_wrap_box_set_justify:
  * @self: a wrap box
  * @justify: the justify mode
  *
  * Determines whether and how each complete line should be stretched to fill
  * the entire widget.
  *
- * If set to [enum@Adw.JustifyMode.fill], each widget in the line will be
+ * If set to [enum@Adap.JustifyMode.fill], each widget in the line will be
  * stretched, keeping consistent spacing, so that the line fills the entire
  * widget.
  *
- * If set to [enum@Adw.JustifyMode.spread], the spacing between widgets will be
+ * If set to [enum@Adap.JustifyMode.spread], the spacing between widgets will be
  * increased, keeping widget sizes intact. The first and last widget will be
  * aligned with the beginning and end of the line. If the line only contains a
  * single widget, it will be stretched regardless.
  *
- * If set to [enum@Adw.JustifyMode.none], the line will not be stretched and the
+ * If set to [enum@Adap.JustifyMode.none], the line will not be stretched and the
  * children will be placed together within the line, according to
  * [property@WrapBox:align].
  *
@@ -809,27 +809,27 @@ adw_wrap_box_get_justify (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_justify (AdwWrapBox     *self,
-                          AdwJustifyMode  justify)
+adap_wrap_box_set_justify (AdapWrapBox     *self,
+                          AdapJustifyMode  justify)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (justify >= ADW_JUSTIFY_NONE);
-  g_return_if_fail (justify <= ADW_JUSTIFY_SPREAD);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (justify >= ADAP_JUSTIFY_NONE);
+  g_return_if_fail (justify <= ADAP_JUSTIFY_SPREAD);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (justify == adw_wrap_layout_get_justify (layout))
+  if (justify == adap_wrap_layout_get_justify (layout))
     return;
 
-  adw_wrap_layout_set_justify (layout, justify);
+  adap_wrap_layout_set_justify (layout, justify);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_JUSTIFY]);
 }
 
 /**
- * adw_wrap_box_get_justify_last_line:
+ * adap_wrap_box_get_justify_last_line:
  * @self: a wrap box
  *
  * Gets whether the last line should be stretched to fill the entire widget.
@@ -839,19 +839,19 @@ adw_wrap_box_set_justify (AdwWrapBox     *self,
  * Since: 1.7
  */
 gboolean
-adw_wrap_box_get_justify_last_line (AdwWrapBox *self)
+adap_wrap_box_get_justify_last_line (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), FALSE);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_justify_last_line (layout);
+  return adap_wrap_layout_get_justify_last_line (layout);
 }
 
 /**
- * adw_wrap_box_set_justify_last_line:
+ * adap_wrap_box_set_justify_last_line:
  * @self: a wrap box
  * @justify_last_line: whether to justify the last line
  *
@@ -862,27 +862,27 @@ adw_wrap_box_get_justify_last_line (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_justify_last_line (AdwWrapBox *self,
+adap_wrap_box_set_justify_last_line (AdapWrapBox *self,
                                     gboolean    justify_last_line)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
   justify_last_line = !!justify_last_line;
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (justify_last_line == adw_wrap_layout_get_justify_last_line (layout))
+  if (justify_last_line == adap_wrap_layout_get_justify_last_line (layout))
     return;
 
-  adw_wrap_layout_set_justify_last_line (layout, justify_last_line);
+  adap_wrap_layout_set_justify_last_line (layout, justify_last_line);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_JUSTIFY_LAST_LINE]);
 }
 
 /**
- * adw_wrap_box_get_line_spacing:
+ * adap_wrap_box_get_line_spacing:
  * @self: a wrap box
  *
  * Gets the spacing between lines.
@@ -894,19 +894,19 @@ adw_wrap_box_set_justify_last_line (AdwWrapBox *self,
  * Since: 1.7
  */
 int
-adw_wrap_box_get_line_spacing (AdwWrapBox *self)
+adap_wrap_box_get_line_spacing (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), 0);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), 0);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_line_spacing (layout);
+  return adap_wrap_layout_get_line_spacing (layout);
 }
 
 /**
- * adw_wrap_box_set_line_spacing:
+ * adap_wrap_box_set_line_spacing:
  * @self: a wrap box
  * @line_spacing: the line spacing
  *
@@ -915,28 +915,28 @@ adw_wrap_box_get_line_spacing (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_line_spacing (AdwWrapBox *self,
+adap_wrap_box_set_line_spacing (AdapWrapBox *self,
                                int         line_spacing)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
   if (line_spacing < 0)
     line_spacing = 0;
 
-  if (line_spacing == adw_wrap_layout_get_line_spacing (layout))
+  if (line_spacing == adap_wrap_layout_get_line_spacing (layout))
     return;
 
-  adw_wrap_layout_set_line_spacing (layout, line_spacing);
+  adap_wrap_layout_set_line_spacing (layout, line_spacing);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_LINE_SPACING]);
 }
 
 /**
- * adw_wrap_box_get_line_spacing_unit:
+ * adap_wrap_box_get_line_spacing_unit:
  * @self: a wrap box
  *
  * Gets the length unit for line spacing.
@@ -945,20 +945,20 @@ adw_wrap_box_set_line_spacing (AdwWrapBox *self,
  *
  * Since: 1.7
  */
-AdwLengthUnit
-adw_wrap_box_get_line_spacing_unit (AdwWrapBox *self)
+AdapLengthUnit
+adap_wrap_box_get_line_spacing_unit (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_LENGTH_UNIT_PX);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_LENGTH_UNIT_PX);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_line_spacing_unit (layout);
+  return adap_wrap_layout_get_line_spacing_unit (layout);
 }
 
 /**
- * adw_wrap_box_set_line_spacing_unit:
+ * adap_wrap_box_set_line_spacing_unit:
  * @self: a wrap box
  * @unit: the length unit
  *
@@ -971,27 +971,27 @@ adw_wrap_box_get_line_spacing_unit (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_line_spacing_unit (AdwWrapBox    *self,
-                                    AdwLengthUnit  unit)
+adap_wrap_box_set_line_spacing_unit (AdapWrapBox    *self,
+                                    AdapLengthUnit  unit)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (unit >= ADW_LENGTH_UNIT_PX);
-  g_return_if_fail (unit <= ADW_LENGTH_UNIT_SP);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (unit >= ADAP_LENGTH_UNIT_PX);
+  g_return_if_fail (unit <= ADAP_LENGTH_UNIT_SP);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (unit == adw_wrap_layout_get_line_spacing_unit (layout))
+  if (unit == adap_wrap_layout_get_line_spacing_unit (layout))
     return;
 
-  adw_wrap_layout_set_line_spacing_unit (layout, unit);
+  adap_wrap_layout_set_line_spacing_unit (layout, unit);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_LINE_SPACING_UNIT]);
 }
 
 /**
- * adw_wrap_box_get_line_homogeneous:
+ * adap_wrap_box_get_line_homogeneous:
  * @self: a wrap box
  *
  * Gets whether all lines should take the same amount of space.
@@ -1001,19 +1001,19 @@ adw_wrap_box_set_line_spacing_unit (AdwWrapBox    *self,
  * Since: 1.7
  */
 gboolean
-adw_wrap_box_get_line_homogeneous (AdwWrapBox *self)
+adap_wrap_box_get_line_homogeneous (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), FALSE);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_line_homogeneous (layout);
+  return adap_wrap_layout_get_line_homogeneous (layout);
 }
 
 /**
- * adw_wrap_box_set_line_homogeneous:
+ * adap_wrap_box_set_line_homogeneous:
  * @self: a wrap box
  * @homogeneous: whether lines should be homogeneous
  *
@@ -1022,27 +1022,27 @@ adw_wrap_box_get_line_homogeneous (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_line_homogeneous (AdwWrapBox *self,
+adap_wrap_box_set_line_homogeneous (AdapWrapBox *self,
                                    gboolean    homogeneous)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
   homogeneous = !!homogeneous;
 
-  if (homogeneous == adw_wrap_layout_get_line_homogeneous (layout))
+  if (homogeneous == adap_wrap_layout_get_line_homogeneous (layout))
     return;
 
-  adw_wrap_layout_set_line_homogeneous (layout, homogeneous);
+  adap_wrap_layout_set_line_homogeneous (layout, homogeneous);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_LINE_HOMOGENEOUS]);
 }
 
 /**
- * adw_wrap_box_get_natural_line_length:
+ * adap_wrap_box_get_natural_line_length:
  * @self: a wrap box
  *
  * Gets the natural size for each line.
@@ -1052,19 +1052,19 @@ adw_wrap_box_set_line_homogeneous (AdwWrapBox *self,
  * Since: 1.7
  */
 int
-adw_wrap_box_get_natural_line_length (AdwWrapBox *self)
+adap_wrap_box_get_natural_line_length (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), 0);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), 0);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_natural_line_length (layout);
+  return adap_wrap_layout_get_natural_line_length (layout);
 }
 
 /**
- * adw_wrap_box_set_natural_line_length:
+ * adap_wrap_box_set_natural_line_length:
  * @self: a wrap box
  * @natural_line_length: the natural length
  *
@@ -1078,28 +1078,28 @@ adw_wrap_box_get_natural_line_length (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_natural_line_length (AdwWrapBox *self,
+adap_wrap_box_set_natural_line_length (AdapWrapBox *self,
                                       int         natural_line_length)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
   if (natural_line_length < -1)
     natural_line_length = -1;
 
-  if (natural_line_length == adw_wrap_layout_get_natural_line_length (layout))
+  if (natural_line_length == adap_wrap_layout_get_natural_line_length (layout))
     return;
 
-  adw_wrap_layout_set_natural_line_length (layout, natural_line_length);
+  adap_wrap_layout_set_natural_line_length (layout, natural_line_length);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_NATURAL_LINE_LENGTH]);
 }
 
 /**
- * adw_wrap_box_get_natural_line_length_unit:
+ * adap_wrap_box_get_natural_line_length_unit:
  * @self: a wrap box
  *
  * Gets the length unit for line spacing.
@@ -1108,20 +1108,20 @@ adw_wrap_box_set_natural_line_length (AdwWrapBox *self,
  *
  * Since: 1.7
  */
-AdwLengthUnit
-adw_wrap_box_get_natural_line_length_unit (AdwWrapBox *self)
+AdapLengthUnit
+adap_wrap_box_get_natural_line_length_unit (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_LENGTH_UNIT_PX);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_LENGTH_UNIT_PX);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_natural_line_length_unit (layout);
+  return adap_wrap_layout_get_natural_line_length_unit (layout);
 }
 
 /**
- * adw_wrap_box_set_natural_line_length_unit:
+ * adap_wrap_box_set_natural_line_length_unit:
  * @self: a wrap box
  * @unit: the length unit
  *
@@ -1134,27 +1134,27 @@ adw_wrap_box_get_natural_line_length_unit (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_natural_line_length_unit (AdwWrapBox    *self,
-                                           AdwLengthUnit  unit)
+adap_wrap_box_set_natural_line_length_unit (AdapWrapBox    *self,
+                                           AdapLengthUnit  unit)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (unit >= ADW_LENGTH_UNIT_PX);
-  g_return_if_fail (unit <= ADW_LENGTH_UNIT_SP);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (unit >= ADAP_LENGTH_UNIT_PX);
+  g_return_if_fail (unit <= ADAP_LENGTH_UNIT_SP);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (unit == adw_wrap_layout_get_natural_line_length_unit (layout))
+  if (unit == adap_wrap_layout_get_natural_line_length_unit (layout))
     return;
 
-  adw_wrap_layout_set_natural_line_length_unit (layout, unit);
+  adap_wrap_layout_set_natural_line_length_unit (layout, unit);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_NATURAL_LINE_LENGTH_UNIT]);
 }
 
 /**
- * adw_wrap_box_get_wrap_reverse:
+ * adap_wrap_box_get_wrap_reverse:
  * @self: a wrap box
  *
  * Gets whether wrap direction is reversed.
@@ -1164,19 +1164,19 @@ adw_wrap_box_set_natural_line_length_unit (AdwWrapBox    *self,
  * Since: 1.7
  */
 gboolean
-adw_wrap_box_get_wrap_reverse (AdwWrapBox *self)
+adap_wrap_box_get_wrap_reverse (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), FALSE);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_wrap_reverse (layout);
+  return adap_wrap_layout_get_wrap_reverse (layout);
 }
 
 /**
- * adw_wrap_box_set_wrap_reverse:
+ * adap_wrap_box_set_wrap_reverse:
  * @self: a wrap box
  * @wrap_reverse: whether to reverse wrap direction
  *
@@ -1189,27 +1189,27 @@ adw_wrap_box_get_wrap_reverse (AdwWrapBox *self)
  * Since: 1.7
  */
 void
-adw_wrap_box_set_wrap_reverse (AdwWrapBox *self,
+adap_wrap_box_set_wrap_reverse (AdapWrapBox *self,
                                gboolean    wrap_reverse)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
   wrap_reverse = !!wrap_reverse;
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (wrap_reverse == adw_wrap_layout_get_wrap_reverse (layout))
+  if (wrap_reverse == adap_wrap_layout_get_wrap_reverse (layout))
     return;
 
-  adw_wrap_layout_set_wrap_reverse (layout, wrap_reverse);
+  adap_wrap_layout_set_wrap_reverse (layout, wrap_reverse);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_WRAP_REVERSE]);
 }
 
 /**
- * adw_wrap_box_get_wrap_policy:
+ * adap_wrap_box_get_wrap_policy:
  * @self: a wrap box
  *
  * Gets the policy for line wrapping.
@@ -1218,57 +1218,57 @@ adw_wrap_box_set_wrap_reverse (AdwWrapBox *self,
  *
  * Since: 1.7
  */
-AdwWrapPolicy
-adw_wrap_box_get_wrap_policy (AdwWrapBox *self)
+AdapWrapPolicy
+adap_wrap_box_get_wrap_policy (AdapWrapBox *self)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_val_if_fail (ADW_IS_WRAP_BOX (self), ADW_WRAP_MINIMUM);
+  g_return_val_if_fail (ADAP_IS_WRAP_BOX (self), ADAP_WRAP_MINIMUM);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  return adw_wrap_layout_get_wrap_policy (layout);
+  return adap_wrap_layout_get_wrap_policy (layout);
 }
 
 /**
- * adw_wrap_box_set_wrap_policy:
+ * adap_wrap_box_set_wrap_policy:
  * @self: a wrap box
  * @wrap_policy: the new wrap policy
  *
  * Sets the policy for line wrapping.
  *
- * If set to [enum@Adw.WrapPolicy.natural], the box will wrap to the next line
+ * If set to [enum@Adap.WrapPolicy.natural], the box will wrap to the next line
  * as soon as the previous line cannot fit any more children without shrinking
  * them past their natural size.
  *
- * If set to [enum@Adw.WrapPolicy.minimum], the box will try to fit as many
+ * If set to [enum@Adap.WrapPolicy.minimum], the box will try to fit as many
  * children into each line as possible, shrinking them down to their minimum\
  * size before wrapping to the next line.
  *
  * Since: 1.7
  */
 void
-adw_wrap_box_set_wrap_policy (AdwWrapBox    *self,
-                              AdwWrapPolicy  wrap_policy)
+adap_wrap_box_set_wrap_policy (AdapWrapBox    *self,
+                              AdapWrapPolicy  wrap_policy)
 {
-  AdwWrapLayout *layout;
+  AdapWrapLayout *layout;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
-  g_return_if_fail (wrap_policy >= ADW_WRAP_MINIMUM);
-  g_return_if_fail (wrap_policy <= ADW_WRAP_NATURAL);
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
+  g_return_if_fail (wrap_policy >= ADAP_WRAP_MINIMUM);
+  g_return_if_fail (wrap_policy <= ADAP_WRAP_NATURAL);
 
-  layout = ADW_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
+  layout = ADAP_WRAP_LAYOUT (gtk_widget_get_layout_manager (GTK_WIDGET (self)));
 
-  if (wrap_policy == adw_wrap_layout_get_wrap_policy (layout))
+  if (wrap_policy == adap_wrap_layout_get_wrap_policy (layout))
     return;
 
-  adw_wrap_layout_set_wrap_policy (layout, wrap_policy);
+  adap_wrap_layout_set_wrap_policy (layout, wrap_policy);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_WRAP_POLICY]);
 }
 
 /**
- * adw_wrap_box_insert_child_after:
+ * adap_wrap_box_insert_child_after:
  * @self: a wrap box
  * @child: the widget to insert
  * @sibling: (nullable): the sibling after which to insert @child
@@ -1280,11 +1280,11 @@ adw_wrap_box_set_wrap_policy (AdwWrapBox    *self,
  * Since: 1.7
  */
 void
-adw_wrap_box_insert_child_after (AdwWrapBox *self,
+adap_wrap_box_insert_child_after (AdapWrapBox *self,
                                  GtkWidget  *child,
                                  GtkWidget  *sibling)
 {
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
@@ -1300,7 +1300,7 @@ adw_wrap_box_insert_child_after (AdwWrapBox *self,
 }
 
 /**
- * adw_wrap_box_reorder_child_after:
+ * adap_wrap_box_reorder_child_after:
  * @self: a wrap box
  * @child: the widget to move, must be a child of @self
  * @sibling: (nullable): the sibling to move @child after
@@ -1312,11 +1312,11 @@ adw_wrap_box_insert_child_after (AdwWrapBox *self,
  * Since: 1.7
  */
 void
-adw_wrap_box_reorder_child_after (AdwWrapBox *self,
+adap_wrap_box_reorder_child_after (AdapWrapBox *self,
                                   GtkWidget  *child,
                                   GtkWidget  *sibling)
 {
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == GTK_WIDGET (self));
 
@@ -1332,7 +1332,7 @@ adw_wrap_box_reorder_child_after (AdwWrapBox *self,
 }
 
 /**
- * adw_wrap_box_append:
+ * adap_wrap_box_append:
  * @self: a wrap box
  * @child: the widget to append
  *
@@ -1341,10 +1341,10 @@ adw_wrap_box_reorder_child_after (AdwWrapBox *self,
  * Since: 1.7
  */
 void
-adw_wrap_box_append (AdwWrapBox *self,
+adap_wrap_box_append (AdapWrapBox *self,
                      GtkWidget  *child)
 {
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
@@ -1352,7 +1352,7 @@ adw_wrap_box_append (AdwWrapBox *self,
 }
 
 /**
- * adw_wrap_box_prepend:
+ * adap_wrap_box_prepend:
  * @self: a wrap box
  * @child: the widget to prepend
  *
@@ -1361,10 +1361,10 @@ adw_wrap_box_append (AdwWrapBox *self,
  * Since: 1.7
  */
 void
-adw_wrap_box_prepend (AdwWrapBox *self,
+adap_wrap_box_prepend (AdapWrapBox *self,
                       GtkWidget  *child)
 {
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == NULL);
 
@@ -1372,22 +1372,22 @@ adw_wrap_box_prepend (AdwWrapBox *self,
 }
 
 /**
- * adw_wrap_box_remove:
+ * adap_wrap_box_remove:
  * @self: a wrap box
  * @child: the child to remove
  *
  * Removes a child widget from @self.
  *
- * The child must have been added before with [method@Adw.WrapBox.append],
- * [method@Adw.WrapBox.prepend], or [method@Adw.WrapBox.insert_child_after].
+ * The child must have been added before with [method@Adap.WrapBox.append],
+ * [method@Adap.WrapBox.prepend], or [method@Adap.WrapBox.insert_child_after].
  *
  * Since: 1.7
  */
 void
-adw_wrap_box_remove (AdwWrapBox *self,
+adap_wrap_box_remove (AdapWrapBox *self,
                      GtkWidget  *child)
 {
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
   g_return_if_fail (GTK_IS_WIDGET (child));
   g_return_if_fail (gtk_widget_get_parent (child) == GTK_WIDGET (self));
 
@@ -1395,7 +1395,7 @@ adw_wrap_box_remove (AdwWrapBox *self,
 }
 
 /**
- * adw_wrap_box_remove_all:
+ * adap_wrap_box_remove_all:
  * @self: a wrap box
  *
  * Removes all children from @self.
@@ -1403,12 +1403,12 @@ adw_wrap_box_remove (AdwWrapBox *self,
  * Since: 1.8
  */
 void
-adw_wrap_box_remove_all (AdwWrapBox *self)
+adap_wrap_box_remove_all (AdapWrapBox *self)
 {
   GtkWidget *widget;
 
-  g_return_if_fail (ADW_IS_WRAP_BOX (self));
+  g_return_if_fail (ADAP_IS_WRAP_BOX (self));
 
   while ((widget = gtk_widget_get_first_child (GTK_WIDGET (self))))
-    adw_wrap_box_remove (self, widget);
+    adap_wrap_box_remove (self, widget);
 }

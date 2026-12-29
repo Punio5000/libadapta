@@ -6,12 +6,12 @@
 
 #pragma once
 
-#include "adw-preferences-page.h"
+#include "adap-preferences-page.h"
 
 G_BEGIN_DECLS
 
-GListModel *adw_preferences_page_get_rows (AdwPreferencesPage *self) G_GNUC_WARN_UNUSED_RESULT;
+GListModel *adap_preferences_page_get_rows (AdapPreferencesPage *self) G_GNUC_WARN_UNUSED_RESULT;
 
-GtkWidget *adw_preferences_page_get_viewport (AdwPreferencesPage *self);
+GtkWidget *adap_preferences_page_get_viewport (AdapPreferencesPage *self);
 
 G_END_DECLS

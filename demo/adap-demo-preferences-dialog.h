@@ -1,13 +1,13 @@
 #pragma once
 
-#include <adwaita.h>
+#include <adapta.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_DEMO_PREFERENCES_DIALOG (adw_demo_preferences_dialog_get_type())
+#define ADAP_TYPE_DEMO_PREFERENCES_DIALOG (adap_demo_preferences_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE (AdwDemoPreferencesDialog, adw_demo_preferences_dialog, ADW, DEMO_PREFERENCES_DIALOG, AdwPreferencesDialog)
+G_DECLARE_FINAL_TYPE (AdapDemoPreferencesDialog, adap_demo_preferences_dialog, ADAP, DEMO_PREFERENCES_DIALOG, AdapPreferencesDialog)
 
-AdwDialog *adw_demo_preferences_dialog_new (void);
+AdapDialog *adap_demo_preferences_dialog_new (void);
 
 G_END_DECLS

@@ -8,7 +8,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/" />
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>text-justify-right block layout libadwaita</rdf:li>
+            <rdf:li>text-justify-right block layout libadapta</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

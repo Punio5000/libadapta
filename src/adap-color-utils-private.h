@@ -29,24 +29,24 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-void adw_oklab_to_rgb (float  L,   float  a,     float  b,
+void adap_oklab_to_rgb (float  L,   float  a,     float  b,
                        float *red, float *green, float *blue);
-void adw_rgb_to_oklab (float  red, float  green, float  blue,
+void adap_rgb_to_oklab (float  red, float  green, float  blue,
                        float *L,   float *a,     float *b);
 
-void adw_oklch_to_rgb (float  L,   float  c,     float  h,
+void adap_oklch_to_rgb (float  L,   float  c,     float  h,
                        float *red, float *green, float *blue);
-void adw_rgb_to_oklch (float  red, float  green, float  blue,
+void adap_rgb_to_oklch (float  red, float  green, float  blue,
                        float *L,   float *c,     float *h);
 
 G_END_DECLS

@@ -9,25 +9,25 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_LAYOUT_SLOT (adw_layout_slot_get_type())
+#define ADAP_TYPE_LAYOUT_SLOT (adap_layout_slot_get_type())
 
-ADW_AVAILABLE_IN_1_6
-G_DECLARE_FINAL_TYPE (AdwLayoutSlot, adw_layout_slot, ADW, LAYOUT_SLOT, GtkWidget)
+ADAP_AVAILABLE_IN_1_6
+G_DECLARE_FINAL_TYPE (AdapLayoutSlot, adap_layout_slot, ADAP, LAYOUT_SLOT, GtkWidget)
 
-ADW_AVAILABLE_IN_1_6
-GtkWidget *adw_layout_slot_new (const char *id);
+ADAP_AVAILABLE_IN_1_6
+GtkWidget *adap_layout_slot_new (const char *id);
 
-ADW_AVAILABLE_IN_1_6
-const char *adw_layout_slot_get_slot_id (AdwLayoutSlot *self);
+ADAP_AVAILABLE_IN_1_6
+const char *adap_layout_slot_get_slot_id (AdapLayoutSlot *self);
 
 G_END_DECLS

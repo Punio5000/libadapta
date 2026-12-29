@@ -1,28 +1,28 @@
-#include "adw-view-switcher-demo-dialog.h"
+#include "adap-view-switcher-demo-dialog.h"
 
-struct _AdwViewSwitcherDemoDialog
+struct _AdapViewSwitcherDemoDialog
 {
-  AdwDialog parent_instance;
+  AdapDialog parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwViewSwitcherDemoDialog, adw_view_switcher_demo_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_FINAL_TYPE (AdapViewSwitcherDemoDialog, adap_view_switcher_demo_dialog, ADAP_TYPE_DIALOG)
 
 static void
-adw_view_switcher_demo_dialog_class_init (AdwViewSwitcherDemoDialogClass *klass)
+adap_view_switcher_demo_dialog_class_init (AdapViewSwitcherDemoDialogClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/view-switcher/adw-view-switcher-demo-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/view-switcher/adap-view-switcher-demo-dialog.ui");
 }
 
 static void
-adw_view_switcher_demo_dialog_init (AdwViewSwitcherDemoDialog *self)
+adap_view_switcher_demo_dialog_init (AdapViewSwitcherDemoDialog *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-AdwDialog *
-adw_view_switcher_demo_dialog_new (void)
+AdapDialog *
+adap_view_switcher_demo_dialog_new (void)
 {
-  return g_object_new (ADW_TYPE_VIEW_SWITCHER_DEMO_DIALOG, NULL);
+  return g_object_new (ADAP_TYPE_VIEW_SWITCHER_DEMO_DIALOG, NULL);
 }

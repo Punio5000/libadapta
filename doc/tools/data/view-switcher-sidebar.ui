@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
-  <object class="AdwViewSwitcherSidebar" id="widget">
+  <requires lib="libadapta" version="1.0"/>
+  <object class="AdapViewSwitcherSidebar" id="widget">
     <property name="stack">stack</property>
     <property name="width-request">200</property>
     <style>
       <class name="docs-background"/>
     </style>
   </object>
-  <object class="AdwViewStack" id="stack">
+  <object class="AdapViewStack" id="stack">
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 1</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 2</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 3</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="badge-number">3</property>
         <property name="starts-section">True</property>
         <property name="section-title">Badges</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 4</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="needs-attention">True</property>
         <property name="badge-number">3</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 5</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="starts-section">True</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>
     <child>
-      <object class="AdwViewStackPage">
+      <object class="AdapViewStackPage">
         <property name="title">Page 6</property>
         <property name="icon-name">generic-symbolic</property>
         <property name="needs-attention">True</property>
         <property name="child">
-          <object class="AdwBin"/>
+          <object class="AdapBin"/>
         </property>
       </object>
     </child>

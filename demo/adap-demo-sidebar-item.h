@@ -1,13 +1,13 @@
 #pragma once
 
-#include <adwaita.h>
+#include <adapta.h>
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_DEMO_SIDEBAR_ITEM (adw_demo_sidebar_item_get_type())
+#define ADAP_TYPE_DEMO_SIDEBAR_ITEM (adap_demo_sidebar_item_get_type())
 
-G_DECLARE_FINAL_TYPE (AdwDemoSidebarItem, adw_demo_sidebar_item, ADW, DEMO_SIDEBAR_ITEM, AdwSidebarItem)
+G_DECLARE_FINAL_TYPE (AdapDemoSidebarItem, adap_demo_sidebar_item, ADAP, DEMO_SIDEBAR_ITEM, AdapSidebarItem)
 
-GType adw_demo_sidebar_item_get_page_type (AdwDemoSidebarItem *self);
+GType adap_demo_sidebar_item_get_page_type (AdapDemoSidebarItem *self);
 
 G_END_DECLS

@@ -8,16 +8,16 @@
 
 #include "config.h"
 
-#include "adw-settings-impl-private.h"
+#include "adap-settings-impl-private.h"
 
 #include <gtk/gtk.h>
 
-struct _AdwSettingsImplLegacy
+struct _AdapSettingsImplLegacy
 {
-  AdwSettingsImpl parent_instance;
+  AdapSettingsImpl parent_instance;
 };
 
-G_DEFINE_FINAL_TYPE (AdwSettingsImplLegacy, adw_settings_impl_legacy, ADW_TYPE_SETTINGS_IMPL)
+G_DEFINE_FINAL_TYPE (AdapSettingsImplLegacy, adap_settings_impl_legacy, ADAP_TYPE_SETTINGS_IMPL)
 
 static gboolean
 is_theme_high_contrast (GdkDisplay *display)
@@ -41,34 +41,34 @@ is_theme_high_contrast (GdkDisplay *display)
 }
 
 static void
-display_setting_changed_cb (AdwSettingsImplLegacy *self,
+display_setting_changed_cb (AdapSettingsImplLegacy *self,
                             const char            *setting,
                             GdkDisplay            *display)
 {
   if (!g_strcmp0 (setting, "gtk-theme-name"))
-    adw_settings_impl_set_high_contrast (ADW_SETTINGS_IMPL (self),
+    adap_settings_impl_set_high_contrast (ADAP_SETTINGS_IMPL (self),
                                          is_theme_high_contrast (display));
 }
 
 static void
-adw_settings_impl_legacy_class_init (AdwSettingsImplLegacyClass *klass)
+adap_settings_impl_legacy_class_init (AdapSettingsImplLegacyClass *klass)
 {
 }
 
 static void
-adw_settings_impl_legacy_init (AdwSettingsImplLegacy *self)
+adap_settings_impl_legacy_init (AdapSettingsImplLegacy *self)
 {
 }
 
-AdwSettingsImpl *
-adw_settings_impl_legacy_new (gboolean enable_color_scheme,
+AdapSettingsImpl *
+adap_settings_impl_legacy_new (gboolean enable_color_scheme,
                               gboolean enable_high_contrast,
                               gboolean enable_accent_colors,
                               gboolean enable_document_font_name,
                               gboolean enable_monospace_font_name,
                               gboolean enable_theme_name)
 {
-  AdwSettingsImplLegacy *self = g_object_new (ADW_TYPE_SETTINGS_IMPL_LEGACY, NULL);
+  AdapSettingsImplLegacy *self = g_object_new (ADAP_TYPE_SETTINGS_IMPL_LEGACY, NULL);
 
   if (enable_high_contrast) {
     GdkDisplay *display = gdk_display_get_default ();
@@ -78,11 +78,11 @@ adw_settings_impl_legacy_new (gboolean enable_color_scheme,
                               G_CALLBACK (display_setting_changed_cb),
                               self);
 
-    adw_settings_impl_set_high_contrast (ADW_SETTINGS_IMPL (self),
+    adap_settings_impl_set_high_contrast (ADAP_SETTINGS_IMPL (self),
                                          is_theme_high_contrast (display));
   }
 
-  adw_settings_impl_set_features (ADW_SETTINGS_IMPL (self),
+  adap_settings_impl_set_features (ADAP_SETTINGS_IMPL (self),
                                   /* has_color_scheme */ FALSE,
                                   enable_high_contrast,
                                   /* has_accent_colors */ FALSE,
@@ -90,5 +90,5 @@ adw_settings_impl_legacy_new (gboolean enable_color_scheme,
                                   /* has_monospace_font_name */ FALSE,
                                   /* has_theme_name */ FALSE);
 
-  return ADW_SETTINGS_IMPL (self);
+  return ADAP_SETTINGS_IMPL (self);
 }

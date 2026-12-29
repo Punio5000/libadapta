@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="libadwaita">
+<interface domain="libadapta">
   <requires lib="gtk" version="4.0"/>
-  <template class="AdwAboutDialog" parent="AdwDialog">
+  <template class="AdapAboutDialog" parent="AdapDialog">
     <!-- Translators: about dialog title -->
     <property name="title" translatable="yes">About</property>
     <property name="content-width">360</property>
@@ -11,23 +11,23 @@
       <class name="about"/>
     </style>
     <property name="child">
-      <object class="AdwToastOverlay" id="toast_overlay">
+      <object class="AdapToastOverlay" id="toast_overlay">
         <property name="child">
-          <object class="AdwNavigationView" id="navigation_view">
+          <object class="AdapNavigationView" id="navigation_view">
             <child>
-              <object class="AdwNavigationPage">
-                <property name="title" bind-source="AdwAboutDialog" bind-property="title" bind-flags="sync-create"/>
+              <object class="AdapNavigationPage">
+                <property name="title" bind-source="AdapAboutDialog" bind-property="title" bind-flags="sync-create"/>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar">
+                      <object class="AdapHeaderBar">
                         <property name="title-widget">
                           <object class="GtkRevealer" id="main_title_revealer">
                             <property name="transition-type">fade-slide-up</property>
                             <property name="valign">center</property>
                             <property name="child">
-                              <object class="AdwWindowTitle">
-                                <property name="title" bind-source="AdwAboutDialog" bind-property="application-name" bind-flags="sync-create"/>
+                              <object class="AdapWindowTitle">
+                                <property name="title" bind-source="AdapAboutDialog" bind-property="application-name" bind-flags="sync-create"/>
                               </object>
                             </property>
                           </object>
@@ -42,7 +42,7 @@
                           <class name="main-page"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox">
                                 <property name="orientation">vertical</property>
@@ -50,7 +50,7 @@
                                   <object class="GtkImage" id="app_icon_image">
                                     <property name="visible">False</property>
                                     <property name="pixel-size">128</property>
-                                    <property name="icon-name" bind-source="AdwAboutDialog" bind-property="application-icon" bind-flags="sync-create"/>
+                                    <property name="icon-name" bind-source="AdapAboutDialog" bind-property="application-icon" bind-flags="sync-create"/>
                                     <property name="accessible-role">presentation</property>
                                     <style>
                                       <class name="icon-dropshadow"/>
@@ -62,7 +62,7 @@
                                     <property name="visible">False</property>
                                     <property name="wrap">True</property>
                                     <property name="justify">center</property>
-                                    <property name="label" bind-source="AdwAboutDialog" bind-property="application-name" bind-flags="sync-create"/>
+                                    <property name="label" bind-source="AdapAboutDialog" bind-property="application-name" bind-flags="sync-create"/>
                                     <style>
                                       <class name="title-1"/>
                                     </style>
@@ -73,7 +73,7 @@
                                     <property name="visible">False</property>
                                     <property name="wrap">True</property>
                                     <property name="justify">center</property>
-                                    <property name="label" bind-source="AdwAboutDialog" bind-property="developer-name" bind-flags="sync-create"/>
+                                    <property name="label" bind-source="AdapAboutDialog" bind-property="developer-name" bind-flags="sync-create"/>
                                   </object>
                                 </child>
                                 <child>
@@ -83,7 +83,7 @@
                                     <property name="action-name">about.copy-property</property>
                                     <property name="action-target">"version"</property>
                                     <property name="can-shrink">True</property>
-                                    <property name="label" bind-source="AdwAboutDialog" bind-property="version" bind-flags="sync-create"/>
+                                    <property name="label" bind-source="AdapAboutDialog" bind-property="version" bind-flags="sync-create"/>
                                     <style>
                                       <class name="app-version"/>
                                     </style>
@@ -93,10 +93,10 @@
                                   <object class="GtkBox">
                                     <property name="orientation">vertical</property>
                                     <child>
-                                      <object class="AdwPreferencesGroup" id="details_group">
+                                      <object class="AdapPreferencesGroup" id="details_group">
                                         <property name="visible">False</property>
                                         <child>
-                                          <object class="AdwActionRow" id="whats_new_row">
+                                          <object class="AdapActionRow" id="whats_new_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the release notes page -->
                                             <property name="title" translatable="yes">What’s _New</property>
@@ -113,7 +113,7 @@
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwActionRow" id="details_row">
+                                          <object class="AdapActionRow" id="details_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the details page (comment, website etc) -->
                                             <property name="title" translatable="yes">_Details</property>
@@ -130,12 +130,12 @@
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwLinkRow" id="website_row">
+                                          <object class="AdapLinkRow" id="website_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the app's website -->
                                             <property name="title" translatable="yes">_Website</property>
                                             <property name="use-underline">True</property>
-                                            <property name="uri" bind-source="AdwAboutDialog" bind-property="website" bind-flags="sync-create"/>
+                                            <property name="uri" bind-source="AdapAboutDialog" bind-property="website" bind-flags="sync-create"/>
                                             <signal name="activate-link" handler="row_activate_link_cb" swapped="yes"/>
                                           </object>
                                         </child>
@@ -143,30 +143,30 @@
                                     </child>
 
                                     <child>
-                                      <object class="AdwPreferencesGroup" id="support_group">
+                                      <object class="AdapPreferencesGroup" id="support_group">
                                         <property name="visible">False</property>
                                         <child>
-                                          <object class="AdwLinkRow" id="support_row">
+                                          <object class="AdapLinkRow" id="support_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the app's support forum -->
                                             <property name="title" translatable="yes">_Support Questions</property>
                                             <property name="use-underline">True</property>
-                                            <property name="uri" bind-source="AdwAboutDialog" bind-property="support-url" bind-flags="sync-create"/>
+                                            <property name="uri" bind-source="AdapAboutDialog" bind-property="support-url" bind-flags="sync-create"/>
                                             <signal name="activate-link" handler="row_activate_link_cb" swapped="yes"/>
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwLinkRow" id="issue_row">
+                                          <object class="AdapLinkRow" id="issue_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the app's issue tracker -->
                                             <property name="title" translatable="yes">_Report an Issue</property>
                                             <property name="use-underline">True</property>
-                                            <property name="uri" bind-source="AdwAboutDialog" bind-property="issue-url" bind-flags="sync-create"/>
+                                            <property name="uri" bind-source="AdapAboutDialog" bind-property="issue-url" bind-flags="sync-create"/>
                                             <signal name="activate-link" handler="row_activate_link_cb" swapped="yes"/>
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwActionRow" id="troubleshooting_row">
+                                          <object class="AdapActionRow" id="troubleshooting_row">
                                             <property name="visible">False</property>
                                             <!-- Translators: title of the row that opens the troubleshooting page -->
                                             <property name="title" translatable="yes">_Troubleshooting</property>
@@ -185,10 +185,10 @@
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="AdwPreferencesGroup" id="credits_legal_group">
+                                      <object class="AdapPreferencesGroup" id="credits_legal_group">
                                         <property name="visible">False</property>
                                         <child>
-                                          <object class="AdwActionRow">
+                                          <object class="AdapActionRow">
                                             <!-- Translators: title of the row that opens the credits page -->
                                             <property name="title" translatable="yes">_Credits</property>
                                             <property name="use-underline">True</property>
@@ -205,7 +205,7 @@
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwActionRow">
+                                          <object class="AdapActionRow">
                                             <!-- Translators: title of the row that opens the legal page (copyright, license) -->
                                             <property name="title" translatable="yes">_Legal</property>
                                             <property name="use-underline">True</property>
@@ -222,7 +222,7 @@
                                           </object>
                                         </child>
                                         <child>
-                                          <object class="AdwActionRow">
+                                          <object class="AdapActionRow">
                                             <!-- Translators: title of the row that opens the acknowledgements page
                                                  (like credits but separate, e.g. for patreon backers) -->
                                             <property name="title" translatable="yes">_Acknowledgements</property>
@@ -242,7 +242,7 @@
                                       </object>
                                     </child>
                                     <child>
-                                      <object class="AdwPreferencesGroup" id="other_apps_group">
+                                      <object class="AdapPreferencesGroup" id="other_apps_group">
                                         <property name="visible">False</property>
                                       </object>
                                     </child>
@@ -259,14 +259,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage" id="whatsnew_page">
+              <object class="AdapNavigationPage" id="whatsnew_page">
                 <!-- Translators: title of the release notes page -->
                 <property name="title" translatable="yes">What’s New</property>
                 <property name="tag">whatsnew</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -275,7 +275,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClampScrollable">
+                          <object class="AdapClampScrollable">
                             <property name="child">
                               <object class="GtkTextView">
                                 <property name="left-margin">12</property>
@@ -306,14 +306,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage">
+              <object class="AdapNavigationPage">
                 <!-- Translators: title of the details page (comment, website etc) -->
                 <property name="title" translatable="yes">Details</property>
                 <property name="tag">details</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -322,7 +322,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox">
                                 <property name="orientation">vertical</property>
@@ -333,7 +333,7 @@
                                     <property name="wrap">True</property>
                                     <property name="wrap-mode">word-char</property>
                                     <property name="xalign">0</property>
-                                    <property name="label" bind-source="AdwAboutDialog" bind-property="comments" bind-flags="sync-create"/>
+                                    <property name="label" bind-source="AdapAboutDialog" bind-property="comments" bind-flags="sync-create"/>
                                     <signal name="activate-link" handler="activate_link_cb" swapped="yes"/>
                                     <style>
                                       <class name="body"/>
@@ -341,15 +341,15 @@
                                   </object>
                                 </child>
                                 <child>
-                                  <object class="AdwPreferencesGroup" id="links_group">
+                                  <object class="AdapPreferencesGroup" id="links_group">
                                     <property name="visible">False</property>
                                     <child>
-                                      <object class="AdwLinkRow" id="details_website_row">
+                                      <object class="AdapLinkRow" id="details_website_row">
                                         <property name="visible">False</property>
                                         <!-- Translators: title of the row that opens the app's website -->
                                         <property name="title" translatable="yes">_Website</property>
                                         <property name="use-underline">True</property>
-                                        <property name="uri" bind-source="AdwAboutDialog" bind-property="website" bind-flags="sync-create"/>
+                                        <property name="uri" bind-source="AdapAboutDialog" bind-property="website" bind-flags="sync-create"/>
                                         <signal name="activate-link" handler="row_activate_link_cb" swapped="yes"/>
                                       </object>
                                     </child>
@@ -366,14 +366,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage">
+              <object class="AdapNavigationPage">
                 <!-- Translators: title of the troubleshooting page -->
                 <property name="title" translatable="yes">Troubleshooting</property>
                 <property name="tag">troubleshooting</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -382,7 +382,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox">
                                 <property name="orientation">vertical</property>
@@ -400,9 +400,9 @@
                                   </object>
                                 </child>
                                 <child>
-                                  <object class="AdwPreferencesGroup">
+                                  <object class="AdapPreferencesGroup">
                                     <child>
-                                      <object class="AdwActionRow">
+                                      <object class="AdapActionRow">
                                         <!-- Translators: title of the row that opens the debug information page -->
                                         <property name="title" translatable="yes">_Debugging Information</property>
                                         <property name="use-underline">True</property>
@@ -430,14 +430,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage" id="debug_info_page">
+              <object class="AdapNavigationPage" id="debug_info_page">
                 <!-- Translators: title of the debug information page -->
                 <property name="title" translatable="yes">Debugging Information</property>
                 <property name="tag">debuginfo</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -446,7 +446,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClampScrollable">
+                          <object class="AdapClampScrollable">
                             <property name="child">
                               <object class="GtkTextView">
                                 <property name="left-margin">12</property>
@@ -458,7 +458,7 @@
                                 <property name="buffer">
                                   <object class="GtkTextBuffer" id="debug_info_buffer">
                                     <property name="enable-undo">False</property>
-                                    <property name="text" bind-source="AdwAboutDialog" bind-property="debug-info" bind-flags="sync-create"/>
+                                    <property name="text" bind-source="AdapAboutDialog" bind-property="debug-info" bind-flags="sync-create"/>
                                   </object>
                                 </property>
                                 <style>
@@ -502,14 +502,14 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage">
+              <object class="AdapNavigationPage">
                 <!-- Translators: title of the credits page -->
                 <property name="title" translatable="yes">Credits</property>
                 <property name="tag">credits</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -518,7 +518,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox" id="credits_box">
                                 <property name="orientation">vertical</property>
@@ -534,15 +534,15 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage">
+              <object class="AdapNavigationPage">
                 <!-- Translators: title of the legal page (copyright, license) -->
                 <property name="title" translatable="yes">Legal</property>
                 <property name="tag">legal</property>
                 <signal name="showing" handler="legal_showing_cb" swapped="yes"/>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -551,7 +551,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox" id="legal_box">
                                 <property name="orientation">vertical</property>
@@ -567,15 +567,15 @@
               </object>
             </child>
             <child>
-              <object class="AdwNavigationPage">
+              <object class="AdapNavigationPage">
                 <!-- Translators: title of the acknowledgements page
                      (like credits but separate, e.g. for patreon backers) -->
                 <property name="title" translatable="yes">Acknowledgements</property>
                 <property name="tag">acknowledgements</property>
                 <property name="child">
-                  <object class="AdwToolbarView">
+                  <object class="AdapToolbarView">
                     <child type="top">
-                      <object class="AdwHeaderBar"/>
+                      <object class="AdapHeaderBar"/>
                     </child>
                     <property name="content">
                       <object class="GtkScrolledWindow">
@@ -584,7 +584,7 @@
                           <class name="subpage"/>
                         </style>
                         <property name="child">
-                          <object class="AdwClamp">
+                          <object class="AdapClamp">
                             <property name="child">
                               <object class="GtkBox" id="acknowledgements_box">
                                 <property name="orientation">vertical</property>

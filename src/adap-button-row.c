@@ -7,13 +7,13 @@
  */
 
 #include "config.h"
-#include "adw-button-row.h"
+#include "adap-button-row.h"
 
-#include "adw-marshalers.h"
-#include "adw-widget-utils-private.h"
+#include "adap-marshalers.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwButtonRow:
+ * AdapButtonRow:
  *
  * A [class@Gtk.ListBoxRow] that looks like a button.
  *
@@ -22,17 +22,17 @@
  *   <img src="button-rows.png" alt="button-rows">
  * </picture>
  *
- * The `AdwButtonRow` widget has a title and two icons: before and after the
+ * The `AdapButtonRow` widget has a title and two icons: before and after the
  * title.
  *
  * It is convenient for presenting actions like "Delete" at the end of a boxed
  * list.
  *
- * `AdwButtonRow` is always activatable.
+ * `AdapButtonRow` is always activatable.
  *
  * ## CSS nodes
  *
- * `AdwButtonRow` has a main CSS node with name `row` and the style class
+ * `AdapButtonRow` has a main CSS node with name `row` and the style class
  * `.button`.
  *
  * It contains the subnode `box` for its main horizontal box, which contains the
@@ -42,7 +42,7 @@
  * ## Style classes
  *
  * The [`.suggested-action`](style-classes.html#suggested-action) style class
- * makes `AdwButtonRow` use accent color for its background. It should be used
+ * makes `AdapButtonRow` use accent color for its background. It should be used
  * very sparingly to denote important buttons.
  *
  * <picture>
@@ -63,15 +63,15 @@
  * Since: 1.6
  */
 
-struct _AdwButtonRow
+struct _AdapButtonRow
 {
-  AdwPreferencesRow parent_instance;
+  AdapPreferencesRow parent_instance;
 
   char *start_icon_name;
   char *end_icon_name;
 };
 
-G_DEFINE_FINAL_TYPE (AdwButtonRow, adw_button_row, ADW_TYPE_PREFERENCES_ROW)
+G_DEFINE_FINAL_TYPE (AdapButtonRow, adap_button_row, ADAP_TYPE_PREFERENCES_ROW)
 
 enum {
   PROP_0,
@@ -90,14 +90,14 @@ enum {
 static guint signals[SIGNAL_LAST_SIGNAL];
 
 static gboolean
-string_is_not_empty (AdwButtonRow *self,
+string_is_not_empty (AdapButtonRow *self,
                      const char   *string)
 {
   return string && string[0];
 }
 
 static void
-row_activated_cb (AdwButtonRow  *self,
+row_activated_cb (AdapButtonRow  *self,
                   GtkListBoxRow *row)
 {
   /* No need to use GTK_LIST_BOX_ROW() for a pointer comparison. */
@@ -106,11 +106,11 @@ row_activated_cb (AdwButtonRow  *self,
 }
 
 static void
-adw_button_row_root (GtkWidget *widget)
+adap_button_row_root (GtkWidget *widget)
 {
   GtkWidget *parent;
 
-  GTK_WIDGET_CLASS (adw_button_row_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_button_row_parent_class)->root (widget);
 
   parent = gtk_widget_get_parent (widget);
 
@@ -121,7 +121,7 @@ adw_button_row_root (GtkWidget *widget)
 }
 
 static void
-adw_button_row_unroot (GtkWidget *widget)
+adap_button_row_unroot (GtkWidget *widget)
 {
   GtkWidget *parent = gtk_widget_get_parent (widget);
 
@@ -131,23 +131,23 @@ adw_button_row_unroot (GtkWidget *widget)
                                           widget);
   }
 
-  GTK_WIDGET_CLASS (adw_button_row_parent_class)->unroot (widget);
+  GTK_WIDGET_CLASS (adap_button_row_parent_class)->unroot (widget);
 }
 
 static void
-adw_button_row_get_property (GObject    *object,
+adap_button_row_get_property (GObject    *object,
                              guint       prop_id,
                              GValue     *value,
                              GParamSpec *pspec)
 {
-  AdwButtonRow *self = ADW_BUTTON_ROW (object);
+  AdapButtonRow *self = ADAP_BUTTON_ROW (object);
 
   switch (prop_id) {
   case PROP_START_ICON_NAME:
-    g_value_set_string (value, adw_button_row_get_start_icon_name (self));
+    g_value_set_string (value, adap_button_row_get_start_icon_name (self));
     break;
   case PROP_END_ICON_NAME:
-    g_value_set_string (value, adw_button_row_get_end_icon_name (self));
+    g_value_set_string (value, adap_button_row_get_end_icon_name (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -155,19 +155,19 @@ adw_button_row_get_property (GObject    *object,
 }
 
 static void
-adw_button_row_set_property (GObject      *object,
+adap_button_row_set_property (GObject      *object,
                              guint         prop_id,
                              const GValue *value,
                              GParamSpec   *pspec)
 {
-  AdwButtonRow *self = ADW_BUTTON_ROW (object);
+  AdapButtonRow *self = ADAP_BUTTON_ROW (object);
 
   switch (prop_id) {
   case PROP_START_ICON_NAME:
-    adw_button_row_set_start_icon_name (self, g_value_get_string (value));
+    adap_button_row_set_start_icon_name (self, g_value_get_string (value));
     break;
   case PROP_END_ICON_NAME:
-    adw_button_row_set_end_icon_name (self, g_value_get_string (value));
+    adap_button_row_set_end_icon_name (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -175,31 +175,31 @@ adw_button_row_set_property (GObject      *object,
 }
 
 static void
-adw_button_row_finalize (GObject *object)
+adap_button_row_finalize (GObject *object)
 {
-  AdwButtonRow *self = ADW_BUTTON_ROW (object);
+  AdapButtonRow *self = ADAP_BUTTON_ROW (object);
 
   g_free (self->start_icon_name);
   g_free (self->end_icon_name);
 
-  G_OBJECT_CLASS (adw_button_row_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_button_row_parent_class)->finalize (object);
 }
 
 static void
-adw_button_row_class_init (AdwButtonRowClass *klass)
+adap_button_row_class_init (AdapButtonRowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_button_row_get_property;
-  object_class->set_property = adw_button_row_set_property;
-  object_class->finalize = adw_button_row_finalize;
+  object_class->get_property = adap_button_row_get_property;
+  object_class->set_property = adap_button_row_set_property;
+  object_class->finalize = adap_button_row_finalize;
 
-  widget_class->root = adw_button_row_root;
-  widget_class->unroot = adw_button_row_unroot;
+  widget_class->root = adap_button_row_root;
+  widget_class->unroot = adap_button_row_unroot;
 
   /**
-   * AdwButtonRow:start-icon-name:
+   * AdapButtonRow:start-icon-name:
    *
    * The icon name to show before the title.
    *
@@ -211,7 +211,7 @@ adw_button_row_class_init (AdwButtonRowClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwButtonRow:end-icon-name:
+   * AdapButtonRow:end-icon-name:
    *
    * The icon name to show after the title.
    *
@@ -225,7 +225,7 @@ adw_button_row_class_init (AdwButtonRowClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwButtonRow::activated:
+   * AdapButtonRow::activated:
    *
    * This signal is emitted after the row has been activated.
    *
@@ -237,20 +237,20 @@ adw_button_row_class_init (AdwButtonRowClass *klass)
                   G_SIGNAL_RUN_LAST,
                   0,
                   NULL, NULL,
-                  adw_marshal_VOID__VOID,
+                  adap_marshal_VOID__VOID,
                   G_TYPE_NONE,
                   0);
   g_signal_set_va_marshaller (signals[SIGNAL_ACTIVATED],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__VOIDv);
+                              adap_marshal_VOID__VOIDv);
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-button-row.ui");
+                                               "/org/gnome/Adapta/ui/adap-button-row.ui");
   gtk_widget_class_bind_template_callback (widget_class, string_is_not_empty);
 }
 
 static void
-adw_button_row_init (AdwButtonRow *self)
+adap_button_row_init (AdapButtonRow *self)
 {
   self->start_icon_name = g_strdup ("");
   self->end_icon_name = g_strdup ("");
@@ -259,22 +259,22 @@ adw_button_row_init (AdwButtonRow *self)
 }
 
 /**
- * adw_button_row_new:
+ * adap_button_row_new:
  *
- * Creates a new `AdwButtonRow`.
+ * Creates a new `AdapButtonRow`.
  *
- * Returns: the newly created `AdwButtonRow`
+ * Returns: the newly created `AdapButtonRow`
  *
  * Since: 1.6
  */
 GtkWidget *
-adw_button_row_new (void)
+adap_button_row_new (void)
 {
-  return g_object_new (ADW_TYPE_BUTTON_ROW, NULL);
+  return g_object_new (ADAP_TYPE_BUTTON_ROW, NULL);
 }
 
 /**
- * adw_button_row_get_start_icon_name:
+ * adap_button_row_get_start_icon_name:
  * @self: a button row
  *
  * Gets the start icon name for @self.
@@ -284,15 +284,15 @@ adw_button_row_new (void)
  * Since: 1.6
  */
 const char *
-adw_button_row_get_start_icon_name (AdwButtonRow *self)
+adap_button_row_get_start_icon_name (AdapButtonRow *self)
 {
-  g_return_val_if_fail (ADW_IS_BUTTON_ROW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_BUTTON_ROW (self), NULL);
 
   return self->start_icon_name;
 }
 
 /**
- * adw_button_row_set_start_icon_name:
+ * adap_button_row_set_start_icon_name:
  * @self: a button row
  * @icon_name: (nullable): the start icon name
  *
@@ -301,10 +301,10 @@ adw_button_row_get_start_icon_name (AdwButtonRow *self)
  * Since: 1.6
  */
 void
-adw_button_row_set_start_icon_name (AdwButtonRow *self,
+adap_button_row_set_start_icon_name (AdapButtonRow *self,
                                     const char   *icon_name)
 {
-  g_return_if_fail (ADW_IS_BUTTON_ROW (self));
+  g_return_if_fail (ADAP_IS_BUTTON_ROW (self));
 
   if (!g_set_str (&self->start_icon_name, icon_name))
     return;
@@ -313,7 +313,7 @@ adw_button_row_set_start_icon_name (AdwButtonRow *self,
 }
 
 /**
- * adw_button_row_get_end_icon_name:
+ * adap_button_row_get_end_icon_name:
  * @self: a button row
  *
  * Gets the end icon name for @self.
@@ -323,15 +323,15 @@ adw_button_row_set_start_icon_name (AdwButtonRow *self,
  * Since: 1.6
  */
 const char *
-adw_button_row_get_end_icon_name (AdwButtonRow *self)
+adap_button_row_get_end_icon_name (AdapButtonRow *self)
 {
-  g_return_val_if_fail (ADW_IS_BUTTON_ROW (self), NULL);
+  g_return_val_if_fail (ADAP_IS_BUTTON_ROW (self), NULL);
 
   return self->end_icon_name;
 }
 
 /**
- * adw_button_row_set_end_icon_name:
+ * adap_button_row_set_end_icon_name:
  * @self: a button row
  * @icon_name: (nullable): the end icon name
  *
@@ -340,10 +340,10 @@ adw_button_row_get_end_icon_name (AdwButtonRow *self)
  * Since: 1.6
  */
 void
-adw_button_row_set_end_icon_name (AdwButtonRow *self,
+adap_button_row_set_end_icon_name (AdapButtonRow *self,
                                   const char   *icon_name)
 {
-  g_return_if_fail (ADW_IS_BUTTON_ROW (self));
+  g_return_if_fail (ADAP_IS_BUTTON_ROW (self));
 
   if (!g_set_str (&self->end_icon_name, icon_name))
     return;

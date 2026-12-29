@@ -13,8 +13,8 @@
 G_BEGIN_DECLS
 
 
-typedef struct _AdwIgnoreDeprecation AdwIgnoreDeprecation;
-struct _AdwIgnoreDeprecation {
+typedef struct _AdapIgnoreDeprecation AdapIgnoreDeprecation;
+struct _AdapIgnoreDeprecation {
   GRegex *pattern;
   GLogLevelFlags old_flags;
   GLogFunc real_log_func;
@@ -23,12 +23,12 @@ struct _AdwIgnoreDeprecation {
 
 G_GNUC_UNUSED
 static void
-adw_ignore_deprecation_log (const char     *log_domain,
+adap_ignore_deprecation_log (const char     *log_domain,
                             GLogLevelFlags  log_level,
                             const char     *message,
                             gpointer        user_data)
 {
-  AdwIgnoreDeprecation *self = user_data;
+  AdapIgnoreDeprecation *self = user_data;
   GLogLevelFlags effective_level = log_level;
 
   /* Make warnings fatal again, unless they match the pattern */
@@ -43,10 +43,10 @@ adw_ignore_deprecation_log (const char     *log_domain,
 
 
 G_GNUC_UNUSED
-static inline AdwIgnoreDeprecation *
-adw_ignore_deprecation_new (const char *first, ...)
+static inline AdapIgnoreDeprecation *
+adap_ignore_deprecation_new (const char *first, ...)
 {
-  AdwIgnoreDeprecation *self = g_new0 (AdwIgnoreDeprecation, 1);
+  AdapIgnoreDeprecation *self = g_new0 (AdapIgnoreDeprecation, 1);
   GError *error = NULL;
   GString *pattern = g_string_new ("The property (");
   char *first_escaped = g_regex_escape_string (first, -1);
@@ -86,8 +86,8 @@ adw_ignore_deprecation_new (const char *first, ...)
   g_log_set_always_fatal (self->old_flags & (~G_LOG_LEVEL_WARNING));
 
   self->real_log_func =
-    g_log_set_default_handler (adw_ignore_deprecation_log, self);
-  g_assert_false (self->real_log_func == adw_ignore_deprecation_log);
+    g_log_set_default_handler (adap_ignore_deprecation_log, self);
+  g_assert_false (self->real_log_func == adap_ignore_deprecation_log);
 
   g_free (first_escaped);
   g_string_free (pattern, TRUE);
@@ -99,7 +99,7 @@ adw_ignore_deprecation_new (const char *first, ...)
 
 G_GNUC_UNUSED
 static inline void
-adw_ignore_deprecation_free (AdwIgnoreDeprecation *self)
+adap_ignore_deprecation_free (AdapIgnoreDeprecation *self)
 {
   g_clear_pointer (&self->pattern, g_regex_unref);
   g_log_set_always_fatal (self->old_flags);
@@ -108,7 +108,7 @@ adw_ignore_deprecation_free (AdwIgnoreDeprecation *self)
 }
 
 
-G_DEFINE_AUTOPTR_CLEANUP_FUNC (AdwIgnoreDeprecation, adw_ignore_deprecation_free)
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (AdapIgnoreDeprecation, adap_ignore_deprecation_free)
 
 
 G_END_DECLS

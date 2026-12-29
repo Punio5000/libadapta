@@ -6,7 +6,7 @@
  * Author: Alice Mikhaylenko <alicem@gnome.org>
  */
 
-#include <adwaita.h>
+#include <adapta.h>
 
 static void
 increment (int *data)
@@ -15,9 +15,9 @@ increment (int *data)
 }
 
 static void
-test_adw_shortcut_label_accelerator (void)
+test_adap_shortcut_label_accelerator (void)
 {
-  AdwShortcutLabel *label = g_object_ref_sink (ADW_SHORTCUT_LABEL (adw_shortcut_label_new ("<Control>C")));
+  AdapShortcutLabel *label = g_object_ref_sink (ADAP_SHORTCUT_LABEL (adap_shortcut_label_new ("<Control>C")));
   char *accel;
   int notified = 0;
 
@@ -29,12 +29,12 @@ test_adw_shortcut_label_accelerator (void)
   g_assert_cmpstr (accel, ==, "<Control>C");
   g_assert_cmpint (notified, ==, 0);
 
-  adw_shortcut_label_set_accelerator (label, "<Control>X");
-  g_assert_cmpstr (adw_shortcut_label_get_accelerator (label), ==, "<Control>X");
+  adap_shortcut_label_set_accelerator (label, "<Control>X");
+  g_assert_cmpstr (adap_shortcut_label_get_accelerator (label), ==, "<Control>X");
   g_assert_cmpint (notified, ==, 1);
 
   g_object_set (label, "accelerator", "<Control>C", NULL);
-  g_assert_cmpstr (adw_shortcut_label_get_accelerator (label), ==, "<Control>C");
+  g_assert_cmpstr (adap_shortcut_label_get_accelerator (label), ==, "<Control>C");
   g_assert_cmpint (notified, ==, 2);
 
   g_free (accel);
@@ -42,9 +42,9 @@ test_adw_shortcut_label_accelerator (void)
 }
 
 static void
-test_adw_shortcut_label_disabled_text (void)
+test_adap_shortcut_label_disabled_text (void)
 {
-  AdwShortcutLabel *label = g_object_ref_sink (ADW_SHORTCUT_LABEL (adw_shortcut_label_new ("<Control>C")));
+  AdapShortcutLabel *label = g_object_ref_sink (ADAP_SHORTCUT_LABEL (adap_shortcut_label_new ("<Control>C")));
   char *accel;
   int notified = 0;
 
@@ -56,12 +56,12 @@ test_adw_shortcut_label_disabled_text (void)
   g_assert_cmpstr (accel, ==, "");
   g_assert_cmpint (notified, ==, 0);
 
-  adw_shortcut_label_set_disabled_text (label, "No Shortcut");
-  g_assert_cmpstr (adw_shortcut_label_get_disabled_text (label), ==, "No Shortcut");
+  adap_shortcut_label_set_disabled_text (label, "No Shortcut");
+  g_assert_cmpstr (adap_shortcut_label_get_disabled_text (label), ==, "No Shortcut");
   g_assert_cmpint (notified, ==, 1);
 
   g_object_set (label, "disabled-text", "Disabled", NULL);
-  g_assert_cmpstr (adw_shortcut_label_get_disabled_text (label), ==, "Disabled");
+  g_assert_cmpstr (adap_shortcut_label_get_disabled_text (label), ==, "Disabled");
   g_assert_cmpint (notified, ==, 2);
 
   g_free (accel);
@@ -73,10 +73,10 @@ main (int   argc,
       char *argv[])
 {
   gtk_test_init (&argc, &argv, NULL);
-  adw_init ();
+  adap_init ();
 
-  g_test_add_func("/Adwaita/ShortcutLabel/accelerator", test_adw_shortcut_label_accelerator);
-  g_test_add_func("/Adwaita/ShortcutLabel/disabled_text", test_adw_shortcut_label_disabled_text);
+  g_test_add_func("/Adapta/ShortcutLabel/accelerator", test_adap_shortcut_label_accelerator);
+  g_test_add_func("/Adapta/ShortcutLabel/disabled_text", test_adap_shortcut_label_disabled_text);
 
   return g_test_run();
 }

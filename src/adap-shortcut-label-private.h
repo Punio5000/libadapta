@@ -8,11 +8,11 @@
 
 #pragma once
 
-#include "adw-shortcut-label.h"
+#include "adap-shortcut-label.h"
 
 G_BEGIN_DECLS
 
-void adw_shortcut_label_set_wrap (AdwShortcutLabel *self,
+void adap_shortcut_label_set_wrap (AdapShortcutLabel *self,
                                   gboolean          wrap);
 
 G_END_DECLS

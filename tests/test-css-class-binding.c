@@ -4,26 +4,26 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
-#include <adwaita.h>
+#include <adapta.h>
 
 static void
-test_adw_css_class_binding_default (void)
+test_adap_css_class_binding_default (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
   gtk_widget_set_visible (source, false);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
-  GObject *tmp_source = adw_css_class_binding_get_source (binding);
+  GObject *tmp_source = adap_css_class_binding_get_source (binding);
   g_assert_nonnull (tmp_source);
   g_assert_true ((gpointer) tmp_source == (gpointer) source);
 
-  GtkWidget *tmp_target = adw_css_class_binding_get_target (binding);
+  GtkWidget *tmp_target = adap_css_class_binding_get_target (binding);
   g_assert_nonnull (tmp_target);
   g_assert_true ((gpointer) tmp_target == (gpointer) target);
 
@@ -43,17 +43,17 @@ test_adw_css_class_binding_default (void)
 }
 
 static void
-test_adw_css_class_binding_multiple_bindings_same_property (void)
+test_adap_css_class_binding_multiple_bindings_same_property (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
 
   gtk_widget_set_visible (source, TRUE);
 
-  adw_bind_property_to_css_class (source, "visible",
+  adap_bind_property_to_css_class (source, "visible",
                                   target, "test-class",
                                   G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
-  adw_bind_property_to_css_class (source, "visible",
+  adap_bind_property_to_css_class (source, "visible",
                                   target, "second-class",
                                   G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
 
@@ -69,7 +69,7 @@ test_adw_css_class_binding_multiple_bindings_same_property (void)
 }
 
 static gboolean
-custom_map_to (AdwCssClassBinding *self,
+custom_map_to (AdapCssClassBinding *self,
                const GValue       *from_value,
                gpointer            user_data)
 {
@@ -83,7 +83,7 @@ custom_map_to (AdwCssClassBinding *self,
 }
 
 static void
-custom_map_from (AdwCssClassBinding *self,
+custom_map_from (AdapCssClassBinding *self,
                  gboolean            from_value,
                  GValue             *to_value,
                  gpointer            user_data)
@@ -102,13 +102,13 @@ data_free (gpointer data)
 }
 
 static void
-test_adw_css_class_binding_custom_map (void)
+test_adap_css_class_binding_custom_map (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
   gboolean unused_data = FALSE;
 
-  adw_bind_property_to_css_class_full (source, "opacity",
+  adap_bind_property_to_css_class_full (source, "opacity",
                                        target, "test-class",
                                        G_BINDING_DEFAULT,
                                        custom_map_to,
@@ -128,15 +128,15 @@ test_adw_css_class_binding_custom_map (void)
 }
 
 static void
-test_adw_css_class_binding_custom_map_bidirectional (void)
+test_adap_css_class_binding_custom_map_bidirectional (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
   gboolean unused_data = FALSE;
 
   gtk_widget_set_opacity (source, 0.0);
 
-  adw_bind_property_to_css_class_full (source, "opacity",
+  adap_bind_property_to_css_class_full (source, "opacity",
                                        target, "test-class",
                                        G_BINDING_DEFAULT | G_BINDING_BIDIRECTIONAL,
                                        custom_map_to,
@@ -157,17 +157,17 @@ test_adw_css_class_binding_custom_map_bidirectional (void)
 }
 
 static void
-test_adw_css_class_binding_closures (void)
+test_adap_css_class_binding_closures (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
   gboolean unused_data_1 = FALSE, unused_data_2 = FALSE;
   GClosure *map_to, *map_from;
 
   map_to = g_cclosure_new (G_CALLBACK (custom_map_to), &unused_data_1, (GClosureNotify) data_free);
   map_from = g_cclosure_new (G_CALLBACK (custom_map_from), &unused_data_2, (GClosureNotify) data_free);
 
-  adw_bind_property_to_css_class_with_closures (source, "opacity",
+  adap_bind_property_to_css_class_with_closures (source, "opacity",
                                                 target, "test-class",
                                                 G_BINDING_DEFAULT,
                                                 map_to, map_from);
@@ -186,14 +186,14 @@ test_adw_css_class_binding_closures (void)
 }
 
 static void
-test_adw_css_class_binding_sync_create (void)
+test_adap_css_class_binding_sync_create (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
 
   gtk_widget_set_visible (source, TRUE);
 
-  adw_bind_property_to_css_class (source, "visible",
+  adap_bind_property_to_css_class (source, "visible",
                                   target, "test-class",
                                   G_BINDING_DEFAULT | G_BINDING_SYNC_CREATE);
 
@@ -207,12 +207,12 @@ test_adw_css_class_binding_sync_create (void)
 }
 
 static void
-test_adw_css_class_binding_invert_boolean (void)
+test_adap_css_class_binding_invert_boolean (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
 
-  adw_bind_property_to_css_class (source, "visible",
+  adap_bind_property_to_css_class (source, "visible",
                                   target, "test-class",
                                   G_BINDING_DEFAULT | G_BINDING_INVERT_BOOLEAN);
 
@@ -229,15 +229,15 @@ test_adw_css_class_binding_invert_boolean (void)
 }
 
 static void
-test_adw_css_class_binding_bidirectional (void)
+test_adap_css_class_binding_bidirectional (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
   gtk_widget_set_visible (source, FALSE);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT | G_BINDING_BIDIRECTIONAL);
 
@@ -262,14 +262,14 @@ test_adw_css_class_binding_bidirectional (void)
 }
 
 static void
-test_adw_css_class_binding_same_object (void)
+test_adap_css_class_binding_same_object (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
   gtk_widget_set_visible (source, FALSE);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             source, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -288,15 +288,15 @@ test_adw_css_class_binding_same_object (void)
 }
 
 static void
-test_adw_css_class_binding_unbind (void)
+test_adap_css_class_binding_unbind (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
   
   gtk_widget_set_visible (source, FALSE);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -308,7 +308,7 @@ test_adw_css_class_binding_unbind (void)
   gtk_widget_set_visible (source, FALSE);
   g_assert_false (gtk_widget_has_css_class (target, "test-class"));
 
-  adw_css_class_binding_unbind (binding);
+  adap_css_class_binding_unbind (binding);
   g_assert_null (binding);
 
   gtk_widget_set_visible (source, TRUE);
@@ -319,14 +319,14 @@ test_adw_css_class_binding_unbind (void)
 }
 
 static void
-test_adw_css_class_binding_unbind_same_object (void)
+test_adap_css_class_binding_unbind_same_object (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
   
   gtk_widget_set_visible (source, FALSE);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             source, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -338,23 +338,23 @@ test_adw_css_class_binding_unbind_same_object (void)
   gtk_widget_set_visible (source, FALSE);
   g_assert_false (gtk_widget_has_css_class (source, "test-class"));
 
-  adw_css_class_binding_unbind (binding);
+  adap_css_class_binding_unbind (binding);
   g_assert_null (binding);
 
   g_assert_finalize_object (source);
 }
 
 static void
-test_adw_css_class_binding_unbind_weak_ref (void)
+test_adap_css_class_binding_unbind_weak_ref (void)
 {
   GtkWidget *source;
   GtkWidget *target;
-  AdwCssClassBinding *binding;
+  AdapCssClassBinding *binding;
 
   /* Source, then Target */
-  source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  binding = adw_bind_property_to_css_class (source, "visible",
+  source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -367,9 +367,9 @@ test_adw_css_class_binding_unbind_weak_ref (void)
   g_assert_null (binding);
 
   /* Target, then Source */
-  source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  binding = adw_bind_property_to_css_class (source, "visible",
+  source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -382,8 +382,8 @@ test_adw_css_class_binding_unbind_weak_ref (void)
   g_assert_null (binding);
 
   /* Same Object Source */
-  source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  binding = adw_bind_property_to_css_class (source, "visible",
+  source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             source, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -395,16 +395,16 @@ test_adw_css_class_binding_unbind_weak_ref (void)
 }
 
 static void
-test_adw_css_class_binding_unbind_multiple_calls (void)
+test_adap_css_class_binding_unbind_multiple_calls (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
   guint i;
 
   gtk_widget_set_visible (source, FALSE);
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -414,14 +414,14 @@ test_adw_css_class_binding_unbind_multiple_calls (void)
 
   for (i = 0; i < 50; i++)
     {
-      adw_css_class_binding_unbind (binding);
+      adap_css_class_binding_unbind (binding);
       g_assert_nonnull (binding);
     }
 
   gtk_widget_set_visible (source, TRUE);
   g_assert_false (gtk_widget_has_css_class (target, "test-class"));
 
-  adw_css_class_binding_unbind (binding);
+  adap_css_class_binding_unbind (binding);
   g_object_unref (binding);
   g_assert_null (binding);
 
@@ -430,13 +430,13 @@ test_adw_css_class_binding_unbind_multiple_calls (void)
 }
 
 static void
-test_adw_css_class_binding_dispose_source (void)
+test_adap_css_class_binding_dispose_source (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -450,13 +450,13 @@ test_adw_css_class_binding_dispose_source (void)
 }
 
 static void
-test_adw_css_class_binding_dispose_target (void)
+test_adap_css_class_binding_dispose_target (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
-  binding = adw_bind_property_to_css_class (source, "visible",
+  binding = adap_bind_property_to_css_class (source, "visible",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -470,16 +470,16 @@ test_adw_css_class_binding_dispose_target (void)
 }
 
 static void
-test_adw_css_class_binding_invalid_property_type (void)
+test_adap_css_class_binding_invalid_property_type (void)
 {
-  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adw_bin_new ()));
-  AdwCssClassBinding *binding;
+  GtkWidget *source = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  GtkWidget *target = g_object_ref_sink (GTK_WIDGET (adap_bin_new ()));
+  AdapCssClassBinding *binding;
 
-  g_test_expect_message (ADW_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL,
+  g_test_expect_message (ADAP_LOG_DOMAIN, G_LOG_LEVEL_CRITICAL,
                          "*default mapping functions*boolean*double*");
 
-  binding = adw_bind_property_to_css_class (source, "opacity",
+  binding = adap_bind_property_to_css_class (source, "opacity",
                                             target, "test-class",
                                             G_BINDING_DEFAULT);
 
@@ -496,24 +496,24 @@ main (int   argc,
       char *argv[])
 {
   gtk_test_init (&argc, &argv, NULL);
-  adw_init ();
+  adap_init ();
 
-  g_test_add_func ("/Adwaita/CssClassBinding/default", test_adw_css_class_binding_default);
-  g_test_add_func ("/Adwaita/CssClassBinding/multiple-bindings-same-property", test_adw_css_class_binding_multiple_bindings_same_property);
-  g_test_add_func ("/Adwaita/CssClassBinding/custom-map", test_adw_css_class_binding_custom_map);
-  g_test_add_func ("/Adwaita/CssClassBinding/custom-map-bidirectional", test_adw_css_class_binding_custom_map_bidirectional);
-  g_test_add_func ("/Adwaita/CssClassBinding/closures", test_adw_css_class_binding_closures);
-  g_test_add_func ("/Adwaita/CssClassBinding/sync-create", test_adw_css_class_binding_sync_create);
-  g_test_add_func ("/Adwaita/CssClassBinding/invert-boolean", test_adw_css_class_binding_invert_boolean);
-  g_test_add_func ("/Adwaita/CssClassBinding/bidirectional", test_adw_css_class_binding_bidirectional);
-  g_test_add_func ("/Adwaita/CssClassBinding/same-object", test_adw_css_class_binding_same_object);
-  g_test_add_func ("/Adwaita/CssClassBinding/unbind", test_adw_css_class_binding_unbind);
-  g_test_add_func ("/Adwaita/CssClassBinding/unbind-same-object", test_adw_css_class_binding_unbind_same_object);
-  g_test_add_func ("/Adwaita/CssClassBinding/unbind-weak-ref", test_adw_css_class_binding_unbind_weak_ref);
-  g_test_add_func ("/Adwaita/CssClassBinding/unbind-multiple-calls", test_adw_css_class_binding_unbind_multiple_calls);
-  g_test_add_func ("/Adwaita/CssClassBinding/dispose-source", test_adw_css_class_binding_dispose_source);
-  g_test_add_func ("/Adwaita/CssClassBinding/dispose-target", test_adw_css_class_binding_dispose_target);
-  g_test_add_func ("/Adwaita/CssClassBinding/invalid-property-type", test_adw_css_class_binding_invalid_property_type);
+  g_test_add_func ("/Adapta/CssClassBinding/default", test_adap_css_class_binding_default);
+  g_test_add_func ("/Adapta/CssClassBinding/multiple-bindings-same-property", test_adap_css_class_binding_multiple_bindings_same_property);
+  g_test_add_func ("/Adapta/CssClassBinding/custom-map", test_adap_css_class_binding_custom_map);
+  g_test_add_func ("/Adapta/CssClassBinding/custom-map-bidirectional", test_adap_css_class_binding_custom_map_bidirectional);
+  g_test_add_func ("/Adapta/CssClassBinding/closures", test_adap_css_class_binding_closures);
+  g_test_add_func ("/Adapta/CssClassBinding/sync-create", test_adap_css_class_binding_sync_create);
+  g_test_add_func ("/Adapta/CssClassBinding/invert-boolean", test_adap_css_class_binding_invert_boolean);
+  g_test_add_func ("/Adapta/CssClassBinding/bidirectional", test_adap_css_class_binding_bidirectional);
+  g_test_add_func ("/Adapta/CssClassBinding/same-object", test_adap_css_class_binding_same_object);
+  g_test_add_func ("/Adapta/CssClassBinding/unbind", test_adap_css_class_binding_unbind);
+  g_test_add_func ("/Adapta/CssClassBinding/unbind-same-object", test_adap_css_class_binding_unbind_same_object);
+  g_test_add_func ("/Adapta/CssClassBinding/unbind-weak-ref", test_adap_css_class_binding_unbind_weak_ref);
+  g_test_add_func ("/Adapta/CssClassBinding/unbind-multiple-calls", test_adap_css_class_binding_unbind_multiple_calls);
+  g_test_add_func ("/Adapta/CssClassBinding/dispose-source", test_adap_css_class_binding_dispose_source);
+  g_test_add_func ("/Adapta/CssClassBinding/dispose-target", test_adap_css_class_binding_dispose_target);
+  g_test_add_func ("/Adapta/CssClassBinding/invalid-property-type", test_adap_css_class_binding_invalid_property_type);
 
   return g_test_run ();
 }

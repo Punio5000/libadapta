@@ -1,17 +1,17 @@
-#include "adw-style-demo-dialog.h"
+#include "adap-style-demo-dialog.h"
 
-struct _AdwStyleDemoDialog
+struct _AdapStyleDemoDialog
 {
-  AdwDialog parent_instance;
+  AdapDialog parent_instance;
 
   gboolean progress;
 
-  AdwDialog *status_page_dialog;
-  AdwDialog *sidebar_dialog;
-  AdwNavigationSplitView *split_view;
+  AdapDialog *status_page_dialog;
+  AdapDialog *sidebar_dialog;
+  AdapNavigationSplitView *split_view;
 };
 
-G_DEFINE_FINAL_TYPE (AdwStyleDemoDialog, adw_style_demo_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_FINAL_TYPE (AdapStyleDemoDialog, adap_style_demo_dialog, ADAP_TYPE_DIALOG)
 
 enum {
   PROP_0,
@@ -23,24 +23,24 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static void
-status_page_cb (AdwStyleDemoDialog *self)
+status_page_cb (AdapStyleDemoDialog *self)
 {
-  adw_dialog_present (self->status_page_dialog, GTK_WIDGET (self));
+  adap_dialog_present (self->status_page_dialog, GTK_WIDGET (self));
 }
 
 static void
-sidebar_cb (AdwStyleDemoDialog *self)
+sidebar_cb (AdapStyleDemoDialog *self)
 {
-  adw_dialog_present (self->sidebar_dialog, GTK_WIDGET (self));
+  adap_dialog_present (self->sidebar_dialog, GTK_WIDGET (self));
 }
 
 static void
-dummy_cb (AdwStyleDemoDialog *self)
+dummy_cb (AdapStyleDemoDialog *self)
 {
 }
 
 static gboolean
-get_devel_style (AdwStyleDemoDialog *self)
+get_devel_style (AdapStyleDemoDialog *self)
 {
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (self));
 
@@ -51,7 +51,7 @@ get_devel_style (AdwStyleDemoDialog *self)
 }
 
 static void
-set_devel_style (AdwStyleDemoDialog *self,
+set_devel_style (AdapStyleDemoDialog *self,
                  gboolean            devel)
 {
   GtkRoot *root = gtk_widget_get_root (GTK_WIDGET (self));
@@ -66,41 +66,41 @@ set_devel_style (AdwStyleDemoDialog *self,
 }
 
 static void
-sidebar_forward_cb (AdwStyleDemoDialog *self)
+sidebar_forward_cb (AdapStyleDemoDialog *self)
 {
-  adw_navigation_split_view_set_show_content (self->split_view, TRUE);
+  adap_navigation_split_view_set_show_content (self->split_view, TRUE);
 }
 
 static void
-adw_style_demo_dialog_root (GtkWidget *widget)
+adap_style_demo_dialog_root (GtkWidget *widget)
 {
-  AdwStyleDemoDialog *self = ADW_STYLE_DEMO_DIALOG (widget);
+  AdapStyleDemoDialog *self = ADAP_STYLE_DEMO_DIALOG (widget);
 
-  GTK_WIDGET_CLASS (adw_style_demo_dialog_parent_class)->root (widget);
+  GTK_WIDGET_CLASS (adap_style_demo_dialog_parent_class)->root (widget);
 
   if (get_devel_style (self))
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_DEVEL]);
 }
 
 static void
-adw_style_demo_dialog_unroot (GtkWidget *widget)
+adap_style_demo_dialog_unroot (GtkWidget *widget)
 {
-  AdwStyleDemoDialog *self = ADW_STYLE_DEMO_DIALOG (widget);
+  AdapStyleDemoDialog *self = ADAP_STYLE_DEMO_DIALOG (widget);
   gboolean has_devel = get_devel_style (self);
 
-  GTK_WIDGET_CLASS (adw_style_demo_dialog_parent_class)->unroot (widget);
+  GTK_WIDGET_CLASS (adap_style_demo_dialog_parent_class)->unroot (widget);
 
   if (has_devel)
     g_object_notify_by_pspec (G_OBJECT (self), props[PROP_DEVEL]);
 }
 
 static void
-adw_style_demo_dialog_get_property (GObject    *object,
+adap_style_demo_dialog_get_property (GObject    *object,
                                     guint       prop_id,
                                     GValue     *value,
                                     GParamSpec *pspec)
 {
-  AdwStyleDemoDialog *self = ADW_STYLE_DEMO_DIALOG (object);
+  AdapStyleDemoDialog *self = ADAP_STYLE_DEMO_DIALOG (object);
 
   switch (prop_id) {
   case PROP_DEVEL:
@@ -115,12 +115,12 @@ adw_style_demo_dialog_get_property (GObject    *object,
 }
 
 static void
-adw_style_demo_dialog_set_property (GObject      *object,
+adap_style_demo_dialog_set_property (GObject      *object,
                                     guint         prop_id,
                                     const GValue *value,
                                     GParamSpec   *pspec)
 {
-  AdwStyleDemoDialog *self = ADW_STYLE_DEMO_DIALOG (object);
+  AdapStyleDemoDialog *self = ADAP_STYLE_DEMO_DIALOG (object);
 
   switch (prop_id) {
   case PROP_DEVEL:
@@ -135,15 +135,15 @@ adw_style_demo_dialog_set_property (GObject      *object,
 }
 
 static void
-adw_style_demo_dialog_class_init (AdwStyleDemoDialogClass *klass)
+adap_style_demo_dialog_class_init (AdapStyleDemoDialogClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->get_property = adw_style_demo_dialog_get_property;
-  object_class->set_property = adw_style_demo_dialog_set_property;
-  widget_class->root = adw_style_demo_dialog_root;
-  widget_class->unroot = adw_style_demo_dialog_unroot;
+  object_class->get_property = adap_style_demo_dialog_get_property;
+  object_class->set_property = adap_style_demo_dialog_set_property;
+  widget_class->root = adap_style_demo_dialog_root;
+  widget_class->unroot = adap_style_demo_dialog_unroot;
 
   props[PROP_DEVEL] =
     g_param_spec_boolean ("devel", NULL, NULL,
@@ -157,10 +157,10 @@ adw_style_demo_dialog_class_init (AdwStyleDemoDialogClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adwaita1/Demo/ui/pages/styles/adw-style-demo-dialog.ui");
-  gtk_widget_class_bind_template_child (widget_class, AdwStyleDemoDialog, status_page_dialog);
-  gtk_widget_class_bind_template_child (widget_class, AdwStyleDemoDialog, sidebar_dialog);
-  gtk_widget_class_bind_template_child (widget_class, AdwStyleDemoDialog, split_view);
+  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/Adapta1/Demo/ui/pages/styles/adap-style-demo-dialog.ui");
+  gtk_widget_class_bind_template_child (widget_class, AdapStyleDemoDialog, status_page_dialog);
+  gtk_widget_class_bind_template_child (widget_class, AdapStyleDemoDialog, sidebar_dialog);
+  gtk_widget_class_bind_template_child (widget_class, AdapStyleDemoDialog, split_view);
   gtk_widget_class_bind_template_callback (widget_class, sidebar_forward_cb);
 
   gtk_widget_class_install_property_action (widget_class, "style.devel", "devel");
@@ -171,13 +171,13 @@ adw_style_demo_dialog_class_init (AdwStyleDemoDialogClass *klass)
 }
 
 static void
-adw_style_demo_dialog_init (AdwStyleDemoDialog *self)
+adap_style_demo_dialog_init (AdapStyleDemoDialog *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
 }
 
-AdwDialog *
-adw_style_demo_dialog_new (void)
+AdapDialog *
+adap_style_demo_dialog_new (void)
 {
-  return g_object_new (ADW_TYPE_STYLE_DEMO_DIALOG, NULL);
+  return g_object_new (ADAP_TYPE_STYLE_DEMO_DIALOG, NULL);
 }

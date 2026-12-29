@@ -6,85 +6,85 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
-#include "adw-navigation-view.h"
-#include "adw-preferences-page.h"
-#include "adw-toast.h"
-#include "adw-window.h"
+#include "adap-navigation-view.h"
+#include "adap-preferences-page.h"
+#include "adap-toast.h"
+#include "adap-window.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_PREFERENCES_WINDOW (adw_preferences_window_get_type())
+#define ADAP_TYPE_PREFERENCES_WINDOW (adap_preferences_window_get_type())
 
-ADW_DEPRECATED_IN_1_6_FOR(AdwPreferencesDialog)
-G_DECLARE_DERIVABLE_TYPE (AdwPreferencesWindow, adw_preferences_window, ADW, PREFERENCES_WINDOW, AdwWindow)
+ADAP_DEPRECATED_IN_1_6_FOR(AdapPreferencesDialog)
+G_DECLARE_DERIVABLE_TYPE (AdapPreferencesWindow, adap_preferences_window, ADAP, PREFERENCES_WINDOW, AdapWindow)
 
 /**
- * AdwPreferencesWindowClass
+ * AdapPreferencesWindowClass
  * @parent_class: The parent class
  */
-struct _AdwPreferencesWindowClass
+struct _AdapPreferencesWindowClass
 {
-  AdwWindowClass parent_class;
+  AdapWindowClass parent_class;
 
   /*< private >*/
   gpointer padding[4];
 };
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_new)
-GtkWidget *adw_preferences_window_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_new)
+GtkWidget *adap_preferences_window_new (void) G_GNUC_WARN_UNUSED_RESULT;
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_add)
-void adw_preferences_window_add    (AdwPreferencesWindow *self,
-                                    AdwPreferencesPage   *page);
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_remove)
-void adw_preferences_window_remove (AdwPreferencesWindow *self,
-                                    AdwPreferencesPage   *page);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_add)
+void adap_preferences_window_add    (AdapPreferencesWindow *self,
+                                    AdapPreferencesPage   *page);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_remove)
+void adap_preferences_window_remove (AdapPreferencesWindow *self,
+                                    AdapPreferencesPage   *page);
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_visible_page)
-AdwPreferencesPage *adw_preferences_window_get_visible_page (AdwPreferencesWindow *self);
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_visible_page)
-void                adw_preferences_window_set_visible_page (AdwPreferencesWindow *self,
-                                                             AdwPreferencesPage   *page);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_get_visible_page)
+AdapPreferencesPage *adap_preferences_window_get_visible_page (AdapPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_set_visible_page)
+void                adap_preferences_window_set_visible_page (AdapPreferencesWindow *self,
+                                                             AdapPreferencesPage   *page);
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_visible_page_name)
-const char *adw_preferences_window_get_visible_page_name (AdwPreferencesWindow *self);
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_visible_page_name)
-void        adw_preferences_window_set_visible_page_name (AdwPreferencesWindow *self,
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_get_visible_page_name)
+const char *adap_preferences_window_get_visible_page_name (AdapPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_set_visible_page_name)
+void        adap_preferences_window_set_visible_page_name (AdapPreferencesWindow *self,
                                                           const char           *name);
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_search_enabled)
-gboolean adw_preferences_window_get_search_enabled (AdwPreferencesWindow *self);
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_search_enabled)
-void     adw_preferences_window_set_search_enabled (AdwPreferencesWindow *self,
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_get_search_enabled)
+gboolean adap_preferences_window_get_search_enabled (AdapPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_set_search_enabled)
+void     adap_preferences_window_set_search_enabled (AdapPreferencesWindow *self,
                                                     gboolean              search_enabled);
 
-ADW_DEPRECATED_IN_1_4_FOR(adw_navigation_page_get_can_pop)
-gboolean adw_preferences_window_get_can_navigate_back (AdwPreferencesWindow *self);
-ADW_DEPRECATED_IN_1_4_FOR(adw_navigation_page_set_can_pop)
-void     adw_preferences_window_set_can_navigate_back (AdwPreferencesWindow *self,
+ADAP_DEPRECATED_IN_1_4_FOR(adap_navigation_page_get_can_pop)
+gboolean adap_preferences_window_get_can_navigate_back (AdapPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_4_FOR(adap_navigation_page_set_can_pop)
+void     adap_preferences_window_set_can_navigate_back (AdapPreferencesWindow *self,
                                                        gboolean              can_navigate_back);
 
-ADW_DEPRECATED_IN_1_4_FOR (adw_preferences_window_push_subpage)
-void adw_preferences_window_present_subpage (AdwPreferencesWindow *self,
+ADAP_DEPRECATED_IN_1_4_FOR (adap_preferences_window_push_subpage)
+void adap_preferences_window_present_subpage (AdapPreferencesWindow *self,
                                              GtkWidget            *subpage);
-ADW_DEPRECATED_IN_1_4_FOR (adw_preferences_window_pop_subpage)
-void adw_preferences_window_close_subpage   (AdwPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_4_FOR (adap_preferences_window_pop_subpage)
+void adap_preferences_window_close_subpage   (AdapPreferencesWindow *self);
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_push_subpage)
-void     adw_preferences_window_push_subpage (AdwPreferencesWindow *self,
-                                              AdwNavigationPage    *page);
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_pop_subpage)
-gboolean adw_preferences_window_pop_subpage  (AdwPreferencesWindow *self);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_push_subpage)
+void     adap_preferences_window_push_subpage (AdapPreferencesWindow *self,
+                                              AdapNavigationPage    *page);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_pop_subpage)
+gboolean adap_preferences_window_pop_subpage  (AdapPreferencesWindow *self);
 
-ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_add_toast)
-void adw_preferences_window_add_toast (AdwPreferencesWindow *self,
-                                       AdwToast             *toast);
+ADAP_DEPRECATED_IN_1_6_FOR(adap_preferences_dialog_add_toast)
+void adap_preferences_window_add_toast (AdapPreferencesWindow *self,
+                                       AdapToast             *toast);
 
 G_END_DECLS

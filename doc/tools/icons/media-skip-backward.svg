@@ -9,7 +9,7 @@
         <cc:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"></cc:license>
         <dc:subject>
           <rdf:Bag>
-            <rdf:li>media-skip-backward start libadwaita</rdf:li>
+            <rdf:li>media-skip-backward start libadapta</rdf:li>
           </rdf:Bag>
         </dc:subject>
         <dc:creator>

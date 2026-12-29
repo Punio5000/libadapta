@@ -25,7 +25,7 @@ Slug: css-variables
 
 # CSS Variables
 
-The Adwaita stylesheet provides a number of predefined CSS variables for colors
+The Adapta stylesheet provides a number of predefined CSS variables for colors
 that can be used from applications.
 
 # UI Colors
@@ -581,7 +581,7 @@ overriding header bar colors, make sure to set it to a value matching your
 header bars and similar widgets. This color should always be partially
 transparent black.
 
-`--headerbar-darker-shade-color` is used for the [enum@Adw.ToolbarStyle.raised-border]
+`--headerbar-darker-shade-color` is used for the [enum@Adap.ToolbarStyle.raised-border]
 border. This color should always be partially transparent black, and is intended
 to be darker than both `--headerbar-bg-color` and `--headerbar-backdrop-color`
 on top of white color.
@@ -998,7 +998,7 @@ style class.
 
 Name                             | Example Value
 -------------------------------- | -------------
-<tt>--document-font-family</tt>  | Adwaita Sans
+<tt>--document-font-family</tt>  | Adapta Sans
 <tt>--document-font-size</tt>    | 12pt
 
 ## Monospace Font
@@ -1010,7 +1010,7 @@ style class.
 
 Name                             | Example Value
 -------------------------------- | -------------
-<tt>--monospace-font-family</tt> | Adwaita Mono
+<tt>--monospace-font-family</tt> | Adapta Mono
 <tt>--monospace-font-size</tt>   | 11pt
 
 # Helpers
@@ -1300,7 +1300,7 @@ as the following set of variables:
 
 # Compatibility Colors
 
-A number of colors have been available in Adwaita in GTK3. They are aliases of
+A number of colors have been available in Adapta in GTK3. They are aliases of
 UI colors or otherwise derived from them. These colors use the older
 GTK-specific syntax for named colors rather than CSS variables, and don't pick
 up overridden colors. As such, it's recommended to avoid using these colors

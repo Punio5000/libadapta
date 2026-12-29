@@ -8,77 +8,77 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
 #include <glib-object.h>
-#include "adw-accent-color-private.h"
-#include "adw-enums-private.h"
+#include "adap-accent-color-private.h"
+#include "adap-enums-private.h"
 
 G_BEGIN_DECLS
 
 typedef enum {
-  ADW_SYSTEM_COLOR_SCHEME_DEFAULT,
-  ADW_SYSTEM_COLOR_SCHEME_PREFER_DARK,
-  ADW_SYSTEM_COLOR_SCHEME_PREFER_LIGHT,
-} AdwSystemColorScheme;
+  ADAP_SYSTEM_COLOR_SCHEME_DEFAULT,
+  ADAP_SYSTEM_COLOR_SCHEME_PREFER_DARK,
+  ADAP_SYSTEM_COLOR_SCHEME_PREFER_LIGHT,
+} AdapSystemColorScheme;
 
-#define ADW_TYPE_SETTINGS (adw_settings_get_type())
+#define ADAP_TYPE_SETTINGS (adap_settings_get_type())
 
-G_DECLARE_FINAL_TYPE (AdwSettings, adw_settings, ADW, SETTINGS, GObject)
+G_DECLARE_FINAL_TYPE (AdapSettings, adap_settings, ADAP, SETTINGS, GObject)
 
-ADW_AVAILABLE_IN_ALL
-AdwSettings *adw_settings_get_default (void);
+ADAP_AVAILABLE_IN_ALL
+AdapSettings *adap_settings_get_default (void);
 
-ADW_AVAILABLE_IN_ALL
-gboolean adw_settings_get_system_supports_color_schemes (AdwSettings *self);
+ADAP_AVAILABLE_IN_ALL
+gboolean adap_settings_get_system_supports_color_schemes (AdapSettings *self);
 
-ADW_AVAILABLE_IN_ALL
-AdwSystemColorScheme adw_settings_get_color_scheme (AdwSettings *self);
+ADAP_AVAILABLE_IN_ALL
+AdapSystemColorScheme adap_settings_get_color_scheme (AdapSettings *self);
 
-ADW_AVAILABLE_IN_ALL
-gboolean adw_settings_get_high_contrast (AdwSettings *self);
+ADAP_AVAILABLE_IN_ALL
+gboolean adap_settings_get_high_contrast (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_6
-gboolean adw_settings_get_system_supports_accent_colors (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_6
+gboolean adap_settings_get_system_supports_accent_colors (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_6
-GdkRGBA adw_settings_get_accent_color (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_6
+GdkRGBA adap_settings_get_accent_color (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_7
-const char *adw_settings_get_document_font_name (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_7
+const char *adap_settings_get_document_font_name (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_7
-const char *adw_settings_get_monospace_font_name (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_7
+const char *adap_settings_get_monospace_font_name (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_7
-const gchar *adw_settings_get_theme_name (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_7
+const gchar *adap_settings_get_theme_name (AdapSettings *self);
 
-ADW_AVAILABLE_IN_1_7
-gboolean adw_settings_get_theme_is_dark (AdwSettings *self);
+ADAP_AVAILABLE_IN_1_7
+gboolean adap_settings_get_theme_is_dark (AdapSettings *self);
 
-ADW_AVAILABLE_IN_ALL
-void adw_settings_start_override (AdwSettings *self);
-ADW_AVAILABLE_IN_ALL
-void adw_settings_end_override   (AdwSettings *self);
+ADAP_AVAILABLE_IN_ALL
+void adap_settings_start_override (AdapSettings *self);
+ADAP_AVAILABLE_IN_ALL
+void adap_settings_end_override   (AdapSettings *self);
 
-ADW_AVAILABLE_IN_ALL
-void adw_settings_override_system_supports_color_schemes (AdwSettings *self,
+ADAP_AVAILABLE_IN_ALL
+void adap_settings_override_system_supports_color_schemes (AdapSettings *self,
                                                           gboolean     system_supports_color_schemes);
 
-ADW_AVAILABLE_IN_ALL
-void adw_settings_override_color_scheme (AdwSettings          *self,
-                                         AdwSystemColorScheme  color_scheme);
+ADAP_AVAILABLE_IN_ALL
+void adap_settings_override_color_scheme (AdapSettings          *self,
+                                         AdapSystemColorScheme  color_scheme);
 
-ADW_AVAILABLE_IN_ALL
-void adw_settings_override_high_contrast (AdwSettings *self,
+ADAP_AVAILABLE_IN_ALL
+void adap_settings_override_high_contrast (AdapSettings *self,
                                           gboolean     high_contrast);
 
-void adw_settings_override_system_supports_accent_colors (AdwSettings *self,
+void adap_settings_override_system_supports_accent_colors (AdapSettings *self,
                                                           gboolean     system_supports_accent_colors);
 
-void adw_settings_override_accent_color (AdwSettings    *self,
+void adap_settings_override_accent_color (AdapSettings    *self,
                                          GdkRGBA         accent_color);
 
 G_END_DECLS

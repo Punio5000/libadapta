@@ -9,18 +9,18 @@
 
 #include "config.h"
 
-#include "adw-alert-dialog.h"
+#include "adap-alert-dialog.h"
 
-#include "adw-bin.h"
-#include "adw-dialog-private.h"
-#include "adw-gizmo-private.h"
-#include "adw-gtkbuilder-utils-private.h"
-#include "adw-length-unit.h"
-#include "adw-marshalers.h"
-#include "adw-widget-utils-private.h"
+#include "adap-bin.h"
+#include "adap-dialog-private.h"
+#include "adap-gizmo-private.h"
+#include "adap-gtkbuilder-utils-private.h"
+#include "adap-length-unit.h"
+#include "adap-marshalers.h"
+#include "adap-widget-utils-private.h"
 
 /**
- * AdwAlertDialog:
+ * AdapAlertDialog:
  *
  * A dialog presenting a message or a question.
  *
@@ -46,48 +46,48 @@
  * Response buttons can be presented horizontally or vertically depending on
  * available space.
  *
- * When a response is activated, `AdwAlertDialog` is closed automatically.
+ * When a response is activated, `AdapAlertDialog` is closed automatically.
  *
  * An example of using an alert dialog:
  *
  * ```c
- * AdwDialog *dialog;
+ * AdapDialog *dialog;
  *
- * dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
+ * dialog = adap_alert_dialog_new (_("Replace File?"), NULL);
  *
- * adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+ * adap_alert_dialog_format_body (ADAP_ALERT_DIALOG (dialog),
  *                               _("A file named “%s” already exists. Do you want to replace it?"),
  *                               filename);
  *
- * adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+ * adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
  *                                 "cancel",  _("_Cancel"),
  *                                 "replace", _("_Replace"),
  *                                 NULL);
  *
- * adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+ * adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
  *                                           "replace",
- *                                           ADW_RESPONSE_DESTRUCTIVE);
+ *                                           ADAP_RESPONSE_DESTRUCTIVE);
  *
- * adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
- * adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+ * adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "cancel");
+ * adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
  *
  * g_signal_connect (dialog, "response", G_CALLBACK (response_cb), self);
  *
- * adw_dialog_present (dialog, parent);
+ * adap_dialog_present (dialog, parent);
  * ```
  *
  * ## Async API
  *
- * `AdwAlertDialog` can also be used via the [method@AlertDialog.choose] method.
+ * `AdapAlertDialog` can also be used via the [method@AlertDialog.choose] method.
  * This API follows the GIO async pattern, for example:
  *
  * ```c
  * static void
- * dialog_cb (AdwAlertDialog *dialog,
+ * dialog_cb (AdapAlertDialog *dialog,
  *            GAsyncResult   *result,
  *            MyWindow       *self)
  * {
- *   const char *response = adw_alert_dialog_choose_finish (dialog, result);
+ *   const char *response = adap_alert_dialog_choose_finish (dialog, result);
  *
  *   // ...
  * }
@@ -95,34 +95,34 @@
  * static void
  * show_dialog (MyWindow *self)
  * {
- *   AdwDialog *dialog;
+ *   AdapDialog *dialog;
  *
- *   dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
+ *   dialog = adap_alert_dialog_new (_("Replace File?"), NULL);
  *
- *   adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+ *   adap_alert_dialog_format_body (ADAP_ALERT_DIALOG (dialog),
  *                                 _("A file named “%s” already exists. Do you want to replace it?"),
  *                                 filename);
  *
- *   adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+ *   adap_alert_dialog_add_responses (ADAP_ALERT_DIALOG (dialog),
  *                                   "cancel",  _("_Cancel"),
  *                                   "replace", _("_Replace"),
  *                                   NULL);
  *
- *   adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+ *   adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (dialog),
  *                                             "replace",
- *                                             ADW_RESPONSE_DESTRUCTIVE);
+ *                                             ADAP_RESPONSE_DESTRUCTIVE);
  *
- *   adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
- *   adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+ *   adap_alert_dialog_set_default_response (ADAP_ALERT_DIALOG (dialog), "cancel");
+ *   adap_alert_dialog_set_close_response (ADAP_ALERT_DIALOG (dialog), "cancel");
  *
- *   adw_alert_dialog_choose (ADW_ALERT_DIALOG (dialog), GTK_WIDGET (self),
+ *   adap_alert_dialog_choose (ADAP_ALERT_DIALOG (dialog), GTK_WIDGET (self),
  *                            NULL, (GAsyncReadyCallback) dialog_cb, self);
  * }
  * ```
  *
- * ## AdwAlertDialog as GtkBuildable
+ * ## AdapAlertDialog as GtkBuildable
  *
- * `AdwAlertDialog` supports adding responses in UI definitions by via the
+ * `AdapAlertDialog` supports adding responses in UI definitions by via the
  * `<responses>` element that may contain multiple `<response>` elements, each
  * representing a response.
  *
@@ -136,10 +136,10 @@
  * attributes. See [method@AlertDialog.set_response_enabled] and
  * [method@AlertDialog.set_response_appearance] for details.
  *
- * Example of an `AdwAlertDialog` UI definition:
+ * Example of an `AdapAlertDialog` UI definition:
  *
  * ```xml
- * <object class="AdwAlertDialog" id="dialog">
+ * <object class="AdapAlertDialog" id="dialog">
  *   <property name="heading" translatable="yes">Save Changes?</property>
  *   <property name="body" translatable="yes">Open documents contain unsaved changes. Changes which are not saved will be permanently lost.</property>
  *   <property name="default-response">save</property>
@@ -157,11 +157,11 @@
  */
 
 /**
- * AdwResponseAppearance:
- * @ADW_RESPONSE_DEFAULT: the default appearance.
- * @ADW_RESPONSE_SUGGESTED: used to denote important responses such as the
+ * AdapResponseAppearance:
+ * @ADAP_RESPONSE_DEFAULT: the default appearance.
+ * @ADAP_RESPONSE_SUGGESTED: used to denote important responses such as the
  *     affirmative action.
- * @ADW_RESPONSE_DESTRUCTIVE: used to draw attention to the potentially damaging
+ * @ADAP_RESPONSE_DESTRUCTIVE: used to draw attention to the potentially damaging
  *     consequences of using the response. This appearance acts as a warning to
  *     the user.
  *
@@ -181,10 +181,10 @@
 #define RESPONSE_HORZ_PADDING_SHORT 36
 
 typedef struct {
-  AdwAlertDialog *dialog;
+  AdapAlertDialog *dialog;
   GQuark id;
   char *label;
-  AdwResponseAppearance appearance;
+  AdapResponseAppearance appearance;
   gboolean enabled;
 
   GtkWidget *button;
@@ -219,13 +219,13 @@ typedef struct
   gboolean is_short;
 
   GBinding *child_visible_binding;
-} AdwAlertDialogPrivate;
+} AdapAlertDialogPrivate;
 
-static void adw_alert_dialog_buildable_init (GtkBuildableIface *iface);
+static void adap_alert_dialog_buildable_init (GtkBuildableIface *iface);
 
-G_DEFINE_TYPE_WITH_CODE (AdwAlertDialog, adw_alert_dialog, ADW_TYPE_DIALOG,
-                         G_ADD_PRIVATE (AdwAlertDialog)
-                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adw_alert_dialog_buildable_init))
+G_DEFINE_TYPE_WITH_CODE (AdapAlertDialog, adap_alert_dialog, ADAP_TYPE_DIALOG,
+                         G_ADD_PRIVATE (AdapAlertDialog)
+                         G_IMPLEMENT_INTERFACE (GTK_TYPE_BUILDABLE, adap_alert_dialog_buildable_init))
 
 static GtkBuildableIface *parent_buildable_iface;
 
@@ -258,24 +258,24 @@ response_info_free (ResponseInfo *info)
 }
 
 static inline ResponseInfo *
-find_response (AdwAlertDialog *self,
+find_response (AdapAlertDialog *self,
                const char     *id)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   return g_hash_table_lookup (priv->id_to_response, id);
 }
 
 
 static inline void
-emit_response (AdwAlertDialog *self, GQuark response)
+emit_response (AdapAlertDialog *self, GQuark response)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   g_object_ref (self);
   priv->block_close_response = TRUE;
 
-  adw_dialog_close (ADW_DIALOG (self));
+  adap_dialog_close (ADAP_DIALOG (self));
   g_signal_emit (self, signals[SIGNAL_RESPONSE], response, g_quark_to_string (response));
 
   priv->block_close_response = FALSE;
@@ -290,7 +290,7 @@ button_clicked_cb (ResponseInfo *info)
 }
 
 static GtkWidget *
-create_response_button (AdwAlertDialog *self,
+create_response_button (AdapAlertDialog *self,
                         ResponseInfo   *info)
 {
   GtkWidget *button = gtk_button_new_with_mnemonic (info->label);
@@ -298,13 +298,13 @@ create_response_button (AdwAlertDialog *self,
   gtk_button_set_can_shrink (GTK_BUTTON (button), TRUE);
 
   switch (info->appearance) {
-  case ADW_RESPONSE_SUGGESTED:
+  case ADAP_RESPONSE_SUGGESTED:
     gtk_widget_add_css_class (button, "suggested-action");
     break;
-  case ADW_RESPONSE_DESTRUCTIVE:
+  case ADAP_RESPONSE_DESTRUCTIVE:
     gtk_widget_add_css_class (button, "destructive-action");
     break;
-  case ADW_RESPONSE_DEFAULT:
+  case ADAP_RESPONSE_DEFAULT:
   default:
     break;
   }
@@ -317,9 +317,9 @@ create_response_button (AdwAlertDialog *self,
 }
 
 static void
-update_window_title (AdwAlertDialog *self)
+update_window_title (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   if (priv->heading_use_markup) {
     char *heading = NULL;
@@ -334,19 +334,19 @@ update_window_title (AdwAlertDialog *self)
       heading = g_strdup (priv->heading);
     }
 
-    adw_dialog_set_title (ADW_DIALOG (self), heading);
+    adap_dialog_set_title (ADAP_DIALOG (self), heading);
 
     g_free (heading);
   } else {
-    adw_dialog_set_title (ADW_DIALOG (self), priv->heading);
+    adap_dialog_set_title (ADAP_DIALOG (self), priv->heading);
   }
 }
 
 static void
-adw_alert_dialog_closed (AdwDialog *dialog)
+adap_alert_dialog_closed (AdapDialog *dialog)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (dialog);
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (dialog);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   if (priv->block_close_response)
     return;
@@ -357,20 +357,20 @@ adw_alert_dialog_closed (AdwDialog *dialog)
 }
 
 static void
-adw_alert_dialog_response (AdwAlertDialog *dialog,
+adap_alert_dialog_response (AdapAlertDialog *dialog,
                            const char     *response)
 {
 }
 
 static void
-adw_alert_dialog_map (GtkWidget *widget)
+adap_alert_dialog_map (GtkWidget *widget)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (widget);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (widget);
   GtkWidget *window;
 
-  GTK_WIDGET_CLASS (adw_alert_dialog_parent_class)->map (widget);
+  GTK_WIDGET_CLASS (adap_alert_dialog_parent_class)->map (widget);
 
-  window = adw_dialog_get_window (ADW_DIALOG (self));
+  window = adap_dialog_get_window (ADAP_DIALOG (self));
 
   if (window) {
     gtk_widget_add_css_class (window, "alert");
@@ -379,23 +379,23 @@ adw_alert_dialog_map (GtkWidget *widget)
 }
 
 static gboolean
-adw_alert_dialog_grab_focus (GtkWidget *widget)
+adap_alert_dialog_grab_focus (GtkWidget *widget)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (widget);
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (widget);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   GtkWidget *focus;
   gboolean ret;
 
-  focus = adw_dialog_get_focus (ADW_DIALOG (self));
+  focus = adap_dialog_get_focus (ADAP_DIALOG (self));
 
-  ret = GTK_WIDGET_CLASS (adw_alert_dialog_parent_class)->grab_focus (widget);
+  ret = GTK_WIDGET_CLASS (adap_alert_dialog_parent_class)->grab_focus (widget);
 
   if (!focus) {
     GtkWidget *default_widget;
     guint i;
 
-    if (adw_widget_grab_focus_child (priv->scrolled_window)) {
-      focus = adw_dialog_get_focus (ADW_DIALOG (self));
+    if (adap_widget_grab_focus_child (priv->scrolled_window)) {
+      focus = adap_dialog_get_focus (ADAP_DIALOG (self));
 
       if (GTK_IS_LABEL (focus) && !gtk_label_get_current_uri (GTK_LABEL (focus)))
         gtk_label_select_region (GTK_LABEL (focus), 0, 0);
@@ -403,7 +403,7 @@ adw_alert_dialog_grab_focus (GtkWidget *widget)
       return TRUE;
     }
 
-    default_widget = adw_dialog_get_default_widget (ADW_DIALOG (self));
+    default_widget = adap_dialog_get_default_widget (ADAP_DIALOG (self));
     if (default_widget)
       return gtk_widget_grab_focus (default_widget);
 
@@ -435,8 +435,8 @@ measure_heading (GtkWidget      *widget,
                  int            *minimum_baseline,
                  int            *natural_baseline)
 {
-  AdwAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adw-alert-dialog");
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adap-alert-dialog");
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   int large_min, large_nat, small_min, small_nat, for_size_large_label;
 
   if (priv->is_short) {
@@ -499,8 +499,8 @@ allocate_heading (GtkWidget *widget,
                   int        height,
                   int        baseline)
 {
-  AdwAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adw-alert-dialog");
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adap-alert-dialog");
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   gboolean small_label;
 
   if (priv->is_short) {
@@ -527,13 +527,13 @@ allocate_heading (GtkWidget *widget,
 }
 
 static void
-measure_responses_do (AdwAlertDialog *self,
+measure_responses_do (AdapAlertDialog *self,
                       gboolean        compact,
                       GtkOrientation  orientation,
                       int            *minimum,
                       int            *natural)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   guint i;
   int min = 0, nat = 0;
   int button_min = 0, button_nat = 0;
@@ -591,8 +591,8 @@ measure_responses (GtkWidget      *widget,
                    int            *minimum_baseline,
                    int            *natural_baseline)
 {
-  AdwAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adw-alert-dialog");
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adap-alert-dialog");
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   if (orientation == GTK_ORIENTATION_HORIZONTAL) {
     measure_responses_do (self, TRUE, orientation, minimum, NULL);
@@ -620,8 +620,8 @@ allocate_responses (GtkWidget *widget,
                     int        height,
                     int        baseline)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (gtk_widget_get_ancestor (widget, ADW_TYPE_ALERT_DIALOG));
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (gtk_widget_get_ancestor (widget, ADAP_TYPE_ALERT_DIALOG));
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   gboolean vertical;
   int wide_nat;
 
@@ -690,8 +690,8 @@ measure_child (GtkWidget      *widget,
                int            *min_baseline,
                int            *nat_baseline)
 {
-  AdwAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adw-alert-dialog");
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adap-alert-dialog");
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   int max_size, min_size, base_nat;
 
   gtk_widget_measure (priv->window_handle, orientation, for_size,
@@ -703,7 +703,7 @@ measure_child (GtkWidget      *widget,
 
     min_size = MAX (min_size, DIALOG_MIN_WIDTH);
 
-    pref_width = adw_length_unit_to_px (ADW_LENGTH_UNIT_SP,
+    pref_width = adap_length_unit_to_px (ADAP_LENGTH_UNIT_SP,
                                         DIALOG_PREFERRED_WIDTH,
                                         gtk_widget_get_settings (widget));
 
@@ -728,7 +728,7 @@ measure_child (GtkWidget      *widget,
     narrow_nat = MAX (narrow_nat, pref_width);
     heading_nat = CLAMP (heading_nat, narrow_nat, wide_nat);
 
-    regular_max_size = adw_length_unit_to_px (ADW_LENGTH_UNIT_SP,
+    regular_max_size = adap_length_unit_to_px (ADAP_LENGTH_UNIT_SP,
                                               DIALOG_MAX_WIDTH,
                                               gtk_widget_get_settings (widget));
 
@@ -736,7 +736,7 @@ measure_child (GtkWidget      *widget,
       /* The dialog would be too wide, prefer vertical layout */
 
       if (priv->prefer_wide_layout || priv->is_short) {
-        int wide_max_size = adw_length_unit_to_px (ADW_LENGTH_UNIT_SP,
+        int wide_max_size = adap_length_unit_to_px (ADAP_LENGTH_UNIT_SP,
                                                    DIALOG_MAX_WIDE_WIDTH,
                                                    gtk_widget_get_settings (widget));
 
@@ -782,16 +782,16 @@ allocate_child (GtkWidget *widget,
                 int        height,
                 int        baseline)
 {
-  AdwAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adw-alert-dialog");
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_object_get_data (G_OBJECT (widget), "-adap-alert-dialog");
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   gtk_widget_allocate (priv->window_handle, width, height, baseline, NULL);
 }
 
 static void
-css_classes_changed_cb (AdwAlertDialog *self)
+css_classes_changed_cb (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
   gboolean is_short = gtk_widget_has_css_class (GTK_WIDGET (self), "short");
 
   if (is_short == priv->is_short)
@@ -803,37 +803,37 @@ css_classes_changed_cb (AdwAlertDialog *self)
 }
 
 static void
-adw_alert_dialog_get_property (GObject    *object,
+adap_alert_dialog_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (object);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (object);
 
   switch (prop_id) {
   case PROP_HEADING:
-    g_value_set_string (value, adw_alert_dialog_get_heading (self));
+    g_value_set_string (value, adap_alert_dialog_get_heading (self));
     break;
   case PROP_HEADING_USE_MARKUP:
-    g_value_set_boolean (value, adw_alert_dialog_get_heading_use_markup (self));
+    g_value_set_boolean (value, adap_alert_dialog_get_heading_use_markup (self));
     break;
   case PROP_BODY:
-    g_value_set_string (value, adw_alert_dialog_get_body (self));
+    g_value_set_string (value, adap_alert_dialog_get_body (self));
     break;
   case PROP_BODY_USE_MARKUP:
-    g_value_set_boolean (value, adw_alert_dialog_get_body_use_markup (self));
+    g_value_set_boolean (value, adap_alert_dialog_get_body_use_markup (self));
     break;
   case PROP_EXTRA_CHILD:
-    g_value_set_object (value, adw_alert_dialog_get_extra_child (self));
+    g_value_set_object (value, adap_alert_dialog_get_extra_child (self));
     break;
   case PROP_PREFER_WIDE_LAYOUT:
-    g_value_set_boolean (value, adw_alert_dialog_get_prefer_wide_layout (self));
+    g_value_set_boolean (value, adap_alert_dialog_get_prefer_wide_layout (self));
     break;
   case PROP_DEFAULT_RESPONSE:
-    g_value_set_string (value, adw_alert_dialog_get_default_response (self));
+    g_value_set_string (value, adap_alert_dialog_get_default_response (self));
     break;
   case PROP_CLOSE_RESPONSE:
-    g_value_set_string (value, adw_alert_dialog_get_close_response (self));
+    g_value_set_string (value, adap_alert_dialog_get_close_response (self));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -841,37 +841,37 @@ adw_alert_dialog_get_property (GObject    *object,
 }
 
 static void
-adw_alert_dialog_set_property (GObject      *object,
+adap_alert_dialog_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (object);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (object);
 
   switch (prop_id) {
   case PROP_HEADING:
-    adw_alert_dialog_set_heading (self, g_value_get_string (value));
+    adap_alert_dialog_set_heading (self, g_value_get_string (value));
     break;
   case PROP_HEADING_USE_MARKUP:
-    adw_alert_dialog_set_heading_use_markup (self, g_value_get_boolean (value));
+    adap_alert_dialog_set_heading_use_markup (self, g_value_get_boolean (value));
     break;
   case PROP_BODY:
-    adw_alert_dialog_set_body (self, g_value_get_string (value));
+    adap_alert_dialog_set_body (self, g_value_get_string (value));
     break;
   case PROP_BODY_USE_MARKUP:
-    adw_alert_dialog_set_body_use_markup (self, g_value_get_boolean (value));
+    adap_alert_dialog_set_body_use_markup (self, g_value_get_boolean (value));
     break;
   case PROP_EXTRA_CHILD:
-    adw_alert_dialog_set_extra_child (self, g_value_get_object (value));
+    adap_alert_dialog_set_extra_child (self, g_value_get_object (value));
     break;
   case PROP_PREFER_WIDE_LAYOUT:
-    adw_alert_dialog_set_prefer_wide_layout (self, g_value_get_boolean (value));
+    adap_alert_dialog_set_prefer_wide_layout (self, g_value_get_boolean (value));
     break;
   case PROP_DEFAULT_RESPONSE:
-    adw_alert_dialog_set_default_response (self, g_value_get_string (value));
+    adap_alert_dialog_set_default_response (self, g_value_get_string (value));
     break;
   case PROP_CLOSE_RESPONSE:
-    adw_alert_dialog_set_close_response (self, g_value_get_string (value));
+    adap_alert_dialog_set_close_response (self, g_value_get_string (value));
     break;
   default:
     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -879,52 +879,52 @@ adw_alert_dialog_set_property (GObject      *object,
 }
 
 static void
-adw_alert_dialog_dispose (GObject *object)
+adap_alert_dialog_dispose (GObject *object)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (object);
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (object);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   priv->child = NULL;
 
   g_clear_pointer (&priv->responses, g_ptr_array_unref);
   g_clear_pointer (&priv->id_to_response, g_hash_table_unref);
 
-  G_OBJECT_CLASS (adw_alert_dialog_parent_class)->dispose (object);
+  G_OBJECT_CLASS (adap_alert_dialog_parent_class)->dispose (object);
 }
 
 static void
-adw_alert_dialog_finalize (GObject *object)
+adap_alert_dialog_finalize (GObject *object)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (object);
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (object);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   g_clear_pointer (&priv->heading, g_free);
   g_clear_pointer (&priv->body, g_free);
 
-  G_OBJECT_CLASS (adw_alert_dialog_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_alert_dialog_parent_class)->finalize (object);
 }
 
 static void
-adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
+adap_alert_dialog_class_init (AdapAlertDialogClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
-  AdwDialogClass *dialog_class = ADW_DIALOG_CLASS (klass);
+  AdapDialogClass *dialog_class = ADAP_DIALOG_CLASS (klass);
 
-  object_class->get_property = adw_alert_dialog_get_property;
-  object_class->set_property = adw_alert_dialog_set_property;
-  object_class->dispose = adw_alert_dialog_dispose;
-  object_class->finalize = adw_alert_dialog_finalize;
+  object_class->get_property = adap_alert_dialog_get_property;
+  object_class->set_property = adap_alert_dialog_set_property;
+  object_class->dispose = adap_alert_dialog_dispose;
+  object_class->finalize = adap_alert_dialog_finalize;
 
-  widget_class->map = adw_alert_dialog_map;
-  widget_class->grab_focus = adw_alert_dialog_grab_focus;
+  widget_class->map = adap_alert_dialog_map;
+  widget_class->grab_focus = adap_alert_dialog_grab_focus;
 
-  dialog_class->closed = adw_alert_dialog_closed;
+  dialog_class->closed = adap_alert_dialog_closed;
 
-  klass->response = adw_alert_dialog_response;
+  klass->response = adap_alert_dialog_response;
 
   /**
-   * AdwAlertDialog:heading:
+   * AdapAlertDialog:heading:
    *
    * The heading of the dialog.
    *
@@ -936,7 +936,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:heading-use-markup:
+   * AdapAlertDialog:heading-use-markup:
    *
    * Whether the heading includes Pango markup.
    *
@@ -950,7 +950,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:body:
+   * AdapAlertDialog:body:
    *
    * The body text of the dialog.
    *
@@ -962,7 +962,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:body-use-markup:
+   * AdapAlertDialog:body-use-markup:
    *
    * Whether the body text includes Pango markup.
    *
@@ -976,7 +976,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:extra-child:
+   * AdapAlertDialog:extra-child:
    *
    * The child widget.
    *
@@ -990,11 +990,11 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:prefer-wide-layout:
+   * AdapAlertDialog:prefer-wide-layout:
    *
    * Whether to prefer horizontal button layout.
    *
-   * `AdwAlertDialog` can present buttons horizontally or vertically depending
+   * `AdapAlertDialog` can present buttons horizontally or vertically depending
    * on available space, how many buttons there are and how wide they are.
    *
    * By default it will prefer to stack buttons vertically at medium sizes.
@@ -1016,7 +1016,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:default-response:
+   * AdapAlertDialog:default-response:
    *
    * The response ID of the default response.
    *
@@ -1036,7 +1036,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
-   * AdwAlertDialog:close-response:
+   * AdapAlertDialog:close-response:
    *
    * The ID of the close response.
    *
@@ -1057,7 +1057,7 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   /**
-   * AdwAlertDialog::response:
+   * AdapAlertDialog::response:
    * @self: an alert dialog
    * @response: the response ID
    *
@@ -1076,39 +1076,39 @@ adw_alert_dialog_class_init (AdwAlertDialogClass *klass)
     g_signal_new ("response",
                   G_TYPE_FROM_CLASS (klass),
                   G_SIGNAL_RUN_LAST | G_SIGNAL_DETAILED,
-                  G_STRUCT_OFFSET (AdwAlertDialogClass, response),
+                  G_STRUCT_OFFSET (AdapAlertDialogClass, response),
                   NULL, NULL,
-                  adw_marshal_VOID__STRING,
+                  adap_marshal_VOID__STRING,
                   G_TYPE_NONE,
                   1,
                   G_TYPE_STRING);
   g_signal_set_va_marshaller (signals[SIGNAL_RESPONSE],
                               G_TYPE_FROM_CLASS (klass),
-                              adw_marshal_VOID__STRINGv);
+                              adap_marshal_VOID__STRINGv);
 
   gtk_widget_class_set_template_from_resource (widget_class,
-                                               "/org/gnome/Adwaita/ui/adw-alert-dialog.ui");
+                                               "/org/gnome/Adapta/ui/adap-alert-dialog.ui");
 
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, contents);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, window_handle);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, scrolled_window);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, heading_bin);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, heading_label);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, heading_label_small);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, body_label);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, child_bin);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, message_area);
-  gtk_widget_class_bind_template_child_private (widget_class, AdwAlertDialog, response_area);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, contents);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, window_handle);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, scrolled_window);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, heading_bin);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, heading_label);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, heading_label_small);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, body_label);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, child_bin);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, message_area);
+  gtk_widget_class_bind_template_child_private (widget_class, AdapAlertDialog, response_area);
 
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_ALERT_DIALOG);
 
-  g_type_ensure (ADW_TYPE_GIZMO);
+  g_type_ensure (ADAP_TYPE_GIZMO);
 }
 
 static void
-adw_alert_dialog_init (AdwAlertDialog *self)
+adap_alert_dialog_init (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   priv->close_response = g_quark_from_string ("close");
 
@@ -1119,12 +1119,12 @@ adw_alert_dialog_init (AdwAlertDialog *self)
 
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  g_object_set_data (G_OBJECT (priv->contents), "-adw-alert-dialog", self);
-  g_object_set_data (G_OBJECT (priv->heading_bin), "-adw-alert-dialog", self);
-  g_object_set_data (G_OBJECT (priv->response_area), "-adw-alert-dialog", self);
+  g_object_set_data (G_OBJECT (priv->contents), "-adap-alert-dialog", self);
+  g_object_set_data (G_OBJECT (priv->heading_bin), "-adap-alert-dialog", self);
+  g_object_set_data (G_OBJECT (priv->response_area), "-adap-alert-dialog", self);
 
   gtk_widget_set_layout_manager (priv->contents,
-                                 gtk_custom_layout_new (adw_widget_get_request_mode,
+                                 gtk_custom_layout_new (adap_widget_get_request_mode,
                                                         measure_child,
                                                         allocate_child));
 
@@ -1138,20 +1138,20 @@ adw_alert_dialog_init (AdwAlertDialog *self)
                                                         measure_responses,
                                                         allocate_responses));
 
-  adw_gizmo_set_focus_func (ADW_GIZMO (priv->contents),
-                            (AdwGizmoFocusFunc) adw_widget_focus_child);
-  adw_gizmo_set_grab_focus_func (ADW_GIZMO (priv->contents),
-                            (AdwGizmoGrabFocusFunc) adw_widget_grab_focus_child);
+  adap_gizmo_set_focus_func (ADAP_GIZMO (priv->contents),
+                            (AdapGizmoFocusFunc) adap_widget_focus_child);
+  adap_gizmo_set_grab_focus_func (ADAP_GIZMO (priv->contents),
+                            (AdapGizmoGrabFocusFunc) adap_widget_grab_focus_child);
 
-  adw_gizmo_set_focus_func (ADW_GIZMO (priv->heading_bin),
-                            (AdwGizmoFocusFunc) adw_widget_focus_child);
-  adw_gizmo_set_grab_focus_func (ADW_GIZMO (priv->heading_bin),
-                            (AdwGizmoGrabFocusFunc) adw_widget_grab_focus_child);
+  adap_gizmo_set_focus_func (ADAP_GIZMO (priv->heading_bin),
+                            (AdapGizmoFocusFunc) adap_widget_focus_child);
+  adap_gizmo_set_grab_focus_func (ADAP_GIZMO (priv->heading_bin),
+                            (AdapGizmoGrabFocusFunc) adap_widget_grab_focus_child);
 
-  adw_gizmo_set_focus_func (ADW_GIZMO (priv->response_area),
-                            (AdwGizmoFocusFunc) adw_widget_focus_child);
-  adw_gizmo_set_grab_focus_func (ADW_GIZMO (priv->response_area),
-                            (AdwGizmoGrabFocusFunc) adw_widget_grab_focus_child);
+  adap_gizmo_set_focus_func (ADAP_GIZMO (priv->response_area),
+                            (AdapGizmoFocusFunc) adap_widget_focus_child);
+  adap_gizmo_set_grab_focus_func (ADAP_GIZMO (priv->response_area),
+                            (AdapGizmoGrabFocusFunc) adap_widget_grab_focus_child);
 
   g_signal_connect (self, "notify::css-classes",
                     G_CALLBACK (css_classes_changed_cb), self);
@@ -1175,7 +1175,7 @@ typedef struct {
   char *context;
   gboolean translatable;
 
-  AdwResponseAppearance appearance;
+  AdapResponseAppearance appearance;
   gboolean enabled;
 
   int line;
@@ -1208,7 +1208,7 @@ response_start_element (GtkBuildableParseContext  *context,
     const char *msg_context = NULL;
     gboolean translatable = FALSE;
     const char *appearance_str = NULL;
-    AdwResponseAppearance appearance = ADW_RESPONSE_DEFAULT;
+    AdapResponseAppearance appearance = ADAP_RESPONSE_DEFAULT;
     gboolean enabled = TRUE;
     ResponseData *response;
 
@@ -1230,7 +1230,7 @@ response_start_element (GtkBuildableParseContext  *context,
     if (appearance_str) {
       GValue gvalue = G_VALUE_INIT;
 
-      if (!gtk_builder_value_from_string_type (data->builder, ADW_TYPE_RESPONSE_APPEARANCE, appearance_str, &gvalue, error)) {
+      if (!gtk_builder_value_from_string_type (data->builder, ADAP_TYPE_RESPONSE_APPEARANCE, appearance_str, &gvalue, error)) {
         _gtk_builder_prefix_error (data->builder, context, error);
         return;
       }
@@ -1261,7 +1261,7 @@ response_start_element (GtkBuildableParseContext  *context,
       _gtk_builder_prefix_error (data->builder, context, error);
   } else {
     _gtk_builder_error_unhandled_tag (data->builder, context,
-                                      "AdwAlertDialog", element_name,
+                                      "AdapAlertDialog", element_name,
                                       error);
   }
 }
@@ -1290,7 +1290,7 @@ static const GtkBuildableParser response_parser = {
 };
 
 static gboolean
-adw_alert_dialog_buildable_custom_tag_start (GtkBuildable       *buildable,
+adap_alert_dialog_buildable_custom_tag_start (GtkBuildable       *buildable,
                                              GtkBuilder         *builder,
                                              GObject            *child,
                                              const char         *tagname,
@@ -1319,7 +1319,7 @@ adw_alert_dialog_buildable_custom_tag_start (GtkBuildable       *buildable,
 }
 
 static void
-adw_alert_dialog_buildable_custom_finished (GtkBuildable *buildable,
+adap_alert_dialog_buildable_custom_finished (GtkBuildable *buildable,
                                             GtkBuilder   *builder,
                                             GObject      *child,
                                             const char   *tagname,
@@ -1348,15 +1348,15 @@ adw_alert_dialog_buildable_custom_finished (GtkBuildable *buildable,
     else
       label = response->label->str;
 
-    adw_alert_dialog_add_response (ADW_ALERT_DIALOG (data->object),
+    adap_alert_dialog_add_response (ADAP_ALERT_DIALOG (data->object),
                                    response->id, label);
 
-    if (response->appearance != ADW_RESPONSE_DEFAULT)
-      adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (data->object),
+    if (response->appearance != ADAP_RESPONSE_DEFAULT)
+      adap_alert_dialog_set_response_appearance (ADAP_ALERT_DIALOG (data->object),
                                                 response->id, response->appearance);
 
     if (!response->enabled)
-      adw_alert_dialog_set_response_enabled (ADW_ALERT_DIALOG (data->object),
+      adap_alert_dialog_set_response_enabled (ADAP_ALERT_DIALOG (data->object),
                                              response->id, FALSE);
   }
 
@@ -1365,74 +1365,74 @@ adw_alert_dialog_buildable_custom_finished (GtkBuildable *buildable,
 }
 
 static void
-adw_alert_dialog_buildable_add_child (GtkBuildable *buildable,
+adap_alert_dialog_buildable_add_child (GtkBuildable *buildable,
                                       GtkBuilder   *builder,
                                       GObject      *child,
                                       const char   *type)
 {
-  AdwAlertDialog *self = ADW_ALERT_DIALOG (buildable);
+  AdapAlertDialog *self = ADAP_ALERT_DIALOG (buildable);
 
   if (GTK_IS_WIDGET (child)) {
     gtk_buildable_child_deprecation_warning (buildable, builder, NULL, "extra-child");
-    adw_alert_dialog_set_extra_child (self, GTK_WIDGET (child));
+    adap_alert_dialog_set_extra_child (self, GTK_WIDGET (child));
   } else {
     parent_buildable_iface->add_child (buildable, builder, child, type);
   }
 }
 
 static void
-adw_alert_dialog_buildable_init (GtkBuildableIface *iface)
+adap_alert_dialog_buildable_init (GtkBuildableIface *iface)
 {
   parent_buildable_iface = g_type_interface_peek_parent (iface);
 
-  iface->add_child = adw_alert_dialog_buildable_add_child;
-  iface->custom_tag_start = adw_alert_dialog_buildable_custom_tag_start;
-  iface->custom_finished = adw_alert_dialog_buildable_custom_finished;
+  iface->add_child = adap_alert_dialog_buildable_add_child;
+  iface->custom_tag_start = adap_alert_dialog_buildable_custom_tag_start;
+  iface->custom_finished = adap_alert_dialog_buildable_custom_finished;
 }
 
 /**
- * adw_alert_dialog_new:
+ * adap_alert_dialog_new:
  * @heading: (nullable): the heading
  * @body: (nullable): the body text
  *
- * Creates a new `AdwAlertDialog`.
+ * Creates a new `AdapAlertDialog`.
  *
  * @heading and @body can be set to `NULL`. This can be useful if they need to
  * be formatted or use markup. In that case, set them to `NULL` and call
  * [method@AlertDialog.format_body] or similar methods afterwards:
  *
  * ```c
- * AdwDialog *dialog;
+ * AdapDialog *dialog;
  *
- * dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
- * adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+ * dialog = adap_alert_dialog_new (_("Replace File?"), NULL);
+ * adap_alert_dialog_format_body (ADAP_ALERT_DIALOG (dialog),
  *                               _("A file named “%s” already exists.  Do you want to replace it?"),
  *                               filename);
  * ```
  *
- * Returns: the newly created `AdwAlertDialog`
+ * Returns: the newly created `AdapAlertDialog`
  *
  * Since: 1.5
  */
-AdwDialog *
-adw_alert_dialog_new (const char *heading,
+AdapDialog *
+adap_alert_dialog_new (const char *heading,
                       const char *body)
 {
-  AdwDialog *dialog;
+  AdapDialog *dialog;
 
-  dialog = g_object_new (ADW_TYPE_ALERT_DIALOG, NULL);
+  dialog = g_object_new (ADAP_TYPE_ALERT_DIALOG, NULL);
 
   if (heading)
-    adw_alert_dialog_set_heading (ADW_ALERT_DIALOG (dialog), heading);
+    adap_alert_dialog_set_heading (ADAP_ALERT_DIALOG (dialog), heading);
 
   if (body)
-    adw_alert_dialog_set_body (ADW_ALERT_DIALOG (dialog), body);
+    adap_alert_dialog_set_body (ADAP_ALERT_DIALOG (dialog), body);
 
   return dialog;
 }
 
 /**
- * adw_alert_dialog_get_heading:
+ * adap_alert_dialog_get_heading:
  * @self: an alert dialog
  *
  * Gets the heading of @self.
@@ -1442,19 +1442,19 @@ adw_alert_dialog_new (const char *heading,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_get_heading (AdwAlertDialog *self)
+adap_alert_dialog_get_heading (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->heading;
 }
 
 /**
- * adw_alert_dialog_set_heading:
+ * adap_alert_dialog_set_heading:
  * @self: an alert dialog
  * @heading: (nullable): the heading of @self
  *
@@ -1463,15 +1463,15 @@ adw_alert_dialog_get_heading (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_heading (AdwAlertDialog *self,
+adap_alert_dialog_set_heading (AdapAlertDialog *self,
                               const char     *heading)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (heading != NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   if (!g_set_str (&priv->heading, heading))
     return;
@@ -1492,7 +1492,7 @@ adw_alert_dialog_set_heading (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_heading_use_markup:
+ * adap_alert_dialog_get_heading_use_markup:
  * @self: an alert dialog
  *
  * Gets whether the heading of @self includes Pango markup.
@@ -1502,19 +1502,19 @@ adw_alert_dialog_set_heading (AdwAlertDialog *self,
  * Since: 1.5
  */
 gboolean
-adw_alert_dialog_get_heading_use_markup (AdwAlertDialog *self)
+adap_alert_dialog_get_heading_use_markup (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->heading_use_markup;
 }
 
 /**
- * adw_alert_dialog_set_heading_use_markup:
+ * adap_alert_dialog_set_heading_use_markup:
  * @self: an alert dialog
  * @use_markup: whether to use markup for heading
  *
@@ -1525,14 +1525,14 @@ adw_alert_dialog_get_heading_use_markup (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_heading_use_markup (AdwAlertDialog *self,
+adap_alert_dialog_set_heading_use_markup (AdapAlertDialog *self,
                                          gboolean        use_markup)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   use_markup = !!use_markup;
 
@@ -1551,7 +1551,7 @@ adw_alert_dialog_set_heading_use_markup (AdwAlertDialog *self,
 
 
 /**
- * adw_alert_dialog_format_heading:
+ * adap_alert_dialog_format_heading:
  * @self: an alert dialog
  * @format: the formatted string for the heading
  * @...: the parameters to insert into @format
@@ -1563,18 +1563,18 @@ adw_alert_dialog_set_heading_use_markup (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_format_heading (AdwAlertDialog *self,
+adap_alert_dialog_format_heading (AdapAlertDialog *self,
                                  const char     *format,
                                  ...)
 {
   va_list args;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (format != NULL);
 
   g_object_freeze_notify (G_OBJECT (self));
 
-  adw_alert_dialog_set_heading_use_markup (self, FALSE);
+  adap_alert_dialog_set_heading_use_markup (self, FALSE);
 
   if (format) {
     char *heading;
@@ -1583,18 +1583,18 @@ adw_alert_dialog_format_heading (AdwAlertDialog *self,
     heading = g_strdup_vprintf (format, args);
     va_end (args);
 
-    adw_alert_dialog_set_heading (self, heading);
+    adap_alert_dialog_set_heading (self, heading);
 
     g_free (heading);
   } else {
-    adw_alert_dialog_set_heading (self, NULL);
+    adap_alert_dialog_set_heading (self, NULL);
   }
 
   g_object_thaw_notify (G_OBJECT (self));
 }
 
 /**
- * adw_alert_dialog_format_heading_markup:
+ * adap_alert_dialog_format_heading_markup:
  * @self: an alert dialog
  * @format: the formatted string for the heading with Pango markup
  * @...: the parameters to insert into @format
@@ -1612,18 +1612,18 @@ adw_alert_dialog_format_heading (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_format_heading_markup (AdwAlertDialog *self,
+adap_alert_dialog_format_heading_markup (AdapAlertDialog *self,
                                         const char     *format,
                                         ...)
 {
   va_list args;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (format != NULL);
 
   g_object_freeze_notify (G_OBJECT (self));
 
-  adw_alert_dialog_set_heading_use_markup (self, TRUE);
+  adap_alert_dialog_set_heading_use_markup (self, TRUE);
 
   if (format) {
     char *heading;
@@ -1632,18 +1632,18 @@ adw_alert_dialog_format_heading_markup (AdwAlertDialog *self,
     heading = g_markup_vprintf_escaped (format, args);
     va_end (args);
 
-    adw_alert_dialog_set_heading (self, heading);
+    adap_alert_dialog_set_heading (self, heading);
 
     g_free (heading);
   } else {
-    adw_alert_dialog_set_heading (self, "");
+    adap_alert_dialog_set_heading (self, "");
   }
 
   g_object_thaw_notify (G_OBJECT (self));
 }
 
 /**
- * adw_alert_dialog_get_body:
+ * adap_alert_dialog_get_body:
  * @self: an alert dialog
  *
  * Gets the body text of @self.
@@ -1653,19 +1653,19 @@ adw_alert_dialog_format_heading_markup (AdwAlertDialog *self,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_get_body (AdwAlertDialog *self)
+adap_alert_dialog_get_body (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->body;
 }
 
 /**
- * adw_alert_dialog_set_body:
+ * adap_alert_dialog_set_body:
  * @self: an alert dialog
  * @body: the body of @self
  *
@@ -1674,15 +1674,15 @@ adw_alert_dialog_get_body (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_body (AdwAlertDialog *self,
+adap_alert_dialog_set_body (AdapAlertDialog *self,
                            const char     *body)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (body != NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   if (!g_set_str (&priv->body, body))
     return;
@@ -1699,7 +1699,7 @@ adw_alert_dialog_set_body (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_body_use_markup:
+ * adap_alert_dialog_get_body_use_markup:
  * @self: an alert dialog
  *
  * Gets whether the body text of @self includes Pango markup.
@@ -1709,19 +1709,19 @@ adw_alert_dialog_set_body (AdwAlertDialog *self,
  * Since: 1.5
  */
 gboolean
-adw_alert_dialog_get_body_use_markup (AdwAlertDialog *self)
+adap_alert_dialog_get_body_use_markup (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->body_use_markup;
 }
 
 /**
- * adw_alert_dialog_set_body_use_markup:
+ * adap_alert_dialog_set_body_use_markup:
  * @self: an alert dialog
  * @use_markup: whether to use markup for body text
  *
@@ -1732,14 +1732,14 @@ adw_alert_dialog_get_body_use_markup (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_body_use_markup (AdwAlertDialog *self,
+adap_alert_dialog_set_body_use_markup (AdapAlertDialog *self,
                                       gboolean        use_markup)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   use_markup = !!use_markup;
 
@@ -1754,7 +1754,7 @@ adw_alert_dialog_set_body_use_markup (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_format_body:
+ * adap_alert_dialog_format_body:
  * @self: an alert dialog
  * @format: the formatted string for the body text
  * @...: the parameters to insert into @format
@@ -1766,18 +1766,18 @@ adw_alert_dialog_set_body_use_markup (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_format_body (AdwAlertDialog *self,
+adap_alert_dialog_format_body (AdapAlertDialog *self,
                               const char     *format,
                               ...)
 {
   va_list args;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (format != NULL);
 
   g_object_freeze_notify (G_OBJECT (self));
 
-  adw_alert_dialog_set_body_use_markup (self, FALSE);
+  adap_alert_dialog_set_body_use_markup (self, FALSE);
 
   if (format) {
     char *body;
@@ -1786,18 +1786,18 @@ adw_alert_dialog_format_body (AdwAlertDialog *self,
     body = g_strdup_vprintf (format, args);
     va_end (args);
 
-    adw_alert_dialog_set_body (self, body);
+    adap_alert_dialog_set_body (self, body);
 
     g_free (body);
   } else {
-    adw_alert_dialog_set_body (self, "");
+    adap_alert_dialog_set_body (self, "");
   }
 
   g_object_thaw_notify (G_OBJECT (self));
 }
 
 /**
- * adw_alert_dialog_format_body_markup:
+ * adap_alert_dialog_format_body_markup:
  * @self: an alert dialog
  * @format: the formatted string for the body text with Pango markup
  * @...: the parameters to insert into @format
@@ -1815,18 +1815,18 @@ adw_alert_dialog_format_body (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_format_body_markup (AdwAlertDialog *self,
+adap_alert_dialog_format_body_markup (AdapAlertDialog *self,
                                      const char     *format,
                                      ...)
 {
   va_list args;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (format != NULL);
 
   g_object_freeze_notify (G_OBJECT (self));
 
-  adw_alert_dialog_set_body_use_markup (self, TRUE);
+  adap_alert_dialog_set_body_use_markup (self, TRUE);
 
   if (format) {
     char *body;
@@ -1835,18 +1835,18 @@ adw_alert_dialog_format_body_markup (AdwAlertDialog *self,
     body = g_markup_vprintf_escaped (format, args);
     va_end (args);
 
-    adw_alert_dialog_set_body (self, body);
+    adap_alert_dialog_set_body (self, body);
 
     g_free (body);
   } else {
-    adw_alert_dialog_set_body (self, NULL);
+    adap_alert_dialog_set_body (self, NULL);
   }
 
   g_object_thaw_notify (G_OBJECT (self));
 }
 
 /**
- * adw_alert_dialog_get_extra_child:
+ * adap_alert_dialog_get_extra_child:
  * @self: an alert dialog
  *
  * Gets the child widget of @self.
@@ -1856,19 +1856,19 @@ adw_alert_dialog_format_body_markup (AdwAlertDialog *self,
  * Since: 1.5
  */
 GtkWidget *
-adw_alert_dialog_get_extra_child (AdwAlertDialog *self)
+adap_alert_dialog_get_extra_child (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->child;
 }
 
 /**
- * adw_alert_dialog_set_extra_child:
+ * adap_alert_dialog_set_extra_child:
  * @self: an alert dialog
  * @child: (nullable): the child widget
  *
@@ -1879,15 +1879,15 @@ adw_alert_dialog_get_extra_child (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_extra_child (AdwAlertDialog *self,
+adap_alert_dialog_set_extra_child (AdapAlertDialog *self,
                                   GtkWidget      *child)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (child == NULL || GTK_IS_WIDGET (child));
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   if (child == priv->child)
     return;
@@ -1898,7 +1898,7 @@ adw_alert_dialog_set_extra_child (AdwAlertDialog *self,
   g_clear_pointer (&priv->child_visible_binding, g_binding_unbind);
 
   priv->child = child;
-  adw_bin_set_child (ADW_BIN (priv->child_bin), child);
+  adap_bin_set_child (ADAP_BIN (priv->child_bin), child);
 
   if (child) {
     priv->child_visible_binding =
@@ -1913,7 +1913,7 @@ adw_alert_dialog_set_extra_child (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_prefer_wide_layout:
+ * adap_alert_dialog_get_prefer_wide_layout:
  * @self: an alert dialog
  *
  * Gets whether @self prefers horizontal button layout.
@@ -1923,25 +1923,25 @@ adw_alert_dialog_set_extra_child (AdwAlertDialog *self,
  * Since: 1.6
  */
 gboolean
-adw_alert_dialog_get_prefer_wide_layout (AdwAlertDialog *self)
+adap_alert_dialog_get_prefer_wide_layout (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return priv->prefer_wide_layout;
 }
 
 /**
- * adw_alert_dialog_set_prefer_wide_layout:
+ * adap_alert_dialog_set_prefer_wide_layout:
  * @self: an alert dialog
  * @prefer_wide_layout: whether to prefer wide layout
  *
  * Whether to prefer horizontal button layout.
  *
- * `AdwAlertDialog` can present buttons horizontally or vertically depending
+ * `AdapAlertDialog` can present buttons horizontally or vertically depending
  * on available space, how many buttons there are and how wide they are.
  *
  * By default it will prefer to stack buttons vertically at medium sizes.
@@ -1958,14 +1958,14 @@ adw_alert_dialog_get_prefer_wide_layout (AdwAlertDialog *self)
  * Since: 1.6
  */
 void
-adw_alert_dialog_set_prefer_wide_layout (AdwAlertDialog *self,
+adap_alert_dialog_set_prefer_wide_layout (AdapAlertDialog *self,
                                          gboolean        prefer_wide_layout)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   prefer_wide_layout = !!prefer_wide_layout;
 
@@ -1980,7 +1980,7 @@ adw_alert_dialog_set_prefer_wide_layout (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_add_response:
+ * adap_alert_dialog_add_response:
  * @self: an alert dialog
  * @id: the response ID
  * @label: the response label
@@ -2005,22 +2005,22 @@ adw_alert_dialog_set_prefer_wide_layout (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_add_response (AdwAlertDialog *self,
+adap_alert_dialog_add_response (AdapAlertDialog *self,
                                const char     *id,
                                const char     *label)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (id != NULL);
   g_return_if_fail (label != NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   if (find_response (self, id)) {
     g_critical ("Trying to add a response with id '%s' to an "
-                "AdwAlertDialog, but such a response already exists", id);
+                "AdapAlertDialog, but such a response already exists", id);
     return;
   }
 
@@ -2029,7 +2029,7 @@ adw_alert_dialog_add_response (AdwAlertDialog *self,
   info->dialog = self;
   info->id = g_quark_from_string (id);
   info->label = g_strdup (label);
-  info->appearance = ADW_RESPONSE_DEFAULT;
+  info->appearance = ADAP_RESPONSE_DEFAULT;
   info->enabled = TRUE;
 
   info->button = create_response_button (self, info);
@@ -2039,11 +2039,11 @@ adw_alert_dialog_add_response (AdwAlertDialog *self,
   g_hash_table_insert (priv->id_to_response, g_strdup (id), info);
 
   if (priv->default_response == info->id)
-    adw_dialog_set_default_widget (ADW_DIALOG (self), info->button);
+    adap_dialog_set_default_widget (ADAP_DIALOG (self), info->button);
 }
 
 /**
- * adw_alert_dialog_add_responses: (skip)
+ * adap_alert_dialog_add_responses: (skip)
  * @self: an alert dialog
  * @first_id: response id
  * @...: label for first response, then more id-label pairs
@@ -2057,7 +2057,7 @@ adw_alert_dialog_add_response (AdwAlertDialog *self,
  * Example:
  *
  * ```c
- * adw_alert_dialog_add_responses (dialog,
+ * adap_alert_dialog_add_responses (dialog,
  *                                 "cancel",  _("_Cancel"),
  *                                 "discard", _("_Discard"),
  *                                 "save",    _("_Save"),
@@ -2067,14 +2067,14 @@ adw_alert_dialog_add_response (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_add_responses (AdwAlertDialog *self,
+adap_alert_dialog_add_responses (AdapAlertDialog *self,
                                 const char     *first_id,
                                 ...)
 {
   va_list args;
   const char *id, *label;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
 
   if (!first_id)
     return;
@@ -2085,7 +2085,7 @@ adw_alert_dialog_add_responses (AdwAlertDialog *self,
   label = va_arg (args, const char *);
 
   while (id) {
-    adw_alert_dialog_add_response (self, id, label);
+    adap_alert_dialog_add_response (self, id, label);
 
     id = va_arg (args, const char *);
     if (!id)
@@ -2098,7 +2098,7 @@ adw_alert_dialog_add_responses (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_remove_response:
+ * adap_alert_dialog_remove_response:
  * @self: an alert dialog
  * @id: the response ID
  *
@@ -2107,27 +2107,27 @@ adw_alert_dialog_add_responses (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_remove_response (AdwAlertDialog *self,
+adap_alert_dialog_remove_response (AdapAlertDialog *self,
                                   const char     *id)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (id != NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
   info = find_response (self, id);
 
   if (!info) {
     g_critical ("Trying to remove a response with id '%s' from an "
-                "AdwAlertDialog, but such a response does not exist",
+                "AdapAlertDialog, but such a response does not exist",
                 id);
     return;
   }
 
   if (priv->default_response == info->id)
-    adw_dialog_set_default_widget (ADW_DIALOG (self), NULL);
+    adap_dialog_set_default_widget (ADAP_DIALOG (self), NULL);
 
   gtk_widget_unparent (info->button);
 
@@ -2136,7 +2136,7 @@ adw_alert_dialog_remove_response (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_response_label:
+ * adap_alert_dialog_get_response_label:
  * @self: an alert dialog
  * @response: a response ID
  *
@@ -2149,14 +2149,14 @@ adw_alert_dialog_remove_response (AdwAlertDialog *self,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_get_response_label (AdwAlertDialog *self,
+adap_alert_dialog_get_response_label (AdapAlertDialog *self,
                                      const char     *response)
 {
   ResponseInfo *info;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
   g_return_val_if_fail (response != NULL, NULL);
-  g_return_val_if_fail (adw_alert_dialog_has_response (self, response), NULL);
+  g_return_val_if_fail (adap_alert_dialog_has_response (self, response), NULL);
 
   info = find_response (self, response);
 
@@ -2164,7 +2164,7 @@ adw_alert_dialog_get_response_label (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_set_response_label:
+ * adap_alert_dialog_set_response_label:
  * @self: an alert dialog
  * @response: a response ID
  * @label: the label of @response
@@ -2177,16 +2177,16 @@ adw_alert_dialog_get_response_label (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_response_label (AdwAlertDialog *self,
+adap_alert_dialog_set_response_label (AdapAlertDialog *self,
                                      const char     *response,
                                      const char     *label)
 {
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (response != NULL);
   g_return_if_fail (label != NULL);
-  g_return_if_fail (adw_alert_dialog_has_response (self, response));
+  g_return_if_fail (adap_alert_dialog_has_response (self, response));
 
   info = find_response (self, response);
 
@@ -2196,7 +2196,7 @@ adw_alert_dialog_set_response_label (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_response_appearance:
+ * adap_alert_dialog_get_response_appearance:
  * @self: an alert dialog
  * @response: a response ID
  *
@@ -2208,15 +2208,15 @@ adw_alert_dialog_set_response_label (AdwAlertDialog *self,
  *
  * Since: 1.5
  */
-AdwResponseAppearance
-adw_alert_dialog_get_response_appearance (AdwAlertDialog *self,
+AdapResponseAppearance
+adap_alert_dialog_get_response_appearance (AdapAlertDialog *self,
                                           const char     *response)
 {
   ResponseInfo *info;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
   g_return_val_if_fail (response != NULL, FALSE);
-  g_return_val_if_fail (adw_alert_dialog_has_response (self, response), FALSE);
+  g_return_val_if_fail (adap_alert_dialog_has_response (self, response), FALSE);
 
   info = find_response (self, response);
 
@@ -2224,7 +2224,7 @@ adw_alert_dialog_get_response_appearance (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_set_response_appearance:
+ * adap_alert_dialog_set_response_appearance:
  * @self: an alert dialog
  * @response: a response ID
  * @appearance: appearance for @response
@@ -2236,32 +2236,32 @@ adw_alert_dialog_get_response_appearance (AdwAlertDialog *self,
  *   <img src="alert-dialog-appearance.png" alt="alert-dialog-appearance">
  * </picture>
  *
- * Use [enum@Adw.ResponseAppearance.suggested] to mark important responses such
+ * Use [enum@Adap.ResponseAppearance.suggested] to mark important responses such
  * as the affirmative action, like the Save button in the example.
  *
- * Use [enum@Adw.ResponseAppearance.destructive] to draw attention to the
+ * Use [enum@Adap.ResponseAppearance.destructive] to draw attention to the
  * potentially damaging consequences of using @response. This appearance acts as
  * a warning to the user. The Discard button in the example is using this
  * appearance.
  *
- * The default appearance is [enum@Adw.ResponseAppearance.default].
+ * The default appearance is [enum@Adap.ResponseAppearance.default].
  *
  * Negative responses like Cancel or Close should use the default appearance.
  *
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_response_appearance (AdwAlertDialog        *self,
+adap_alert_dialog_set_response_appearance (AdapAlertDialog        *self,
                                           const char            *response,
-                                          AdwResponseAppearance  appearance)
+                                          AdapResponseAppearance  appearance)
 {
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (response != NULL);
-  g_return_if_fail (appearance >= ADW_RESPONSE_DEFAULT &&
-                    appearance <= ADW_RESPONSE_DESTRUCTIVE);
-  g_return_if_fail (adw_alert_dialog_has_response (self, response));
+  g_return_if_fail (appearance >= ADAP_RESPONSE_DEFAULT &&
+                    appearance <= ADAP_RESPONSE_DESTRUCTIVE);
+  g_return_if_fail (adap_alert_dialog_has_response (self, response));
 
   info = find_response (self, response);
 
@@ -2270,19 +2270,19 @@ adw_alert_dialog_set_response_appearance (AdwAlertDialog        *self,
 
   info->appearance = appearance;
 
-  if (info->appearance == ADW_RESPONSE_SUGGESTED)
+  if (info->appearance == ADAP_RESPONSE_SUGGESTED)
     gtk_widget_add_css_class (info->button, "suggested-action");
   else
     gtk_widget_remove_css_class (info->button, "suggested-action");
 
-  if (info->appearance == ADW_RESPONSE_DESTRUCTIVE)
+  if (info->appearance == ADAP_RESPONSE_DESTRUCTIVE)
     gtk_widget_add_css_class (info->button, "destructive-action");
   else
     gtk_widget_remove_css_class (info->button, "destructive-action");
 }
 
 /**
- * adw_alert_dialog_get_response_enabled:
+ * adap_alert_dialog_get_response_enabled:
  * @self: an alert dialog
  * @response: a response ID
  *
@@ -2295,14 +2295,14 @@ adw_alert_dialog_set_response_appearance (AdwAlertDialog        *self,
  * Since: 1.5
  */
 gboolean
-adw_alert_dialog_get_response_enabled (AdwAlertDialog *self,
+adap_alert_dialog_get_response_enabled (AdapAlertDialog *self,
                                        const char     *response)
 {
   ResponseInfo *info;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
   g_return_val_if_fail (response != NULL, FALSE);
-  g_return_val_if_fail (adw_alert_dialog_has_response (self, response), FALSE);
+  g_return_val_if_fail (adap_alert_dialog_has_response (self, response), FALSE);
 
   info = find_response (self, response);
 
@@ -2310,7 +2310,7 @@ adw_alert_dialog_get_response_enabled (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_set_response_enabled:
+ * adap_alert_dialog_set_response_enabled:
  * @self: an alert dialog
  * @response: a response ID
  * @enabled: whether to enable @response
@@ -2329,15 +2329,15 @@ adw_alert_dialog_get_response_enabled (AdwAlertDialog *self,
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_response_enabled (AdwAlertDialog *self,
+adap_alert_dialog_set_response_enabled (AdapAlertDialog *self,
                                        const char     *response,
                                        gboolean        enabled)
 {
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (response != NULL);
-  g_return_if_fail (adw_alert_dialog_has_response (self, response));
+  g_return_if_fail (adap_alert_dialog_has_response (self, response));
 
   info = find_response (self, response);
 
@@ -2352,7 +2352,7 @@ adw_alert_dialog_set_response_enabled (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_get_default_response:
+ * adap_alert_dialog_get_default_response:
  * @self: an alert dialog
  *
  * Gets the ID of the default response of @self.
@@ -2362,13 +2362,13 @@ adw_alert_dialog_set_response_enabled (AdwAlertDialog *self,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_get_default_response (AdwAlertDialog *self)
+adap_alert_dialog_get_default_response (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   if (!priv->default_response)
     return NULL;
@@ -2377,7 +2377,7 @@ adw_alert_dialog_get_default_response (AdwAlertDialog *self)
 }
 
 /**
- * adw_alert_dialog_set_default_response:
+ * adap_alert_dialog_set_default_response:
  * @self: an alert dialog
  * @response: (nullable): the default response ID
  *
@@ -2394,16 +2394,16 @@ adw_alert_dialog_get_default_response (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_default_response (AdwAlertDialog *self,
+adap_alert_dialog_set_default_response (AdapAlertDialog *self,
                                        const char     *response)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
   GQuark quark;
   ResponseInfo *info;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
   quark = g_quark_from_string (response);
 
   if (quark == priv->default_response)
@@ -2414,13 +2414,13 @@ adw_alert_dialog_set_default_response (AdwAlertDialog *self,
   info = find_response (self, response);
 
   if (info)
-    adw_dialog_set_default_widget (ADW_DIALOG (self), info->button);
+    adap_dialog_set_default_widget (ADAP_DIALOG (self), info->button);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_DEFAULT_RESPONSE]);
 }
 
 /**
- * adw_alert_dialog_get_close_response:
+ * adap_alert_dialog_get_close_response:
  * @self: an alert dialog
  *
  * Gets the ID of the close response of @self.
@@ -2430,19 +2430,19 @@ adw_alert_dialog_set_default_response (AdwAlertDialog *self,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_get_close_response (AdwAlertDialog *self)
+adap_alert_dialog_get_close_response (AdapAlertDialog *self)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
 
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
 
   return g_quark_to_string (priv->close_response);
 }
 
 /**
- * adw_alert_dialog_set_close_response:
+ * adap_alert_dialog_set_close_response:
  * @self: an alert dialog
  * @response: the close response ID
  *
@@ -2458,16 +2458,16 @@ adw_alert_dialog_get_close_response (AdwAlertDialog *self)
  * Since: 1.5
  */
 void
-adw_alert_dialog_set_close_response (AdwAlertDialog *self,
+adap_alert_dialog_set_close_response (AdapAlertDialog *self,
                                      const char     *response)
 {
-  AdwAlertDialogPrivate *priv;
+  AdapAlertDialogPrivate *priv;
   GQuark quark;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (response != NULL);
 
-  priv = adw_alert_dialog_get_instance_private (self);
+  priv = adap_alert_dialog_get_instance_private (self);
   quark = g_quark_from_string (response);
 
   if (quark == priv->close_response)
@@ -2479,7 +2479,7 @@ adw_alert_dialog_set_close_response (AdwAlertDialog *self,
 }
 
 /**
- * adw_alert_dialog_has_response:
+ * adap_alert_dialog_has_response:
  * @self: an alert dialog
  * @response: response ID
  *
@@ -2490,10 +2490,10 @@ adw_alert_dialog_set_close_response (AdwAlertDialog *self,
  * Since: 1.5
  */
 gboolean
-adw_alert_dialog_has_response (AdwAlertDialog *self,
+adap_alert_dialog_has_response (AdapAlertDialog *self,
                                const char     *response)
 {
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), FALSE);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), FALSE);
   g_return_val_if_fail (response != NULL, FALSE);
 
   return find_response (self, response) != NULL;
@@ -2503,7 +2503,7 @@ static void choose_cancelled_cb (GCancellable *cancellable,
                                  GTask        *task);
 
 static void
-choose_response_cb (AdwAlertDialog *dialog,
+choose_response_cb (AdapAlertDialog *dialog,
                     const char     *response,
                     GTask          *task)
 {
@@ -2523,14 +2523,14 @@ static void
 choose_cancelled_cb (GCancellable *cancellable,
                      GTask        *task)
 {
-  AdwAlertDialog *self = g_task_get_source_object (task);
-  AdwAlertDialogPrivate *priv = adw_alert_dialog_get_instance_private (self);
+  AdapAlertDialog *self = g_task_get_source_object (task);
+  AdapAlertDialogPrivate *priv = adap_alert_dialog_get_instance_private (self);
 
   emit_response (self, priv->close_response);
 }
 
 /**
- * adw_alert_dialog_choose:
+ * adap_alert_dialog_choose:
  * @self: an alert dialog
  * @parent: (nullable): the parent widget
  * @cancellable: (nullable): a `GCancellable` to cancel the operation
@@ -2545,7 +2545,7 @@ choose_cancelled_cb (GCancellable *cancellable,
  * Since: 1.5
  */
 void
-adw_alert_dialog_choose (AdwAlertDialog      *self,
+adap_alert_dialog_choose (AdapAlertDialog      *self,
                          GtkWidget           *parent,
                          GCancellable        *cancellable,
                          GAsyncReadyCallback  callback,
@@ -2553,22 +2553,22 @@ adw_alert_dialog_choose (AdwAlertDialog      *self,
 {
   GTask *task;
 
-  g_return_if_fail (ADW_IS_ALERT_DIALOG (self));
+  g_return_if_fail (ADAP_IS_ALERT_DIALOG (self));
   g_return_if_fail (parent == NULL || GTK_IS_WIDGET (parent));
 
   task = g_task_new (self, cancellable, callback, user_data);
-  g_task_set_source_tag (task, adw_alert_dialog_choose);
+  g_task_set_source_tag (task, adap_alert_dialog_choose);
 
   if (cancellable)
     g_signal_connect (cancellable, "cancelled", G_CALLBACK (choose_cancelled_cb), task);
 
   g_signal_connect (self, "response", G_CALLBACK (choose_response_cb), task);
 
-  adw_dialog_present (ADW_DIALOG (self), parent);
+  adap_dialog_present (ADAP_DIALOG (self), parent);
 }
 
 /**
- * adw_alert_dialog_choose_finish:
+ * adap_alert_dialog_choose_finish:
  * @self: an alert dialog
  * @result: a `GAsyncResult`
  *
@@ -2580,13 +2580,13 @@ adw_alert_dialog_choose (AdwAlertDialog      *self,
  * Since: 1.5
  */
 const char *
-adw_alert_dialog_choose_finish (AdwAlertDialog *self,
+adap_alert_dialog_choose_finish (AdapAlertDialog *self,
                                 GAsyncResult   *result)
 {
   GQuark id;
-  g_return_val_if_fail (ADW_IS_ALERT_DIALOG (self), NULL);
+  g_return_val_if_fail (ADAP_IS_ALERT_DIALOG (self), NULL);
   g_return_val_if_fail (g_task_is_valid (result, self), NULL);
-  g_return_val_if_fail (g_task_get_source_tag (G_TASK (result)) == adw_alert_dialog_choose, NULL);
+  g_return_val_if_fail (g_task_get_source_tag (G_TASK (result)) == adap_alert_dialog_choose, NULL);
 
   id = g_task_propagate_int (G_TASK (result), NULL);
 

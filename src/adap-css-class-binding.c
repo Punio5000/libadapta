@@ -22,23 +22,23 @@
 
 #include "config.h"
 
-#include "adw-css-class-binding.h"
+#include "adap-css-class-binding.h"
 
-#include "adw-marshalers.h"
+#include "adap-marshalers.h"
 
 /**
- * AdwCssClassBinding:
+ * AdapCssClassBinding:
  *
  * A binding between a [class@GObject.Object] property and a CSS class on a
  * [class@Gtk.Widget].
  *
- * To create a binding, use [func@Adw.bind_property_to_css_class].
+ * To create a binding, use [func@Adap.bind_property_to_css_class].
  *
  * Whenever the source property changes, a CSS class is toggled on the target
  * object; for instance, given the following binding:
  *
  * ```c
- * adw_bind_property_to_css_class (source, "property",
+ * adap_bind_property_to_css_class (source, "property",
  *                                 target, "css-class",
  *                                 G_BINDING_DEFAULT);
  * ```
@@ -46,14 +46,14 @@
  * when `property` is a boolean property, `css-class` will be set every time the
  * value of `property` is changed to `TRUE`, and vice versa.
  *
- * Using [func@Adw.bind_property_to_css_class_full], it's possible to define a
+ * Using [func@Adap.bind_property_to_css_class_full], it's possible to define a
  * custom mapping between a property and the boolean enable state, that is,
  * defining a mapping between any arbitrary property type and a boolean type.
  * This allows for any property, not just boolean properties, to be bound to a
  * CSS class; for instance, the following binding
  *
  * ```c
- * adw_bind_property_to_css_class_full (source, "property",
+ * adap_bind_property_to_css_class_full (source, "property",
  *                                      target, "css-class",
  *                                      G_BINDING_DEFAULT,
  *                                      int_to_bool,
@@ -79,7 +79,7 @@
  * Since: 1.10
  */
 
-struct _AdwCssClassBinding
+struct _AdapCssClassBinding
 {
   GObject parent_instance;
 
@@ -98,13 +98,13 @@ struct _AdwCssClassBinding
   gboolean freeze;
   gboolean target_weak_ref;
 
-  AdwCssClassBindingMapToClassFunc map_to_class;
-  AdwCssClassBindingMapToPropertyFunc map_to_property;
+  AdapCssClassBindingMapToClassFunc map_to_class;
+  AdapCssClassBindingMapToPropertyFunc map_to_property;
   gpointer user_data;
   GDestroyNotify destroy_notify;
 };
 
-G_DEFINE_FINAL_TYPE (AdwCssClassBinding, adw_css_class_binding, G_TYPE_OBJECT);
+G_DEFINE_FINAL_TYPE (AdapCssClassBinding, adap_css_class_binding, G_TYPE_OBJECT);
 
 enum {
   PROP_0,
@@ -119,7 +119,7 @@ enum {
 static GParamSpec *props[LAST_PROP];
 
 static gboolean
-default_property_to_class_map (AdwCssClassBinding *self,
+default_property_to_class_map (AdapCssClassBinding *self,
                                const GValue       *value,
                                gpointer            user_data)
 {
@@ -164,7 +164,7 @@ default_property_to_class_map (AdwCssClassBinding *self,
 }
 
 static gboolean
-default_property_to_class_invert_map (AdwCssClassBinding *self,
+default_property_to_class_invert_map (AdapCssClassBinding *self,
                                       const GValue       *value,
                                       gpointer            user_data)
 {
@@ -179,7 +179,7 @@ default_property_to_class_invert_map (AdwCssClassBinding *self,
 }
 
 static void
-default_class_to_property_map (AdwCssClassBinding *self,
+default_class_to_property_map (AdapCssClassBinding *self,
                                gboolean            class_value,
                                GValue             *property_value,
                                gpointer            user_data)
@@ -190,7 +190,7 @@ default_class_to_property_map (AdwCssClassBinding *self,
 }
 
 static void
-default_class_to_property_invert_map (AdwCssClassBinding *self,
+default_class_to_property_invert_map (AdapCssClassBinding *self,
                                       gboolean            class_value,
                                       GValue             *property_value,
                                       gpointer            user_data)
@@ -204,7 +204,7 @@ static void
 weak_notify (gpointer  user_data,
              GObject  *where_the_object_was)
 {
-  AdwCssClassBinding *self = ADW_CSS_CLASS_BINDING (user_data);
+  AdapCssClassBinding *self = ADAP_CSS_CLASS_BINDING (user_data);
   gboolean remove_binding = FALSE;
 
   if (self->source) {
@@ -254,7 +254,7 @@ weak_notify (gpointer  user_data,
 static void
 on_source_notify_cb (GObject            *source,
                      GParamSpec         *pspec,
-                     AdwCssClassBinding *self)
+                     AdapCssClassBinding *self)
 {
   GObject *target;
   gboolean ret;
@@ -289,7 +289,7 @@ on_source_notify_cb (GObject            *source,
 static void
 on_target_notify_cb (GObject            *target,
                      GParamSpec         *pspec,
-                     AdwCssClassBinding *self)
+                     AdapCssClassBinding *self)
 {
   GObject *source;
   gboolean has_class;
@@ -321,12 +321,12 @@ on_target_notify_cb (GObject            *target,
 }
 
 static void
-adw_css_class_binding_get_property (GObject    *object,
+adap_css_class_binding_get_property (GObject    *object,
                                     guint       prop_id,
                                     GValue     *value,
                                     GParamSpec *pspec)
 {
-  AdwCssClassBinding *self = ADW_CSS_CLASS_BINDING (object);
+  AdapCssClassBinding *self = ADAP_CSS_CLASS_BINDING (object);
 
   switch (prop_id) {
   case PROP_FLAGS:
@@ -351,12 +351,12 @@ adw_css_class_binding_get_property (GObject    *object,
 }
 
 static void
-adw_css_class_binding_set_property (GObject      *object,
+adap_css_class_binding_set_property (GObject      *object,
                                     guint         prop_id,
                                     const GValue *value,
                                     GParamSpec   *pspec)
 {
-  AdwCssClassBinding *self = ADW_CSS_CLASS_BINDING (object);
+  AdapCssClassBinding *self = ADAP_CSS_CLASS_BINDING (object);
 
   switch (prop_id) {
   case PROP_FLAGS:
@@ -390,12 +390,12 @@ adw_css_class_binding_set_property (GObject      *object,
 }
 
 static void
-adw_css_class_binding_constructed (GObject *object)
+adap_css_class_binding_constructed (GObject *object)
 {
-  AdwCssClassBinding *self = ADW_CSS_CLASS_BINDING (object);
+  AdapCssClassBinding *self = ADAP_CSS_CLASS_BINDING (object);
   guint notify_signal_id;
 
-  G_OBJECT_CLASS (adw_css_class_binding_parent_class)->constructed (object);
+  G_OBJECT_CLASS (adap_css_class_binding_parent_class)->constructed (object);
 
   g_assert (self->source != NULL);
   g_assert (self->target != NULL);
@@ -426,9 +426,9 @@ adw_css_class_binding_constructed (GObject *object)
 }
 
 static void
-adw_css_class_binding_finalize (GObject *object)
+adap_css_class_binding_finalize (GObject *object)
 {
-  AdwCssClassBinding *self = ADW_CSS_CLASS_BINDING (object);
+  AdapCssClassBinding *self = ADAP_CSS_CLASS_BINDING (object);
 
   self->binding_removed = TRUE;
 
@@ -436,21 +436,21 @@ adw_css_class_binding_finalize (GObject *object)
   g_free (self->source_property);
   g_free (self->target_css_class);
 
-  G_OBJECT_CLASS (adw_css_class_binding_parent_class)->finalize (object);
+  G_OBJECT_CLASS (adap_css_class_binding_parent_class)->finalize (object);
 }
 
 static void
-adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
+adap_css_class_binding_class_init (AdapCssClassBindingClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  object_class->constructed = adw_css_class_binding_constructed;
-  object_class->get_property = adw_css_class_binding_get_property;
-  object_class->set_property = adw_css_class_binding_set_property;
-  object_class->finalize = adw_css_class_binding_finalize;
+  object_class->constructed = adap_css_class_binding_constructed;
+  object_class->get_property = adap_css_class_binding_get_property;
+  object_class->set_property = adap_css_class_binding_set_property;
+  object_class->finalize = adap_css_class_binding_finalize;
 
   /**
-   * AdwCssClassBinding:source:
+   * AdapCssClassBinding:source:
    *
    * The object to use as the source of the CSS class binding.
    *
@@ -462,7 +462,7 @@ adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
                          G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwCssClassBinding:target:
+   * AdapCssClassBinding:target:
    *
    * The widget to use as the target of the CSS class binding.
    *
@@ -474,7 +474,7 @@ adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
                          G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
   
   /**
-   * AdwCssClassBinding:source-property:
+   * AdapCssClassBinding:source-property:
    *
    * The name of the property that shoudl be used as the source of the binding.
    *
@@ -486,7 +486,7 @@ adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
                          G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
-   * AdwCssClassBinding:target-css-class:
+   * AdapCssClassBinding:target-css-class:
    *
    * The name of the CSS class that should be toggled on the target object.
    *
@@ -498,7 +498,7 @@ adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
                          G_PARAM_CONSTRUCT_ONLY | G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
  
   /**
-   * AdwCssClassBinding:flags:
+   * AdapCssClassBinding:flags:
    *
    * Flags to be used to control the binding.
    *
@@ -514,12 +514,12 @@ adw_css_class_binding_class_init (AdwCssClassBindingClass *klass)
 }
 
 static void
-adw_css_class_binding_init (AdwCssClassBinding *self)
+adap_css_class_binding_init (AdapCssClassBinding *self)
 {
 }
 
 /**
- * adw_css_class_binding_get_flags:
+ * adap_css_class_binding_get_flags:
  * @self: a binding
  *
  * Gets the flags passed when constructing the binding.
@@ -529,15 +529,15 @@ adw_css_class_binding_init (AdwCssClassBinding *self)
  * Since: 1.10
  */
 GBindingFlags
-adw_css_class_binding_get_flags (AdwCssClassBinding *self)
+adap_css_class_binding_get_flags (AdapCssClassBinding *self)
 {
-  g_return_val_if_fail (ADW_IS_CSS_CLASS_BINDING (self), G_BINDING_DEFAULT);
+  g_return_val_if_fail (ADAP_IS_CSS_CLASS_BINDING (self), G_BINDING_DEFAULT);
 
   return self->flags;
 }
 
 /**
- * adw_css_class_binding_get_source:
+ * adap_css_class_binding_get_source:
  * @self: a binding
  *
  * Gets the object instance passed as the source of the binding.
@@ -553,15 +553,15 @@ adw_css_class_binding_get_flags (AdwCssClassBinding *self)
  * Since: 1.10
  */
 GObject *
-adw_css_class_binding_get_source (AdwCssClassBinding *self)
+adap_css_class_binding_get_source (AdapCssClassBinding *self)
 {
-  g_return_val_if_fail (ADW_IS_CSS_CLASS_BINDING (self), NULL);
+  g_return_val_if_fail (ADAP_IS_CSS_CLASS_BINDING (self), NULL);
 
   return self->source;
 }
 
 /**
- * adw_css_class_binding_get_target:
+ * adap_css_class_binding_get_target:
  * @self: a binding
  *
  * Gets the widget instance passed as the target of the binding.
@@ -577,15 +577,15 @@ adw_css_class_binding_get_source (AdwCssClassBinding *self)
  * Since: 1.10
  */
 GtkWidget *
-adw_css_class_binding_get_target (AdwCssClassBinding *self)
+adap_css_class_binding_get_target (AdapCssClassBinding *self)
 {
-  g_return_val_if_fail (ADW_IS_CSS_CLASS_BINDING (self), NULL);
+  g_return_val_if_fail (ADAP_IS_CSS_CLASS_BINDING (self), NULL);
 
   return GTK_WIDGET (self->target);
 }
 
 /**
- * adw_css_class_binding_get_source_property:
+ * adap_css_class_binding_get_source_property:
  * @self: a binding
  *
  * Gets the name of the property bound from [property@CssClassBinding:source].
@@ -595,15 +595,15 @@ adw_css_class_binding_get_target (AdwCssClassBinding *self)
  * Since: 1.10
  */
 const char *
-adw_css_class_binding_get_source_property (AdwCssClassBinding *self)
+adap_css_class_binding_get_source_property (AdapCssClassBinding *self)
 {
-  g_return_val_if_fail (ADW_IS_CSS_CLASS_BINDING (self), NULL);
+  g_return_val_if_fail (ADAP_IS_CSS_CLASS_BINDING (self), NULL);
 
   return self->source_property;
 }
 
 /**
- * adw_css_class_binding_get_target_css_class:
+ * adap_css_class_binding_get_target_css_class:
  * @self: a binding
  *
  * Gets the CSS class to toggle on [property@CssClassBinding:target].
@@ -613,15 +613,15 @@ adw_css_class_binding_get_source_property (AdwCssClassBinding *self)
  * Since: 1.10
  */
 const char *
-adw_css_class_binding_get_target_css_class (AdwCssClassBinding *self)
+adap_css_class_binding_get_target_css_class (AdapCssClassBinding *self)
 {
-  g_return_val_if_fail (ADW_IS_CSS_CLASS_BINDING (self), NULL);
+  g_return_val_if_fail (ADAP_IS_CSS_CLASS_BINDING (self), NULL);
 
   return self->target_css_class;
 }
 
 /**
- * adw_css_class_binding_unbind:
+ * adap_css_class_binding_unbind:
  * @self: a binding
  *
  * Explicitly releases the binding between the source and the target.
@@ -631,21 +631,21 @@ adw_css_class_binding_get_target_css_class (AdwCssClassBinding *self)
  * calling this method, you will need to manually hold a reference to it.
  *
  * Note that this function does not take ownership of @self, it only unrefs the
- * instance that was initially created by [func@Adw.bind_property_to_css_class]
+ * instance that was initially created by [func@Adap.bind_property_to_css_class]
  * and is owned by the binding.
  *
  * Since: 1.10
  */
 void
-adw_css_class_binding_unbind (AdwCssClassBinding *self)
+adap_css_class_binding_unbind (AdapCssClassBinding *self)
 {
-  g_return_if_fail (ADW_IS_CSS_CLASS_BINDING (self));
+  g_return_if_fail (ADAP_IS_CSS_CLASS_BINDING (self));
 
   weak_notify (self, NULL);
 }
 
 /**
- * adw_bind_property_to_css_class:
+ * adap_bind_property_to_css_class:
  * @source: (type GObject): the source object
  * @source_property:: the property on @source to bind
  * @target: the target widget
@@ -660,7 +660,7 @@ adw_css_class_binding_unbind (AdwCssClassBinding *self)
  * For instance:
  *
  * ```c
- * adw_bind_property_to_css_class (action, "active", widget, "active-widget", 0);
+ * adap_bind_property_to_css_class (action, "active", widget, "active-widget", 0);
  * ```
  *
  * will result in the `active-widget` CSS class on the widget instance being
@@ -675,20 +675,20 @@ adw_css_class_binding_unbind (AdwCssClassBinding *self)
  *
  * This function is not thread safe. A source can have multiple bindings.
  *
- * See also: [func@Adw.bind_property_to_css_class_full].
+ * See also: [func@Adap.bind_property_to_css_class_full].
  *
  * Returns: (transfer none): the new binding
  *
  * Since: 1.10
  */
-AdwCssClassBinding *
-adw_bind_property_to_css_class (gpointer       source,
+AdapCssClassBinding *
+adap_bind_property_to_css_class (gpointer       source,
                                 const char    *source_property,
                                 GtkWidget     *target,
                                 const char    *target_css_class,
                                 GBindingFlags  flags)
 {
-  return adw_bind_property_to_css_class_full (source, source_property,
+  return adap_bind_property_to_css_class_full (source, source_property,
                                               target, target_css_class,
                                               flags,
                                               NULL, NULL,
@@ -696,7 +696,7 @@ adw_bind_property_to_css_class (gpointer       source,
 }
 
 /**
- * adw_bind_property_to_css_class_full: (skip)
+ * adap_bind_property_to_css_class_full: (skip)
  * @source: (type GObject): the source object
  * @source_property: the property on @source to bind
  * @target: the target widget
@@ -716,7 +716,7 @@ adw_bind_property_to_css_class (gpointer       source,
  * Creates a binding between a property on @source and a CSS class on @target
  * with a custom mapping.
  *
- * Complete version of [func@Adw.bind_property_to_css_class].
+ * Complete version of [func@Adap.bind_property_to_css_class].
  *
  * Whenever @source_property is changed the @target_css_class is toggled either
  * on or off on @target using the boolean value of @source_property.
@@ -724,7 +724,7 @@ adw_bind_property_to_css_class (gpointer       source,
  * For instance:
  *
  * ```c
- * adw_bind_property_to_css_class (action, "active", widget, "active-widget", 0);
+ * adap_bind_property_to_css_class (action, "active", widget, "active-widget", 0);
  * ```
  *
  * will result in the `active-widget` CSS class on the widget instance being
@@ -743,19 +743,19 @@ adw_bind_property_to_css_class (gpointer       source,
  *
  * Since: 1.10
  */
-AdwCssClassBinding *
-adw_bind_property_to_css_class_full (gpointer                             source,
+AdapCssClassBinding *
+adap_bind_property_to_css_class_full (gpointer                             source,
                                      const char                          *source_property,
                                      GtkWidget                           *target,
                                      const char                          *target_css_class,
                                      GBindingFlags                        flags,
-                                     AdwCssClassBindingMapToClassFunc     map_to_class,
-                                     AdwCssClassBindingMapToPropertyFunc  map_to_property,
+                                     AdapCssClassBindingMapToClassFunc     map_to_class,
+                                     AdapCssClassBindingMapToPropertyFunc  map_to_property,
                                      gpointer                             user_data,
                                      GDestroyNotify                       notify)
 {
   GParamSpec *pspec;
-  AdwCssClassBinding *binding;
+  AdapCssClassBinding *binding;
 
   g_return_val_if_fail (G_IS_OBJECT (source), NULL);
   g_return_val_if_fail (source_property != NULL, NULL);
@@ -813,7 +813,7 @@ adw_bind_property_to_css_class_full (gpointer                             source
     return NULL;
   }
   
-  binding = g_object_new (ADW_TYPE_CSS_CLASS_BINDING,
+  binding = g_object_new (ADAP_TYPE_CSS_CLASS_BINDING,
                           "source", source,
                           "source-property", source_property,
                           "target", target,
@@ -851,7 +851,7 @@ typedef struct _MappingClosureData
 } MappingClosureData;
 
 static gboolean
-map_to_class_with_closures (AdwCssClassBinding *self,
+map_to_class_with_closures (AdapCssClassBinding *self,
                             const GValue       *property_value,
                             gpointer            data)
 {
@@ -860,7 +860,7 @@ map_to_class_with_closures (AdwCssClassBinding *self,
   GValue retval = G_VALUE_INIT;
   gboolean ret;
 
-  g_value_init (&params[0], ADW_TYPE_CSS_CLASS_BINDING);
+  g_value_init (&params[0], ADAP_TYPE_CSS_CLASS_BINDING);
   g_value_set_object (&params[0], self);
 
   g_value_init (&params[1], G_TYPE_VALUE);
@@ -881,7 +881,7 @@ map_to_class_with_closures (AdwCssClassBinding *self,
 }
 
 static void
-map_to_property_with_closures (AdwCssClassBinding *self,
+map_to_property_with_closures (AdapCssClassBinding *self,
                                gboolean            class_value,
                                GValue             *property_value,
                                gpointer            data)
@@ -889,7 +889,7 @@ map_to_property_with_closures (AdwCssClassBinding *self,
   MappingClosureData *map_data = data;
   GValue params[3] = { G_VALUE_INIT, G_VALUE_INIT, G_VALUE_INIT };
 
-  g_value_init (&params[0], ADW_TYPE_CSS_CLASS_BINDING);
+  g_value_init (&params[0], ADAP_TYPE_CSS_CLASS_BINDING);
   g_value_set_object (&params[0], self);
 
   g_value_init (&params[1], G_TYPE_BOOLEAN);
@@ -931,7 +931,7 @@ mapping_closure_free_func (gpointer data)
 }
 
 /**
- * adw_bind_property_to_css_class_with_closures: (rename-to adw_bind_property_to_css_class_full)
+ * adap_bind_property_to_css_class_with_closures: (rename-to adap_bind_property_to_css_class_full)
  * @source: (type GObject): the source object
  * @source_property: the property on @source to bind
  * @target: the target widget
@@ -946,7 +946,7 @@ mapping_closure_free_func (gpointer data)
  * with a custom mapping using closures.
  *
  * This function is the language bindings friendly version of
- * [func@Adw.bind_property_to_css_class_full].
+ * [func@Adap.bind_property_to_css_class_full].
  *
  * The binding will automatically be removed when either the @source or @target
  * instances are finalized. To remove the binding without affecting the @source
@@ -956,14 +956,14 @@ mapping_closure_free_func (gpointer data)
  *
  * This function is not thread safe. A source can have multiple bindings.
  *
- * See also: [func@Adw.bind_property_to_css_class].
+ * See also: [func@Adap.bind_property_to_css_class].
  *
  * Returns: (transfer none): the new binding
  *
  * Since: 1.10
  */
-AdwCssClassBinding *
-adw_bind_property_to_css_class_with_closures (gpointer       source,
+AdapCssClassBinding *
+adap_bind_property_to_css_class_with_closures (gpointer       source,
                                               const char    *source_property,
                                               GtkWidget     *target,
                                               const char    *target_css_class,
@@ -976,7 +976,7 @@ adw_bind_property_to_css_class_with_closures (gpointer       source,
 
   if (map_to_class) {
     if (G_CLOSURE_NEEDS_MARSHAL (map_to_class))
-      g_closure_set_marshal (map_to_class, adw_marshal_BOOLEAN__BOXED);
+      g_closure_set_marshal (map_to_class, adap_marshal_BOOLEAN__BOXED);
 
     data->map_to_class_closure = g_closure_ref (map_to_class);
     g_closure_sink (data->map_to_class_closure);
@@ -984,13 +984,13 @@ adw_bind_property_to_css_class_with_closures (gpointer       source,
 
   if (map_to_property) {
     if (G_CLOSURE_NEEDS_MARSHAL (map_to_property))
-      g_closure_set_marshal (map_to_property, adw_marshal_VOID__BOOLEAN_BOXED);
+      g_closure_set_marshal (map_to_property, adap_marshal_VOID__BOOLEAN_BOXED);
    
     data->map_to_property_closure = g_closure_ref (map_to_property);
     g_closure_sink (data->map_to_property_closure);
   }
 
-  return adw_bind_property_to_css_class_full (source, source_property,
+  return adap_bind_property_to_css_class_full (source, source_property,
                                               target, target_css_class,
                                               flags,
                                               map_to_class != NULL ? map_to_class_with_closures : NULL,

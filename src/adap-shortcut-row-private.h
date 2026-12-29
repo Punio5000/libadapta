@@ -8,25 +8,25 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-version.h"
+#include "adap-version.h"
 
 #include <gtk/gtk.h>
 
-#include "adw-preferences-row.h"
-#include "adw-shortcuts-item.h"
+#include "adap-preferences-row.h"
+#include "adap-shortcuts-item.h"
 
 G_BEGIN_DECLS
 
-#define ADW_TYPE_SHORTCUT_ROW (adw_shortcut_row_get_type())
+#define ADAP_TYPE_SHORTCUT_ROW (adap_shortcut_row_get_type())
 
-G_DECLARE_FINAL_TYPE (AdwShortcutRow, adw_shortcut_row, ADW, SHORTCUT_ROW, AdwPreferencesRow)
+G_DECLARE_FINAL_TYPE (AdapShortcutRow, adap_shortcut_row, ADAP, SHORTCUT_ROW, AdapPreferencesRow)
 
-GtkWidget *adw_shortcut_row_new (AdwShortcutsItem *item) G_GNUC_WARN_UNUSED_RESULT;
+GtkWidget *adap_shortcut_row_new (AdapShortcutsItem *item) G_GNUC_WARN_UNUSED_RESULT;
 
-AdwShortcutsItem *adw_shortcut_row_get_item (AdwShortcutRow *self);
+AdapShortcutsItem *adap_shortcut_row_get_item (AdapShortcutRow *self);
 
 G_END_DECLS

@@ -8,14 +8,14 @@
 
 #pragma once
 
-#if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
-#error "Only <adwaita.h> can be included directly."
+#if !defined(_ADAPTA_INSIDE) && !defined(ADAPTA_COMPILATION)
+#error "Only <adapta.h> can be included directly."
 #endif
 
-#include "adw-animation-util.h"
+#include "adap-animation-util.h"
 
 G_BEGIN_DECLS
 
-gboolean adw_get_reduce_motion (GtkWidget *widget);
+gboolean adap_get_reduce_motion (GtkWidget *widget);
 
 G_END_DECLS
